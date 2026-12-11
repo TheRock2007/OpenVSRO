@@ -101,4 +101,4 @@ public:
     CByteStream* WriteStdString(const std::string& str);    // 0x436EE0
 };
 
-C_ASSERT(sizeof(CByteStream) == 0x14);
+C_ASSERT(sizeof(CByteStream) == (sizeof(void*) == 8 ? 24 : 0x14));

@@ -93,12 +93,12 @@ public:
     // "rewrite helper" where the original has no function of its own.
 };
 
-C_ASSERT(sizeof(std::vector<std::string>) == 16);
-C_ASSERT(FIELD_OFFSET(CShardDB, m_InstanceTables) == 0x10);
-C_ASSERT(FIELD_OFFSET(CShardDB, m_LogTables) == 0x28);
-C_ASSERT(FIELD_OFFSET(CShardDB, m_vecSqlKeywords) == 0x40);
-C_ASSERT(FIELD_OFFSET(CShardDB, m_dw60) == 0x60);
-C_ASSERT(sizeof(CShardDB) == 0x64);
+C_ASSERT(sizeof(std::vector<std::string>) == (sizeof(void*) == 8 ? 24 : 16));
+C_ASSERT(FIELD_OFFSET(CShardDB, m_InstanceTables) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CShardDB, m_LogTables) == (sizeof(void*) == 8 ? 72 : 0x28));
+C_ASSERT(FIELD_OFFSET(CShardDB, m_vecSqlKeywords) == (sizeof(void*) == 8 ? 112 : 0x40));
+C_ASSERT(FIELD_OFFSET(CShardDB, m_dw60) == (sizeof(void*) == 8 ? 160 : 0x60));
+C_ASSERT(sizeof(CShardDB) == (sizeof(void*) == 8 ? 168 : 0x64));
 
 // dword_8A8948.
 #define g_pShardDB (CSingletonT<CShardDB>::ms_pInstance)
@@ -215,8 +215,8 @@ public:
     std::map<DWORD, const RefRentItem*> m_mapRentItem; // +20
 };
 
-C_ASSERT(FIELD_OFFSET(CPackageItem, m_listRecord) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CPackageItem, m_pRecord18) == 0x18);
-C_ASSERT(FIELD_OFFSET(CPackageItem, m_pStockPeriod) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CPackageItem, m_mapRentItem) == 0x20);
-C_ASSERT(sizeof(CPackageItem) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CPackageItem, m_listRecord) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CPackageItem, m_pRecord18) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CPackageItem, m_pStockPeriod) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CPackageItem, m_mapRentItem) == (sizeof(void*) == 8 ? 56 : 0x20));
+C_ASSERT(sizeof(CPackageItem) == (sizeof(void*) == 8 ? 72 : 0x2C));

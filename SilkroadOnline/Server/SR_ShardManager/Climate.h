@@ -69,10 +69,10 @@ private:
     void SetStepToTarget();
 };
 
-C_ASSERT(sizeof(CClimate::PFN_STEP) == 4);
-C_ASSERT(FIELD_OFFSET(CClimate, m_byWeather) == 0x18);
-C_ASSERT(FIELD_OFFSET(CClimate, m_apfnStep) == 0x28);
-C_ASSERT(sizeof(CClimate) == 0x38);
+C_ASSERT(sizeof(CClimate::PFN_STEP) == sizeof(void*));
+C_ASSERT(FIELD_OFFSET(CClimate, m_byWeather) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(FIELD_OFFSET(CClimate, m_apfnStep) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(sizeof(CClimate) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 class CClimateManager
 {

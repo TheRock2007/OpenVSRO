@@ -62,7 +62,7 @@ DWORD COneByOneProcessor::Run(volatile LONG* pbStop, int nIndex)
                     {
                         if (!nIndex)
                             BSAssertFail();
-                        pMsg->m_pOwner = (void*)nIndex;
+                        pMsg->m_pOwner = (void*)(INT_PTR)nIndex;
                         Dispatch(pMsg, 0, 0, NULL);
                         ServerFramework::CheckMsgFullyConsumed(pMsg);
                         g_pBSNet->ReleaseMsg(pMsg);
@@ -89,6 +89,7 @@ DWORD COneByOneProcessor::Run(volatile LONG* pbStop, int nIndex)
 // vf06: only the two requests of the processor (no framework handlers).
 void COneByOneProcessor::InitMsgHandlers()
 {
+    RegisterHandler(0xB91E, &COneByOneProcessor::OnSilkRelayFailure);
     RegisterHandler(ONE_BY_ONE_MSG_REQUEST, &COneByOneProcessor::OnMsg_791F);
     RegisterHandler(ONE_BY_ONE_MSG_RESULT, &COneByOneProcessor::OnMsg_B91F);
 }

@@ -68,7 +68,7 @@ public:
     std::vector<CGachaFreeParamEntry*> m_vecEntry; // +4
 };
 
-C_ASSERT(sizeof(CGachaFreeParam) == 0x14);
+C_ASSERT(sizeof(CGachaFreeParam) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // CGachaFreeParam::ParseToken (0x48c9a0): "T:..." into the entry; an unknown type asserts.
 void CGachaFreeParam_ParseToken(const std::string& strToken, CGachaFreeParamEntry& entry);
@@ -104,7 +104,7 @@ struct RefGachaItemSetRow
 };
 
 C_ASSERT(FIELD_OFFSET(RefGachaItemSetRow, Param) == 0x18);
-C_ASSERT(sizeof(RefGachaItemSetRow) == 0x9C);
+C_ASSERT(sizeof(RefGachaItemSetRow) == (sizeof(void*) == 8 ? 192 : 0x9C));
 
 // The reader, loader and builder are in RefDataGacha.cpp, which uses two checks of the object
 // rows (RefDataObj.h): RefObjItem::IsValidDurabilityOrStack (0x51adc0) and RefObj_IsValidSlotForItem
@@ -125,7 +125,7 @@ struct SpecialCodeEntry
     DWORD            dwFlag2;                    // +24  ORed into RefObjCommon +0x18C
 };
 
-C_ASSERT(sizeof(SpecialCodeEntry) == 0x28);
+C_ASSERT(sizeof(SpecialCodeEntry) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 class CSpecialCodeList
 {
@@ -157,7 +157,7 @@ private:
     void Clear();
 };
 
-C_ASSERT(sizeof(CSpecialCodeList) == 0x14);
+C_ASSERT(sizeof(CSpecialCodeList) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // ServerConfigExtraMap_GetInstance (0x4a0e00, the name of the analysis): the function-static
 // set of the special item IDs that RefObjItem::Read fills (RefObjItem::RegisterSpecialItem).
@@ -217,7 +217,7 @@ public:
     int              m_nTarget;                  // +24  TARGET_*, not initialised
 };
 
-C_ASSERT(sizeof(sDataStream) == 0x28);
+C_ASSERT(sizeof(sDataStream) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // "[NAME]" (vftable slot 1 0x655690): m_nTarget = TARGET_P.
 struct UsedObjectUnLimit : public sDataStream
@@ -261,7 +261,7 @@ public:
     int              m_nValue;                   // +28
 };
 
-C_ASSERT(sizeof(PSU) == 0x2C);
+C_ASSERT(sizeof(PSU) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // "[NAME,A|P,VALUE1,VALUE2]" (0x655910).
 struct UsedObjectLimit : public sDataStream
@@ -273,7 +273,7 @@ public:
     int              m_nValue2;                  // +2C
 };
 
-C_ASSERT(sizeof(UsedObjectLimit) == 0x30);
+C_ASSERT(sizeof(UsedObjectLimit) == (sizeof(void*) == 8 ? 64 : 0x30));
 
 struct UIL : public UsedObjectLimit
 {
@@ -320,7 +320,7 @@ public:
     int              m_nValue;                   // +28
 };
 
-C_ASSERT(sizeof(BUFF_ITEM) == 0x2C);
+C_ASSERT(sizeof(BUFF_ITEM) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // "[NAME,A|P,VALUE,V1,V2,V3,V4,V5]" (0x655c40): the five values go into m_vecStatus.
 struct BUF_CHARACTER_STATUS : public sDataStream
@@ -338,4 +338,4 @@ public:
     std::vector<int> m_vecStatus;                // +2C
 };
 
-C_ASSERT(sizeof(BUF_CHARACTER_STATUS) == 0x3C);
+C_ASSERT(sizeof(BUF_CHARACTER_STATUS) == (sizeof(void*) == 8 ? 88 : 0x3C));

@@ -151,15 +151,15 @@ public:
     BOOL ProcessingEvent(DWORD dwTarget, BYTE byType, DWORD dwUserJID, DWORD dwCount); // 0x67E8B0
 };
 
-C_ASSERT(sizeof(ServerEventDelayJobHeap) == 0x14);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_vecPendingDelayJob) == 0x18);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mapServerEvent) == 0x28);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mmapDetectingTarget) == 0x34);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_setFinishedTarget) == 0x40);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mapServerEventReward) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_Buffer) == 0x58);
-C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_Stream) == 0x6C);
-C_ASSERT(sizeof(CServerEventMgr) == 0x84);
+C_ASSERT(sizeof(ServerEventDelayJobHeap) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_vecPendingDelayJob) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mapServerEvent) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mmapDetectingTarget) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_setFinishedTarget) == (sizeof(void*) == 8 ? 96 : 0x40));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_mapServerEventReward) == (sizeof(void*) == 8 ? 112 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_Buffer) == (sizeof(void*) == 8 ? 128 : 0x58));
+C_ASSERT(FIELD_OFFSET(CServerEventMgr, m_Stream) == (sizeof(void*) == 8 ? 160 : 0x6C));
+C_ASSERT(sizeof(CServerEventMgr) == (sizeof(void*) == 8 ? 192 : 0x84));
 
 #define g_pServerEventMgr (CSingletonT<CServerEventMgr>::ms_pInstance)
 extern CServerEventMgr g_ServerEventMgr;

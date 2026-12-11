@@ -30,7 +30,7 @@ public:
     DWORD           m_dw4;              // +4   not used
 };
 
-C_ASSERT(sizeof(CSiegeFortressMgr) == 8);
+C_ASSERT(sizeof(CSiegeFortressMgr) == (sizeof(void*) == 8 ? 16 : 8));
 
 #define g_pSiegeFortressMgr (CSingletonT<CSiegeFortressMgr>::ms_pInstance)
 extern CSiegeFortressMgr g_SiegeFortressMgr;

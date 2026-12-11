@@ -83,8 +83,8 @@ public:
     std::vector<CUser*> m_vecMember;    // +0x0C
 };
 
-C_ASSERT(FIELD_OFFSET(CParty, m_vecMember) == 0x0C);
-C_ASSERT(sizeof(CParty) == 28);
+C_ASSERT(FIELD_OFFSET(CParty, m_vecMember) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(CParty) == (sizeof(void*) == 8 ? 40 : 28));
 
 // An entry of the party matching board (56 bytes, CChunkAllocatorST<PartyRegData>).
 struct PartyRegData : public sPartyMatchEntryData
@@ -109,8 +109,8 @@ struct PartyRegData : public sPartyMatchEntryData
     DWORD       m_bJoinPending;     // +0x34
 };
 
-C_ASSERT(FIELD_OFFSET(PartyRegData, m_pParty) == 0x28);
-C_ASSERT(sizeof(PartyRegData) == 56);
+C_ASSERT(FIELD_OFFSET(PartyRegData, m_pParty) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(sizeof(PartyRegData) == (sizeof(void*) == 8 ? 72 : 56));
 
 // PartyMatch_IsJoinAllowed (0x44f7f0) and PartyMemberInfo::Copy (0x44df70): ServerCommon
 // PartyInfo.h.
@@ -197,12 +197,12 @@ public:
     std::vector<CMsg*>                  m_vecMatchListCache;    // +0xF8 list pages
 };
 
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_hashParty) == 0x08);
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_PartyPool) == 0x30);
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_dwMatchSerial) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_mapMatchEntry) == 0x90);
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_MatchEntryPool) == 0x9C);
-C_ASSERT(sizeof(CPartyManager) == 0x108);
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_hashParty) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_PartyPool) == (sizeof(void*) == 8 ? 80 : 0x30));
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_dwMatchSerial) == (sizeof(void*) == 8 ? 224 : 0x8C));
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_mapMatchEntry) == (sizeof(void*) == 8 ? 232 : 0x90));
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_MatchEntryPool) == (sizeof(void*) == 8 ? 248 : 0x9C));
+C_ASSERT(sizeof(CPartyManager) == (sizeof(void*) == 8 ? 416 : 0x108));
 
 // 0x4558e0: entry ID, two DWORDs, the party type and the member info; returns the member mask.
 BYTE PartyMatchJoinRequest_ReadFromMsg(CMsg* pMsg, sPartyInfo* pInfo);

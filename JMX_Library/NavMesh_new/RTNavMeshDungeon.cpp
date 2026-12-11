@@ -310,7 +310,7 @@ BOOL _SDunBlock::FindNearestHit(BOOL bLinked, const NavPlace* pPlace, const Vect
         {
             *pfDist = fDist;
             pOut->pos = vHit;
-            pOut->dw00 = (DWORD)pCell;
+            pOut->dw00 = (DWORD_PTR)pCell;
             bResult = TRUE;
         }
     }
@@ -1018,10 +1018,10 @@ void CRTNavMeshDungeon::ResolveCell(NavPlace* pPlace)
         {
             fBest = fDist;
             pPlace->x = w._31 * vLocal.z + w._11 * vLocal.x + w._21 * vLocal.y + w._41;
-            pPlace->dw00 = (DWORD)pCell;
+            pPlace->dw00 = (DWORD_PTR)pCell;
             pPlace->y = fY;
             pPlace->z = fZ;
-            pPlace->dw04 = (DWORD)pBlock;
+            pPlace->dw04 = (DWORD_PTR)pBlock;
         }
     }
 }
@@ -1105,9 +1105,9 @@ DWORD CRTNavMeshDungeon::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
             DWORD dwLink = it->second;
             _SDunBlock* pOther = GetValue7C(LOWORD(dwLink));
             pNew->pos = *Vector3::TransformCoord(&vTmp, &pNew->pos, &pOther->m_matInvWorld);
-            pNew->dw00 = (DWORD)static_cast<CRTNavMeshObj*>(pOther->m_pNMO)->EnterByEdge(
+            pNew->dw00 = (DWORD_PTR)static_cast<CRTNavMeshObj*>(pOther->m_pNMO)->EnterByEdge(
                 HIWORD(dwLink), &pNew->pos);
-            pNew->dw04 = (DWORD)pOther;
+            pNew->dw04 = (DWORD_PTR)pOther;
             pNew->pos = *Vector3::TransformCoord(&vTmp, &pNew->pos, &pOther->m_matWorld);
             return dwResult;
         }

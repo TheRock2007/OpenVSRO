@@ -65,8 +65,8 @@ public:
     GameWorldLayer*    m_pLayerNeith;  // +8C
 };
 
-C_ASSERT(FIELD_OFFSET(CShardSJ_TempleOfSelkisAndNeithGate, m_pLayerSelkis) == 0x88);
-C_ASSERT(sizeof(CShardSJ_TempleOfSelkisAndNeithGate) == 0x90);
+C_ASSERT(FIELD_OFFSET(CShardSJ_TempleOfSelkisAndNeithGate, m_pLayerSelkis) == (sizeof(void*) == 8 ? 176 : 0x88));
+C_ASSERT(sizeof(CShardSJ_TempleOfSelkisAndNeithGate) == (sizeof(void*) == 8 ? 192 : 0x90));
 
 // SCHEDULE_DEF_EGYPT_TEMPLE_OF_ANUBIS_AND_ISIS, flag 1 (vftable 0x796174).
 class CShardSJ_TempleOfAnubisAndIsisGate
@@ -91,7 +91,7 @@ public:
     GameWorldLayer*    m_pLayerIsis;   // +8C
 };
 
-C_ASSERT(sizeof(CShardSJ_TempleOfAnubisAndIsisGate) == 0x90);
+C_ASSERT(sizeof(CShardSJ_TempleOfAnubisAndIsisGate) == (sizeof(void*) == 8 ? 192 : 0x90));
 
 // SCHEDULE_DEF_EGYPT_TEMPLE_HAROERIS_AND_SETH, flag 1 (vftable 0x7961a4).
 class CShardSJ_TempleOfHaroerisGate : public CShardSJ_TempleGateT<CShardSJ_TempleOfHaroerisGate>
@@ -114,7 +114,7 @@ public:
     GameWorldLayer*    m_pLayer;       // +88
 };
 
-C_ASSERT(sizeof(CShardSJ_TempleOfHaroerisGate) == 0x8C);
+C_ASSERT(sizeof(CShardSJ_TempleOfHaroerisGate) == (sizeof(void*) == 8 ? 184 : 0x8C));
 
 // The temples that are open and their opening times (0x8588a0 / 0x8a7ad4, 0x8588a4 / 0x8a7afc).
 extern BOOL g_bAnubisAndIsisTempleOpen;

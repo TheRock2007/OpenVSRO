@@ -28,7 +28,7 @@ struct RefTeleportLinkedEvent
     DWORD               dwDC;                    // +DC  0
 };
 
-C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, adwParam) == 0x3C);
-C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, str20) == 0x20);
-C_ASSERT(sizeof(RefTeleportLinkedEvent) == 0xE0);
+C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, adwParam) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(RefTeleportLinkedEvent, str20) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(sizeof(RefTeleportLinkedEvent) == (sizeof(void*) == 8 ? 264 : 0xE0));
 

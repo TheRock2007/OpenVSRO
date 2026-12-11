@@ -122,10 +122,10 @@ public:
     BOOL IsSiegeAuthority4();                               // 0x5CFFD0
 };
 
-C_ASSERT(FIELD_OFFSET(GuildMember, m_dwState) == 0x04);
-C_ASSERT(FIELD_OFFSET(GuildMember, m_pRecord) == 0x0C);
-C_ASSERT(FIELD_OFFSET(GuildMember, m_pUser) == 0x10);
-C_ASSERT(sizeof(GuildMember) == 0x14);
+C_ASSERT(FIELD_OFFSET(GuildMember, m_dwState) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(GuildMember, m_pRecord) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(GuildMember, m_pUser) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(GuildMember) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // An entry of the hostile guild map: the guild war and the side of this guild.
 struct GUILD_HOSTILE_ENTRY
@@ -134,7 +134,7 @@ struct GUILD_HOSTILE_ENTRY
     CInstanceGuildWar*  pWar;       // +4
 };
 
-C_ASSERT(sizeof(GUILD_HOSTILE_ENTRY) == 8);
+C_ASSERT(sizeof(GUILD_HOSTILE_ENTRY) == (sizeof(void*) == 8 ? 16 : 8));
 
 typedef std::map<DWORD, GuildMember*> GuildMemberMap;           // CharID -> member
 typedef std::map<DWORD, GUILD_HOSTILE_ENTRY> GuildHostileMap;     // guild ID -> war
@@ -280,14 +280,14 @@ public:
     DWORD CountMembersWithSiegeAuthority(BYTE byAuthority); // 0x440E90
 };
 
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_pRecord) == 0x04);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_listGPHistory) == 0x10);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_mapMember) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_dwLockCharID) == 0x28);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_vecCandidate) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_mapHostile) == 0x3C);
-C_ASSERT(FIELD_OFFSET(CGuildCommon, m_dwMaxLevel) == 0x48);
-C_ASSERT(sizeof(CGuildCommon) == 0x50);
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_pRecord) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_listGPHistory) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_mapMember) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_dwLockCharID) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_vecCandidate) == (sizeof(void*) == 8 ? 72 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_mapHostile) == (sizeof(void*) == 8 ? 96 : 0x3C));
+C_ASSERT(FIELD_OFFSET(CGuildCommon, m_dwMaxLevel) == (sizeof(void*) == 8 ? 112 : 0x48));
+C_ASSERT(sizeof(CGuildCommon) == (sizeof(void*) == 8 ? 120 : 0x50));
 
 // An alliance (union) of up to eight guilds (8 bytes, stored by value in the alliance map).
 // The DB functions are the shard manager's (SR_ShardManager\Guild.cpp) and the game server's
@@ -413,7 +413,7 @@ public:
     CInstanceAlliedClan*    m_pRecord;      // +4
 };
 
-C_ASSERT(sizeof(CAlliance) == 8);
+C_ASSERT(sizeof(CAlliance) == (sizeof(void*) == 8 ? 16 : 8));
 
 typedef std::map<DWORD, CGuildCommon*> GuildMap;
 typedef std::map<DWORD, CAlliance> AllianceMap;
@@ -481,10 +481,10 @@ public:
     GuildWarMap     m_mapGuildWar;      // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapGuild) == 0x04);
-C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapAlliance) == 0x10);
-C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapGuildWar) == 0x1C);
-C_ASSERT(sizeof(CGuildMgrCommon) == 0x28);
+C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapGuild) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapAlliance) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CGuildMgrCommon, m_mapGuildWar) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(sizeof(CGuildMgrCommon) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // The points that win a guild war, by victory point index (0: none): dword_781AB0 of
 // SR_ShardManager, dword_ADEBCC of SR_GameServer.

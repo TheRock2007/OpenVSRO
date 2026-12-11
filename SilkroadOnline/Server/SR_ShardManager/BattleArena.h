@@ -54,9 +54,9 @@ struct sBattleArenaTeam
 };
 
 C_ASSERT(FIELD_OFFSET(sBattleArenaTeam, m_listMember) == 8);
-C_ASSERT(FIELD_OFFSET(sBattleArenaTeam, m_dwLevelSum) == 20);
-C_ASSERT(FIELD_OFFSET(sBattleArenaTeam, m_byLevel) == 24);
-C_ASSERT(sizeof(sBattleArenaTeam) == 28);
+C_ASSERT(FIELD_OFFSET(sBattleArenaTeam, m_dwLevelSum) == (sizeof(void*) == 8 ? 24 : 20));
+C_ASSERT(FIELD_OFFSET(sBattleArenaTeam, m_byLevel) == (sizeof(void*) == 8 ? 28 : 24));
+C_ASSERT(sizeof(sBattleArenaTeam) == (sizeof(void*) == 8 ? 32 : 28));
 
 // ---------------------------------------------------------------------------------------------
 // CBattleArenaMgr (0x338 bytes; static object 0x8A7BC0, g_pBattleArenaMgr = dword_8A895C)
@@ -194,21 +194,21 @@ public:
     BYTE            m_abClosed[BATTLEARENA_KIND_COUNT];             // +334 layers closed
 };
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapRandom) == 0xC4);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapJobB) == 0x154);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapPartyMember) == 0x178);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapPartyOfUser) == 0x19C);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_alistParty) == 0x1E4);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildMemberList) == 0x208);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildMember) == 0x22C);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildOfUser) == 0x250);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_alistGuild) == 0x298);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_adwCheckCount) == 0x2C0);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_dwParticipationTime) == 0x2BC);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_adwParticipation) == 0x2F0);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_dtParticipationBegin) == 0x30C);
-C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_abClosed) == 0x334);
-C_ASSERT(sizeof(CBattleArenaMgr) == 0x338);
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapRandom) == (sizeof(void*) == 8 ? 296 : 0xC4));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapJobB) == (sizeof(void*) == 8 ? 488 : 0x154));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapPartyMember) == (sizeof(void*) == 8 ? 536 : 0x178));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapPartyOfUser) == (sizeof(void*) == 8 ? 584 : 0x19C));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_alistParty) == (sizeof(void*) == 8 ? 680 : 0x1E4));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildMemberList) == (sizeof(void*) == 8 ? 728 : 0x208));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildMember) == (sizeof(void*) == 8 ? 776 : 0x22C));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_amapGuildOfUser) == (sizeof(void*) == 8 ? 824 : 0x250));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_alistGuild) == (sizeof(void*) == 8 ? 920 : 0x298));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_adwCheckCount) == (sizeof(void*) == 8 ? 972 : 0x2C0));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_dwParticipationTime) == (sizeof(void*) == 8 ? 968 : 0x2BC));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_adwParticipation) == (sizeof(void*) == 8 ? 1020 : 0x2F0));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_dtParticipationBegin) == (sizeof(void*) == 8 ? 1048 : 0x30C));
+C_ASSERT(FIELD_OFFSET(CBattleArenaMgr, m_abClosed) == (sizeof(void*) == 8 ? 1088 : 0x334));
+C_ASSERT(sizeof(CBattleArenaMgr) == (sizeof(void*) == 8 ? 1096 : 0x338));
 
 #define g_pBattleArenaMgr (CSingletonT<CBattleArenaMgr>::ms_pInstance)
 extern CBattleArenaMgr g_BattleArenaMgr;

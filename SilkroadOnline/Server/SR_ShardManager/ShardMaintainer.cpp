@@ -110,7 +110,7 @@ DWORD CShardMaintainer::Run(volatile LONG* pbStop, int nIndex)
                 {
                     if (!nIndex)
                         BSAssertFail();
-                    pMsg->m_pOwner = (void*)nIndex;
+                    pMsg->m_pOwner = (void*)(INT_PTR)nIndex;
                     Dispatch(pMsg, 0, 0, NULL);
                     ServerFramework::CheckMsgFullyConsumed(pMsg);
                     g_pBSNet->ReleaseMsg(pMsg);
@@ -423,7 +423,7 @@ void CShardMaintainer::RemoveFromDeleteBuckets(int nCharID)
 
 void CShardMaintainer::OnCharDeletedTemp(CMsg* pMsg)
 {
-    CInstanceDeletedChar* pRecord = (CInstanceDeletedChar*)pMsg->ReadForwardOnly<DWORD>();
+    CInstanceDeletedChar* pRecord = (CInstanceDeletedChar*)pMsg->ReadForwardOnly<DWORD_PTR>();
     DeletedChar* pEntry = AllocEntry();
     pEntry->SetRecord(pRecord);
     m_aBucket[DELETE_BUCKET_LATER].insert(

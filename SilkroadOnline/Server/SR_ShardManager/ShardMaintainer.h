@@ -37,8 +37,8 @@ public:
     std::string             strCharName;    // +2C  set by DeleteCharPermanently
 };
 
-C_ASSERT(FIELD_OFFSET(DeletedChar, strCharName) == 0x2C);
-C_ASSERT(sizeof(DeletedChar) == 0x48);
+C_ASSERT(FIELD_OFFSET(DeletedChar, strCharName) == (sizeof(void*) == 8 ? 48 : 0x2C));
+C_ASSERT(sizeof(DeletedChar) == (sizeof(void*) == 8 ? 80 : 0x48));
 
 enum
 {
@@ -123,16 +123,16 @@ public:
                                                    const CDateTime& dtDeleted);
 };
 
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_EntryPool) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_dtNow) == 0x40118);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_aBucket) == 0x40140);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_listDelete) == 0x40164);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_Schedule) == 0x40170);
-C_ASSERT(sizeof(CShardMaintainer) == 0x40184);
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_EntryPool) == (sizeof(void*) == 8 ? 524584 : 0x400BC));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_dtNow) == (sizeof(void*) == 8 ? 524728 : 0x40118));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_aBucket) == (sizeof(void*) == 8 ? 524768 : 0x40140));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_listDelete) == (sizeof(void*) == 8 ? 524816 : 0x40164));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_Schedule) == (sizeof(void*) == 8 ? 524832 : 0x40170));
+C_ASSERT(sizeof(CShardMaintainer) == (sizeof(void*) == 8 ? 524864 : 0x40184));
 
 // 0x8A8914
 #define g_pShardMaintainer (CSingletonT<CShardMaintainer>::ms_pInstance)
 
 // The 8-byte member pointer of CShardMaintainer makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CShardMaintainer, DWORD> CShardMaintainerScheduler;
-C_ASSERT(sizeof(CShardMaintainerScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CShardMaintainerScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));

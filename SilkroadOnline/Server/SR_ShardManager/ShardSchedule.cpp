@@ -143,7 +143,7 @@ static void PrepareScheduleQuery(CDBQuery& query, ServerFramework::CTrigger* pTr
     query.m_pSession = g_pShardDB->GetSession();
     query.m_pTrigger = pTrigger;
     query.m_nSession = 6;
-    query.m_dwParam = (DWORD)pRow;
+    query.m_dwParam = (DWORD_PTR)pRow;
     query.m_pUserData = (void*)(DWORD_PTR)nRowSize;
 }
 

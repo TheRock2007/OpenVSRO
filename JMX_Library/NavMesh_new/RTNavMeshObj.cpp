@@ -2193,7 +2193,7 @@ DWORD CRTNavMeshObj::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPlace*
 {
     DWORD dwFlags = 0;
     CRTNavCellTri* pCell = reinterpret_cast<CRTNavCellTri*>(pCur->dw00);
-    pNew->dw00 = (DWORD)pCell;
+    pNew->dw00 = (DWORD_PTR)pCell;
     CRTNavCellTri* pResult;
     if (pCell->m_dw04 == (DWORD)this)
     {
@@ -2229,7 +2229,7 @@ DWORD CRTNavMeshObj::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPlace*
         pNew->z = ptTo.z;
         if (pResult)
             pResult->CalcHeight(&pNew->pos);
-        pNew->dw00 = (DWORD)pResult;
+        pNew->dw00 = (DWORD_PTR)pResult;
         return dwFlags;
     }
 
@@ -2248,11 +2248,11 @@ DWORD CRTNavMeshObj::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPlace*
         if (pResult->m_dw04 == (DWORD)this)
         {
             pResult->CalcHeight(&pNew->pos);
-            pNew->dw00 = (DWORD)pResult;
+            pNew->dw00 = (DWORD_PTR)pResult;
             return dwFlags;
         }
     }
-    pNew->dw00 = (DWORD)pResult;
+    pNew->dw00 = (DWORD_PTR)pResult;
     return dwFlags;
 }
 

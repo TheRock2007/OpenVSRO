@@ -602,7 +602,7 @@ WORD CMainProcess::OnCharLobbyDelete(DWORD dwJID, CMsg* pMsg)
     pReq->SetOpcode(SHARD_MSG_DELETED_CHAR);
     WORD wType = 4;
     pReq->WriteBytes(&wType, 2);
-    pReq->WriteBytes(&pRow, 4);
+    pReq->WriteBytes(&pRow, sizeof(pRow));
     pTask->m_pQueue->Push(pReq);
     SendCharLobbyAck(pUser->m_LoginInfo.dwClientSessionID, pUser->m_LoginInfo.dwAgentSessionID,
                      3, SHARD_RESULT_OK);

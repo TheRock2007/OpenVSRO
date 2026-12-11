@@ -60,11 +60,11 @@ struct sUserLoginInfo
     void Write(CMsg* pMsg) const;
 };
 
-C_ASSERT(FIELD_OFFSET(sUserLoginInfo, strCharName) == 0x12C);
-C_ASSERT(FIELD_OFFSET(sUserLoginInfo, wGameServerBodyID) == 0x148);
-C_ASSERT(FIELD_OFFSET(sUserLoginInfo, strAccountID) == 0x154);
-C_ASSERT(FIELD_OFFSET(sUserLoginInfo, wPlayTime) == 0x176);
-C_ASSERT(sizeof(sUserLoginInfo) == 376);
+C_ASSERT(FIELD_OFFSET(sUserLoginInfo, strCharName) == (sizeof(void*) == 8 ? 304 : 0x12C));
+C_ASSERT(FIELD_OFFSET(sUserLoginInfo, wGameServerBodyID) == (sizeof(void*) == 8 ? 336 : 0x148));
+C_ASSERT(FIELD_OFFSET(sUserLoginInfo, strAccountID) == (sizeof(void*) == 8 ? 352 : 0x154));
+C_ASSERT(FIELD_OFFSET(sUserLoginInfo, wPlayTime) == (sizeof(void*) == 8 ? 390 : 0x176));
+C_ASSERT(sizeof(sUserLoginInfo) == (sizeof(void*) == 8 ? 392 : 376));
 
 // The context of a user (GameWorldContextEX).
 struct GameWorldContextEX : public GameWorldContext
@@ -80,7 +80,7 @@ public:
     CGameWorld* m_pGameWorld;   // +24 set by CGameWorld::EnterLayer
 };
 
-C_ASSERT(sizeof(GameWorldContextEX) == 0x28);
+C_ASSERT(sizeof(GameWorldContextEX) == (sizeof(void*) == 8 ? 64 : 0x28));
 
 // The transactions a user waits for (COverlappedJobProxy, 0x18 bytes): one entry per (other
 // user, request opcode).
@@ -111,7 +111,7 @@ public:
     int                         m_nCurrent;     // +14 index of the current entry, -1 for none
 };
 
-C_ASSERT(sizeof(COverlappedJobProxy) == 0x18);
+C_ASSERT(sizeof(COverlappedJobProxy) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // A character of the account (CCharacter, 0x68 bytes; pooled by the client manager). The DB
 // records belong to the tables of the shard DB.
@@ -161,13 +161,13 @@ public:
     DWORD GetTrainingCampID();                              // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CCharacter, m_vecItem) == 0x08);
-C_ASSERT(FIELD_OFFSET(CCharacter, m_pWorldPos) == 0x18);
-C_ASSERT(FIELD_OFFSET(CCharacter, m_lstInventory) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CCharacter, m_lstAvatar) == 0x28);
-C_ASSERT(FIELD_OFFSET(CCharacter, m_DeleteTime) == 0x34);
-C_ASSERT(FIELD_OFFSET(CCharacter, m_mapBindingOption) == 0x5C);
-C_ASSERT(sizeof(CCharacter) == 0x68);
+C_ASSERT(FIELD_OFFSET(CCharacter, m_vecItem) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CCharacter, m_pWorldPos) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CCharacter, m_lstInventory) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CCharacter, m_lstAvatar) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(FIELD_OFFSET(CCharacter, m_DeleteTime) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(FIELD_OFFSET(CCharacter, m_mapBindingOption) == (sizeof(void*) == 8 ? 120 : 0x5C));
+C_ASSERT(sizeof(CCharacter) == (sizeof(void*) == 8 ? 136 : 0x68));
 
 // CCharacter_DBAddNewChar (0x429c80): the new character row of the user's create data; its
 // CharID, 0 or less on failure.
@@ -318,16 +318,16 @@ public:
     DWORD GetGameWorldID() const;                           // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CUser, m_PartyMember) == 0x08);
-C_ASSERT(FIELD_OFFSET(CUser, m_dwGuildID) == 0x6C);
-C_ASSERT(FIELD_OFFSET(CUser, m_LoginInfo) == 0x78);
-C_ASSERT(FIELD_OFFSET(CUser, m_GameWorld) == 0x1F0);
-C_ASSERT(FIELD_OFFSET(CUser, m_JobProxy) == 0x218);
-C_ASSERT(FIELD_OFFSET(CUser, m_dwState) == 0x234);
-C_ASSERT(FIELD_OFFSET(CUser, m_lstChar) == 0x23C);
-C_ASSERT(FIELD_OFFSET(CUser, m_dwMatchEntryID) == 0x24C);
-C_ASSERT(FIELD_OFFSET(CUser, m_strMatchName) == 0x254);
-C_ASSERT(sizeof(CUser) == 0x270);
+C_ASSERT(FIELD_OFFSET(CUser, m_PartyMember) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CUser, m_dwGuildID) == (sizeof(void*) == 8 ? 128 : 0x6C));
+C_ASSERT(FIELD_OFFSET(CUser, m_LoginInfo) == (sizeof(void*) == 8 ? 144 : 0x78));
+C_ASSERT(FIELD_OFFSET(CUser, m_GameWorld) == (sizeof(void*) == 8 ? 536 : 0x1F0));
+C_ASSERT(FIELD_OFFSET(CUser, m_JobProxy) == (sizeof(void*) == 8 ? 600 : 0x218));
+C_ASSERT(FIELD_OFFSET(CUser, m_dwState) == (sizeof(void*) == 8 ? 644 : 0x234));
+C_ASSERT(FIELD_OFFSET(CUser, m_lstChar) == (sizeof(void*) == 8 ? 656 : 0x23C));
+C_ASSERT(FIELD_OFFSET(CUser, m_dwMatchEntryID) == (sizeof(void*) == 8 ? 676 : 0x24C));
+C_ASSERT(FIELD_OFFSET(CUser, m_strMatchName) == (sizeof(void*) == 8 ? 688 : 0x254));
+C_ASSERT(sizeof(CUser) == (sizeof(void*) == 8 ? 720 : 0x270));
 
 // The world and layer of the user as one DWORD (+0x1F4).
 inline DWORD CUser::GetGameWorldID() const

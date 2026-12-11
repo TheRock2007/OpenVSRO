@@ -65,7 +65,7 @@ public:
     BOOL    m_bVerboseLog;  // +14 1: the schedule logs go out with 0x2000001, else 0
 };
 
-C_ASSERT(sizeof(CShard_ScheduleExecutor) == 0x18);
+C_ASSERT(sizeof(CShard_ScheduleExecutor) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 extern CShard_ScheduleExecutor g_ShardScheduleExecutor;
 
@@ -104,7 +104,7 @@ public:
     int OnScheduleRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);                           // 0x663f70
 };
 
-C_ASSERT(sizeof(CShard_ScheduleManager) == 0x24);
+C_ASSERT(sizeof(CShard_ScheduleManager) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 extern CShard_ScheduleManager g_ShardScheduleManager;
 

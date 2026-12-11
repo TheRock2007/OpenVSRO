@@ -38,7 +38,7 @@ struct sFlagWorldTeam
 };
 
 C_ASSERT(FIELD_OFFSET(sFlagWorldTeam, m_listMember) == 8);
-C_ASSERT(sizeof(sFlagWorldTeam) == 20);
+C_ASSERT(sizeof(sFlagWorldTeam) == (sizeof(void*) == 8 ? 24 : 20));
 
 // Arena_GetLevelBracket (0x66aa40): 0 below level 20, then 1 (20-35), 2 (36-50), 3 (51-65),
 // 4 (66-80), 5 (81-90) and 6 (91 and above).
@@ -93,9 +93,9 @@ public:
     CDateTime                   m_dtParticipationBegin; // +30
 };
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMgr, m_mapParticipant) == 0x14);
-C_ASSERT(FIELD_OFFSET(CFlagWorldMgr, m_nState) == 0x2C);
-C_ASSERT(sizeof(CFlagWorldMgr) == 0x58);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMgr, m_mapParticipant) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(FIELD_OFFSET(CFlagWorldMgr, m_nState) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(sizeof(CFlagWorldMgr) == (sizeof(void*) == 8 ? 112 : 0x58));
 
 #define g_pFlagWorldMgr (CSingletonT<CFlagWorldMgr>::ms_pInstance)
 extern CFlagWorldMgr g_FlagWorldMgr;

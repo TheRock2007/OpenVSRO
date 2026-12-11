@@ -293,15 +293,15 @@ public:
     DWORD SendSuspectedUserCommand(std::vector<DWORD>* pvecJID, DWORD dwCommand);
 };
 
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_StringCheck) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClientManager) == 0x421B8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClimateManager) == 0x422F8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pOverlapProcessTask) == 0x42308);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == 0x42310);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == 0x423BC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_Timers) == 0x423C4);
-C_ASSERT(sizeof(CMainProcess) == 0x423E4);
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == (sizeof(void*) == 8 ? 524608 : 0x400CC));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_StringCheck) == (sizeof(void*) == 8 ? 524616 : 0x400D0));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClientManager) == (sizeof(void*) == 8 ? 533168 : 0x421B8));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClimateManager) == (sizeof(void*) == 8 ? 533672 : 0x422F8));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_pOverlapProcessTask) == (sizeof(void*) == 8 ? 533696 : 0x42308));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == (sizeof(void*) == 8 ? 533712 : 0x42310));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == (sizeof(void*) == 8 ? 533896 : 0x423BC));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_Timers) == (sizeof(void*) == 8 ? 533904 : 0x423C4));
+C_ASSERT(sizeof(CMainProcess) == (sizeof(void*) == 8 ? 533952 : 0x423E4));
 
 // 0x8A88F8
 #define g_pMainProcess (CSingletonT<CMainProcess>::ms_pInstance)
@@ -330,4 +330,4 @@ void Msg_WriteString(CMsg* pMsg, const char* psz);
 
 // The 8-byte member pointer of CMainProcess makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CMainProcess, DWORD> CMainProcessScheduler;
-C_ASSERT(sizeof(CMainProcessScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CMainProcessScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));

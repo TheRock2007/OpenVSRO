@@ -33,11 +33,11 @@ public:
     std::string                     m_strMessage;   // +48  console description / log
 };
 
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_byResult) == 0x24);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_pReply) == 0x28);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strQuery) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strMessage) == 0x48);
-C_ASSERT(sizeof(CBaseCharDataEditor) == 0x64);
+C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_byResult) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_pReply) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strQuery) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CBaseCharDataEditor, m_strMessage) == (sizeof(void*) == 8 ? 96 : 0x48));
+C_ASSERT(sizeof(CBaseCharDataEditor) == (sizeof(void*) == 8 ? 128 : 0x64));
 
 // CCharDataSelector (vftable 0x78ac44): read-only queries (position, attributes, guild, items,
 // trade jobs, training camp, timed jobs, collection book) of a character.
@@ -110,15 +110,15 @@ public:
     static bool CheckGameServersStopped(CBaseCharDataEditor* pEditor); // 0x466470
 };
 
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_byItemOp) == 0x64);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_qwItemID) == 0x70);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_bySlot) == 0x80);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_dwJID) == 0x88);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strOldName) == 0x90);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strNewName) == 0xAC);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strLogQuery) == 0xE4);
-C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strEditDesc) == 0x100);
-C_ASSERT(sizeof(CCharDataEditor) == 0x120);
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_byItemOp) == (sizeof(void*) == 8 ? 128 : 0x64));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_qwItemID) == (sizeof(void*) == 8 ? 144 : 0x70));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_bySlot) == (sizeof(void*) == 8 ? 160 : 0x80));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_dwJID) == (sizeof(void*) == 8 ? 168 : 0x88));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strOldName) == (sizeof(void*) == 8 ? 176 : 0x90));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strNewName) == (sizeof(void*) == 8 ? 208 : 0xAC));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strLogQuery) == (sizeof(void*) == 8 ? 272 : 0xE4));
+C_ASSERT(FIELD_OFFSET(CCharDataEditor, m_strEditDesc) == (sizeof(void*) == 8 ? 304 : 0x100));
+C_ASSERT(sizeof(CCharDataEditor) == (sizeof(void*) == 8 ? 344 : 0x120));
 
 // BuildSMCLog (0x48bb10, CCharDataEditor::Execute): the _ADDLOGCHAR (character edits) or
 // _ADDLOGITEM (item edits 9, 10, 11, 19) statement of an edit into pszOut (0x80 bytes); edit

@@ -65,8 +65,8 @@ public:
     static CChunkAllocatorST<Friend> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(Friend, m_pRecord) == 0x0C);
-C_ASSERT(sizeof(Friend) == 20);
+C_ASSERT(FIELD_OFFSET(Friend, m_pRecord) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(Friend) == (sizeof(void*) == 8 ? 32 : 20));
 
 // One memo (12 bytes, pool "Memo").
 struct Memo
@@ -94,7 +94,7 @@ public:
     static CChunkAllocatorST<Memo> s_Pool;
 };
 
-C_ASSERT(sizeof(Memo) == 12);
+C_ASSERT(sizeof(Memo) == (sizeof(void*) == 8 ? 24 : 12));
 
 // CMessengerCommon (vftable 0x784d1c): only the virtual destructor.
 class CMessengerCommon
@@ -160,9 +160,9 @@ public:
     static CChunkAllocatorST<CMessenger> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CMessenger, m_mapFriend) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CMessenger, m_vecMemo) == 0x18);
-C_ASSERT(sizeof(CMessenger) == 40);
+C_ASSERT(FIELD_OFFSET(CMessenger, m_mapFriend) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CMessenger, m_vecMemo) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(sizeof(CMessenger) == (sizeof(void*) == 8 ? 64 : 40));
 
 typedef std::map<DWORD, CMessenger*> MessengerMap;   // key: CUser JID
 
@@ -207,7 +207,7 @@ public:
     MessengerMap    m_mapMessenger;     // +0x04
 };
 
-C_ASSERT(sizeof(CMessengerMgr) == 16);
+C_ASSERT(sizeof(CMessengerMgr) == (sizeof(void*) == 8 ? 24 : 16));
 
 // g_pMessengerMgr (0x8a8928); GetSingleton_CMessengerMgr (0x418460) asserts it.
 #define g_pMessengerMgr (CSingletonT<CMessengerMgr>::ms_pInstance)

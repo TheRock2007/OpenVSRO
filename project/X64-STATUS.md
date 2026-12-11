@@ -26,7 +26,7 @@ COFF machine field, including detection of missing files.
 ## Verified successful work
 
 - Native AMD64 builds now produce GatewayServer.exe, DownloadServer.exe, FarmManager.exe,
-  AgentServer.exe, GlobalManager.exe and MachineManager.exe in ServerFiles/.
+  AgentServer.exe, GlobalManager.exe, MachineManager.exe and SR_ShardManager.exe in ServerFiles/.
 - All five server variants of BSLib, BSNet and ServerFramework build as AMD64 (15 libraries).
 - smc.exe, CommonGuiControl.dll and all 16 SMC plugins build as AMD64. Native loader tests
   load/unload every plugin, resolve its actual factory export, call the reserved-request rejection
@@ -69,7 +69,7 @@ The full, client and SMC AMD64 targets were each attempted:
 
 | Target | Current observed blocker |
 |---|---|
-| complete | Application ports remain in SR_ShardManager, SR_GameServer, client |
+| complete | Application ports remain in SR_GameServer, client |
 | smc_all | Builds successfully; all plugin factory exports pass the native loader test |
 | client | Pooled STL allocator tests pass; client interface/engine object layouts and remaining pointer conversions still need migration |
 
@@ -121,7 +121,7 @@ The driver records per-component exit codes, first compiler errors and missing o
 Independent certification builds continue after a native compilation failure, while the overall
 result remains failure. Cargo's normal stderr no longer becomes NativeCommandError in PowerShell.
 
-The complete C++ AMD64 port is still incomplete. Core server libraries and six server programs
+The complete C++ AMD64 port is still incomplete. Core server libraries and seven server programs
 now link, while remaining applications are checked independently. Do not confuse a successful
 library or selected-program build with a complete stack or tested gameplay.
 
@@ -131,3 +131,8 @@ of truncating pointers; IDs are invalidated when objects return to pools. Certif
 encoding retains the original six-, 559- and 40-byte wire layouts while keeping native pointers
 out of serialized records. Local FILE_DONE events carry native pointers; progress and session
 IDs retain their fixed widths. Native tests cover these contracts and known MD5/Blowfish vectors.
+
+Shard reference/instance records and local navigation contexts now retain native pointers.
+Native x86/x64 tests verify unchanged 47/53-byte party messages and the 18-byte world-position
+message, native skill parameter pointers, and member callbacks with multiple inheritance.
+SR_ShardManager links as AMD64; its database/gameplay runtime remains untested.

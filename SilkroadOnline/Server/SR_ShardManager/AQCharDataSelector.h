@@ -89,10 +89,10 @@ void AQ_CharDataSelector_WriteTrainingCampInfo(CDBRecordList* pBuffs, CDBRecordL
 // gender, option level, variance and the magic options.
 void Item_FormatDescription(CInstanceItem* pItem, std::string* pstrOut);
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strName) == 0x58);
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strDesc) == 0x74);
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_qwItemSerial) == 0x90);
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_dw9C) == 0x9C);
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strA4) == 0xA4);
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strDC) == 0xDC);
-C_ASSERT(sizeof(AQ_CharDataSelector) == 0xF8);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strName) == (sizeof(void*) == 8 ? 112 : 0x58));
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strDesc) == (sizeof(void*) == 8 ? 144 : 0x74));
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_qwItemSerial) == (sizeof(void*) == 8 ? 176 : 0x90));
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_dw9C) == (sizeof(void*) == 8 ? 188 : 0x9C));
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strA4) == (sizeof(void*) == 8 ? 200 : 0xA4));
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSelector, m_strDC) == (sizeof(void*) == 8 ? 264 : 0xDC));
+C_ASSERT(sizeof(AQ_CharDataSelector) == (sizeof(void*) == 8 ? 296 : 0xF8));

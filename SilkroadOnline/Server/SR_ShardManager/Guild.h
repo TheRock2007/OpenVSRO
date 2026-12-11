@@ -137,7 +137,7 @@ public:
     static void GetMercenaryAbilityCost(DWORD* pdwGP, BYTE bAbility, DWORD* pdwGold);
 };
 
-C_ASSERT(sizeof(CGuild) == 0x50);
+C_ASSERT(sizeof(CGuild) == (sizeof(void*) == 8 ? 120 : 0x50));
 
 class CGuildManager : public CGuildMgrCommon,
                       public CSingletonT<CGuildManager>
@@ -315,7 +315,7 @@ public:
 // GuildWarRequest_ReadFromMsg (0x43f5a0): ServerCommon\GuildCommon.h (inline; the game server
 // has the same copy, LINKGAP pass 3).
 
-C_ASSERT(sizeof(CGuildManager) == 0x2C);   // the CSingletonT base at +29
+C_ASSERT(sizeof(CGuildManager) == (sizeof(void*) == 8 ? 64 : 0x2C));   // the CSingletonT base at +29
 
 // 0x8A8924 (the object itself is the static at 0x89A398)
 #define g_pGuildManager (CSingletonT<CGuildManager>::ms_pInstance)

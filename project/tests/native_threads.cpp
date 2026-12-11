@@ -22,6 +22,10 @@
 #include "BSNet/SessionEvent.h"
 #include "ServerFramework/ServerProcessMain.h"
 #include "BSLib/PointerTokenMap.h"
+#include "ServerCommon/PartyInfo.h"
+#include "ServerCommon/RefSkill.h"
+#include "ServerCommon/GameWorldCommon.h"
+#include "BSNet/ScheduledCallbacker.h"
 
 // Test-only assertion sink. Production code still links BSDebug.cpp.
 BOOL g_bBSDebugAsserted = FALSE;
@@ -61,8 +65,89 @@ struct TriggerReceiver
     }
 };
 
+struct CallbackBase1 { virtual ~CallbackBase1() {} int first; };
+struct CallbackBase2 { virtual ~CallbackBase2() {} int second; };
+struct NativeCallback : CallbackBase1, CallbackBase2
+{
+    NativeCallback() : calls(0) {}
+    void Run() { ++calls; }
+    int calls;
+};
+
 int main()
 {
+    {
+        NativeCallback receiver;
+        CScheduledCallbacker<NativeCallback, DWORD> scheduler;
+        scheduler.Register(10, &receiver, &NativeCallback::Run);
+        scheduler.Tick(9);
+        Require(receiver.calls == 0, "native member callback waits for its period");
+        scheduler.Tick(3);
+        scheduler.Tick(18);
+        scheduler.Tick(1);
+        Require(receiver.calls == 3, "multiple-inheritance member callback retains elapsed remainder");
+        scheduler.Clear();
+        scheduler.Tick(100);
+        Require(receiver.calls == 3, "cleared member callbacks are not invoked");
+    }
+    {
+        GameWorldContext source;
+        const DWORD_PTR pointer = reinterpret_cast<DWORD_PTR>(&source);
+        source.m_Place.dw00 = pointer;
+        source.m_Place.dw04 = pointer;
+        Require(source.m_dw08 == pointer && source.m_dw0C == pointer,
+                "navigation context aliases preserve full native cell and mesh pointers");
+        source.m_wWorldID = 2; source.m_wLayerID = 3; source.m_wRegionID = 0x1234;
+        source.m_fX = 1.5f; source.m_fY = 2.5f; source.m_fZ = 3.5f;
+        CMsg message;
+        message.Reset();
+        source.Write(&message);
+        Require(message.GetPayloadSize() == 18, "world context wire format excludes navigation pointers");
+        GameWorldContext decoded;
+        decoded.Read(&message);
+        Require(decoded.m_wWorldID == 2 && decoded.m_wLayerID == 3
+                && decoded.m_wRegionID == 0x1234 && decoded.m_fX == 1.5f
+                && decoded.m_fY == 2.5f && decoded.m_fZ == 3.5f
+                && decoded.m_dw08 == 0 && decoded.m_dw0C == 0 && message.GetUnreadSize() == 0,
+                "world context fixed-width wire round trip");
+    }
+    {
+        RefSkill skill;
+        DWORD value = 0x12345678;
+        skill.ParamValueAt(RefSkill::PARAM_VALUE_FIRST) = &value;
+        skill.ParamValueAt(RefSkill::PARAM_VALUE_FIRST + 4 * (RefSkill::PARAM_VALUE_COUNT - 1)) = &value;
+        Require(skill.m_apParamValue[0] == &value
+                && skill.m_apParamValue[RefSkill::PARAM_VALUE_COUNT - 1] == &value,
+                "legacy skill parameter indices select full native pointers");
+        sPartyMemberInfo source;
+        source.m_dwID = 42;
+        source.m_strName = "Player";
+        source.m_strGuildName = "Guild";
+        source.m_dwRefObjID = 100;
+        source.m_bLevel = 110;
+        source.m_bHPMP = 0x88;
+        source.m_bPartyType = 3;
+        source.m_dwX = 11; source.m_dwY = 22; source.m_dwZ = 33;
+        source.m_dwAngle = 44;
+        source.m_dwMastery1 = 55; source.m_dwMastery2 = 66;
+        for (int dungeon = 0; dungeon < 2; ++dungeon)
+        {
+            source.m_wRegion = dungeon ? short(-1) : short(1);
+            CMsg message;
+            message.Reset();
+            source.Write(&message, PARTY_MEMBER_ALL);
+            Require(message.GetPayloadSize() == (dungeon ? 53 : 47),
+                    "party member wire size remains independent of native string layout");
+            sPartyMemberInfo decoded;
+            Require(decoded.Read(&message) == PARTY_MEMBER_ALL
+                    && decoded.m_strName == source.m_strName
+                    && decoded.m_strGuildName == source.m_strGuildName
+                    && decoded.m_dwID == 42 && decoded.m_dwX == 11 && decoded.m_dwY == 22
+                    && decoded.m_dwZ == 33 && decoded.m_wRegion == source.m_wRegion
+                    && decoded.m_dwMastery2 == 66 && message.GetUnreadSize() == 0,
+                    "party member protocol round trip for world and dungeon positions");
+        }
+    }
     {
         CPointerTokenMap<int> contexts;
         int object;
@@ -248,7 +333,7 @@ int main()
     Require(worker.m_hThread == NULL, "thread handle released");
     Require(worker.Close() == FALSE, "second close is harmless");
     CloseHandle(payload.event);
-    printf("PASS: native %u-bit file contexts, bounded transfers, thread startup, join and locks\n",
+    printf("PASS: native %u-bit file, wire, skill, callback, thread and lock contracts\n",
            unsigned(sizeof(void*) * 8));
     return 0;
 }

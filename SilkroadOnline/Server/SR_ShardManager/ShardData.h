@@ -37,9 +37,9 @@ struct sCharCreateData
     const std::string& GetName() const;
 };
 
-C_ASSERT(FIELD_OFFSET(sCharCreateData, dwRefObjID) == 0x1C);
-C_ASSERT(FIELD_OFFSET(sCharCreateData, adwItem) == 0x24);
-C_ASSERT(sizeof(sCharCreateData) == 0x34);
+C_ASSERT(FIELD_OFFSET(sCharCreateData, dwRefObjID) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(sCharCreateData, adwItem) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(sizeof(sCharCreateData) == (sizeof(void*) == 8 ? 56 : 0x34));
 
 
 // ServerConfig_GetValue (0x41ba10): the value of a key of the shard section of Server.cfg,

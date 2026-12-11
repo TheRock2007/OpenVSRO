@@ -50,7 +50,7 @@ public:
     static CChunkAllocatorST<CVoteResult> s_Pool;
 };
 
-C_ASSERT(sizeof(CVoteResult) == 0x14);
+C_ASSERT(sizeof(CVoteResult) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 typedef std::map<DWORD, CVoteResult*> VoteResultMap;
 
@@ -122,9 +122,9 @@ public:
     static void NotifyResult(DWORD dwVoteID, BYTE byResult, DWORD dwWinner); // 0x4621E0
 };
 
-C_ASSERT(FIELD_OFFSET(CVote, m_mapResult) == 0x24);
-C_ASSERT(FIELD_OFFSET(CVote, m_vecTally) == 0x30);
-C_ASSERT(sizeof(CVote) == 0x50);
+C_ASSERT(FIELD_OFFSET(CVote, m_mapResult) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(FIELD_OFFSET(CVote, m_vecTally) == (sizeof(void*) == 8 ? 56 : 0x30));
+C_ASSERT(sizeof(CVote) == (sizeof(void*) == 8 ? 104 : 0x50));
 
 typedef std::map<DWORD, CVote*> VoteMap;
 
@@ -152,7 +152,7 @@ public:
     VoteMap     m_mapVote;      // +24
 };
 
-C_ASSERT(FIELD_OFFSET(CVoteManager, m_mapVote) == 0x24);
+C_ASSERT(FIELD_OFFSET(CVoteManager, m_mapVote) == (sizeof(void*) == 8 ? 64 : 0x24));
 
 // g_pVoteManager (0x8a8934)
 #define g_pVoteManager (CSingletonT<CVoteManager>::ms_pInstance)

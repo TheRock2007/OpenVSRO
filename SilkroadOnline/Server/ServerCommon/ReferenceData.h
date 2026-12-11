@@ -40,7 +40,7 @@ struct RefTableEntry
     void Delete();                                          // 0x61AB60
 };
 
-C_ASSERT(sizeof(RefTableEntry) == 16);
+C_ASSERT(sizeof(RefTableEntry) == (sizeof(void*) == 8 ? 24 : 16));
 
 // The table vector of CShardDB (index = slot, NULL for a table that was not registered).
 typedef std::vector<RefTableEntry*> RefTableVector;
@@ -324,7 +324,7 @@ struct RefGameWorldNPCEntry
     DWORD            adw24[10];                  // +24
 };
 
-C_ASSERT(sizeof(RefGameWorldNPCEntry) == 76);
+C_ASSERT(sizeof(RefGameWorldNPCEntry) == (sizeof(void*) == 8 ? 80 : 76));
 
 // Parsed _RefGameWorldNPC row (108 bytes, no Service column): InitMembers 0x4a6540 /
 // DestroyMembers 0x4a6660.
@@ -335,7 +335,7 @@ struct RefGameWorldNPC
     RefGameWorldNPCEntry    Entry;               // +20
 };
 
-C_ASSERT(sizeof(RefGameWorldNPC) == 108);
+C_ASSERT(sizeof(RefGameWorldNPC) == (sizeof(void*) == 8 ? 120 : 108));
 
 // Parsed _RefGame_World_Config row (116 bytes): InitMembers 0x4a67e0 / DestroyMembers 0x4a68d0.
 struct RefGameWorldConfig
@@ -347,7 +347,7 @@ struct RefGameWorldConfig
     std::string      Type;                       // +58
 };
 
-C_ASSERT(sizeof(RefGameWorldConfig) == 116);
+C_ASSERT(sizeof(RefGameWorldConfig) == (sizeof(void*) == 8 ? 136 : 116));
 
 // Parsed _RefObjCharExtraSkill row (84 bytes).
 struct RefObjCharExtraSkill
@@ -394,7 +394,7 @@ struct RefServerEvent
     BYTE             b58;                        // +58
 };
 
-C_ASSERT(sizeof(RefServerEvent) == 92);
+C_ASSERT(sizeof(RefServerEvent) == (sizeof(void*) == 8 ? 96 : 92));
 
 // _RefServerEventReward row (24 bytes, vftable 0x78d284). The one virtual reads the row: the
 // base row from _RefServerEventReward, the derived part from the table of its type.
@@ -421,7 +421,7 @@ public:
     BYTE             b16;                        // +16
 };
 
-C_ASSERT(sizeof(RefServerEventReward) == 24);
+C_ASSERT(sizeof(RefServerEventReward) == (sizeof(void*) == 8 ? 32 : 24));
 
 // _RefServerEventReward_ExpUPForPlayers (36 bytes, vftable 0x78d28c).
 struct RefServerEventReward_ExpUPForPlayers : public RefServerEventReward
@@ -442,7 +442,7 @@ public:
     float            fRate2;                     // +20  percent / 100
 };
 
-C_ASSERT(sizeof(RefServerEventReward_ExpUPForPlayers) == 36);
+C_ASSERT(sizeof(RefServerEventReward_ExpUPForPlayers) == (sizeof(void*) == 8 ? 48 : 36));
 
 // _RefServerEventReward_SpawnMonster (40 bytes, vftable 0x78d294).
 struct RefServerEventReward_SpawnMonster : public RefServerEventReward
@@ -460,7 +460,7 @@ public:
     Vector3          vPos;                       // +1C the spawn position
 };
 
-C_ASSERT(sizeof(RefServerEventReward_SpawnMonster) == 40);
+C_ASSERT(sizeof(RefServerEventReward_SpawnMonster) == (sizeof(void*) == 8 ? 48 : 40));
 
 // Parsed _RefRentItem row (60 bytes, InitMembers 0x513e80); the key string is not part of it.
 struct RefRentItem
@@ -482,7 +482,7 @@ struct RefRentItem
     DWORD PickValue() const;
 };
 
-C_ASSERT(sizeof(RefRentItem) == 60);
+C_ASSERT(sizeof(RefRentItem) == (sizeof(void*) == 8 ? 72 : 60));
 
 // Parsed _RefQuestReward row (156 bytes): InitMembers 0x4a6ee0 / DestroyMembers 0x513d30.
 struct RefQuestReward
@@ -506,7 +506,7 @@ struct RefQuestReward
     std::string      str80;                      // +80
 };
 
-C_ASSERT(sizeof(RefQuestReward) == 156);
+C_ASSERT(sizeof(RefQuestReward) == (sizeof(void*) == 8 ? 184 : 156));
 
 // Parsed TAB_REFAISKILL row (44 bytes, InitMembers in CRefInstanceGenerator::LoadAISkill
 // 0x4a4560).
@@ -526,7 +526,7 @@ struct RefAISkill
     DWORD            dw28;                       // +28
 };
 
-C_ASSERT(sizeof(RefAISkill) == 44);
+C_ASSERT(sizeof(RefAISkill) == (sizeof(void*) == 8 ? 56 : 44));
 
 // RefQuest_LoadRow (0x497550, RefData_CopyRecord_497570 is the copy): the ID, 0 out of service.
 int RefRec_Read(const CRefQuest& rec, RefQuest& r);
@@ -576,9 +576,9 @@ struct RefRegionRow
     void AddEventZone(RefTeleportLinkedEvent* pZone);
 };
 
-C_ASSERT(FIELD_OFFSET(RefRegionRow, AreaName) == 0x30);
-C_ASSERT(FIELD_OFFSET(RefRegionRow, apLinkedRegion) == 0x68);
-C_ASSERT(sizeof(RefRegionRow) == 0xB0);
+C_ASSERT(FIELD_OFFSET(RefRegionRow, AreaName) == (sizeof(void*) == 8 ? 64 : 0x30));
+C_ASSERT(FIELD_OFFSET(RefRegionRow, apLinkedRegion) == (sizeof(void*) == 8 ? 128 : 0x68));
+C_ASSERT(sizeof(RefRegionRow) == (sizeof(void*) == 8 ? 256 : 0xB0));
 
 struct RefTeleportRow;
 
@@ -604,7 +604,7 @@ struct RefTeleLink
     RefTeleLink();
 };
 
-C_ASSERT(sizeof(RefTeleLink) == 0x1C);
+C_ASSERT(sizeof(RefTeleLink) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // _RefTeleport row (76 bytes, RefData_RecCtor_RefTeleport 0x4d2f50 / RecDtor 0x4dd380, read by
 // RefTeleport::Read 0x493870).
@@ -637,9 +637,9 @@ struct RefTeleportRow
     int GetLinkCount() const;                               // 0x4CCB50
 };
 
-C_ASSERT(FIELD_OFFSET(RefTeleportRow, pAssocRefObj) == 0x30);
-C_ASSERT(FIELD_OFFSET(RefTeleportRow, vecLink) == 0x38);
-C_ASSERT(sizeof(RefTeleportRow) == 0x4C);
+C_ASSERT(FIELD_OFFSET(RefTeleportRow, pAssocRefObj) == (sizeof(void*) == 8 ? 64 : 0x30));
+C_ASSERT(FIELD_OFFSET(RefTeleportRow, vecLink) == (sizeof(void*) == 8 ? 80 : 0x38));
+C_ASSERT(sizeof(RefTeleportRow) == (sizeof(void*) == 8 ? 112 : 0x4C));
 // _RefEventZone row (RefTeleportLinkedEvent, RefDataTeleport.h).
 struct RefTeleportLinkedEvent;
 typedef RefTeleportLinkedEvent RefEventZoneRow;
@@ -656,7 +656,7 @@ struct RefEventRow
     std::string      str20;                      // +20
 };
 
-C_ASSERT(sizeof(RefEventRow) == 0x3C);
+C_ASSERT(sizeof(RefEventRow) == (sizeof(void*) == 8 ? 72 : 0x3C));
 
 // _RefDefaultQuest row (36 bytes, RecCtor 0x4d30a0 / RecDtor 0x4dd140).
 struct RefDefaultQuestRow
@@ -672,7 +672,7 @@ struct RefDefaultQuestRow
     std::string      Name;                       // +8
 };
 
-C_ASSERT(sizeof(RefDefaultQuestRow) == 0x24);
+C_ASSERT(sizeof(RefDefaultQuestRow) == (sizeof(void*) == 8 ? 40 : 0x24));
 // _RefGachaItemSet row (0x9C bytes, RefDataMisc.h).
 struct RefGachaItemSetRow;
 // _RefAbilityByItemOptLevel row (16 bytes, vftable of RefAbilityByItemOptLevel; ctor 0x498140).
@@ -696,7 +696,7 @@ public:
     BYTE             OptLevel;                   // +C
 };
 
-C_ASSERT(sizeof(RefAbilityByItemOptLevel) == 0x10);
+C_ASSERT(sizeof(RefAbilityByItemOptLevel) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // _RefSkillByItemOptLevel row (20 bytes, ctor 0x498260).
 struct RefSkillByItemOptLevel : public RefAbilityByItemOptLevel
@@ -714,7 +714,7 @@ public:
     WORD             SkillID;                    // +10
 };
 
-C_ASSERT(sizeof(RefSkillByItemOptLevel) == 0x14);
+C_ASSERT(sizeof(RefSkillByItemOptLevel) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // _RefMagicOptByItemOptLevel row (24 bytes, ctor 0x498350).
 struct RefMagicOptByItemOptLevel : public RefAbilityByItemOptLevel
@@ -734,7 +734,7 @@ public:
     DWORD            Value;                      // +14
 };
 
-C_ASSERT(sizeof(RefMagicOptByItemOptLevel) == 0x18);
+C_ASSERT(sizeof(RefMagicOptByItemOptLevel) == (sizeof(void*) == 8 ? 32 : 0x18));
 
 typedef RefAbilityByItemOptLevel RefItemOptLevelRow;
 // _RefShopTab, _RefShop, _RefPackageItem, _RefShopGroup, _RefShopTabGroup (RefDataShop.h).
@@ -751,7 +751,7 @@ struct RefShopSlot36Row
     std::string      str04;                      // +4
 };
 
-C_ASSERT(sizeof(RefShopSlot36Row) == 0x20);
+C_ASSERT(sizeof(RefShopSlot36Row) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // _RefShopItemStockPeriod, the scrap item rules and the shop mappings (RefDataShop.h).
 typedef RefShopItemStockPeriod RefShopItemStockPeriodRow;
@@ -795,8 +795,8 @@ struct RefTacticsRow
     RefAISkill* FindAISkill(DWORD dwSkillID);
 };
 
-C_ASSERT(FIELD_OFFSET(RefTacticsRow, str94) == 0x94);
-C_ASSERT(sizeof(RefTacticsRow) == 0xBC);
+C_ASSERT(FIELD_OFFSET(RefTacticsRow, str94) == (sizeof(void*) == 8 ? 152 : 0x94));
+C_ASSERT(sizeof(RefTacticsRow) == (sizeof(void*) == 8 ? 200 : 0xBC));
 
 // TAB_REFNEST row (60 bytes, built in RefData_AddRowRefNest 0x4d1e40).
 struct RefNestRow
@@ -850,7 +850,7 @@ struct RefHiveRow
     std::vector<DWORD> vecNest;                  // +20  NestIDs of the hive's nests (LoadNest)
 };
 
-C_ASSERT(sizeof(RefHiveRow) == 0x30);
+C_ASSERT(sizeof(RefHiveRow) == (sizeof(void*) == 8 ? 56 : 0x30));
 // _RefMonster_AssignedItemRndDrop, _RefDropItemGroup: see RefDataDrop.h.
 
 // _RefMagicOptGroup row (112 bytes, vftable of RefMagicOptGroup; ctor 0x514690, dtor 0x514740).
@@ -878,7 +878,7 @@ public:
     std::string      str54;                      // +54
 };
 
-C_ASSERT(sizeof(RefMagicOptGroup) == 0x70);
+C_ASSERT(sizeof(RefMagicOptGroup) == (sizeof(void*) == 8 ? 136 : 0x70));
 
 // The 0xA0-byte rows of slot 0x5F (_RefAlchemyMerit) that CRefInstanceGenerator::
 // LoadGameWorldPositions (0x4adb60) keeps per index (RefData_ReadPosRecord 0x498a70; dtor
@@ -893,8 +893,8 @@ struct RefGameWorldPositionRow
     std::string         astr48[3];               // +48
 };
 
-C_ASSERT(FIELD_OFFSET(RefGameWorldPositionRow, astr48) == 0x48);
-C_ASSERT(sizeof(RefGameWorldPositionRow) == 0xA0);
+C_ASSERT(FIELD_OFFSET(RefGameWorldPositionRow, astr48) == (sizeof(void*) == 8 ? 80 : 0x48));
+C_ASSERT(sizeof(RefGameWorldPositionRow) == (sizeof(void*) == 8 ? 176 : 0xA0));
 // Parsed _RefQuestRewardItems row (140 bytes): InitMembers 0x4a71b0 (only the strings) /
 // DestroyMembers 0x513c50. Column names are not known.
 struct RefQuestRewardItemsRow
@@ -912,7 +912,7 @@ struct RefQuestRewardItemsRow
     std::string      str70;                      // +70
 };
 
-C_ASSERT(sizeof(RefQuestRewardItemsRow) == 0x8C);
+C_ASSERT(sizeof(RefQuestRewardItemsRow) == (sizeof(void*) == 8 ? 168 : 0x8C));
 
 // Parsed _RefEventReward row (124 bytes): InitMembers 0x4a72e0 / DestroyMembers 0x513ad0.
 struct RefEventRewardRow
@@ -934,7 +934,7 @@ struct RefEventRewardRow
     std::string      str60;                      // +60
 };
 
-C_ASSERT(sizeof(RefEventRewardRow) == 0x7C);
+C_ASSERT(sizeof(RefEventRewardRow) == (sizeof(void*) == 8 ? 144 : 0x7C));
 
 // Parsed _RefEventRewardItems row (108 bytes): InitMembers 0x4a74b0 / DestroyMembers 0x513a20.
 struct RefEventRewardItemsRow
@@ -950,7 +950,7 @@ struct RefEventRewardItemsRow
     std::string      str50;                      // +50
 };
 
-C_ASSERT(sizeof(RefEventRewardItemsRow) == 0x6C);
+C_ASSERT(sizeof(RefEventRewardItemsRow) == (sizeof(void*) == 8 ? 128 : 0x6C));
 
 // _RefSetItemGroup row (20 bytes): RefSetItemGroup::InitMembers 0x5145c0 / DestroyMembers
 // 0x514570.
@@ -971,7 +971,7 @@ struct RefSetItemGroup
     std::map<DWORD, DWORD>  mapMagicOptGroup;    // +8   mask bit -> magic option group key
 };
 
-C_ASSERT(sizeof(RefSetItemGroup) == 0x14);
+C_ASSERT(sizeof(RefSetItemGroup) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // _RefHWANLevel row (100 bytes): RefIdBytePairs::InitMembers 0x514bb0; up to 5 (ID, BYTE)
 // pairs (RefData_ReadIdBytePairs5 0x497620).
@@ -988,7 +988,7 @@ struct RefIdBytePairs
     std::string             str48;               // +48
 };
 
-C_ASSERT(sizeof(RefIdBytePairs) == 0x64);
+C_ASSERT(sizeof(RefIdBytePairs) == (sizeof(void*) == 8 ? 120 : 0x64));
 
 // _RefCollectionBook_Item row (152 bytes): RefCollectionBookItem::InitMembers 0x513770 /
 // DestroyMembers 0x513670.
@@ -1009,7 +1009,7 @@ struct RefCollectionBookItem
     DWORD            ThemeID;                    // +94  set by ValidateCollectionBook
 };
 
-C_ASSERT(sizeof(RefCollectionBookItem) == 0x98);
+C_ASSERT(sizeof(RefCollectionBookItem) == (sizeof(void*) == 8 ? 184 : 0x98));
 
 // _RefCollectionBook_Theme row (140 bytes): RefCollectionBookTheme::InitMembers 0x4a7670 /
 // DestroyMembers 0x5138f0.
@@ -1030,7 +1030,7 @@ struct RefCollectionBookTheme
     std::vector<RefCollectionBookItem*> vecItem; // +7C  by slot index (0 is not used)
 };
 
-C_ASSERT(sizeof(RefCollectionBookTheme) == 0x8C);
+C_ASSERT(sizeof(RefCollectionBookTheme) == (sizeof(void*) == 8 ? 168 : 0x8C));
 
 // ---------------------------------------------------------------------------------------------
 // Containers that own their rows
@@ -1059,7 +1059,7 @@ struct CRefCharGenGender
     std::vector<DWORD>      vecItemObjID;        // +10
 };
 
-C_ASSERT(sizeof(CRefCharGenGender) == 0x20);
+C_ASSERT(sizeof(CRefCharGenGender) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // CRefCharGen::RaceEntry_ctor (0x50bb40): two genders.
 struct CRefCharGenRace
@@ -1072,7 +1072,7 @@ struct CRefCharGenRace
     std::vector<CRefCharGenGender> vecGender;    // +0
 };
 
-C_ASSERT(sizeof(CRefCharGenRace) == 0x10);
+C_ASSERT(sizeof(CRefCharGenRace) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 class CRefCharGen
 {
@@ -1104,7 +1104,7 @@ public:
     BOOL ValidateNewCharacter(int nRefObjID, const int* anItemID); // rewrite helper
 };
 
-C_ASSERT(sizeof(CRefCharGen) == 0x3C);
+C_ASSERT(sizeof(CRefCharGen) == (sizeof(void*) == 8 ? 96 : 0x3C));
 
 // ---------------------------------------------------------------------------------------------
 // Ranking packets (the object at CReferenceData+0x990)
@@ -1137,7 +1137,7 @@ public:
     int             m_nCapacity;                 // +10
 };
 
-C_ASSERT(sizeof(CStreamBuffer) == 0x14);
+C_ASSERT(sizeof(CStreamBuffer) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // The ranking list packets per type (trader, robber, hunter), filled by
 // BuildRankingActivityTable (0x4a9240) / BuildRankingContributionTable (0x4a9550).
@@ -1152,7 +1152,7 @@ struct RefRankingPackets
     std::vector<CStreamBuffer*> m_vecContribution; // +10
 };
 
-C_ASSERT(sizeof(RefRankingPackets) == 0x20);
+C_ASSERT(sizeof(RefRankingPackets) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // ---------------------------------------------------------------------------------------------
 // Magic option and drop class tables (the object at CReferenceData+0x268, RefMagicOptData of
@@ -1203,7 +1203,7 @@ public:
     DWORD            m_dwValue;                  // +10  Param3
 };
 
-C_ASSERT(sizeof(mfunc_single_value) == 0x14);
+C_ASSERT(sizeof(mfunc_single_value) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // A range (Param3 .. Param4), ctor 0x42ea10.
 struct mfunc_single_range : public mfunc_desc
@@ -1224,7 +1224,7 @@ public:
     DWORD            m_dwMax;                    // +14  Param4
 };
 
-C_ASSERT(sizeof(mfunc_single_range) == 0x18);
+C_ASSERT(sizeof(mfunc_single_range) == (sizeof(void*) == 8 ? 32 : 0x18));
 
 // Up to six values (the non-zero WORDs of Param2..Param4, high WORD first), ctor 0x42ea70,
 // dtor 0x42ebb0.
@@ -1245,7 +1245,7 @@ public:
     std::vector<DWORD> m_vecValue;               // +10
 };
 
-C_ASSERT(sizeof(mfunc_6_values) == 0x20);
+C_ASSERT(sizeof(mfunc_6_values) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // An item a magic option applies to (12 bytes, RefMagicOpt::ParseAvailItemType 0x42ec20).
 struct RefMagicOptAvailItem
@@ -1256,7 +1256,7 @@ struct RefMagicOptAvailItem
         KIND_OBJECT = 1,                         // dwValue: the RefObjCommonRow
     };
 
-    DWORD            dwValue;                    // +0
+    DWORD_PTR        dwValue;                    // +0
     int              nKind;                      // +4   KIND_*
     int              nReqClass;                  // +8   minimum item class (always 0)
 
@@ -1266,7 +1266,7 @@ struct RefMagicOptAvailItem
     BOOL IsApplicableToItem(const RefObjCommonRow* pObj) const; // 0x430890
 };
 
-C_ASSERT(sizeof(RefMagicOptAvailItem) == 12);
+C_ASSERT(sizeof(RefMagicOptAvailItem) == (sizeof(void*) == 8 ? 16 : 12));
 
 struct RefMagicOptGroupByName;
 
@@ -1302,7 +1302,7 @@ struct RefMagicOptLevel
     BOOL CountApplicableParams(const RefObjCommonRow* pObj) const; // 0x42F590
 };
 
-C_ASSERT(sizeof(RefMagicOptLevel) == 0x28);
+C_ASSERT(sizeof(RefMagicOptLevel) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // The rows of one MOptName128 (76 bytes, InitMembers 0x51dc20; dtor 0x4fa110).
 struct RefMagicOptGroupByName
@@ -1333,7 +1333,7 @@ struct RefMagicOptGroupByName
     RefMagicOptLevel* FindLevelEntryById(WORD wID) const;   // 0x51C8F0
 };
 
-C_ASSERT(sizeof(RefMagicOptGroupByName) == 0x4C);
+C_ASSERT(sizeof(RefMagicOptGroupByName) == (sizeof(void*) == 8 ? 104 : 0x4C));
 
 // The magic options an item type may get (value of MagOptEachLevelTable, 32 bytes, ctor
 // 0x51cab0 / dtor 0x51c670): by RefMagicOptGroupByName::bNoPlus.
@@ -1345,7 +1345,7 @@ struct MagOptEachLevelSlots
     std::vector<RefMagicOptGroupByName*> avecGroup[2]; // +0
 };
 
-C_ASSERT(sizeof(MagOptEachLevelSlots) == 0x20);
+C_ASSERT(sizeof(MagOptEachLevelSlots) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // Key TID3 | TID4 << 16 (_RefMagicOptAssign); one table per Race (country), the static array
 // 0x89bc80 (ctor 0x519a40 / dtor 0x519a90).
@@ -1401,7 +1401,7 @@ struct RefDropClassSlot
                                       int bFallback);                       // 0x724120
 };
 
-C_ASSERT(sizeof(RefDropClassSlot) == 0x34);
+C_ASSERT(sizeof(RefDropClassSlot) == (sizeof(void*) == 8 ? 80 : 0x34));
 
 enum
 {
@@ -1473,12 +1473,12 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_mapDropGold) == 0x90);
-C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_mapLevelBand) == 0xA8);
-C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_amapDropClassSel) == 0xB4);
-C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_aDropClass) == 0x138);
-C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_vecMagicOptGroup) == 0x5B0);
-C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_mapMagicOptLevel) == 0x5C0);
-C_ASSERT(sizeof(RefMagicOptTables) == 0x5CC);
+C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_mapLevelBand) == (sizeof(void*) == 8 ? 176 : 0xA8));
+C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_amapDropClassSel) == (sizeof(void*) == 8 ? 192 : 0xB4));
+C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_aDropClass) == (sizeof(void*) == 8 ? 368 : 0x138));
+C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_vecMagicOptGroup) == (sizeof(void*) == 8 ? 2128 : 0x5B0));
+C_ASSERT(FIELD_OFFSET(RefMagicOptTables, m_mapMagicOptLevel) == (sizeof(void*) == 8 ? 2152 : 0x5C0));
+C_ASSERT(sizeof(RefMagicOptTables) == (sizeof(void*) == 8 ? 2168 : 0x5CC));
 
 // ---------------------------------------------------------------------------------------------
 // CReferenceData
@@ -1969,124 +1969,125 @@ public:
 #endif
 };
 
-#define REF_MEMBER_AT(member, offset) C_ASSERT(FIELD_OFFSET(CReferenceData, member) == offset)
-REF_MEMBER_AT(m_mapRegion, 0x004);
-REF_MEMBER_AT(m_vecLevel, 0x010);
-REF_MEMBER_AT(m_mapClimate, 0x020);
-REF_MEMBER_AT(m_RefCharGen, 0x02C);
-REF_MEMBER_AT(m_hashRefObj, 0x068);
-REF_MEMBER_AT(m_hashRefObjByCodeName, 0x090);
-REF_MEMBER_AT(m_mapTeleport, 0x0B8);
-REF_MEMBER_AT(m_mapTeleportByCodeName, 0x0C4);
-REF_MEMBER_AT(m_mapEventZone, 0x0D0);
-REF_MEMBER_AT(m_mapEvent, 0x0DC);
-REF_MEMBER_AT(m_mapDefaultQuest, 0x0E8);
-REF_MEMBER_AT(m_vecGachaItemSet, 0x0F4);
-REF_MEMBER_AT(m_mapWinLoseReward, 0x104);
-REF_MEMBER_AT(m_mapGachaNpcMap, 0x110);
-REF_MEMBER_AT(m_mapGachaCode, 0x11C);
-REF_MEMBER_AT(m_mapItemOptLevel128, 0x128);
-REF_MEMBER_AT(m_mapItemOptLevel134, 0x134);
-REF_MEMBER_AT(m_mapSetItemGroup, 0x140);
-REF_MEMBER_AT(m_mapShopTab, 0x14C);
-REF_MEMBER_AT(m_mapShop, 0x158);
-REF_MEMBER_AT(m_mapPackageItem, 0x164);
-REF_MEMBER_AT(m_mapShopGroup, 0x170);
-REF_MEMBER_AT(m_mapShopTabGroup, 0x17C);
-REF_MEMBER_AT(m_mapShopSlot36, 0x188);
-REF_MEMBER_AT(m_mapShopItemStockPeriod, 0x194);
-REF_MEMBER_AT(m_mapConditionToBuyScrapItem, 0x1A0);
-REF_MEMBER_AT(m_mapRewardPolicyToSellScrapItem, 0x1AC);
-REF_MEMBER_AT(m_mapConditionToSellScrapItem, 0x1B8);
-REF_MEMBER_AT(m_mapRewardPolicyToBuyScrapItem, 0x1C4);
-REF_MEMBER_AT(m_vecMappingShopGroup, 0x1D0);
-REF_MEMBER_AT(m_vecMappingShopWithTab, 0x1E0);
-REF_MEMBER_AT(m_mapShopGroupByCodeName, 0x1F0);
-REF_MEMBER_AT(m_mapShopByCodeName, 0x1FC);
-REF_MEMBER_AT(m_mapPackageItemByCodeName, 0x208);
-REF_MEMBER_AT(m_mapShopTabByCodeName, 0x214);
-REF_MEMBER_AT(m_mapShopTabGroupByCodeName, 0x220);
-REF_MEMBER_AT(m_set22C, 0x22C);
-REF_MEMBER_AT(m_mapTactics, 0x238);
-REF_MEMBER_AT(m_mapNest, 0x244);
-REF_MEMBER_AT(m_mapHive, 0x250);
-REF_MEMBER_AT(m_mmapAISkill, 0x25C);
-REF_MEMBER_AT(m_MagicOpt, 0x268);
-REF_MEMBER_AT(m_vec834, 0x834);
-REF_MEMBER_AT(m_vec844, 0x844);
-REF_MEMBER_AT(m_vecMonsterAssignedItemRndDrop, 0x854);
-REF_MEMBER_AT(m_mapDropItemGroup, 0x864);
-REF_MEMBER_AT(m_mapMagicOptGroup, 0x870);
-REF_MEMBER_AT(m_mapSkillMastery, 0x87C);
-REF_MEMBER_AT(m_mapSkill, 0x888);
-REF_MEMBER_AT(m_mapSkillByCodeName, 0x894);
-REF_MEMBER_AT(m_mapQuest, 0x8A0);
-REF_MEMBER_AT(m_vecThiefMonster, 0x8AC);
-REF_MEMBER_AT(m_vecHunterMonster, 0x8BC);
-REF_MEMBER_AT(m_vecHWANLevel, 0x8CC);
-REF_MEMBER_AT(m_hashMercenary, 0x8DC);
-REF_MEMBER_AT(m_hashSiegeGuarder, 0x904);
-REF_MEMBER_AT(m_mapGameWorld, 0x92C);
-REF_MEMBER_AT(m_hashGameWorldByCodeName, 0x938);
-REF_MEMBER_AT(m_vecInstanceWorldRegion, 0x960);
-REF_MEMBER_AT(m_vecInstanceWorldStartPos, 0x970);
-REF_MEMBER_AT(m_vecRegionBindAssocServer, 0x980);
-REF_MEMBER_AT(m_RankingPackets, 0x990);
-REF_MEMBER_AT(m_vecMonsterByLevel, 0x9B0);
-REF_MEMBER_AT(m_mapTrapMonster, 0x9C0);
-REF_MEMBER_AT(m_map9CC, 0x9CC);
-REF_MEMBER_AT(m_map9D8, 0x9D8);
-REF_MEMBER_AT(m_map9E4, 0x9E4);
-REF_MEMBER_AT(m_map9F0, 0x9F0);
-REF_MEMBER_AT(m_vecSiegeFortress, 0x9FC);
-REF_MEMBER_AT(m_mmapSiegeFortressGuard, 0xA0C);
-REF_MEMBER_AT(m_mmapSiegeFortressItemForge, 0xA18);
-REF_MEMBER_AT(m_vecSiegeFortressBattleRank, 0xA24);
-REF_MEMBER_AT(m_vecSiegeStructUpgrade, 0xA34);
-REF_MEMBER_AT(m_mapSiegeLvlSummonMonster, 0xA44);
-REF_MEMBER_AT(m_mmapSiegeFortressRewards, 0xA50);
-REF_MEMBER_AT(m_mapSiegeBlessBuff, 0xA5C);
-REF_MEMBER_AT(m_mapSiegeDungeon, 0xA68);
-REF_MEMBER_AT(m_mmapSiegeQuest, 0xA74);
-REF_MEMBER_AT(m_mmapSiegeQuestReward, 0xA80);
-REF_MEMBER_AT(m_mapOptionalTeleport, 0xA8C);
-REF_MEMBER_AT(m_mapShardContentConfig, 0xA98);
-REF_MEMBER_AT(m_mapGameWorldNPC, 0xAA4);
-REF_MEMBER_AT(m_mapObjCharExtraSkill, 0xAB0);
-REF_MEMBER_AT(m_mapGameWorldConfig, 0xABC);
-REF_MEMBER_AT(m_vecSpecialItem, 0xAC8);
-REF_MEMBER_AT(m_vecGameWorldPosition, 0xAD8);
-REF_MEMBER_AT(m_mapServerEvent, 0xAE8);
-REF_MEMBER_AT(m_mapServerEventReward, 0xAF4);
-REF_MEMBER_AT(m_mmapServerEventRewardID, 0xB00);
-REF_MEMBER_AT(m_hashRentItem, 0xB0C);
-REF_MEMBER_AT(m_mapQuestReward, 0xB34);
-REF_MEMBER_AT(m_mapQuestRewardItems, 0xB40);
-REF_MEMBER_AT(m_mapEventReward, 0xB4C);
-REF_MEMBER_AT(m_mapEventRewardItems, 0xB58);
-REF_MEMBER_AT(m_mapCollectionBookThemeByID, 0xB64);
-REF_MEMBER_AT(m_mapCollectionBookTheme, 0xB70);
-REF_MEMBER_AT(m_mapCollectionBookItem, 0xB7C);
-REF_MEMBER_AT(m_mmapUIString, 0xB88);
-REF_MEMBER_AT(m_mmapGameWorldBindTriggerCategory, 0xB94);
-REF_MEMBER_AT(m_mapTriggerCategory, 0xBA0);
-REF_MEMBER_AT(m_mmapTriggerCategoryBindTrigger, 0xBAC);
-REF_MEMBER_AT(m_mapTrigger, 0xBB8);
-REF_MEMBER_AT(m_mmapTriggerVariable, 0xBC4);
-REF_MEMBER_AT(m_mmapTriggerBindEvent, 0xBD0);
-REF_MEMBER_AT(m_mmapTriggerBindCondition, 0xBDC);
-REF_MEMBER_AT(m_mmapTriggerBindAction, 0xBE8);
-REF_MEMBER_AT(m_mapTriggerCommon, 0xBF4);
-REF_MEMBER_AT(m_mapTriggerEvent, 0xC00);
-REF_MEMBER_AT(m_mapTriggerCondition, 0xC0C);
-REF_MEMBER_AT(m_mapTriggerAction, 0xC18);
-REF_MEMBER_AT(m_mmapTriggerConditionParam, 0xC24);
-REF_MEMBER_AT(m_mmapTriggerActionParam, 0xC30);
-REF_MEMBER_AT(m_mapGameWorldBindGameWorldGroup, 0xC3C);
-REF_MEMBER_AT(m_mapGameWorldGroup, 0xC48);
-REF_MEMBER_AT(m_mmapGameWorldGroupConfig, 0xC54);
+#define REF_MEMBER_AT(member, offset32, offset64) \
+    C_ASSERT(FIELD_OFFSET(CReferenceData, member) == (sizeof(void*) == 8 ? offset64 : offset32))
+REF_MEMBER_AT(m_mapRegion, 0x004, 8);
+REF_MEMBER_AT(m_vecLevel, 0x010, 24);
+REF_MEMBER_AT(m_mapClimate, 0x020, 48);
+REF_MEMBER_AT(m_RefCharGen, 0x02C, 64);
+REF_MEMBER_AT(m_hashRefObj, 0x068, 160);
+REF_MEMBER_AT(m_hashRefObjByCodeName, 0x090, 224);
+REF_MEMBER_AT(m_mapTeleport, 0x0B8, 288);
+REF_MEMBER_AT(m_mapTeleportByCodeName, 0x0C4, 304);
+REF_MEMBER_AT(m_mapEventZone, 0x0D0, 320);
+REF_MEMBER_AT(m_mapEvent, 0x0DC, 336);
+REF_MEMBER_AT(m_mapDefaultQuest, 0x0E8, 352);
+REF_MEMBER_AT(m_vecGachaItemSet, 0x0F4, 368);
+REF_MEMBER_AT(m_mapWinLoseReward, 0x104, 392);
+REF_MEMBER_AT(m_mapGachaNpcMap, 0x110, 408);
+REF_MEMBER_AT(m_mapGachaCode, 0x11C, 424);
+REF_MEMBER_AT(m_mapItemOptLevel128, 0x128, 440);
+REF_MEMBER_AT(m_mapItemOptLevel134, 0x134, 456);
+REF_MEMBER_AT(m_mapSetItemGroup, 0x140, 472);
+REF_MEMBER_AT(m_mapShopTab, 0x14C, 488);
+REF_MEMBER_AT(m_mapShop, 0x158, 504);
+REF_MEMBER_AT(m_mapPackageItem, 0x164, 520);
+REF_MEMBER_AT(m_mapShopGroup, 0x170, 536);
+REF_MEMBER_AT(m_mapShopTabGroup, 0x17C, 552);
+REF_MEMBER_AT(m_mapShopSlot36, 0x188, 568);
+REF_MEMBER_AT(m_mapShopItemStockPeriod, 0x194, 584);
+REF_MEMBER_AT(m_mapConditionToBuyScrapItem, 0x1A0, 600);
+REF_MEMBER_AT(m_mapRewardPolicyToSellScrapItem, 0x1AC, 616);
+REF_MEMBER_AT(m_mapConditionToSellScrapItem, 0x1B8, 632);
+REF_MEMBER_AT(m_mapRewardPolicyToBuyScrapItem, 0x1C4, 648);
+REF_MEMBER_AT(m_vecMappingShopGroup, 0x1D0, 664);
+REF_MEMBER_AT(m_vecMappingShopWithTab, 0x1E0, 688);
+REF_MEMBER_AT(m_mapShopGroupByCodeName, 0x1F0, 712);
+REF_MEMBER_AT(m_mapShopByCodeName, 0x1FC, 728);
+REF_MEMBER_AT(m_mapPackageItemByCodeName, 0x208, 744);
+REF_MEMBER_AT(m_mapShopTabByCodeName, 0x214, 760);
+REF_MEMBER_AT(m_mapShopTabGroupByCodeName, 0x220, 776);
+REF_MEMBER_AT(m_set22C, 0x22C, 792);
+REF_MEMBER_AT(m_mapTactics, 0x238, 808);
+REF_MEMBER_AT(m_mapNest, 0x244, 824);
+REF_MEMBER_AT(m_mapHive, 0x250, 840);
+REF_MEMBER_AT(m_mmapAISkill, 0x25C, 856);
+REF_MEMBER_AT(m_MagicOpt, 0x268, 872);
+REF_MEMBER_AT(m_vec834, 0x834, 3040);
+REF_MEMBER_AT(m_vec844, 0x844, 3064);
+REF_MEMBER_AT(m_vecMonsterAssignedItemRndDrop, 0x854, 3088);
+REF_MEMBER_AT(m_mapDropItemGroup, 0x864, 3112);
+REF_MEMBER_AT(m_mapMagicOptGroup, 0x870, 3128);
+REF_MEMBER_AT(m_mapSkillMastery, 0x87C, 3144);
+REF_MEMBER_AT(m_mapSkill, 0x888, 3160);
+REF_MEMBER_AT(m_mapSkillByCodeName, 0x894, 3176);
+REF_MEMBER_AT(m_mapQuest, 0x8A0, 3192);
+REF_MEMBER_AT(m_vecThiefMonster, 0x8AC, 3208);
+REF_MEMBER_AT(m_vecHunterMonster, 0x8BC, 3232);
+REF_MEMBER_AT(m_vecHWANLevel, 0x8CC, 3256);
+REF_MEMBER_AT(m_hashMercenary, 0x8DC, 3280);
+REF_MEMBER_AT(m_hashSiegeGuarder, 0x904, 3344);
+REF_MEMBER_AT(m_mapGameWorld, 0x92C, 3408);
+REF_MEMBER_AT(m_hashGameWorldByCodeName, 0x938, 3424);
+REF_MEMBER_AT(m_vecInstanceWorldRegion, 0x960, 3488);
+REF_MEMBER_AT(m_vecInstanceWorldStartPos, 0x970, 3512);
+REF_MEMBER_AT(m_vecRegionBindAssocServer, 0x980, 3536);
+REF_MEMBER_AT(m_RankingPackets, 0x990, 3560);
+REF_MEMBER_AT(m_vecMonsterByLevel, 0x9B0, 3608);
+REF_MEMBER_AT(m_mapTrapMonster, 0x9C0, 3632);
+REF_MEMBER_AT(m_map9CC, 0x9CC, 3648);
+REF_MEMBER_AT(m_map9D8, 0x9D8, 3664);
+REF_MEMBER_AT(m_map9E4, 0x9E4, 3680);
+REF_MEMBER_AT(m_map9F0, 0x9F0, 3696);
+REF_MEMBER_AT(m_vecSiegeFortress, 0x9FC, 3712);
+REF_MEMBER_AT(m_mmapSiegeFortressGuard, 0xA0C, 3736);
+REF_MEMBER_AT(m_mmapSiegeFortressItemForge, 0xA18, 3752);
+REF_MEMBER_AT(m_vecSiegeFortressBattleRank, 0xA24, 3768);
+REF_MEMBER_AT(m_vecSiegeStructUpgrade, 0xA34, 3792);
+REF_MEMBER_AT(m_mapSiegeLvlSummonMonster, 0xA44, 3816);
+REF_MEMBER_AT(m_mmapSiegeFortressRewards, 0xA50, 3832);
+REF_MEMBER_AT(m_mapSiegeBlessBuff, 0xA5C, 3848);
+REF_MEMBER_AT(m_mapSiegeDungeon, 0xA68, 3864);
+REF_MEMBER_AT(m_mmapSiegeQuest, 0xA74, 3880);
+REF_MEMBER_AT(m_mmapSiegeQuestReward, 0xA80, 3896);
+REF_MEMBER_AT(m_mapOptionalTeleport, 0xA8C, 3912);
+REF_MEMBER_AT(m_mapShardContentConfig, 0xA98, 3928);
+REF_MEMBER_AT(m_mapGameWorldNPC, 0xAA4, 3944);
+REF_MEMBER_AT(m_mapObjCharExtraSkill, 0xAB0, 3960);
+REF_MEMBER_AT(m_mapGameWorldConfig, 0xABC, 3976);
+REF_MEMBER_AT(m_vecSpecialItem, 0xAC8, 3992);
+REF_MEMBER_AT(m_vecGameWorldPosition, 0xAD8, 4016);
+REF_MEMBER_AT(m_mapServerEvent, 0xAE8, 4040);
+REF_MEMBER_AT(m_mapServerEventReward, 0xAF4, 4056);
+REF_MEMBER_AT(m_mmapServerEventRewardID, 0xB00, 4072);
+REF_MEMBER_AT(m_hashRentItem, 0xB0C, 4088);
+REF_MEMBER_AT(m_mapQuestReward, 0xB34, 4152);
+REF_MEMBER_AT(m_mapQuestRewardItems, 0xB40, 4168);
+REF_MEMBER_AT(m_mapEventReward, 0xB4C, 4184);
+REF_MEMBER_AT(m_mapEventRewardItems, 0xB58, 4200);
+REF_MEMBER_AT(m_mapCollectionBookThemeByID, 0xB64, 4216);
+REF_MEMBER_AT(m_mapCollectionBookTheme, 0xB70, 4232);
+REF_MEMBER_AT(m_mapCollectionBookItem, 0xB7C, 4248);
+REF_MEMBER_AT(m_mmapUIString, 0xB88, 4264);
+REF_MEMBER_AT(m_mmapGameWorldBindTriggerCategory, 0xB94, 4280);
+REF_MEMBER_AT(m_mapTriggerCategory, 0xBA0, 4296);
+REF_MEMBER_AT(m_mmapTriggerCategoryBindTrigger, 0xBAC, 4312);
+REF_MEMBER_AT(m_mapTrigger, 0xBB8, 4328);
+REF_MEMBER_AT(m_mmapTriggerVariable, 0xBC4, 4344);
+REF_MEMBER_AT(m_mmapTriggerBindEvent, 0xBD0, 4360);
+REF_MEMBER_AT(m_mmapTriggerBindCondition, 0xBDC, 4376);
+REF_MEMBER_AT(m_mmapTriggerBindAction, 0xBE8, 4392);
+REF_MEMBER_AT(m_mapTriggerCommon, 0xBF4, 4408);
+REF_MEMBER_AT(m_mapTriggerEvent, 0xC00, 4424);
+REF_MEMBER_AT(m_mapTriggerCondition, 0xC0C, 4440);
+REF_MEMBER_AT(m_mapTriggerAction, 0xC18, 4456);
+REF_MEMBER_AT(m_mmapTriggerConditionParam, 0xC24, 4472);
+REF_MEMBER_AT(m_mmapTriggerActionParam, 0xC30, 4488);
+REF_MEMBER_AT(m_mapGameWorldBindGameWorldGroup, 0xC3C, 4504);
+REF_MEMBER_AT(m_mapGameWorldGroup, 0xC48, 4520);
+REF_MEMBER_AT(m_mmapGameWorldGroupConfig, 0xC54, 4536);
 #undef REF_MEMBER_AT
-C_ASSERT(sizeof(CReferenceData) == 0xC60);
+C_ASSERT(sizeof(CReferenceData) == (sizeof(void*) == 8 ? 4552 : 0xC60));
 
 // dword_8a8944.
 extern CReferenceData* g_pReferenceData;

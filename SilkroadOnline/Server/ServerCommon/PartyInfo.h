@@ -80,14 +80,14 @@ struct sPartyMemberInfo
     DWORD       m_dwPartyID;        // +60  not serialised (the user's party)
 };
 
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_strName) == 0x04);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_strGuildName) == 0x20);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwRefObjID) == 0x3C);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_bPartyType) == 0x41);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_wRegion) == 0x44);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwAngle) == 0x54);
-C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwPartyID) == 0x60);
-C_ASSERT(sizeof(sPartyMemberInfo) == 0x64);
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_strName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_strGuildName) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwRefObjID) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_bPartyType) == (sizeof(void*) == 8 ? 77 : 0x41));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_wRegion) == (sizeof(void*) == 8 ? 80 : 0x44));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwAngle) == (sizeof(void*) == 8 ? 96 : 0x54));
+C_ASSERT(FIELD_OFFSET(sPartyMemberInfo, m_dwPartyID) == (sizeof(void*) == 8 ? 108 : 0x60));
+C_ASSERT(sizeof(sPartyMemberInfo) == (sizeof(void*) == 8 ? 112 : 0x64));
 
 // A party with its leader (0x74 bytes).
 struct sPartyInfo
@@ -119,7 +119,7 @@ struct sPartyInfo
 };
 
 C_ASSERT(FIELD_OFFSET(sPartyInfo, m_Member) == 0x10);
-C_ASSERT(sizeof(sPartyInfo) == 0x74);
+C_ASSERT(sizeof(sPartyInfo) == (sizeof(void*) == 8 ? 128 : 0x74));
 
 // Party match settings (8 bytes).
 struct sPartySetting
@@ -169,8 +169,8 @@ struct sPartyMatchEntryData
     std::string m_strTitle;         // +0x0C
 };
 
-C_ASSERT(FIELD_OFFSET(sPartyMatchEntryData, m_strTitle) == 0x0C);
-C_ASSERT(sizeof(sPartyMatchEntryData) == 0x28);
+C_ASSERT(FIELD_OFFSET(sPartyMatchEntryData, m_strTitle) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(sPartyMatchEntryData) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 // PartyMemberInfo::Copy (SR_ShardManager 0x44df70, SR_GameServer 0x5bf740): every value and
 // both names.

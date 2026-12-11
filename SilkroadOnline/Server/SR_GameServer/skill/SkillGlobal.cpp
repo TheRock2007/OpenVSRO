@@ -2801,8 +2801,9 @@ SKILL_ACTION_HANDLER g_apfnSkillActionHandler[7] =
 // sub_587630
 void RefSkill::ParseParams()
 {
-    // The parameter pointers and the four links (0x37C bytes from +0x230).
-    memset(SkillRow(this)->m_apParamValue, 0, SKILLDATA_PTR_SIZE);
+    // Parsed pointers are native-sized; skill parameter codes retain their legacy indices.
+    memset(m_apParamValue, 0, sizeof(m_apParamValue));
+    m_pPrevLevel = m_pNextLevel = m_pChain = m_pChainedFrom = NULL;
     DWORD nCount = 1;
     const DWORD* pPos = (const DWORD*)&SkillRow(this)->Param[1];
     g_nSkillParamCount = 1;

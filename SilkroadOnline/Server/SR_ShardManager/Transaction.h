@@ -68,13 +68,13 @@ public:
     DWORD               m_dwTargetSessionID;    // +38 game server of the target
 };
 
-C_ASSERT(FIELD_OFFSET(transaction, m_dwJobID) == 0x04);
-C_ASSERT(FIELD_OFFSET(transaction, m_wOpcode) == 0x0C);
-C_ASSERT(FIELD_OFFSET(transaction, m_vecParticipantJID) == 0x14);
-C_ASSERT(FIELD_OFFSET(transaction, m_fTimeout) == 0x2C);
-C_ASSERT(FIELD_OFFSET(transaction, m_bInUse) == 0x34);
-C_ASSERT(FIELD_OFFSET(transaction, m_dwTargetSessionID) == 0x38);
-C_ASSERT(sizeof(transaction) == 0x3C);
+C_ASSERT(FIELD_OFFSET(transaction, m_dwJobID) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(transaction, m_wOpcode) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(transaction, m_vecParticipantJID) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(transaction, m_fTimeout) == (sizeof(void*) == 8 ? 56 : 0x2C));
+C_ASSERT(FIELD_OFFSET(transaction, m_bInUse) == (sizeof(void*) == 8 ? 64 : 0x34));
+C_ASSERT(FIELD_OFFSET(transaction, m_dwTargetSessionID) == (sizeof(void*) == 8 ? 68 : 0x38));
+C_ASSERT(sizeof(transaction) == (sizeof(void*) == 8 ? 72 : 0x3C));
 
 // "why do you about to delete already deleted !!! [%s]" and an assert.
 void Transaction_LogDoubleRelease(const char* pszName);
@@ -155,7 +155,7 @@ public:
     void ResetJobData() {}
 };
 
-C_ASSERT(sizeof(trs_messenger_job) == 0x3C);
+C_ASSERT(sizeof(trs_messenger_job) == (sizeof(void*) == 8 ? 72 : 0x3C));
 
 // ---------------------------------------------------------------------------------------------
 // trs_mentor_job (vftable 0x783670): the training camp application 0x747E.
@@ -183,7 +183,7 @@ struct TrainingCampApplyReq
     void Write(CMsg* pMsg) const;                           // 0x427AE0
 };
 
-C_ASSERT(sizeof(TrainingCampApplyReq) == 0x2C);
+C_ASSERT(sizeof(TrainingCampApplyReq) == (sizeof(void*) == 8 ? 48 : 0x2C));
 
 class trs_mentor_job : public transaction
 {
@@ -205,8 +205,8 @@ public:
     TrainingCampApplyReq    m_Req;      // +3C
 };
 
-C_ASSERT(FIELD_OFFSET(trs_mentor_job, m_Req) == 0x3C);
-C_ASSERT(sizeof(trs_mentor_job) == 0x68);
+C_ASSERT(FIELD_OFFSET(trs_mentor_job, m_Req) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(sizeof(trs_mentor_job) == (sizeof(void*) == 8 ? 120 : 0x68));
 
 // ---------------------------------------------------------------------------------------------
 // trs_party_job (vftable 0x7836a4): the party match join 0x706D and the party member summon
@@ -244,10 +244,10 @@ public:
     static CChunkAllocatorST<sSummonPartyMemberData> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_dwRequesterJID) == 0x08);
-C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_Time) == 0x14);
-C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_mapAnswer) == 0x3C);
-C_ASSERT(sizeof(sSummonPartyMemberData) == 0x48);
+C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_dwRequesterJID) == (sizeof(void*) == 8 ? 12 : 0x08));
+C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_Time) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(sSummonPartyMemberData, m_mapAnswer) == (sizeof(void*) == 8 ? 64 : 0x3C));
+C_ASSERT(sizeof(sSummonPartyMemberData) == (sizeof(void*) == 8 ? 80 : 0x48));
 
 class trs_party_job : public transaction
 {
@@ -279,10 +279,10 @@ public:
     sSummonPartyMemberData  m_Summon;   // +114
 };
 
-C_ASSERT(FIELD_OFFSET(trs_party_job, m_Info) == 0x3C);
-C_ASSERT(FIELD_OFFSET(trs_party_job, m_Master) == 0xB0);
-C_ASSERT(FIELD_OFFSET(trs_party_job, m_Summon) == 0x114);
-C_ASSERT(sizeof(trs_party_job) == 0x15C);
+C_ASSERT(FIELD_OFFSET(trs_party_job, m_Info) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(trs_party_job, m_Master) == (sizeof(void*) == 8 ? 200 : 0xB0));
+C_ASSERT(FIELD_OFFSET(trs_party_job, m_Summon) == (sizeof(void*) == 8 ? 312 : 0x114));
+C_ASSERT(sizeof(trs_party_job) == (sizeof(void*) == 8 ? 392 : 0x15C));
 
 // ---------------------------------------------------------------------------------------------
 // trs_guild_job: the guild war requests 0x7110 (declaration, with the guild name and the war
@@ -314,8 +314,8 @@ public:
     sGuildJobData   m_Data;     // +3C
 };
 
-C_ASSERT(FIELD_OFFSET(trs_guild_job, m_Data) == 0x3C);
-C_ASSERT(sizeof(trs_guild_job) == 0x48);
+C_ASSERT(FIELD_OFFSET(trs_guild_job, m_Data) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(sizeof(trs_guild_job) == (sizeof(void*) == 8 ? 88 : 0x48));
 
 // ---------------------------------------------------------------------------------------------
 // trs_calluser_job: the call user requests 0x702E, 0x7030 and 0x751A (CCallUserMgr); the
@@ -362,10 +362,10 @@ public:
     DWORD   m_dw50;         // +50
 };
 
-C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_wWorldID) == 0x3C);
-C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_Pos) == 0x44);
-C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_dw50) == 0x50);
-C_ASSERT(sizeof(trs_calluser_job) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_wWorldID) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_Pos) == (sizeof(void*) == 8 ? 80 : 0x44));
+C_ASSERT(FIELD_OFFSET(trs_calluser_job, m_dw50) == (sizeof(void*) == 8 ? 92 : 0x50));
+C_ASSERT(sizeof(trs_calluser_job) == (sizeof(void*) == 8 ? 96 : 0x54));
 
 // Transaction_SendAuthorizeReq_7C00 (0x422230): a new 0x7C00 {WORD opcode, DWORD target JID,
 // DWORD job ID, DWORD requester JID}.

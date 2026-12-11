@@ -55,15 +55,15 @@ public:
     // 0x481470: "Querying Statistics (<target>)".
     void BuildDescription();
     // AQ_Statistics_TriggerWriteRow (0x4813c0).
-    int OnQueryRow(DWORD dwQuery, DWORD dwUnused);
+    int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // Before the first row: {BYTE 1, BYTE target}.
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_byQueryTarget) == 0x50);
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strQuery) == 0x54);
-C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strDesc) == 0x70);
-C_ASSERT(sizeof(AQ_Statistics) == 0x8C);
+C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_byQueryTarget) == (sizeof(void*) == 8 ? 104 : 0x50));
+C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strQuery) == (sizeof(void*) == 8 ? 112 : 0x54));
+C_ASSERT(FIELD_OFFSET(AQ_Statistics, m_strDesc) == (sizeof(void*) == 8 ? 144 : 0x70));
+C_ASSERT(sizeof(AQ_Statistics) == (sizeof(void*) == 8 ? 176 : 0x8C));
 
 // AQ_TrijobRanking (vftable 0x788328): the ranking tables of a trade job (answer 0x800C).
 class AQ_TrijobRanking : public AQ_Base
@@ -81,12 +81,12 @@ public:
     // 0x482a70: "Querying Trijob Ranking (<job>) (<kind>)".
     void BuildDescription();
     // AQ_TrijobRanking_TriggerWriteRow (0x4829b0).
-    int OnQueryRow(DWORD dwQuery, DWORD dwUnused);
+    int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // Before the first row: {BYTE 1, BYTE job, BYTE kind}.
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
 
-C_ASSERT(sizeof(AQ_TrijobRanking) == 0x8C);
+C_ASSERT(sizeof(AQ_TrijobRanking) == (sizeof(void*) == 8 ? 176 : 0x8C));
 
 // AQ_UserDataSelector (vftable 0x788468): the characters of an account (answer 0x8008).
 class AQ_UserDataSelector : public AQ_Base
@@ -102,9 +102,9 @@ public:
     virtual bool ReadRequest(CMsg* pMsg, DWORD dwRelayID);              // 9 (0x483a10)
 
     // AQ_UserDataSelector_TriggerWriteRow (0x483e10).
-    int OnQueryRow(DWORD dwQuery, DWORD dwUnused);
+    int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // Before the first row: {BYTE 1, BYTE target, WORD shard ID}.
     void WriteRowHeader(ServerFramework::CMassiveMsg* pMsg);
 };
 
-C_ASSERT(sizeof(AQ_UserDataSelector) == 0x8C);
+C_ASSERT(sizeof(AQ_UserDataSelector) == (sizeof(void*) == 8 ? 176 : 0x8C));

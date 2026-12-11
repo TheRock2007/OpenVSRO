@@ -40,8 +40,8 @@ struct sGameWorldCreateParam
     std::vector<DWORD>  m_vecParam;             // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(sGameWorldCreateParam, m_vecParam) == 0x1C);
-C_ASSERT(sizeof(sGameWorldCreateParam) == 0x2C);
+C_ASSERT(FIELD_OFFSET(sGameWorldCreateParam, m_vecParam) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(sGameWorldCreateParam) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
 // ---------------------------------------------------------------------------------------------
 // GameWorldContext (0x24 bytes): the game world position of a user (SR_ShardManager, CUser) or of
@@ -74,8 +74,8 @@ public:
     {
         struct
         {
-            DWORD   m_dw08;             // +08
-            DWORD   m_dw0C;             // +0C
+            DWORD_PTR m_dw08;             // +08
+            DWORD_PTR m_dw0C;             // +0C
             WORD    m_wRegionID;        // +10
             WORD    m_w12;              // +12
             union
@@ -94,7 +94,7 @@ public:
     DWORD   m_dwCreateTime;     // +20 packed create time of the layer
 };
 
-C_ASSERT(FIELD_OFFSET(GameWorldContext, m_wRegionID) == 0x10);
-C_ASSERT(FIELD_OFFSET(GameWorldContext, m_Place) == 0x08);
-C_ASSERT(FIELD_OFFSET(GameWorldContext, m_dwCreateTime) == 0x20);
-C_ASSERT(sizeof(GameWorldContext) == 0x24);
+C_ASSERT(FIELD_OFFSET(GameWorldContext, m_wRegionID) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(GameWorldContext, m_Place) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(GameWorldContext, m_dwCreateTime) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(GameWorldContext) == (sizeof(void*) == 8 ? 56 : 0x24));

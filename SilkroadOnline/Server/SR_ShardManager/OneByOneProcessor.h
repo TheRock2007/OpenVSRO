@@ -56,10 +56,10 @@ struct _HISTORY_FOR_BUYING_SILK_DATA
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, qwKey) == 8);
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, by11) == 0x11);
-C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, m_bInUse) == 0x12);
-C_ASSERT(sizeof(_HISTORY_FOR_BUYING_SILK_DATA) == 0x14);
+C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, qwKey) == (sizeof(void*) == 8 ? 12 : 8));
+C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, by11) == (sizeof(void*) == 8 ? 21 : 0x11));
+C_ASSERT(FIELD_OFFSET(_HISTORY_FOR_BUYING_SILK_DATA, m_bInUse) == (sizeof(void*) == 8 ? 22 : 0x12));
+C_ASSERT(sizeof(_HISTORY_FOR_BUYING_SILK_DATA) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 
 enum
@@ -113,8 +113,8 @@ public:
 
 C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_nType) == 0xC);
 C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_qwKey) == 0x10);
-C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_pParam) == 0x1C);
-C_ASSERT(sizeof(_JOB_DATA) == 0x28);
+C_ASSERT(FIELD_OFFSET(_JOB_DATA, m_pParam) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(_JOB_DATA) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 // Milliseconds of QueryPerformanceCounter (Util_GetPerfFrequency 0x41fc50 keeps the frequency).
 unsigned __int64 OneByOne_GetPerfMs();
@@ -147,6 +147,9 @@ public:
                     ServerFramework::CMassiveMsg* pMassive);
     // 0x41ce10: {BYTE operation, request}: 0 registers, 0xFF cancels.
     void OnCashRequest(CMsg* pMsg);
+    void OnSilkRelayFailure(CMsg* pMsg, DWORD relay, DWORD context,
+                            ServerFramework::CMassiveMsg* pMassive);
+    static void PostSilkRelayFailure(DWORD context);
     // 0x41cf10: {BYTE result, QWORD key}: completes the job and frees the processor.
     void OnCashResult_B91F(CMsg* pMsg);
     // 0x41cf90: completes the jobs older than 60 s.
@@ -156,7 +159,7 @@ public:
     // 0x41d0f0: runs the start handler of the job.
     void DispatchJob(const unsigned __int64& qwKey);
     // 0x41d160: runs the completion handler, frees the job and forgets the key.
-    void CompleteJob(const unsigned __int64& qwKey);
+    void CompleteJob(const unsigned __int64 qwKey);
     // 0x41d1f0: takes the next queued key (the pointer stays in the deque block).
     unsigned __int64* PopPendingKey();
     // 0x41d280: start handler of type 1: 0x631A to the GlobalManager, 0xB91F {1, 0xA1, key}
@@ -182,12 +185,12 @@ public:
     static void __stdcall PostMsg(CMsg* pMsg);              // 0x413E90
 };
 
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_bBusy) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aStart) == 0x400C0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aComplete) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_mapJob) == 0x400E0);
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_deqPending) == 0x400EC);
-C_ASSERT(sizeof(COneByOneProcessor) == 0x40100);
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_bBusy) == (sizeof(void*) == 8 ? 524580 : 0x400BC));
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aStart) == (sizeof(void*) == 8 ? 524584 : 0x400C0));
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aComplete) == (sizeof(void*) == 8 ? 524616 : 0x400D0));
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_mapJob) == (sizeof(void*) == 8 ? 524648 : 0x400E0));
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_deqPending) == (sizeof(void*) == 8 ? 524664 : 0x400EC));
+C_ASSERT(sizeof(COneByOneProcessor) == (sizeof(void*) == 8 ? 524704 : 0x40100));
 
 // 0x8A890C
 #define g_pOneByOneProcessor (CSingletonT<COneByOneProcessor>::ms_pInstance)

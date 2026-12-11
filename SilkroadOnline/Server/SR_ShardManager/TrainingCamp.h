@@ -79,8 +79,8 @@ struct TrainingCampRegData : public TrainingCampRegInfo
     DWORD           m_bPending;     // +34 an application waits for the answer
 };
 
-C_ASSERT(FIELD_OFFSET(TrainingCampRegData, m_dwRegTime) == 0x28);
-C_ASSERT(sizeof(TrainingCampRegData) == 0x38);
+C_ASSERT(FIELD_OFFSET(TrainingCampRegData, m_dwRegTime) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(sizeof(TrainingCampRegData) == (sizeof(void*) == 8 ? 72 : 0x38));
 
 // Registration board with list pages (0x88 bytes). The entry count of a page is kept in the
 // opcode field of its message.
@@ -216,7 +216,7 @@ public:
     static void DBUpdateHonorRank();
 };
 
-C_ASSERT(sizeof(CTrainingCamp) == 0x18);
+C_ASSERT(sizeof(CTrainingCamp) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // ---------------------------------------------------------------------------------------------
 
@@ -293,7 +293,7 @@ public:
     TrainingCampCharMap     m_mapCharCamp;      // +98
 };
 
-C_ASSERT(sizeof(CTrainingCampManager) == 0xA4);
+C_ASSERT(sizeof(CTrainingCampManager) == (sizeof(void*) == 8 ? 248 : 0xA4));
 
 // g_pTrainingCampManager (0x8a8930)
 #define g_pTrainingCampManager (CSingletonT<CTrainingCampManager>::ms_pInstance)

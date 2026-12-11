@@ -1,6 +1,7 @@
 #include "SR_ShardManager/OneByOneProcessor.h"
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/PointerTokenMap.h"
 #include "BSNet/IBSNet.h"
 #include "BSNet/QueMT.h"
 #include "ServerFramework/ServerBody.h"
@@ -22,6 +23,8 @@ enum
 
     SILK_QUERY_RELAY_FAILED     = 0xA1,
 };
+
+static CPointerTokenMap<_JOB_DATA> s_SilkRelayContexts;
 
 CChunkAllocatorST<_JOB_DATA> _JOB_DATA::s_Pool;
 CChunkAllocatorST<_HISTORY_FOR_BUYING_SILK_DATA> _HISTORY_FOR_BUYING_SILK_DATA::s_Pool;
@@ -161,7 +164,7 @@ void COneByOneProcessor::DispatchJob(const unsigned __int64& qwKey)
     (this->*m_aStart[pJob->m_nType])(pJob);
 }
 
-void COneByOneProcessor::CompleteJob(const unsigned __int64& qwKey)
+void COneByOneProcessor::CompleteJob(const unsigned __int64 qwKey)
 {
     std::map<unsigned __int64, _JOB_DATA*>::iterator it = m_mapJob.find(qwKey);
     if (it == m_mapJob.end())
@@ -171,6 +174,7 @@ void COneByOneProcessor::CompleteJob(const unsigned __int64& qwKey)
     {
         (this->*m_aComplete[pJob->m_nType])(pJob);
     }
+    s_SilkRelayContexts.Remove(pJob);
     PoolObject_FreePtr(pJob);
     m_mapJob.erase(qwKey);
 }
@@ -199,13 +203,15 @@ void COneByOneProcessor::StartSilkQuery_631A(_JOB_DATA* pJob)
 
     if (!g_pMainProcess)
         BSAssertFail();
+    const DWORD context = s_SilkRelayContexts.Register(pJob);
     if (ServerFramework::RelayMsgToBody_6008(g_pMainProcess, pMsg,
                                              g_pSelfBody->pDivision->wGlobalManagerID, 0, 0,
-                                             (DWORD)pJob))
+                                             context))
     {
         return;
     }
 
+    s_SilkRelayContexts.Remove(pJob);
     CMsg* pResult = g_pBSNet->AllocMsg(FALSE);
     pResult->SetOpcode(ONE_BY_ONE_MSG_RESULT);
     DWORD dwType = 1;
@@ -223,4 +229,23 @@ void COneByOneProcessor::FreeJobParam(_JOB_DATA* pJob)
         return;
     _HISTORY_FOR_BUYING_SILK_DATA* pParam = pJob->m_pParam;
     PoolObject_FreePtr(pParam);
+}
+
+// Local queue message only: resolve the token on the processor's owning thread.
+void COneByOneProcessor::OnSilkRelayFailure(CMsg* pMsg, DWORD, DWORD, ServerFramework::CMassiveMsg*)
+{
+    DWORD context = 0;
+    *pMsg >> context;
+    _JOB_DATA* job = s_SilkRelayContexts.Take(context);
+    if (!job) return;
+    CompleteJob(job->m_qwKey);
+    m_bBusy = FALSE;
+}
+
+void COneByOneProcessor::PostSilkRelayFailure(DWORD context)
+{
+    CMsg* message = g_pBSNet->AllocMsg(FALSE);
+    message->SetOpcode(0xB91E);
+    *message << context;
+    PostMsg(message);
 }

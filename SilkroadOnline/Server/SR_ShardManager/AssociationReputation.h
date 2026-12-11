@@ -99,11 +99,11 @@ public:
     int                 m_nHaroerisWinner;  // +2C
 };
 
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_Anubis) == 0x04);
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_Haroeris) == 0x14);
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_bLoaded) == 0x24);
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_nHaroerisWinner) == 0x2C);
-C_ASSERT(sizeof(CAssociationReputationMgr) == 0x30);
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_Anubis) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_Haroeris) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_bLoaded) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_nHaroerisWinner) == (sizeof(void*) == 8 ? 48 : 0x2C));
+C_ASSERT(sizeof(CAssociationReputationMgr) == (sizeof(void*) == 8 ? 56 : 0x30));
 
 // 0x8A891C
 #define g_pAssociationReputationMgr (CSingletonT<CAssociationReputationMgr>::ms_pInstance)
@@ -130,6 +130,6 @@ public:
     DWORD   m_dw04;     // +04
 };
 
-C_ASSERT(sizeof(CWebDB) == 8);
+C_ASSERT(sizeof(CWebDB) == (sizeof(void*) == 8 ? 16 : 8));
 
 #define g_pWebDB (CSingletonT<CWebDB>::ms_pInstance)

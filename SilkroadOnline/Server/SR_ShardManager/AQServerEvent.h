@@ -51,9 +51,9 @@ public:
     void PostJob();
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ServerEvent, m_nEventType) == 0x5C);
-C_ASSERT(FIELD_OFFSET(AQ_ServerEvent, m_strQuery) == 0x60);
-C_ASSERT(sizeof(AQ_ServerEvent) == 0x7C);
+C_ASSERT(FIELD_OFFSET(AQ_ServerEvent, m_nEventType) == (sizeof(void*) == 8 ? 116 : 0x5C));
+C_ASSERT(FIELD_OFFSET(AQ_ServerEvent, m_strQuery) == (sizeof(void*) == 8 ? 120 : 0x60));
+C_ASSERT(sizeof(AQ_ServerEvent) == (sizeof(void*) == 8 ? 152 : 0x7C));
 
 // The entry points of the server events (CServerEvent / CServerEventReward, SM_world6).
 // UserCertifier_AllocJob (0x47a8b0): a pool job with an overlap job ID.
@@ -109,12 +109,12 @@ public:
     BOOL Post(const char* pszDesc, BYTE byType, CServerEvent* pEvent);
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_dwServerEventID) == 0x58);
-C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_strQuery) == 0x5C);
-C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_strDesc) == 0xB0);
-C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_byLogType) == 0xCC);
-C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_nMode) == 0xD0);
-C_ASSERT(sizeof(AQ_ServerEventLog) == 0xD4);
+C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_dwServerEventID) == (sizeof(void*) == 8 ? 112 : 0x58));
+C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_strQuery) == (sizeof(void*) == 8 ? 120 : 0x5C));
+C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_strDesc) == (sizeof(void*) == 8 ? 216 : 0xB0));
+C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_byLogType) == (sizeof(void*) == 8 ? 248 : 0xCC));
+C_ASSERT(FIELD_OFFSET(AQ_ServerEventLog, m_nMode) == (sizeof(void*) == 8 ? 252 : 0xD0));
+C_ASSERT(sizeof(AQ_ServerEventLog) == (sizeof(void*) == 8 ? 256 : 0xD4));
 
 // The shard DB table of _LogServerEvent (index in the table list).
 enum

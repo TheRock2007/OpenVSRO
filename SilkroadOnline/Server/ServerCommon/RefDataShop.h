@@ -35,7 +35,7 @@ struct RefParam
     std::string      Desc;                       // +4
 };
 
-C_ASSERT(sizeof(RefParam) == 0x20);
+C_ASSERT(sizeof(RefParam) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // ---------------------------------------------------------------------------------------------
 // Rows
@@ -61,7 +61,7 @@ struct RefShopTabGroup
     void AddShopTab(RefShopTab* pRefShopTab);               // 0x5165B0
 };
 
-C_ASSERT(sizeof(RefShopTabGroup) == 0x54);
+C_ASSERT(sizeof(RefShopTabGroup) == (sizeof(void*) == 8 ? 104 : 0x54));
 
 // _RefShopGoods row (0xCC): RefShopGoods::InitMembers 0x516520 / dtor 0x4a3c70.
 struct RefShopGoods
@@ -81,7 +81,7 @@ struct RefShopGoods
     RefParam        aParam[4];               // +4C
 };
 
-C_ASSERT(sizeof(RefShopGoods) == 0xCC);
+C_ASSERT(sizeof(RefShopGoods) == (sizeof(void*) == 8 ? 256 : 0xCC));
 
 enum
 {
@@ -123,7 +123,7 @@ struct RefShopTab
     std::vector<RefShopGoods*> m_AssignedGoods;  // +48  MAX_ITEM_PER_SHOP_TAB slots
 };
 
-C_ASSERT(sizeof(RefShopTab) == 0x58);
+C_ASSERT(sizeof(RefShopTab) == (sizeof(void*) == 8 ? 112 : 0x58));
 
 // The 64-byte item type block of the scrap item and treat item rows: the TypeID bits of the
 // item kind (Cash, TID1..TID4 columns) and an item code name ("xxx" for none).
@@ -141,7 +141,7 @@ struct RefShopItemTID
     std::string      str24;                      // +24
 };
 
-C_ASSERT(sizeof(RefShopItemTID) == 0x40);
+C_ASSERT(sizeof(RefShopItemTID) == (sizeof(void*) == 8 ? 80 : 0x40));
 
 // _RefConditionTo{Buy,Sell}ScrapItem / _RefRewardPolicyTo{Buy,Sell}ScrapItem row (0xD0):
 // InitMembers 0x515520 ... / DestroyMembers 0x5154c0 ...
@@ -160,7 +160,7 @@ struct RefScrapItemRule
     DWORD            Country;                    // +CC
 };
 
-C_ASSERT(sizeof(RefScrapItemRule) == 0xD0);
+C_ASSERT(sizeof(RefScrapItemRule) == (sizeof(void*) == 8 ? 256 : 0xD0));
 
 // _RefTreatItemOfShop row (0xD4): InitMembers 0x5170f0 / DestroyMembers 0x517090.
 struct RefTreatItemOfShop : public RefScrapItemRule
@@ -173,7 +173,7 @@ struct RefTreatItemOfShop : public RefScrapItemRule
     DWORD            RefShopID;                  // +D0
 };
 
-C_ASSERT(sizeof(RefTreatItemOfShop) == 0xD4);
+C_ASSERT(sizeof(RefTreatItemOfShop) == (sizeof(void*) == 8 ? 264 : 0xD4));
 
 // _RefAccessPermissionOfShop, _RefRewardPolicyToSellPackageItem and
 // _RefConditionToSellPackageItem rows (0x94): InitMembers 0x517640 / 0x518d00 / 0x5187c0. The
@@ -193,7 +193,7 @@ struct RefShopLinkedRule
     DWORD            LinkID;                     // +90  ID of the shop / package item
 };
 
-C_ASSERT(sizeof(RefShopLinkedRule) == 0x94);
+C_ASSERT(sizeof(RefShopLinkedRule) == (sizeof(void*) == 8 ? 184 : 0x94));
 
 typedef RefShopLinkedRule RefAccessPermissionOfShop;
 typedef RefShopLinkedRule RefRewardPolicyToSellPackageItem;
@@ -220,7 +220,7 @@ struct RefScrapOfPackageItem
     RefParam     aParam[4];                  // +90  default (-1, "xxx")
 };
 
-C_ASSERT(sizeof(RefScrapOfPackageItem) == 0x110);
+C_ASSERT(sizeof(RefScrapOfPackageItem) == (sizeof(void*) == 8 ? 312 : 0x110));
 
 // _RefPricePolicyOfItem row (0x98): InitMembers 0x518d60.
 struct RefPricePolicyOfItem
@@ -239,7 +239,7 @@ struct RefPricePolicyOfItem
     RefParam     aParam[4];                  // +18
 };
 
-C_ASSERT(sizeof(RefPricePolicyOfItem) == 0x98);
+C_ASSERT(sizeof(RefPricePolicyOfItem) == (sizeof(void*) == 8 ? 184 : 0x98));
 
 enum
 {
@@ -312,9 +312,9 @@ struct RefPackageItem
     BOOL                       m_bSpecialty;     // +180 the first scrap item is a trade good
 };
 
-C_ASSERT(FIELD_OFFSET(RefPackageItem, Price) == 0x48);
-C_ASSERT(FIELD_OFFSET(RefPackageItem, m_vecAssignedScrapOfPackageItems) == 0x150);
-C_ASSERT(sizeof(RefPackageItem) == 0x188);
+C_ASSERT(FIELD_OFFSET(RefPackageItem, Price) == (sizeof(void*) == 8 ? 88 : 0x48));
+C_ASSERT(FIELD_OFFSET(RefPackageItem, m_vecAssignedScrapOfPackageItems) == (sizeof(void*) == 8 ? 384 : 0x150));
+C_ASSERT(sizeof(RefPackageItem) == (sizeof(void*) == 8 ? 464 : 0x188));
 
 // _RefShop row (0xD4): InitMembers 0x517ff0 / DestroyMembers 0x517830 (the IDA name of the
 // reader is RefShopTabGroup::Read). Owns its access permissions and treat items.
@@ -349,7 +349,7 @@ struct RefShop
     void AddTabGroup(RefShopTabGroup* pTabGroup);           // 0x495BE0
 };
 
-C_ASSERT(sizeof(RefShop) == 0xD4);
+C_ASSERT(sizeof(RefShop) == (sizeof(void*) == 8 ? 272 : 0xD4));
 
 // _RefShopGroup row (0xBC): InitMembers 0x516330 / DestroyMembers 0x5161f0.
 struct RefShopGroup
@@ -368,7 +368,7 @@ struct RefShopGroup
     std::vector<RefShop*>    m_vecRefShops;      // +AC  not owned
 };
 
-C_ASSERT(sizeof(RefShopGroup) == 0xBC);
+C_ASSERT(sizeof(RefShopGroup) == (sizeof(void*) == 8 ? 240 : 0xBC));
 
 // _RefMappingShopGroup row (read into a local object): InitMembers 0x5160a0 / DestroyMembers
 // 0x516010.
@@ -387,7 +387,7 @@ struct RefMappingShopGroup
     std::string      RefShopGroupCodeName;       // +2C
 };
 
-C_ASSERT(sizeof(RefMappingShopGroup) == 0x48);
+C_ASSERT(sizeof(RefMappingShopGroup) == (sizeof(void*) == 8 ? 80 : 0x48));
 
 // _RefMappingShopWithTab row (read into a local object): InitMembers 0x517730 / DestroyMembers
 // 0x5176a0.
@@ -406,7 +406,7 @@ struct RefMappingShopWithTab
     std::string      RefTabGroupCodeName;        // +2C
 };
 
-C_ASSERT(sizeof(RefMappingShopWithTab) == 0x48);
+C_ASSERT(sizeof(RefMappingShopWithTab) == (sizeof(void*) == 8 ? 80 : 0x48));
 
 // _RefShopItemStockPeriod row (0x68): RecCtor 0x4dd8a0 / RecDtor 0x4dd810. Column names are not
 // known.
@@ -427,7 +427,7 @@ struct RefShopItemStockPeriod
     BYTE             b64;                        // +64  0 or 1
 };
 
-C_ASSERT(sizeof(RefShopItemStockPeriod) == 0x68);
+C_ASSERT(sizeof(RefShopItemStockPeriod) == (sizeof(void*) == 8 ? 120 : 0x68));
 
 // ---------------------------------------------------------------------------------------------
 // Builders and lookups

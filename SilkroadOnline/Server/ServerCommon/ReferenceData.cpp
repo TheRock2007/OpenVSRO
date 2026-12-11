@@ -1543,7 +1543,7 @@ void RefMagicOpt::ParseAvailItemType(const char* pszName,
     item.nKind = RefMagicOptAvailItem::KIND_OBJECT;
     RefObjCommonRow* pObj =
         CReferenceData::GetInstance()->FindRefObjByCodeName(std::string(pszName));
-    item.dwValue = (DWORD)(DWORD_PTR)pObj;
+    item.dwValue = (DWORD_PTR)pObj;
     vecItem.push_back(item);
     if (!pObj)
         BSAssertFail();
@@ -1559,7 +1559,7 @@ BOOL RefMagicOptAvailItem::IsApplicableToItem(const RefObjCommonRow* pObj) const
     if ((wObjType & 2) || (wObjType & 0x1C) != 0xC || (wObjType & 0x60) != 0x20)
         BSAssertFail();
     if (this->nKind == RefMagicOptAvailItem::KIND_OBJECT)
-        return this->dwValue == (DWORD)(DWORD_PTR)pObj;
+        return this->dwValue == (DWORD_PTR)pObj;
     if (this->nKind != RefMagicOptAvailItem::KIND_TYPE_ID)
     {
         BSAssertFail();

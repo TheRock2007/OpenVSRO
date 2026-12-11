@@ -66,11 +66,11 @@ public:
     DWORD                   m_dwWorldID;            // +6C
 };
 
-C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_mapMember) == 0x0C);
-C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_dwCreateTime) == 0x24);
-C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_dwEmptySince) == 0x54);
-C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_vecNotify) == 0x5C);
-C_ASSERT(sizeof(GameWorldLayer) == 0x70);
+C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_mapMember) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_dwCreateTime) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_dwEmptySince) == (sizeof(void*) == 8 ? 112 : 0x54));
+C_ASSERT(FIELD_OFFSET(GameWorldLayer, m_vecNotify) == (sizeof(void*) == 8 ? 120 : 0x5C));
+C_ASSERT(sizeof(GameWorldLayer) == (sizeof(void*) == 8 ? 152 : 0x70));
 
 // ---------------------------------------------------------------------------------------------
 // CGameWorld (0x34 bytes)
@@ -128,9 +128,9 @@ public:
     std::list<GameWorldLayer*>                  m_listFree;         // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecLayer) == 0x18);
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_listFree) == 0x28);
-C_ASSERT(sizeof(CGameWorld) == 0x34);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecLayer) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_listFree) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CGameWorld) == (sizeof(void*) == 8 ? 80 : 0x34));
 
 // ---------------------------------------------------------------------------------------------
 // CGameWorldMgr (0x2C bytes; static object 0x8A7AA8, g_pGameWorldMgr = dword_8A8950)
@@ -193,8 +193,8 @@ public:
     ReservationMap      m_mapReservation;       // +20  by CharID
 };
 
-C_ASSERT(FIELD_OFFSET(CGameWorldMgr, m_dwInstanceCounter) == 0x1C);
-C_ASSERT(sizeof(CGameWorldMgr) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CGameWorldMgr, m_dwInstanceCounter) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(sizeof(CGameWorldMgr) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 #define g_pGameWorldMgr (CSingletonT<CGameWorldMgr>::ms_pInstance)
 extern CGameWorldMgr g_GameWorldMgr;

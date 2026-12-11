@@ -64,7 +64,7 @@ public:
     int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 };
 
-C_ASSERT(sizeof(AQ_ScheduleInit) == 0x54);
+C_ASSERT(sizeof(AQ_ScheduleInit) == (sizeof(void*) == 8 ? 112 : 0x54));
 
 // AQ_ScheduleDefine (0x58 bytes): the _Schedule rows of one define (answer 0x801A).
 class AQ_ScheduleDefine : public AQ_Base
@@ -85,8 +85,8 @@ public:
     DWORD   m_dwDefineIdx;  // +54
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleDefine, m_dwDefineIdx) == 0x54);
-C_ASSERT(sizeof(AQ_ScheduleDefine) == 0x58);
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleDefine, m_dwDefineIdx) == (sizeof(void*) == 8 ? 108 : 0x54));
+C_ASSERT(sizeof(AQ_ScheduleDefine) == (sizeof(void*) == 8 ? 112 : 0x58));
 
 enum
 {
@@ -123,10 +123,10 @@ public:
     NewSchedule::SCHEDULE_DATA  m_Row;              // +7C
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_str58) == 0x58);
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_byChangeType) == 0x74);
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_Row) == 0x7C);
-C_ASSERT(sizeof(AQ_ScheduleChange) == 0x990);
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_str58) == (sizeof(void*) == 8 ? 112 : 0x58));
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_byChangeType) == (sizeof(void*) == 8 ? 144 : 0x74));
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleChange, m_Row) == (sizeof(void*) == 8 ? 152 : 0x7C));
+C_ASSERT(sizeof(AQ_ScheduleChange) == (sizeof(void*) == 8 ? 2480 : 0x990));
 
 // AQ_ScheduleLog (0x88 bytes): _LogSchedule rows of a time range (answer 0x8020).
 class AQ_ScheduleLog : public AQ_Base
@@ -150,8 +150,8 @@ public:
     std::string     m_strTo;        // +6C
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleLog, m_strTo) == 0x6C);
-C_ASSERT(sizeof(AQ_ScheduleLog) == 0x88);
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleLog, m_strTo) == (sizeof(void*) == 8 ? 136 : 0x6C));
+C_ASSERT(sizeof(AQ_ScheduleLog) == (sizeof(void*) == 8 ? 168 : 0x88));
 
 // AQ_ScheduleInsertLog (0x6C bytes): runs a prepared _LogSchedule insert on the log database
 // (DB_Insert_LogSchedule fills the statement). No console answer of its own.
@@ -172,8 +172,8 @@ public:
     std::string     m_strQuery;     // +50
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleInsertLog, m_strQuery) == 0x50);
-C_ASSERT(sizeof(AQ_ScheduleInsertLog) == 0x6C);
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleInsertLog, m_strQuery) == (sizeof(void*) == 8 ? 104 : 0x50));
+C_ASSERT(sizeof(AQ_ScheduleInsertLog) == (sizeof(void*) == 8 ? 136 : 0x6C));
 
 // DB_Insert_LogSchedule (0x4735b0, Schedule_InsertLogAsync): Init on the job owner task of the
 // main process and "INSERT INTO _LogSchedule VALUES( ... )" with the values and the time of dt
@@ -197,7 +197,7 @@ public:
     int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 };
 
-C_ASSERT(sizeof(AQ_StandardShardScheduleInfo) == 0x54);
+C_ASSERT(sizeof(AQ_StandardShardScheduleInfo) == (sizeof(void*) == 8 ? 112 : 0x54));
 
 #pragma pack(push, 1)
 
@@ -243,6 +243,6 @@ public:
     std::list<AQ_STANDARD_SCHEDULE_ROW>     m_listSchedule;     // +54
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ScheduleChangeStandardShard, m_listSchedule) == 0x54);
-C_ASSERT(sizeof(AQ_ScheduleChangeStandardShard) == 0x60);
+C_ASSERT(FIELD_OFFSET(AQ_ScheduleChangeStandardShard, m_listSchedule) == (sizeof(void*) == 8 ? 112 : 0x54));
+C_ASSERT(sizeof(AQ_ScheduleChangeStandardShard) == (sizeof(void*) == 8 ? 128 : 0x60));
 

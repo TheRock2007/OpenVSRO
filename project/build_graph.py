@@ -84,7 +84,7 @@ def load_targets():
                                               for prefix in ('', 'farm\\', 'agent\\', 'global\\', 'shard\\')
                                               for library in ('BSLib', 'BSNet')])
         compile_test = builder.compiler(
-            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN','/I.','/IJMX_Library','/IJMX_ServerFramework'],
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN','/I.','/IJMX_Library','/IJMX_ServerFramework','/ISilkroadOnline\\Server'],
             builder.out + r'\obj\native_tests')
         objects = compile_test([
             r'project\tests\native_threads.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp',
@@ -92,7 +92,8 @@ def load_targets():
             r'JMX_Library\BSLib\file\IFile.cpp', r'JMX_Library\BSLib\file\FileMem.cpp',
             r'JMX_Library\BSLib\file\FileLegacy.cpp', r'JMX_Library\BSLib\file\FileMM.cpp',
             r'JMX_Library\BSNet\security\MD5.cpp', r'JMX_Library\BSNet\security\BlowFish.cpp',
-            r'JMX_Library\BSNet\Msg.cpp'])
+            r'JMX_Library\BSNet\Msg.cpp', r'SilkroadOnline\Server\ServerCommon\PartyInfo.cpp',
+            r'SilkroadOnline\Server\ServerCommon\GameWorldCommon.cpp'])
         executable = builder.out + r'\tests\native_threads.exe'
         builder.link(executable, ['/nologo','/SUBSYSTEM:CONSOLE'], objects + ['kernel32.lib'])
         builder.alias('native_tests', executable)
