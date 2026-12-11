@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$SkipToolchain)
+param([switch]$SkipToolchain, [switch]$IncludeX86Baseline)
 . "$PSScriptRoot\project\common.ps1"
 $origin = Invoke-Git remote get-url origin
 if ($origin -notmatch '^https://github\.com/TheRock2007/OpenVSRO(?:\.git)?/?$') {
@@ -19,6 +19,16 @@ Invoke-Git config push.default simple
 Invoke-Git config fetch.prune true
 Invoke-Git config merge.conflictstyle zdiff3
 Invoke-Git config rerere.enabled true
-if (-not $SkipToolchain) { & "$PSScriptRoot\tools\setup.ps1" }
+if (-not $SkipToolchain) {
+    if (-not (Test-Path "$PSScriptRoot\toolchain\ninja\ninja.exe")) {
+        & "$PSScriptRoot\toolchain\fetch_ninja.ps1"
+    }
+    & "$PSScriptRoot\project\setup_dependencies.ps1" -InstallRust
+    if ($IncludeX86Baseline) { & "$PSScriptRoot\tools\setup.ps1" }
+    & python -B "$PSScriptRoot\tools\gen_ide_projects.py"
+    if ($LASTEXITCODE) { throw 'IDE project generation failed.' }
+    & python -I -B "$PSScriptRoot\project\runtime.py" --architecture x64
+    if ($LASTEXITCODE) { throw 'Private runtime preparation failed.' }
+}
 Write-Host 'Configured origin/upstream and repository-local Git settings.'
 Write-Host 'Work on development. See project/README.md for builds and upstream review.'

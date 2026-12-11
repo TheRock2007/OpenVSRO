@@ -1,6 +1,6 @@
 """Exercise upstream review, clean merge, conflict stop and abort in disposable repositories.
 
-No network or user repositories are changed. Fixtures remain under ignored build/tests.
+No network or user repositories are changed. Fixtures remain under ignored build/x86/tests.
 """
 from pathlib import Path
 import shutil
@@ -37,7 +37,7 @@ def sync(repo, action, ok=True):
 
 
 def main():
-    folder = ROOT / 'build/tests' / uuid.uuid4().hex
+    folder = ROOT / 'build/x86/tests' / uuid.uuid4().hex
     folder.mkdir(parents=True)
     source = folder / 'upstream'
     source.mkdir()
@@ -46,7 +46,7 @@ def main():
     (source / 'project').mkdir()
     for name in ('common.ps1', 'upstream.ps1'):
         shutil.copy2(ROOT / 'project' / name, source / 'project' / name)
-    (source / '.gitignore').write_text('build/\n')
+    (source / '.gitignore').write_text('build/\nprivate/\n')
     (source / 'shared.txt').write_text('base\n')
     commit(source, 'base')
     work = folder / 'work'
@@ -60,7 +60,7 @@ def main():
     (source / 'incoming.txt').write_text('upstream fix\n')
     commit(source, 'upstream fix')
     sync(work, 'Check')
-    report = (work / 'build/reports/upstream-review.txt').read_text(encoding='utf-8-sig')
+    report = (work / 'private/reviews/upstream-review.txt').read_text(encoding='utf-8-sig')
     assert 'upstream fix' in report and 'incoming.txt' in report
     sync(work, 'Integrate')
     assert (work / '.git/MERGE_HEAD').exists()

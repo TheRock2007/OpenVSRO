@@ -8,6 +8,7 @@
     <OpenVsroBuild>"$(RepoRoot)build.cmd"</OpenVsroBuild>
     <!-- CFLAGS of targets.py, without the code generation switches. -->
     <OpenVsroDefines>WIN32;NDEBUG;_WINDOWS;_WIN32_WINNT=0x0500;WIN32_LEAN_AND_MEAN;_SECURE_SCL_THROWS=1;_CRT_SECURE_NO_DEPRECATE</OpenVsroDefines>
-    <OpenVsroIncludes>$(RepoRoot);$(RepoRoot)JMX_Library;$(RepoRoot)JMX_ServerFramework;$(RepoRoot)JMX_CommonServers;$(RepoRoot)toolchain\msvc8sp1\VC\include;$(RepoRoot)toolchain\msvc8sp1\VC\atlmfc\include;$(RepoRoot)toolchain\msvc8sp1\VC\PlatformSDK\Include</OpenVsroIncludes>
+    <OpenVsroIncludes Condition="'$(Platform)'=='x64'">$(RepoRoot);$(RepoRoot)JMX_Library;$(RepoRoot)JMX_ServerFramework;$(RepoRoot)JMX_CommonServers</OpenVsroIncludes>
+    <OpenVsroIncludes Condition="'$(Platform)'=='Win32'">$(RepoRoot);$(RepoRoot)JMX_Library;$(RepoRoot)JMX_ServerFramework;$(RepoRoot)JMX_CommonServers;$(RepoRoot)toolchain\msvc8sp1\VC\include;$(RepoRoot)toolchain\msvc8sp1\VC\atlmfc\include;$(RepoRoot)toolchain\msvc8sp1\VC\PlatformSDK\Include</OpenVsroIncludes>
   </PropertyGroup>
 </Project>

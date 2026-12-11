@@ -1,0 +1,63 @@
+// Example only. Private working configuration is generated under runtime/ and never committed.
+// Keep the certification addresses and ports consistent with the certification database.
+// CPU architecture is selected by the compiler, not by this configuration file.
+Common
+{
+    Certification "127.0.0.1", 15880
+    CrashReportURL "off"
+}
+GlobalManager
+{
+    Certification "127.0.0.1", 15880
+    LOCALE LOCALE_ENGLISH
+    LoginFailureTolerance 5
+    IBUVFailureTolerance 5
+    LoginFailureBlockTimeMin 10
+    IBUVFailureBlockTimeMin 10
+}
+DownloadServer
+{
+    Certification "127.0.0.1", 15880
+    USER_LIMIT 100
+}
+GatewayServer
+{
+    Certification "127.0.0.1", 15880
+    LastFullVersion_SR_Client 1
+    CertifyUserKey "REPLACE_FROM_YOUR_OWN_GATEWAY_BINARY"
+    IBUVQueueReserveCount 20000
+    IBUVQueuePrepareRatio 0.05
+    IBUVFailureIPTolerance 0
+    IBUVStringSize 1
+    IBUVCharacterSet "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+}
+FarmManager
+{
+    Certification "127.0.0.1", 15880
+}
+MachineManager
+{
+    Certification "127.0.0.1", 15880
+}
+AgentServer
+{
+    Certification "127.0.0.1", 15882
+}
+SR_GameServer
+{
+    Certification "127.0.0.1", 15882
+    SilkDataHashKey "REPLACE_FROM_YOUR_OWN_GAMESERVER_BINARY"
+    SockTCPCount 10
+    ExpRatio 100
+    ExpRatioParty 100
+    DropItemRatio 100
+    DropGoldAmountCoef 100
+    LOCALE LOCALE_ENGLISH
+}
+SR_ShardManager
+{
+    Certification "127.0.0.1", 15882
+    BILLING_SERVER_URL "http://127.0.0.1:8080/"
+    CREST_FTP_URL "ftp://127.0.0.1/"
+    LOCALE LOCALE_ENGLISH
+}

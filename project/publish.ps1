@@ -23,7 +23,7 @@ if (-not $PushOnly) {
     }
     if (-not $Paths) {
         Invoke-Git status --short
-        $selection = Read-Host 'Paths to include, separated with | (example: project|Build-Project.cmd)'
+        $selection = Read-Host 'Paths to include, separated with | (example: project|build.cmd)'
         $Paths = @($selection -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
     }
     if (-not $Paths) { throw 'Select specific source files or folders.' }

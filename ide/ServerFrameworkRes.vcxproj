@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- ServerFrameworkRes (20-Framework): "build.cmd framework_resources" of the repository (targets.py), driven from the IDE.
+     ConfigurationType "Makefile" means the IDE never compiles anything itself - it runs
+     the unified root build entry point for the selected architecture.
+     Written by tools\gen_ide_projects.py; run it again after adding or removing files. -->
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Fast|x64">
+      <Configuration>Fast</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Fast|Win32">
+      <Configuration>Fast</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{FE9DE3C0-1B7E-59AE-ADC0-2A15511FB7D4}</ProjectGuid>
+    <ProjectName>ServerFrameworkRes</ProjectName>
+    <Keyword>MakeFileProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <PlatformToolset Condition="'$(Platform)'=='x64'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(Platform)'=='Win32'">$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="OpenVSRO.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target framework_resources</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target framework_resources -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\ServerFrameworkRes.dll</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target framework_resources</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target framework_resources -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\ServerFrameworkRes.dll</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target framework_resources</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target framework_resources -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\ServerFrameworkRes.dll</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target framework_resources</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target framework_resources -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\ServerFrameworkRes.dll</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\JMX_ServerFramework\ServerFramework\res\ServerFrameworkRes.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

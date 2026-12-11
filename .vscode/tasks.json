@@ -2,22 +2,30 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build x64 gateway (experimental port)",
+      "label": "Build complete x64 project",
       "type": "process",
       "command": "powershell.exe",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/project/build.ps1", "-Architecture", "x64", "-Target", "gateway"],
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-Architecture", "x64", "-Target", "complete"],
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": "$msCompile"
     },
     {
-      "label": "Build x86 server baseline",
+      "label": "Build x86 server and SMC baseline",
       "type": "process",
       "command": "powershell.exe",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/project/build.ps1", "-Architecture", "x86"],
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-Architecture", "x86", "-Target", "server_suite"],
       "options": { "cwd": "${workspaceFolder}" },
       "group": "build",
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Clean generated build files",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/build.ps1", "-CleanOnly"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
     },
     {
       "label": "Review upstream updates",

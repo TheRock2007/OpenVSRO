@@ -1,16 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Client (60-Client): "build.cmd client" of the repository (targets.py), driven from the IDE.
      ConfigurationType "Makefile" means the IDE never compiles anything itself - it runs
-     build.cmd, which puts the portable VC++ 2005 SP1 toolchain on PATH first.
+     the unified root build entry point for the selected architecture.
      Written by tools\gen_ide_projects.py; run it again after adding or removing files. -->
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
-    <ProjectConfiguration Include="Release|Win32">
+    <ProjectConfiguration Include="Fast|x64">
+      <Configuration>Fast</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Fast|Win32">
+      <Configuration>Fast</Configuration>
       <Platform>Win32</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Debug|Win32">
-      <Configuration>Debug</Configuration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
       <Platform>Win32</Platform>
     </ProjectConfiguration>
   </ItemGroup>
@@ -22,36 +30,63 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <ConfigurationType>Makefile</ConfigurationType>
-    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset Condition="'$(Platform)'=='x64'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(Platform)'=='Win32'">$(DefaultPlatformToolset)</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
     <Import Project="OpenVSRO.props" />
   </ImportGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>$(RepoRoot)build\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>$(OpenVsroBuild) client</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(OpenVsroBuild) clean client</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\bin\sro_client.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\DirectX\DX90\Include;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\bin</LocalDebuggerWorkingDirectory>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target client</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target client -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\sro_client.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <OutDir>$(RepoRoot)build\fast\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>$(OpenVsroBuild) FAST=1 client</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean client</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\fast\bin\sro_client.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\DirectX\DX90\Include;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\fast\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\fast\bin</LocalDebuggerWorkingDirectory>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target client</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target client -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\sro_client.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target client</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target client -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\sro_client.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target client</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target client -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\sro_client.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemGroup>
@@ -767,6 +802,7 @@
     <ClCompile Include="..\SilkroadOnline\Client\client\CSoundCache.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\CStreamingMusicPlayer.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\CSubPrim.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\client\CSysInfo.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\CTaga.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\CTextBoard.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\CTextStringManager.cpp" />
@@ -933,6 +969,7 @@
     <ClCompile Include="..\SilkroadOnline\Client\client\SNavMoveCommand.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\SndSet.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\SndTrack.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\client\SNetSnmpExtension.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\SOrientedBox.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\SPartyMemberPacket.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\SPlayerSkillLists.cpp" />
@@ -1756,6 +1793,7 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\CSoundCache.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\CStreamingMusicPlayer.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\CSubPrim.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\CSysInfo.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\CTaga.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\CTextBoard.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\CTextStringManager.h" />
@@ -1978,6 +2016,7 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\SConsoleWaypoint.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SCosCooldown.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SCOSInfo.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SCpuInfoEntry.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\ScreenPrimitives.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\ScriptKeywordTable.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\ScriptText.h" />
@@ -2138,6 +2177,7 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\SndSet.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SndTrack.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SNetObjectList.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SNetSnmpExtension.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SNIFComboItem.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SNIFCommunityWndView.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SNIFListItem.h" />
@@ -2204,6 +2244,11 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\SSkillListEntry.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SSkillResult.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\sSLightingTime.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SSnmpObjectId.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SSnmpOctetString.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SSnmpValue.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SSnmpVarBind.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\SSnmpVarBindList.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SSoundCacheEntry.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SSoundDispatchEntry.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\SSoundVariant.h" />
@@ -2251,6 +2296,7 @@
     <ClInclude Include="..\SilkroadOnline\Client\client\UsedObjectLimit.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\UsedObjectUnLimit.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\USL.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\client\USnmpValue.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\USU.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\Vector.h" />
     <ClInclude Include="..\SilkroadOnline\Client\client\WorldMap_DungeonMapInfo.h" />

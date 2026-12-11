@@ -1,3 +1,10 @@
+# Fork build entry point
+
+For TheRock2007/development, use root `build.cmd` / `build.ps1` and `Clean.cmd`.
+Outputs live only in `build/x64` and `build/x86`; see `project/README.md` and
+`project/X64-STATUS.md`. The original upstream installation notes below describe the
+inherited x86 toolchain and are retained as technical background.
+
 # Install and build
 
 Everything this repository needs lives inside the repository folder: the compiler is a portable

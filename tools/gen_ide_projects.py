@@ -116,6 +116,7 @@ PROJECTS = [
     (LIB, 'ThirdParty', None, ['ThirdParty'], [], None),
     (FW, 'ClientNet', None, ['Common/Framework'], [], 'client'),
     (FW, 'ServerFramework', 'all', ['JMX_ServerFramework'], [], None),
+    (FW, 'ServerFrameworkRes', 'framework_resources', ['JMX_ServerFramework/ServerFramework/res'], [], None),
     (COMMON, 'AgentServer', 'agent', ['JMX_CommonServers/AgentServer'], [], None),
     (COMMON, 'DownloadServer', 'download', ['JMX_CommonServers/DownloadServer'], [], None),
     (COMMON, 'FarmManager', 'farm', ['JMX_CommonServers/FarmManager'], [], None),
@@ -141,9 +142,9 @@ PROJECTS = [
 
 def build_description():
     """The FAST configuration of targets.py (tools\\gen_ninja.py reads it)."""
-    sys.path.insert(0, os.path.join(ROOT, 'tools'))
-    import gen_ninja
-    b, _ = gen_ninja.describe([('FAST', '1'), ('DXSDK_LIB', '')])
+    sys.path.insert(0, os.path.join(ROOT, 'project'))
+    import build_graph
+    b, _ = build_graph.backend.describe([('FAST', '1'), ('DXSDK_LIB', ''), ('OUT', r'build\x64')])
     return b
 
 
@@ -519,6 +520,8 @@ def main():
     total += len(found)
     names.append(CERT_NAME)
     solution()
+    from ide import configure_native
+    configure_native()
     # Project files of earlier layouts.
     for f in os.listdir(IDE):
         base = f.split('.vcxproj')[0]

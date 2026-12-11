@@ -7,7 +7,7 @@ Invoke-Git fetch upstream
 $base = Invoke-Git merge-base HEAD upstream/master
 if (-not $base) { throw 'No common ancestor with upstream/master.' }
 if ($Action -eq 'Check') {
-    $reportDir = Join-Path $script:RepoRoot 'build\reports'
+    $reportDir = Join-Path $script:RepoRoot 'private\reviews'
     New-Item -ItemType Directory -Force $reportDir | Out-Null
     $report = Join-Path $reportDir 'upstream-review.txt'
     $head = Invoke-Git rev-parse HEAD

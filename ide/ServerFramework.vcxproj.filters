@@ -6,6 +6,9 @@
     <Filter Include="ServerFramework">
       <UniqueIdentifier>{07472BA3-2EB9-527E-AD64-06592E65AD19}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ServerFramework\res">
+      <UniqueIdentifier>{6F9DD42D-41DB-5EA7-9521-44333A034F0B}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\JMX_ServerFramework\ServerFramework\CertArch.cpp"><Filter>ServerFramework</Filter></ClCompile>
@@ -64,5 +67,8 @@
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\Win32PopupMenu.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\Win32SizeRuler.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\WindowBase.h"><Filter>ServerFramework</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\JMX_ServerFramework\ServerFramework\res\ServerFrameworkRes.rc"><Filter>ServerFramework\res</Filter></None>
   </ItemGroup>
 </Project>

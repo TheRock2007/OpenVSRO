@@ -1,79 +1,93 @@
-# AMD64 migration status
+# AMD64 status and verified limits
 
 Upstream baseline: `438cdc709afe55e323c835a49fc3a654b6e18c54`.
-Goal: native x64 server modules. **Not achieved by the tooling setup.**
+The requested end state is a fully native AMD64 server, SMC and client stack.
+**That end state has not been achieved.** Build configuration and actual source compatibility
+are recorded separately below.
 
-## Verified baseline
+## Build configuration and layout
 
-- All eight x86 server executables built successfully through the fork wrapper:
-  GatewayServer, DownloadServer, MachineManager, FarmManager, AgentServer, GlobalManager,
-  SR_ShardManager and SR_GameServer.
-- Their COFF machine fields were verified as `0x014C`; outputs are in `build/x86/fast/bin`.
-- Both root CMD and PowerShell wrappers were also verified from outside the source directory.
-- Local integration tests passed for upstream review, a merge without a commit, backup branch
-  creation, conflict handling, merge abort, and rejection of an uncommitted working tree.
-- No server was started and no database or live-client compatibility test was performed.
+Root build.cmd/build.ps1 are the only public build entry point. The default is complete/x64/Fast.
+The complete graph includes 30 native C++ EXE/DLL outputs plus the Rust CertificationServer.
+It includes sro_client.exe, Silkroad.exe, SMC, all 16 SMC plugins, CommonGuiControl.dll,
+GFXFileManager.dll and ServerFrameworkRes.dll. Microsoft D3DX runtime DLLs are staged and
+verified after a successful native client build.
 
-## Verified blockers
+Only build/x64 and build/x86 exist at the build root. Each architecture owns its binaries,
+objects, libraries, logs, reports, requests, tests and Rust cache. Fast/Release share this
+architecture directory; Ninja rebuilds when flags/defines change. The IDE configurations use
+these same commands and paths, including the bin/SMPlugins subdirectory.
 
-An actual GatewayServer compile with the installed Visual Studio AMD64 compiler and Windows
-SDK fails in the existing C++ declarations. Examples:
+An actual full AMD64 attempt fails, and the driver records success=false rather than treating
+old or partial outputs as a successful build. Required outputs are verified individually by
+COFF machine field, including detection of missing files.
 
-- `JMX_Library/BSLib/thread/ServiceObject.h`: fixed x86 size/offset assertions.
-- `JMX_Library/BSLib/thread/ThreadManager.h:41`: fixed x86 layout assertion, followed by
-  more layout assertions at lines 70-74 and 118-121.
-- `JMX_Library/BSLib/PoolStl.h`: the code depends on VC2005 STL object layouts. Modern STL
-  ABI differences must be reviewed independently of pointer width.
-- `JMX_Library/BSLib/DB/Database.cpp:890`: casts a string buffer pointer to DWORD.
-- `targets.py`: `/INCLUDE` roots contain x86-decorated symbols. These require x64 symbol
-  names or redesigned explicit retention once compilation reaches the link stage.
-- Local original DLLs must be audited: a native AMD64 process cannot load an x86 DLL.
-  Each required dependency needs an AMD64 build, replacement, or an explicit process boundary.
+## Verified successful work
 
-The local runtime inventory found 22 EXE/DLL files, all x86. A concrete external dependency is
-`XTrap4Server.dll`: `JMX_CommonServers/AgentServer/XTrap.cpp:35` loads it in-process;
-`XTrap_Initialize` fails when loading fails. The repository contains the interface/wrapper,
-not the implementation source needed to rebuild that DLL. A compatible AMD64 implementation
-is required to preserve this behavior in an entirely native AMD64 deployment. The existing
-`AGENT_XTRAP_DETECTION_OFF` option does not remove the DLL load or its initialization.
-No anti-cheat checks were disabled as part of the tooling setup.
+- The x86 server_suite built 28 outputs with machine 0x014C: eight server EXEs, smc.exe,
+  CommonGuiControl.dll, all 16 SMC plugins, GFXFileManager.dll and ServerFrameworkRes.dll.
+- CertificationServer.exe built natively with machine 0x8664 using portable MSVC-target Rust.
+  Its test suite passed 40 tests; two original-server integration tests remain ignored.
+- ServerFrameworkRes.dll built as a resource-only AMD64 DLL with machine 0x8664.
+- Real 32-bit and 64-bit thread tests passed: suspended startup, resume, pointer context,
+  join/handle release, recursive critical sections and scoped locks.
+- Thread, synchronization, task and runtime-class declarations now have explicit AMD64
+  in-memory layout checks while retaining their original x86 checks. AMD64 does not emit the
+  unused x86 thread thunk. Simple-thread lifecycle functions live in SimpleThread.cpp.
+- BSDebug uses AMD64 CPU context registers, full-width addresses and the 64-bit DbgHelp
+  exports on AMD64. Its base-library translation unit compiles; other framework variants
+  still depend on unported client allocators.
+- The four client translation units changed by reviewed PRs compile with the x86 baseline.
+- Git integration tests passed for review, backup, no-commit merge, conflict stop, abort and
+  dirty-tree protection. Configuration tests cover both brace styles and quoted URLs/braces.
+- Cleanup was run against the real generated build tree, including read-only disposable Git
+  fixtures. Separate tests verified tracked-source/private-config and active-build protection.
+- Private publisher/silk keys were extracted from the user's originals into ignored runtime
+  configuration without printing them. Original game directories/configurations were preserved.
 
-The static source inventory examined 4,255 C/C++ files and matched 13,043 layout assertion
-lines, 2,551 possible pointer-to-32-bit conversion lines, 500 raw-offset candidates, and eight
-inline-assembly candidates. These counts include all upstream source scopes and possible
-false positives; they are not a count of confirmed server defects.
+No game server/client was launched, no SQL migration was executed, and no live database or
+full gameplay compatibility test was performed.
 
-The generator preserves assertions and treats pointer truncation warnings C4302/C4311/C4312
-as errors. It deliberately does not claim that bypassing assertions is a port.
-The currently selected modern compiler/SDK is discovered from the local Visual Studio install;
-pin their versions once the source compiles, before distributing release binaries.
+## Remaining source and dependency blockers
 
-## Reproduce
+The full, client and SMC AMD64 targets were each attempted:
+
+| Target | Current observed blocker |
+|---|---|
+| complete | In-memory x86 size/offset assertions in BSLib/file/IFile.h:107 and related file classes |
+| smc_all | The same unported shared file/framework declarations, before the full SMC build can complete |
+| client | The legacy ClientStl/xmemory and custom allocator implementation do not compile against the selected modern STL; further client object layout and DirectX/MFC work remains |
+
+These are actual compiler failures, not missing architecture labels. Thousands of inherited
+in-memory assumptions and raw offset accesses still need per-type review. Fixed-width network,
+file and DB fields must remain explicit; do not globally widen DWORD or disable assertions.
+The source inventory contains 4,256 C/C++ files and more than 13,000 assertion-line candidates;
+text matches include false positives and are not a confirmed defect count.
+
+The local ServerFiles/SMC audit found 47 original EXE/DLL inputs, all x86. Some can be rebuilt
+from this source; binary-only legacy helpers cannot be converted by relinking them.
+A concrete required dependency is XTrap4Server.dll: AgentServer/XTrap.cpp loads it in-process
+and initialization fails if loading fails. This repository contains its interface, not its
+implementation source. A compatible AMD64 implementation is required to preserve that feature.
+AGENT_XTRAP_DETECTION_OFF does not remove the load/initialization. No anti-cheat checks were
+disabled. Launcher also needs a matching native ATL/MFC toolset; modern compiler selection
+alone does not resolve either source ABI or external binary compatibility.
+
+## Reproduce and inspect
 
 ```powershell
-.\Build-Project.ps1 -Architecture x64 -Target gateway
-python project\audit_architecture.py --runtime C:\Joymax_Bins_VT\ServerFiles
+./build.ps1
+./build.ps1 -Target client
+./build.ps1 -Target smc_all
+./build.ps1 -Target @('native_tests','framework_resources')
+./build.ps1 -Target certification
+./build.ps1 -Target certification_tests
+./build.ps1 -Architecture x86 -Target server_suite
 ```
 
-Full compiler logs: `build/logs/x64-*.log`.
-Inventory with paths and line numbers: `build/reports/architecture.tsv` and `.json`.
-The inventory uses text matching: comments and correct fixed-width layouts may appear.
-It is a review queue, not a count of confirmed defects.
-
-## Required sequence
-
-1. Preserve a passing x86 baseline for behavioral comparison.
-2. Separate ABI-dependent in-memory models from explicit-width packet and file structures.
-3. Port BSLib allocators, STL dependencies, task/thread structures, pointer conversions and DB
-   bindings. Replace or recalculate each in-memory assertion with evidence; preserve wire/file
-   assertions. Confirm allocation/free and concurrent task ownership with runtime tests.
-4. Port BSNet and framework IOCP callbacks, completion keys and handles; test packet exchange
-   against the existing client without changing protocol widths.
-5. Port Gateway/Download/Machine/Farm/Agent/Global/Shard, then GameServer, including third-party
-   DLL dependencies. Update x86-only link roots and binary resource assumptions.
-6. Verify COFF machine `0x8664` for every required EXE/DLL; then test startup, database access,
-   authentication, character login, world loading, movement, combat and disconnect/reconnect.
-
-Client, SMC and additional tools in upstream are separate migration scopes. The current
-PowerShell entry point exposes the requested server targets only. Their presence in the
-upstream solution does not mean they have been ported to x64.
+Logs: build/<architecture>/logs. Required-output and success reports:
+build/<architecture>/reports/Fast-<target>.json. Examples include Fast-complete.json,
+Fast-client.json, Fast-smc_all.json, Fast-certification.json and Fast-server_suite.json.
+The report also records the compiler and SDK selected by the environment.
+Runtime dependency inventory: build/x64/reports/runtime-dependencies.json.
+Reviewed external changes and withheld requests: project/PR-REVIEW.md.

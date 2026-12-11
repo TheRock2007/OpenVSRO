@@ -290,4 +290,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit('This fork uses root build.cmd / build.ps1. The upstream generator is an imported backend only.')

@@ -1,0 +1,10 @@
+// Match DivisionManager to your actual service architecture.
+SMC
+{
+    DivisionManager "127.0.0.1", 15880
+}
+ModulePatch
+{
+    SrcPath "C:\\OpenVSRO\\patch-source"
+    DestPath "C:\\OpenVSRO\\patch-output"
+}

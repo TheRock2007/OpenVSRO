@@ -1,66 +1,85 @@
-# TheRock2007 development workflow
+# Development workflow
 
-Local source directory: `C:\Joymax_Bins_VT\SRC_VSRO_188`.
+Local source: `C:\Joymax_Bins_VT\SRC_VSRO_188`. All project documentation and script messages
+are in English. Develop on `development`; preserve upstream history through reviewed merges.
 
-`origin` is TheRock2007/OpenVSRO. `upstream` is OpenVSRO/OpenVSRO.
-Develop on `development`; keep `master` as the original baseline.
-Use a separate, clearly named commit for each fix. Review upstream changes before implementing
-the same behavior locally.
+## Build and prepare
 
-## Set up another machine
-
-```powershell
-git clone --branch development https://github.com/TheRock2007/OpenVSRO.git
-cd OpenVSRO
-.\Setup-Project.ps1
-```
-
-Setup configures Git inside this repository only, disables pushes to upstream, and downloads
-the pinned portable VC2005 compiler and Ninja. For Git configuration only, use `-SkipToolchain`.
-Install Visual Studio with Desktop development with C++ and a Windows SDK for the x64 harness.
-
-## Build
-
-PowerShell, from the source directory:
+One entry point owns the build: root `build.cmd` calls root `build.ps1`.
+There are no separate competing build configurations in project/ or the IDE.
 
 ```powershell
-.\Build-Project.ps1 -Architecture x86
-.\Build-Project.ps1 -Architecture x86 -Target gateway
-.\Build-Project.ps1 -Architecture x86 -Release
-.\Build-Project.ps1 -Architecture x64 -Target gateway
+./build.ps1
+./build.ps1 -Target @('servers','gameserver','smc_all','framework_resources')
+./build.ps1 -Target client
+./build.ps1 -Configuration Release -Rebuild
+./build.ps1 -Architecture x86 -Target server_suite
+./build.ps1 -Target native_tests
+./build.ps1 -Target certification_tests
 ```
 
-Command Prompt:
+The default `complete` target includes the full source build: eight original server modules,
+SMC with all 16 plugins, its GUI DLL, the framework resource DLL, GFXFileManager.dll,
+sro_client.exe, Silkroad.exe and the Rust CertificationServer.exe.
+`server_suite` includes servers, GameServer, SMC/plugins, GFXFileManager and framework resources.
+`client_suite` includes sro_client.exe, Silkroad.exe and GFXFileManager.dll.
+The program is named sro_client.exe in the source; there is no sto_client.exe target.
+
+Build outputs live only under `build/x64` and `build/x86`.
+Each contains bin, obj, lib, logs, reports and generated caches/tests as needed.
+SMC plugins retain their loader-required `bin/SMPlugins` subdirectory.
+Fast and Release share an architecture directory; command/define changes trigger Ninja rebuilds.
+`-Rebuild` cleans the selected target's dependency graph, without deleting other module outputs.
+`-Jobs` controls concurrency. Selected binaries are verified by their real PE COFF machine field.
+A missing or mismatched required output fails the build.
+
+The installed MSVC v143 toolset is used for the AMD64 C++ migration. The source still uses legacy
+hash containers, so selecting a newer toolset alone does not make it compatible. Launcher also
+needs matching ATL/MFC components. The legacy x86 comparison uses the pinned VC2005 compiler.
+
+`Setup-Project.ps1` configures repository-local Git settings, downloads Ninja, prepares pinned
+Microsoft D3DX9 AMD64 dependencies, and installs portable MSVC-target Rust under toolchain/.
+It does not modify the global PATH. `-IncludeX86Baseline` also fetches the legacy compiler.
+`-SkipToolchain` changes only repository Git settings. The x64 build bootstraps missing
+Ninja/D3DX/Rust dependencies when needed. Visual Studio C++ and a Windows SDK must be installed.
+
+An actual full C++ x64 build is still blocked by unported source/ABI assumptions and external
+libraries. See X64-STATUS.md. Do not disable layout assertions to manufacture a successful build.
+
+## Private runtime configuration and DLLs
 
 ```bat
-Build-Project.cmd -Architecture x86
-Build-Project.cmd -Architecture x64 -Target gateway
+Prepare-Runtime.cmd
+Prepare-Runtime.cmd --architecture x86
 ```
 
-The default architecture is x64. **This is an experimental migration harness, not a working
-x64 server.** The inherited C++ source targets x86. Selecting a compiler cannot fix pointer
-widths, object layouts, STL ABI assumptions, or third-party DLLs.
-Layout assertions remain enabled. Do not disable them to make the build pass.
-After a successful build, the wrapper verifies the actual COFF machine field of every output
-EXE/DLL. The default server targets are `servers` and `gameserver`.
+The command preserves existing private configuration, otherwise copies the user's Server.cfg and
+SMC .cfg files into ignored runtime/<architecture>. If originals are unavailable, it uses the
+placeholder examples in config/. Missing publisher/silk keys are extracted from the user's own
+original executables into the private file; keys are not logged or committed.
+The Server.cfg writer supports both brace styles and quoted URLs/braces.
+The Rust certification XML is copied from an existing local configuration or the supplied
+example. Database connection strings and service topology are not guessed.
 
-| Directory | Purpose |
-|---|---|
-| `build/x86/fast/bin` | Fast x86 build, selected by `-Architecture x86` |
-| `build/x86/release/bin` | x86 build with the original optimization settings and LTCG |
-| `build/x64/fast/bin` | Experimental AMD64 outputs, once C++ migration blockers are fixed |
-| `build/logs` | Separate log for each build attempt |
-| `build/reports` | Upstream review and architecture reports |
-| `project` | Fork tooling, separate from upstream build scripts |
+Successful builds copy prepared private configuration beside their output executables.
+Original runtime DLLs are inventoried, never copied wholesale into an AMD64 package.
+The report is build/<architecture>/reports/runtime-dependencies.json. It distinguishes available
+source builds from legacy binary-only inputs. XTrap4Server.dll is a concrete in-process x86
+external dependency with no implementation source in this repository. Server.cfg cannot change
+an executable's architecture. No original server configuration or sibling game files are overwritten.
 
-`-Jobs 8` limits parallel compilation; change it to suit the machine.
-On this machine, VC2005's manifest tool crashes with an access violation while embedding
-resources. The wrapper discovers a modern Windows SDK `mt.exe` and uses it with the original
-VC2005 compiler. Upstream `build.cmd` does not apply this workaround; use `Build-Project.cmd`.
+## Cleanup
 
-The sibling Client, DB, ServerFiles and SMC directories remain outside Git. Builds do not copy
-outputs into them. Compilation success does not establish runtime compatibility: startup,
-database and protocol testing are separate requirements.
+```bat
+Clean.cmd
+Clean.cmd -IncludeIDE
+```
+
+Cleanup checks resolved absolute paths and tracked files before deleting the generated build
+root, stale legacy Cargo outputs, generated compile_commands.json and Python caches.
+It handles read-only Git objects created by disposable integration tests.
+Only empty build/x64 and build/x86 remain. Source, toolchains, private runtime configuration,
+and the sibling Client/DB/ServerFiles/SMC directories are preserved. IncludeIDE also removes .vs.
 
 ## Publish a named fix
 
@@ -70,29 +89,15 @@ Publish-Fix.cmd -Message "Fix gateway disconnect" -Paths "JMX_CommonServers/Gate
 Publish-Fix.cmd -PushOnly
 ```
 
-The interactive command requests a commit name and explicit file/folder paths. Separate multiple
-paths with `|`. PowerShell also supports arrays:
+Interactive publishing requests a commit name and explicit paths separated by `|`.
+PowerShell also accepts arrays: `./Publish-Fix.ps1 -Message "Fix" -Paths @('project','README.md')`.
+The index must initially be empty. Common runtime/private data paths are rejected, but this is
+not a complete secret scanner; inspect the source diff. A normal push rejects divergent history.
+A failed push leaves the commit intact; after authentication use PushOnly.
+Authenticate with `git credential-manager github login --username TheRock2007 --browser` and
+complete authorization in Edge. Do not put a token into source or scripts.
 
-```powershell
-.\Publish-Fix.ps1 -Message "Fix gateway disconnect" -Paths @('JMX_CommonServers/GatewayServer', 'project')
-```
-
-The script checks staged paths, creates a commit, and pushes only to `origin/development`.
-It rejects common runtime configuration, database and private-data paths. This path check is
-not a complete secret scanner: inspect the diff before publishing source changes.
-No automatic force-push, reset, or remote merge is performed.
-If push fails, the commit remains local. Complete authentication and run `-PushOnly`.
-
-Authenticate once with:
-
-```bat
-git credential-manager github login --username TheRock2007 --browser
-```
-
-Complete the account authorization yourself in Edge. Never store a token in source files or
-scripts. Git uses Windows Credential Manager independently of the browser's signed-in session.
-
-## Review upstream fixes
+## Review upstream
 
 ```bat
 Sync-Upstream.cmd
@@ -100,48 +105,28 @@ Sync-Upstream.cmd -Action Integrate
 Sync-Upstream.cmd -Action Abort
 ```
 
-The default Check action fetches upstream and reports incoming commits and overlapping files.
-It compares committed history; uncommitted changes are not included in the overlap report.
-`git cherry` marks equivalent local patches with `-` and incoming patches with `+`.
-Rewritten or combined fixes may not be recognized as equivalent; review the actual diff.
+Check fetches the original repository and writes private/reviews/upstream-review.txt.
+It reports incoming committed patches and files changed on both branches; uncommitted edits
+are not included. `git cherry` identifies identical patches, but partial/adapted fixes may need
+manual comparison. PR-REVIEW.md records those cases.
+Integrate requires a clean working tree, creates a backup branch and merges without a commit
+or push. Resolve conflicts, inspect git diff --cached, build/test, then commit the integration
+and publish with PushOnly. Abort cancels a pending merge. No automatic merge or scheduled task
+is installed. Do not rebase published history or force-push.
 
-Integrate requires a clean working tree, creates a backup branch, and starts a merge without
-committing or pushing. It stops on conflicts. Resolve conflicts, inspect the staged diff, and
-run the relevant build and behavior checks before committing:
-
-```bat
-git diff --cached
-git commit -m "Merge reviewed upstream fixes"
-Publish-Fix.cmd -PushOnly
-```
-
-Abort cancels a pending merge. Backup branches preserve the pre-integration commit.
-No automatic merge or scheduled task is installed. Run Check when the original developer
-publishes a fix, or ask the agent to review it. Preserve merge history; do not rebase published
-commits or force-push. Merge history prevents replaying the same commits, but does not replace
-review of overlapping behavior changes.
-
-## Source organization and x64 work
-
-Preserve upstream folder names and formatting to keep future merges manageable. Avoid whole-tree
-reformatting. Keep formatting changes, ABI migration and behavior fixes in separate commits.
-All project documentation, code comments and script messages must be in English.
-
-Read `docs/INSTALL.md` and `docs/PORTING_RULES.md` for the inherited source assumptions.
-The project's final target is AMD64; upstream's VC2005 compatibility rules do not mean that
-the x64 migration is complete. See `project/X64-STATUS.md` for verified blockers.
-
-Regenerate the source and local runtime architecture inventory:
+## Validation
 
 ```powershell
-python project\audit_architecture.py --runtime C:\Joymax_Bins_VT\ServerFiles
+python project/tests/test_workflow.py
+python project/tests/test_server_cfg.py
+./build.ps1 -Target native_tests
+./build.ps1 -Architecture x86 -Target native_tests
+./build.ps1 -Target certification_tests
+python project/audit_architecture.py --runtime C:\Joymax_Bins_VT\ServerFiles
 ```
 
-The reports remain under ignored `build/reports`. Text matches are review candidates, not
-confirmed bugs; fixed-width network and file structures may need to remain unchanged on x64.
-
-Validate the integration workflow without network access or changes to user repositories:
-
-```powershell
-python project\tests\test_workflow.py
-```
+Architecture inventory matches are review candidates, not confirmed defects. Fixed-width
+network/file/database fields must not be blindly widened with in-memory pointers.
+Keep formatting, behavior fixes and ABI changes in separate commits. Preserve upstream folder
+layout to keep future merges reviewable. Build success does not establish live DB or gameplay
+compatibility; no game server is launched as part of the build.

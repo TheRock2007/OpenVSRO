@@ -1,16 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- GlobalManager (30-Common Servers): "build.cmd global" of the repository (targets.py), driven from the IDE.
      ConfigurationType "Makefile" means the IDE never compiles anything itself - it runs
-     build.cmd, which puts the portable VC++ 2005 SP1 toolchain on PATH first.
+     the unified root build entry point for the selected architecture.
      Written by tools\gen_ide_projects.py; run it again after adding or removing files. -->
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
-    <ProjectConfiguration Include="Release|Win32">
+    <ProjectConfiguration Include="Fast|x64">
+      <Configuration>Fast</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
       <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Fast|Win32">
+      <Configuration>Fast</Configuration>
       <Platform>Win32</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Debug|Win32">
-      <Configuration>Debug</Configuration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
       <Platform>Win32</Platform>
     </ProjectConfiguration>
   </ItemGroup>
@@ -22,36 +30,63 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <ConfigurationType>Makefile</ConfigurationType>
-    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset Condition="'$(Platform)'=='x64'">v143</PlatformToolset>
+    <PlatformToolset Condition="'$(Platform)'=='Win32'">$(DefaultPlatformToolset)</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
     <Import Project="OpenVSRO.props" />
   </ImportGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>$(RepoRoot)build\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>$(OpenVsroBuild) global</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(OpenVsroBuild) clean global</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\bin\GlobalManager.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\bin\GlobalManager.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\bin</LocalDebuggerWorkingDirectory>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target global</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target global -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\GlobalManager.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\GlobalManager.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <OutDir>$(RepoRoot)build\fast\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\obj\ide\$(ProjectName)\$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>$(OpenVsroBuild) FAST=1 global</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean global</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\fast\bin\GlobalManager.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\fast\bin\GlobalManager.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\fast\bin</LocalDebuggerWorkingDirectory>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target global</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target global -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\GlobalManager.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\GlobalManager.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|x64'">
+    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target global</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target global -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x64\bin\GlobalManager.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\GlobalManager.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|Win32'">
+    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target global</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target global -Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
+    <NMakeOutput>$(RepoRoot)build\x86\bin\GlobalManager.exe</NMakeOutput>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);JMX_FRAMEWORK_2011;JMX_FRAMEWORK_2011_01;SERVER_MODULE_NAME=&quot;GlobalManager&quot;;SERVER_CONFIG_MODULE_NAME=&quot;GlobalManager&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\GlobalManager.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemGroup>
