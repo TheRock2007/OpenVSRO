@@ -186,29 +186,29 @@ private:
     CGlobalObj(const CGlobalObj&);              // not defined
     CGlobalObj& operator=(const CGlobalObj&);   // not defined
 };
-C_ASSERT(offsetof(CGlobalObj, m_pD3D)              == 0x004);
-C_ASSERT(offsetof(CGlobalObj, m_apFileManager)     == 0x010);
-C_ASSERT(offsetof(CGlobalObj, m_pResourceMgr)      == 0x01C);
-C_ASSERT(offsetof(CGlobalObj, m_pRenderer)         == 0x020);
-C_ASSERT(offsetof(CGlobalObj, m_pEffectManager)    == 0x024);
-C_ASSERT(offsetof(CGlobalObj, m_vViewDirection)    == 0x028);
-C_ASSERT(offsetof(CGlobalObj, m_caps)              == 0x034);
-C_ASSERT(offsetof(CGlobalObj, m_bumpMapFormat)     == 0x164);
-C_ASSERT(offsetof(CGlobalObj, m_dwEffectTime)      == 0x16C);
-C_ASSERT(offsetof(CGlobalObj, m_lSoundVolume)      == 0x170);
-C_ASSERT(offsetof(CGlobalObj, m_vObjectLightDirection) == 0x17C);
-C_ASSERT(offsetof(CGlobalObj, m_bParticleOcclusionTest) == 0x1A4);
-C_ASSERT(offsetof(CGlobalObj, m_bOcclusionQueryAvailable) == 0x1AC);
-C_ASSERT(offsetof(CGlobalObj, m_bParticleRenderEnabled) == 0x1B0);
-C_ASSERT(offsetof(CGlobalObj, m_dwObjectLightColor) == 0x1E0);
-C_ASSERT(offsetof(CGlobalObj, m_pScratchBuffer)    == 0x18C);
-C_ASSERT(offsetof(CGlobalObj, m_nDetailLevel)      == 0x194);
-C_ASSERT(offsetof(CGlobalObj, m_pBlock192)         == 0x1BC);
-C_ASSERT(offsetof(CGlobalObj, m_pViewProjection)   == 0x1C0);
-C_ASSERT(offsetof(CGlobalObj, m_nMaxSkinBones)     == 0x1CC);
-C_ASSERT(offsetof(CGlobalObj, m_nTextureLOD)       == 0x1DC);
-C_ASSERT(offsetof(CGlobalObj, m_bSoftwareSkinning) == 0x1E8);
-C_ASSERT(sizeof(CGlobalObj)                        == 0x1EC);
+C_ASSERT(offsetof(CGlobalObj, m_pD3D) == (sizeof(void*) == 8 ? 8 : 0x004));
+C_ASSERT(offsetof(CGlobalObj, m_apFileManager) == (sizeof(void*) == 8 ? 32 : 0x010));
+C_ASSERT(offsetof(CGlobalObj, m_pResourceMgr) == (sizeof(void*) == 8 ? 56 : 0x01C));
+C_ASSERT(offsetof(CGlobalObj, m_pRenderer) == (sizeof(void*) == 8 ? 64 : 0x020));
+C_ASSERT(offsetof(CGlobalObj, m_pEffectManager) == (sizeof(void*) == 8 ? 72 : 0x024));
+C_ASSERT(offsetof(CGlobalObj, m_vViewDirection) == (sizeof(void*) == 8 ? 80 : 0x028));
+C_ASSERT(offsetof(CGlobalObj, m_caps) == (sizeof(void*) == 8 ? 92 : 0x034));
+C_ASSERT(offsetof(CGlobalObj, m_bumpMapFormat) == (sizeof(void*) == 8 ? 396 : 0x164));
+C_ASSERT(offsetof(CGlobalObj, m_dwEffectTime) == (sizeof(void*) == 8 ? 404 : 0x16C));
+C_ASSERT(offsetof(CGlobalObj, m_lSoundVolume) == (sizeof(void*) == 8 ? 408 : 0x170));
+C_ASSERT(offsetof(CGlobalObj, m_vObjectLightDirection) == (sizeof(void*) == 8 ? 420 : 0x17C));
+C_ASSERT(offsetof(CGlobalObj, m_bParticleOcclusionTest) == (sizeof(void*) == 8 ? 468 : 0x1A4));
+C_ASSERT(offsetof(CGlobalObj, m_bOcclusionQueryAvailable) == (sizeof(void*) == 8 ? 476 : 0x1AC));
+C_ASSERT(offsetof(CGlobalObj, m_bParticleRenderEnabled) == (sizeof(void*) == 8 ? 480 : 0x1B0));
+C_ASSERT(offsetof(CGlobalObj, m_dwObjectLightColor) == (sizeof(void*) == 8 ? 544 : 0x1E0));
+C_ASSERT(offsetof(CGlobalObj, m_pScratchBuffer) == (sizeof(void*) == 8 ? 440 : 0x18C));
+C_ASSERT(offsetof(CGlobalObj, m_nDetailLevel) == (sizeof(void*) == 8 ? 452 : 0x194));
+C_ASSERT(offsetof(CGlobalObj, m_pBlock192) == (sizeof(void*) == 8 ? 496 : 0x1BC));
+C_ASSERT(offsetof(CGlobalObj, m_pViewProjection) == (sizeof(void*) == 8 ? 504 : 0x1C0));
+C_ASSERT(offsetof(CGlobalObj, m_nMaxSkinBones) == (sizeof(void*) == 8 ? 524 : 0x1CC));
+C_ASSERT(offsetof(CGlobalObj, m_nTextureLOD) == (sizeof(void*) == 8 ? 540 : 0x1DC));
+C_ASSERT(offsetof(CGlobalObj, m_bSoftwareSkinning) == (sizeof(void*) == 8 ? 552 : 0x1E8));
+C_ASSERT(sizeof(CGlobalObj) == (sizeof(void*) == 8 ? 560 : 0x1EC));
 
 // 0x01112FB0: the render context.
 extern CGlobalObj g_GlobalObj;

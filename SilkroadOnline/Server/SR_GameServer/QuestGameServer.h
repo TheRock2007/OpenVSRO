@@ -199,7 +199,7 @@ public:
     int         m_nRand2;           // +14
 };
 
-C_ASSERT(sizeof(std::list<sTimer*>) == 0x0C);
+C_ASSERT(sizeof(std::list<sTimer*>) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
 C_ASSERT(FIELD_OFFSET(CGameServer, m_nRand1) == (sizeof(void*) == 8 ? 24 : 0x10));
 

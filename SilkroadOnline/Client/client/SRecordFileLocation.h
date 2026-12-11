@@ -13,4 +13,4 @@ struct SRecordFileLocation
     int     nSize;      // +08 byte length of the row
 };
 
-C_ASSERT(sizeof(SRecordFileLocation) == 0x0C);
+C_ASSERT(sizeof(SRecordFileLocation) == (sizeof(void*) == 8 ? 16 : 0x0C));

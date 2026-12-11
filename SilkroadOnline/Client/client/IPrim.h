@@ -14,4 +14,4 @@ public:
     virtual ~IPrim();
 };
 
-C_ASSERT(sizeof(IPrim) == 0x04);
+C_ASSERT(sizeof(IPrim) == (sizeof(void*) == 8 ? 8 : 0x04));

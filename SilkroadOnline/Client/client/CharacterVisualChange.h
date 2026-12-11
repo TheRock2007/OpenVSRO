@@ -212,15 +212,15 @@ struct CharacterVisualChange
 // Defined in CreateVisualChangeObject.cpp. CDataManagerCore::LoadData calls it per table row.
 CharacterVisualChange::CObject* CreateVisualChangeObject(int nType);
 
-C_ASSERT(sizeof(CharacterVisualChange::Condition)               == 0x0C);
-C_ASSERT(offsetof(CharacterVisualChange::Condition, m_value)    == 0x04);
-C_ASSERT(offsetof(CharacterVisualChange::Condition, m_field08)  == 0x08);
-C_ASSERT(sizeof(CharacterVisualChange::VisualData)              == 0x50);
-C_ASSERT(offsetof(CharacterVisualChange::VisualData, pAnimationSet) == 0x14);
-C_ASSERT(offsetof(CharacterVisualChange::VisualData, strVisual)   == 0x18);
-C_ASSERT(sizeof(CharacterVisualChange::VisualOutput)            == 0x30);
-C_ASSERT(offsetof(CharacterVisualChange::VisualOutput, strVisual) == 0x14);
-C_ASSERT(sizeof(CharacterVisualChange::CObject)                 == 0x10);
-C_ASSERT(offsetof(CharacterVisualChange::CObject, m_dwID)        == 0x04);
-C_ASSERT(offsetof(CharacterVisualChange::CObject, m_pCondition)  == 0x08);
-C_ASSERT(offsetof(CharacterVisualChange::CObject, m_pVisualData) == 0x0C);
+C_ASSERT(sizeof(CharacterVisualChange::Condition) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(offsetof(CharacterVisualChange::Condition, m_value) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CharacterVisualChange::Condition, m_field08) == (sizeof(void*) == 8 ? 12 : 0x08));
+C_ASSERT(sizeof(CharacterVisualChange::VisualData) == (sizeof(void*) == 8 ? 96 : 0x50));
+C_ASSERT(offsetof(CharacterVisualChange::VisualData, pAnimationSet) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(offsetof(CharacterVisualChange::VisualData, strVisual) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(sizeof(CharacterVisualChange::VisualOutput) == (sizeof(void*) == 8 ? 56 : 0x30));
+C_ASSERT(offsetof(CharacterVisualChange::VisualOutput, strVisual) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(sizeof(CharacterVisualChange::CObject) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(offsetof(CharacterVisualChange::CObject, m_dwID) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CharacterVisualChange::CObject, m_pCondition) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(CharacterVisualChange::CObject, m_pVisualData) == (sizeof(void*) == 8 ? 24 : 0x0C));

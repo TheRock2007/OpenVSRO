@@ -93,24 +93,28 @@ public:
     float m_scale;     // +0xA4  ctor sets 1.0f
 };
 
+#ifdef _WIN64
+C_ASSERT(sizeof(void*) == 8);
+#else
 C_ASSERT(sizeof(void*) == 4);
-C_ASSERT(sizeof(LString) == 0x1C);
-C_ASSERT(offsetof(CRTBranch, m_owner)            == 0x04);
-C_ASSERT(offsetof(CRTBranch, m_attachmentBranch) == 0x08);
-C_ASSERT(offsetof(CRTBranch, m_attachmentSocket) == 0x0C);
-C_ASSERT(offsetof(CRTBranch, m_childBranches)    == 0x10);
-C_ASSERT(offsetof(CRTBranch, m_primitive)        == 0x1C);
-C_ASSERT(offsetof(CRTBranch, m_sockets)          == 0x20);
-C_ASSERT(offsetof(CRTBranch, m_socketByName)     == 0x30);
-C_ASSERT(offsetof(CRTBranch, m_records58)        == 0x58);
-C_ASSERT(offsetof(CRTBranch, m_records68)        == 0x68);
-C_ASSERT(offsetof(CRTBranch, m_records78)        == 0x78);
-C_ASSERT(offsetof(CRTBranch, m_records88)        == 0x88);
-C_ASSERT(offsetof(CRTBranch, m_enabled)          == 0x98);
-C_ASSERT(offsetof(CRTBranch, m_slotId)           == 0x9C);
-C_ASSERT(offsetof(CRTBranch, m_fieldA0)          == 0xA0);
-C_ASSERT(offsetof(CRTBranch, m_scale)            == 0xA4);
-C_ASSERT(sizeof(CRTBranch)                       == 0xA8);
-C_ASSERT(sizeof(LList<CRTBranch*>::Type)              == 0x0C);
-C_ASSERT(sizeof(LVector<CRTSocket*>::Type)            == 0x10);
-C_ASSERT(sizeof(LHashMap<LString, CRTSocket*>::Type)  == 0x28);
+#endif
+C_ASSERT(sizeof(LString) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(offsetof(CRTBranch, m_owner) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CRTBranch, m_attachmentBranch) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(CRTBranch, m_attachmentSocket) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(offsetof(CRTBranch, m_childBranches) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(offsetof(CRTBranch, m_primitive) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(offsetof(CRTBranch, m_sockets) == (sizeof(void*) == 8 ? 56 : 0x20));
+C_ASSERT(offsetof(CRTBranch, m_socketByName) == (sizeof(void*) == 8 ? 80 : 0x30));
+C_ASSERT(offsetof(CRTBranch, m_records58) == (sizeof(void*) == 8 ? 144 : 0x58));
+C_ASSERT(offsetof(CRTBranch, m_records68) == (sizeof(void*) == 8 ? 168 : 0x68));
+C_ASSERT(offsetof(CRTBranch, m_records78) == (sizeof(void*) == 8 ? 192 : 0x78));
+C_ASSERT(offsetof(CRTBranch, m_records88) == (sizeof(void*) == 8 ? 216 : 0x88));
+C_ASSERT(offsetof(CRTBranch, m_enabled) == (sizeof(void*) == 8 ? 240 : 0x98));
+C_ASSERT(offsetof(CRTBranch, m_slotId) == (sizeof(void*) == 8 ? 244 : 0x9C));
+C_ASSERT(offsetof(CRTBranch, m_fieldA0) == (sizeof(void*) == 8 ? 248 : 0xA0));
+C_ASSERT(offsetof(CRTBranch, m_scale) == (sizeof(void*) == 8 ? 252 : 0xA4));
+C_ASSERT(sizeof(CRTBranch) == (sizeof(void*) == 8 ? 256 : 0xA8));
+C_ASSERT(sizeof(LList<CRTBranch*>::Type) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(LVector<CRTSocket*>::Type) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(LHashMap<LString, CRTSocket*>::Type) == (sizeof(void*) == 8 ? 64 : 0x28));

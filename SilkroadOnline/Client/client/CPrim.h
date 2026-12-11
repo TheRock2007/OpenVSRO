@@ -103,8 +103,8 @@ public:
     LVector<int>::Type m_elements; // +0x28  owned child-handle vector (proxy +0x28, first/last/end)
 };
 
-C_ASSERT(sizeof(CPrim)                       == 0x38);
-C_ASSERT(offsetof(CPrim, m_nRefCount)        == 0x04);
-C_ASSERT(offsetof(CPrim, m_formatType)       == 0x08);
-C_ASSERT(offsetof(CPrim, m_name)             == 0x0C);
-C_ASSERT(offsetof(CPrim, m_elements)         == 0x28);
+C_ASSERT(sizeof(CPrim) == (sizeof(void*) == 8 ? 72 : 0x38));
+C_ASSERT(offsetof(CPrim, m_nRefCount) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CPrim, m_formatType) == (sizeof(void*) == 8 ? 12 : 0x08));
+C_ASSERT(offsetof(CPrim, m_name) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(offsetof(CPrim, m_elements) == (sizeof(void*) == 8 ? 48 : 0x28));

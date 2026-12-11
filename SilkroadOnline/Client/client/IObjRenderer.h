@@ -62,4 +62,4 @@ public:
     virtual void RenderObjectEffects(ICompoundObj* pModel) = 0;                           // slot 35
 };
 
-C_ASSERT(sizeof(IObjRenderer) == 4);
+C_ASSERT(sizeof(IObjRenderer) == (sizeof(void*) == 8 ? 8 : 4));

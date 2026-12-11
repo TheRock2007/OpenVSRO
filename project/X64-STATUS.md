@@ -66,6 +66,54 @@ COFF machine field, including detection of missing files.
 No game server/client was launched, no SQL migration was executed, and no live database or
 full gameplay compatibility test was performed.
 
+## GameServer and client source migration (2026-12-11)
+
+The two requested application outputs, SR_GameServer.exe and sro_client.exe, still do not
+build as AMD64. A successful launcher or test executable does not substitute for either one.
+
+- Storage links now carry PCData*, CGItem*, STORAGE_UPDATE* and CGStorage* through the
+  actual base/derived interfaces. The inventory parameter keeper is accessed by its member,
+  rather than by the inherited x86 byte offset.
+- Local AI event/action envelopes retain native pointer width. Specific CSNM callbacks keep
+  32-bit game IDs, timers, flags and the -1 timer sentinel; only pointer-bearing arguments
+  use native width. Current AI skill selection now carries const RefSkill* end to end.
+  AI skill helpers use named reference fields and parsed-parameter pointers instead of x86
+  offsets into strings, object records or pointer arrays.
+- All 484 reconstructed client metadata overrides return SGWndRuntimeClass* for the parent
+  link. The root/registry implementation is linked into the real client_record_tests target;
+  registration, name lookup and ancestry preserve full native addresses.
+- The production message-map encoder copies the native code pointer separately from MSVC's
+  32-bit this adjustment. Real callback invocations verify both single and multiple inheritance
+  on x86 and AMD64.
+- Production message-stream tests copy/read 9,001 bytes across three nodes, distinguish
+  owned and borrowed buffers, and verify the actual COS item-move serializer emits exactly
+  nine bytes. No network integer was widened to accommodate a local pointer.
+- Reviewed in-memory guards now cover message nodes, UI roots, timers, runtime records,
+  geometry, dungeon navigation, dynamic vertex/index buffers and texture/effect caches.
+  Their original x86 checks remain enabled. These guards alone do not establish gameplay
+  or file/network compatibility for the complete applications.
+- Client data registries, primitive/runtime branches, visual-change records, resource-manager
+  caches and entity links now have measured AMD64 guards alongside their original x86 guards.
+  The client regression target compiles these declarations with the real pooled STL settings.
+- Quest/event script blocks, normal-event rewards, trigger conditions and timer declarations
+  retain measured in-memory checks for both architectures. spot_tests also compiles
+  server_port_layouts.cpp as a separate object so the production header checks do not pull
+  unrelated asynchronous-job implementations into its runnable test executable.
+
+Both architectures pass client_record_tests with the actual archive, message stream,
+item-operation serializer, pooled allocator, metadata registry and callback encoder.
+MSVC AMD64 syntax checking also passes AISkill.cpp, AITactics.cpp, AITactics_ExtRoutine.cpp,
+AIState.cpp, the three reviewed storage-operation files, and the BasicQuest declaration.
+This is translation-unit validation, not a successful GameServer link or runtime test.
+
+The current source also rebuilds SR_GameServer.exe as x86 (machine 0x014C), and its
+native_tests, spot_tests and client_record_tests all pass.
+The native_tests, spot_tests and client_record_tests targets pass together on AMD64 after
+this batch. The full application build still returns failure and reports both requested
+executables as missing. The complete compiler inventory reaches independent failures across
+remaining event, renderer, resource, gameplay and settings code; some translation units hit
+MSVC's 100-error limit. Its diagnostic count is not a migration-completion percentage.
+
 ## Remaining source and dependency blockers
 
 The full, client and SMC AMD64 targets were each attempted:

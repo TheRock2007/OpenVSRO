@@ -56,6 +56,6 @@ struct SSiegeItemForgeRecord
     void SortItemIdsByLevel();
 };
 
-C_ASSERT(offsetof(SSiegeItemForgeRecord, vecTypeId3332Ids) == 0x10);
-C_ASSERT(offsetof(SSiegeItemForgeRecord, mapEntries) == 0x20);
-C_ASSERT(sizeof(SSiegeItemForgeRecord) == 0x2C);
+C_ASSERT(offsetof(SSiegeItemForgeRecord, vecTypeId3332Ids) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(SSiegeItemForgeRecord, mapEntries) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(SSiegeItemForgeRecord) == (sizeof(void*) == 8 ? 64 : 0x2C));

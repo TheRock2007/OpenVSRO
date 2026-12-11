@@ -29,4 +29,4 @@ struct IEasyFxSystem
     virtual void Shutdown() = 0;
 };
 
-C_ASSERT(sizeof(IEasyFxSystem) == 4);
+C_ASSERT(sizeof(IEasyFxSystem) == (sizeof(void*) == 8 ? 8 : 4));

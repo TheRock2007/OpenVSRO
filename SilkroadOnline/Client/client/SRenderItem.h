@@ -16,5 +16,5 @@ struct SRenderItem
     ICompoundObj*     pModel;         // +0x04
 };
 
-C_ASSERT(sizeof(SRenderItem) == 8);
-C_ASSERT(offsetof(SRenderItem, pModel) == 4);
+C_ASSERT(sizeof(SRenderItem) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(offsetof(SRenderItem, pModel) == (sizeof(void*) == 8 ? 8 : 4));

@@ -33,5 +33,5 @@ struct SMasterySlotTable
 
 C_ASSERT(offsetof(SMasterySlotTable, nSlotCount) == 0x04);
 C_ASSERT(offsetof(SMasterySlotTable, listSlots)  == 0x08);
-C_ASSERT(offsetof(SMasterySlotTable, vecRows)    == 0x14);
-C_ASSERT(sizeof(SMasterySlotTable) == 0x24);
+C_ASSERT(offsetof(SMasterySlotTable, vecRows) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(sizeof(SMasterySlotTable) == (sizeof(void*) == 8 ? 48 : 0x24));

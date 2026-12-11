@@ -16,6 +16,6 @@ struct SObjectVariant
     LString     strValue2;          // +20 column 4 (ANSI)
 };
 
-C_ASSERT(offsetof(SObjectVariant, byPriority) == 0x1C);
-C_ASSERT(offsetof(SObjectVariant, strValue2)  == 0x20);
-C_ASSERT(sizeof(SObjectVariant) == 0x3C);
+C_ASSERT(offsetof(SObjectVariant, byPriority) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(offsetof(SObjectVariant, strValue2) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(sizeof(SObjectVariant) == (sizeof(void*) == 8 ? 72 : 0x3C));

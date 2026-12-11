@@ -113,7 +113,7 @@ def load_targets():
             r'SilkroadOnline\Server\SR_GameServer\StorageUpdate.cpp',
             r'SilkroadOnline\Server\SR_GameServer\CharacterParam.cpp',
             r'JMX_Library\BSNet\Msg.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp']) + ['kernel32.lib'])
-        builder.alias('spot_tests', spot_test)
+        builder.alias('spot_tests', [spot_test] + spot_compile([r'project\tests\server_port_layouts.cpp']))
         gfx_compile = builder.compiler(
             ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
              '/DAUTOFILEMANAGER_LAUNCHER',
