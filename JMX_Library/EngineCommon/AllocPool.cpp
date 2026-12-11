@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <strsafe.h>
+#include <limits.h>
+#include <stdexcept>
 
 #include "BSLib/BSDebug.h"
 
@@ -41,22 +43,22 @@ static const BYTE s_abGuard[16] =
 };
 
 // The assert texts are CP949 (Korean), kept byte for byte (the same in both binaries).
-// "Memory overwritten(%s:0x%08X)"
+// "Memory overwritten(%s:%p)"
 static const char s_szGuardBroken[] =
-    "\xB8\xDE\xB8\xF0\xB8\xAE\xB8\xA6 \xB9\xB6\xB0\xBA\xB4\xD9(%s:0x%08X)";
-// "Pointer already freed.(%s:0x%08X)\n%s"
+    "\xB8\xDE\xB8\xF0\xB8\xAE\xB8\xA6 \xB9\xB6\xB0\xBA\xB4\xD9(%s:%p)";
+// "Pointer already freed.(%s:%p)\n%s"
 static const char s_szAlreadyFreed[] =
     "\xC0\xCC\xB9\xCC \xC7\xD8\xC1\xA6\xB5\xC8 \xC6\xF7\xC0\xCE\xC5\xCD \xC0\xCC\xB4\xD9."
-    "(%s:0x%08X)\n%s";
+    "(%s:%p)\n%s";
 // "Memory overwritten(%s:<flag>.. != <pm>..) near(<arg>.. != <near>..) Header(..) \n%s"
 static const char s_szWrongPool[] =
-    "\xB8\xDE\xB8\xF0\xB8\xAE \xB9\xB6\xB0\xBA\xB4\xD9(%s:<flag>0x%08X != <pm>0x%08X) "
-    "\xB1\xD9\xBB\xE7(<arg>0x%08X != <near>0x%08X) Header(0x%08X) \n%s";
+    "\xB8\xDE\xB8\xF0\xB8\xAE \xB9\xB6\xB0\xBA\xB4\xD9(%s:<flag>%p != <pm>%p) "
+    "\xB1\xD9\xBB\xE7(<arg>%p != <near>%p) Header(%p) \n%s";
 // "Pointer not found in this pool(%s:<flag>.. != <pm>..) near(..) Header(..) \n%s"
 static const char s_szNotInPool[] =
     "\xC7\xF6\xC0\xE7 \xC7\xAE\xBF\xA1\xBC\xAD \xC3\xA3\xC0\xBB\xBC\xF6 \xBE\xF8\xB4\xC2 "
-    "\xC6\xF7\xC0\xCE\xC5\xCD(%s:<flag>0x%08X != <pm>0x%08X) "
-    "\xB1\xD9\xBB\xE7(<arg>0x%08X != <near>0x%08X) Header(0x%08X) \n%s";
+    "\xC6\xF7\xC0\xCE\xC5\xCD(%s:<flag>%p != <pm>%p) "
+    "\xB1\xD9\xBB\xE7(<arg>%p != <near>%p) Header(%p) \n%s";
 
 #ifdef SRO_CLIENT
 // 0x43BE40. As the server's, plus the 16-byte stride; nFlag is not read.
@@ -68,6 +70,9 @@ CAllocPool::CAllocPool(unsigned __int64 qwTypeName, int nObjSize, int nGrow, int
 CAllocPool::CAllocPool(unsigned __int64 qwTypeName, int nObjSize, int nGrow)
 #endif
 {
+#ifdef _WIN64
+    if (nObjSize < 0 || nObjSize > INT_MAX - 65536) throw std::bad_alloc();
+#endif
     m_dw04 = 0;
     m_dw08 = 0;
     m_nAlloc = 0;
@@ -107,6 +112,9 @@ CAllocPool::CAllocPool(unsigned __int64 qwTypeName, int nObjSize, int nGrow)
     m_nObjOffset = 0;
     m_nGrow = nGrow;
 #endif
+#ifdef _WIN64
+    SetAlignment(16);
+#endif
 }
 
 // The destructor of CAllocPool and the end of every typed pool's (0x9ACAA0, 0x9ACB70 ...;
@@ -122,13 +130,13 @@ CAllocPool::~CAllocPool()
 
 void* CAllocPool::Alloc()
 {
-    DWORD* pItem = m_pFreeHead;
+    DWORD_PTR* pItem = m_pFreeHead;
     if (pItem)
     {
-        DWORD dwNext = pItem[0];
-        m_pFreeHead = (DWORD*)dwNext;
+        DWORD_PTR dwNext = pItem[0];
+        m_pFreeHead = (DWORD_PTR*)dwNext;
         if (!dwNext)
-            m_pFreeTail = (DWORD*)dwNext;
+            m_pFreeTail = (DWORD_PTR*)dwNext;
         --m_nFree;
     }
     else
@@ -137,15 +145,15 @@ void* CAllocPool::Alloc()
         pItem = m_pFreeHead;
         if (pItem)
         {
-            DWORD dwNext = pItem[0];
-            m_pFreeHead = (DWORD*)dwNext;
+            DWORD_PTR dwNext = pItem[0];
+            m_pFreeHead = (DWORD_PTR*)dwNext;
             if (!dwNext)
-                m_pFreeTail = (DWORD*)dwNext;
+                m_pFreeTail = (DWORD_PTR*)dwNext;
             --m_nFree;
         }
     }
     ++m_nAlloc;
-    pItem[1] = (DWORD)this;
+    pItem[1] = (DWORD_PTR)this;
     pItem[0] = 0;
     void* pObj = pItem + 2;
     if (m_bDebug)
@@ -155,6 +163,37 @@ void* CAllocPool::Alloc()
 
 void CAllocPool::Grow()
 {
+#ifdef _WIN64
+    int count = m_nGrow;
+    if (count == -1) count = m_nBlock == 0 ? 1 : (m_nBlock > 10 ? 100 : 50);
+    if (count <= 0 || m_nStride <= 0) throw std::bad_alloc();
+    const size_t overhead = 3 * sizeof(DWORD_PTR) + 2 * sizeof(DWORD_PTR) + m_nAlignment;
+    if (size_t(count) > (size_t(-1) - overhead) / size_t(m_nStride)) throw std::bad_alloc();
+    DWORD_PTR* block = static_cast<DWORD_PTR*>(malloc(size_t(count) * m_nStride + overhead));
+    if (!block) throw std::bad_alloc();
+    const DWORD_PTR begin = reinterpret_cast<DWORD_PTR>(block);
+    const DWORD_PTR payload = (begin + 5 * sizeof(DWORD_PTR) + m_nAlignment - 1)
+                            & ~(DWORD_PTR(m_nAlignment) - 1);
+    block[0] = 0;
+    block[1] = count;
+    block[2] = payload - 2 * sizeof(DWORD_PTR) - begin;
+    if (m_pLastBlock) m_pLastBlock[0] = begin;
+    else m_pFirstBlock = block;
+    m_pLastBlock = block;
+    ++m_nBlock;
+    BYTE* next = reinterpret_cast<BYTE*>(block) + block[2];
+    for (int i = 0; i < count; ++i, next += m_nStride)
+    {
+        DWORD_PTR* item = reinterpret_cast<DWORD_PTR*>(next);
+        item[0] = item[1] = 0;
+        memset(next + 2 * sizeof(DWORD_PTR) + m_nObjSize, 0xCE, 16);
+        if (m_pFreeTail) m_pFreeTail[0] = reinterpret_cast<DWORD_PTR>(item);
+        else m_pFreeHead = item;
+        m_pFreeTail = item;
+        ++m_nFree;
+    }
+#else
+
     int nCount = m_nGrow;
     if (nCount == -1)
     {
@@ -163,8 +202,8 @@ void CAllocPool::Grow()
         else
             nCount = 1;
     }
-    DWORD dwBlock = (DWORD)malloc(nCount * m_nStride + 48);
-    DWORD* pBlock = (DWORD*)dwBlock;
+    DWORD_PTR dwBlock = (DWORD_PTR)malloc(nCount * m_nStride + 48);
+    DWORD_PTR* pBlock = (DWORD_PTR*)dwBlock;
     pBlock[1] = nCount;
     pBlock[2] = dwBlock - (dwBlock & 0xFFFFFFF0) + 8;
     ++m_nBlock;
@@ -175,21 +214,22 @@ void CAllocPool::Grow()
         m_pFirstBlock = pBlock;
     m_pLastBlock = pBlock;
 
-    DWORD* pItem = (DWORD*)(pBlock[2] + dwBlock + 16);
+    DWORD_PTR* pItem = (DWORD_PTR*)(pBlock[2] + dwBlock + 16);
     for (; nCount > 0; --nCount)
     {
         pItem[1] = 0;
         if (m_bDebug)
-            memset((BYTE*)pItem + m_nObjSize + 8, 0xCE, 16);
+            memset((BYTE*)pItem + m_nObjSize + 2 * sizeof(DWORD_PTR), 0xCE, 16);
         ++m_nFree;
         pItem[0] = 0;
         if (m_pFreeHead)
-            *m_pFreeTail = (DWORD)pItem;
+            *m_pFreeTail = (DWORD_PTR)pItem;
         else
             m_pFreeHead = pItem;
         m_pFreeTail = pItem;
-        pItem = (DWORD*)((BYTE*)pItem + m_nStride);
+        pItem = (DWORD_PTR*)((BYTE*)pItem + m_nStride);
     }
+#endif
 }
 
 void CAllocPool::CheckGuard(void* pObj)
@@ -201,39 +241,58 @@ void CAllocPool::CheckGuard(void* pObj)
     }
 }
 
-BYTE* CAllocPool::FindItem(const BYTE* pAddr, DWORD** ppBlock)
+BYTE* CAllocPool::FindItem(const BYTE* pAddr, DWORD_PTR** ppBlock)
 {
-    DWORD* pNext = m_pFirstBlock;
+#ifdef _WIN64
+    *ppBlock = NULL;
+    const DWORD_PTR address = reinterpret_cast<DWORD_PTR>(pAddr);
+    for (DWORD_PTR* block = m_pFirstBlock; block; block = reinterpret_cast<DWORD_PTR*>(block[0]))
+    {
+        const DWORD_PTR first = reinterpret_cast<DWORD_PTR>(block) + block[2];
+        const size_t length = size_t(block[1]) * size_t(m_nStride);
+        if (address >= first && address - first < length)
+        {
+            *ppBlock = block;
+            const size_t index = size_t(address - first) / size_t(m_nStride);
+            return reinterpret_cast<BYTE*>(first + index * m_nStride
+                                          + 2 * sizeof(DWORD_PTR) + m_nObjOffset);
+        }
+    }
+    return NULL;
+#else
+
+    DWORD_PTR* pNext = m_pFirstBlock;
     *ppBlock = NULL;
     if (!pNext)
         return 0;
-    DWORD* pBlock;
+    DWORD_PTR* pBlock;
     DWORD nCount;
     for (;;)
     {
         pBlock = pNext;
-        bool bAbove = (DWORD)pBlock <= (DWORD)pAddr;
-        pNext = (DWORD*)pBlock[0];
+        bool bAbove = (DWORD_PTR)pBlock <= (DWORD_PTR)pAddr;
+        pNext = (DWORD_PTR*)pBlock[0];
         nCount = pBlock[1];
-        if (bAbove && (DWORD)pAddr < (DWORD)pBlock + nCount * m_nStride + 48)
+        if (bAbove && (DWORD_PTR)pAddr < (DWORD_PTR)pBlock + nCount * m_nStride + 48)
             break;
         if (!pNext)
             return 0;
     }
     *ppBlock = pBlock;
-    DWORD dwItem = (DWORD)pBlock + pBlock[2] + 16;
+    DWORD_PTR dwItem = (DWORD_PTR)pBlock + pBlock[2] + 16;
     if ((int)nCount <= 0)
         return 0;
     for (int i = 0;;)
     {
         BYTE* pObj = (BYTE*)(m_nObjOffset + dwItem + 8);
-        if (dwItem <= (DWORD)pAddr && (DWORD)pAddr < m_nStride + dwItem)
+        if (dwItem <= (DWORD_PTR)pAddr && (DWORD_PTR)pAddr < m_nStride + dwItem)
             return pObj;
         ++i;
         dwItem += m_nStride;
         if (i >= (int)nCount)
             return 0;
     }
+#endif
 }
 
 // The dumps of the client pass 16 bytes per line (the server's dump has the 16 built in).
@@ -246,14 +305,14 @@ BYTE* CAllocPool::FindItem(const BYTE* pAddr, DWORD** ppBlock)
 
 void CAllocPool::CheckFree(void* pObj)
 {
-    DWORD* pItem = (DWORD*)pObj - 2;
+    DWORD_PTR* pItem = (DWORD_PTR*)pObj - 2;
     CAllocPool* pOwner = (CAllocPool*)pItem[1];
     if (pOwner != this)
     {
         char szDump[200];
         if (pOwner)
         {
-            DWORD* pBlock;
+            DWORD_PTR* pBlock;
             BYTE* pNear = FindItem((const BYTE*)pItem, &pBlock);
             if (pNear)
             {
@@ -293,22 +352,22 @@ void CAllocPool::CheckFree(void* pObj)
 // without the "<flag>" part.
 // "Memory overwritten(%s:<pm>..) near(<arg>.. != <near>..) Header(..) \n%s"
 static const char s_szInstWrongPool[] =
-    "\xB8\xDE\xB8\xF0\xB8\xAE \xB9\xB6\xB0\xBA\xB4\xD9(%s:<pm>0x%08X) "
-    "\xB1\xD9\xBB\xE7(<arg>0x%08X != <near>0x%08X) Header(0x%08X) \n%s";
+    "\xB8\xDE\xB8\xF0\xB8\xAE \xB9\xB6\xB0\xBA\xB4\xD9(%s:<pm>%p) "
+    "\xB1\xD9\xBB\xE7(<arg>%p != <near>%p) Header(%p) \n%s";
 // "Pointer not found in this pool(%s:<pm>..) near(..) Header(..) \n%s"
 static const char s_szInstNotInPool[] =
     "\xC7\xF6\xC0\xE7 \xC7\xAE\xBF\xA1\xBC\xAD \xC3\xA3\xC0\xBB\xBC\xF6 \xBE\xF8\xB4\xC2 "
-    "\xC6\xF7\xC0\xCE\xC5\xCD(%s:<pm>0x%08X) "
-    "\xB1\xD9\xBB\xE7(<arg>0x%08X != <near>0x%08X) Header(0x%08X) \n%s";
+    "\xC6\xF7\xC0\xCE\xC5\xCD(%s:<pm>%p) "
+    "\xB1\xD9\xBB\xE7(<arg>%p != <near>%p) Header(%p) \n%s";
 
 // Inline in CInstPool<..>::Free (0x98E9A0; client 0x4163C0). The item (12-byte header) is
 // searched in the blocks. The client does not break after a refused assert here.
 void CAllocPool::ReportBadInstanceFree(void* pObj, int nObjSize)
 {
-    BYTE* pItem = (BYTE*)pObj - 12;
+    BYTE* pItem = (BYTE*)pObj - m_nObjOffset;
     char szDump[200];
     BOOL bOk;
-    if (pItem[4] == 0)
+    if (pItem[sizeof(void*)] == 0)
     {
         IMEMORY_DUMP(szDump, 200, "memory dump\n", (const BYTE*)pObj, nObjSize);
         bOk = BSAssertDialog(LINE_INST_FREED, s_szIMemoryFile, s_szAlreadyFreed, m_chTypeName,
@@ -316,7 +375,7 @@ void CAllocPool::ReportBadInstanceFree(void* pObj, int nObjSize)
     }
     else
     {
-        DWORD* pBlock;
+        DWORD_PTR* pBlock;
         BYTE* pNear = FindItem(pItem, &pBlock);
         if (pNear)
         {
@@ -345,11 +404,11 @@ void CAllocPool::FreeAll(BOOL bArg)
 void CAllocPool::FreeAll()
 #endif
 {
-    DWORD* pBlock = m_pFirstBlock;
+    DWORD_PTR* pBlock = m_pFirstBlock;
     while (pBlock)
     {
-        DWORD* pFree = pBlock;
-        pBlock = (DWORD*)pBlock[0];
+        DWORD_PTR* pFree = pBlock;
+        pBlock = (DWORD_PTR*)pBlock[0];
         free(pFree);
     }
     m_pLastBlock = NULL;
@@ -364,13 +423,14 @@ void CAllocPool::FreeAll()
 
 void CAllocPool::PushFree(void* pObj)
 {
-    *(DWORD*)pObj = 0xFEEEFEEE;
-    DWORD* pItem = (DWORD*)pObj - 2;
+    const DWORD poison = 0xFEEEFEEE;
+    memcpy(pObj, &poison, m_nObjSize < 4 ? m_nObjSize : 4);
+    DWORD_PTR* pItem = (DWORD_PTR*)pObj - 2;
     pItem[1] = 0;
     ++m_nFree;
     pItem[0] = 0;
     if (m_pFreeHead)
-        *m_pFreeTail = (DWORD)pItem;
+        *m_pFreeTail = (DWORD_PTR)pItem;
     else
         m_pFreeHead = pItem;
     m_pFreeTail = pItem;
@@ -386,12 +446,12 @@ void CAllocPool::PushFree(void* pObj)
 // client's CAllocPoolAlign16<..>::Free (0xBBEAC0) is CheckFree and this.
 void CAllocPool::ReleaseItem(void* pObj)
 {
-    DWORD* pItem = (DWORD*)pObj - 2;
+    DWORD_PTR* pItem = (DWORD_PTR*)pObj - 2;
     pItem[1] = 0;
     ++m_nFree;
     pItem[0] = 0;
     if (m_pFreeHead)
-        *m_pFreeTail = (DWORD)pItem;
+        *m_pFreeTail = (DWORD_PTR)pItem;
     else
         m_pFreeHead = pItem;
     m_pFreeTail = pItem;
@@ -464,5 +524,20 @@ void CAllocPool::DumpMemory(char* pszOut, size_t cchOut, const char* pszHeader,
             break;
         StringCchCatA(pszOut, cchOut, szByte);
     }
+}
+#endif
+
+#ifdef _WIN64
+void CAllocPool::SetAlignment(size_t alignment)
+{
+    if (m_nBlock) throw std::logic_error("Cannot realign an active engine pool");
+    if (alignment < 16) alignment = 16;
+    if ((alignment & (alignment - 1)) || alignment > 32768 || m_nObjSize < 0)
+        throw std::invalid_argument("Invalid engine pool alignment or object size");
+    const size_t stride = (size_t(m_nObjSize) + 2 * sizeof(DWORD_PTR) + 16 + alignment - 1)
+                        & ~(alignment - 1);
+    if (stride > INT_MAX) throw std::bad_alloc();
+    m_nAlignment = int(alignment);
+    m_nStride = int(stride);
 }
 #endif

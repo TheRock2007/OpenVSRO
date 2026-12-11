@@ -118,6 +118,18 @@ def load_targets():
                      client_test_compile([r'project\tests\native_client_alloc.cpp',
                                           r'JMX_Library\BSLib\PoolSpinLock.cpp']) + ['kernel32.lib'])
         builder.alias('client_allocator_tests', client_test)
+        for test_name, client_pool in [('engine_pool_tests', False), ('client_engine_pool_tests', True)]:
+            flags = ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN']
+            if client_pool:
+                flags += ['/DSRO_CLIENT','/IJMX_Library\\BSLib\\ClientStl']
+            flags += ['/IJMX_Library']
+            pool_compile = builder.compiler(flags, builder.out + '\\obj\\' + test_name)
+            sources = [r'project\tests\native_engine_pool.cpp', r'JMX_Library\EngineCommon\AllocPool.cpp']
+            if client_pool:
+                sources += [r'JMX_Library\EngineCommon\MemPoolManager.cpp', r'JMX_Library\BSLib\PoolSpinLock.cpp']
+            pool_test = builder.out + '\\tests\\' + test_name + '.exe'
+            builder.link(pool_test, ['/nologo','/SUBSYSTEM:CONSOLE'], pool_compile(sources) + ['kernel32.lib'])
+            builder.alias(test_name, pool_test)
 
     module.describe = describe
     return module

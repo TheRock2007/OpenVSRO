@@ -3,6 +3,8 @@
 #ifdef SRO_CLIENT
 
 #include "BSLib/BSDebug.h"
+#include <limits.h>
+#include <new>
 
 // The manager's code is inline in IMemory.h; __FILE__ of the unit that expanded it.
 static const char s_szIMemoryFileMgr[] = "D:\\vss-od\\JMX_Library\\EngineCommon/IMemory.h";
@@ -22,33 +24,37 @@ CMemPoolManager::~CMemPoolManager()
 
 void* CMemPoolManager::Alloc(size_t nSize)
 {
-    size_t nItemSize = nSize + 4;
+    const size_t prefix = sizeof(void*) == 8 ? 16 : 4;
+    if (nSize > size_t(INT_MAX) - prefix) throw std::bad_alloc();
+    const int nItemSize = int(nSize + prefix);
     CAllocPool* pPool;
     std::map<size_t, CAllocPool*>::iterator it = m_mapPool.find(nItemSize);
     if (it == m_mapPool.end())
     {
         // "CMEMPMGR"
         pPool = new CAllocPool(0x434D454D504D4752ui64, nItemSize, -1, m_nFlag, FALSE);
-        pPool->m_nObjOffset = 4;
-        pPool->m_nObjSize2 = nSize;
+        pPool->m_nObjOffset = int(prefix);
+        pPool->m_nObjSize2 = int(nSize);
         m_mapPool[nItemSize] = pPool;
     }
     else
     {
         pPool = it->second;
     }
-    DWORD* p = static_cast<DWORD*>(pPool->Alloc());
-    *p = (DWORD)pPool;
-    return p + 1;
+    DWORD_PTR* p = static_cast<DWORD_PTR*>(pPool->Alloc());
+    *p = (DWORD_PTR)pPool;
+    return reinterpret_cast<BYTE*>(p) + prefix;
 }
 
 BOOL CMemPoolManager::Free(void* p)
 {
-    DWORD* pObj = static_cast<DWORD*>(p) - 1;
+    if (!p) return TRUE;
+    const size_t prefix = sizeof(void*) == 8 ? 16 : 4;
+    DWORD_PTR* pObj = reinterpret_cast<DWORD_PTR*>(static_cast<BYTE*>(p) - prefix);
     CAllocPool* pPool = (CAllocPool*)*pObj;
     if (!pPool)
     {
-        if (!BSAssertDialog(905, s_szIMemoryFileMgr, "MemCacheConfer(%X)", p))
+        if (!BSAssertDialog(905, s_szIMemoryFileMgr, "MemCacheConfer(%p)", p))
             __debugbreak();
         return FALSE;
     }

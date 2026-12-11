@@ -23,6 +23,9 @@ public:
     CMemPool() : CAllocPool(qwTypeName, sizeof(T), nCount, nFlag, FALSE)
     {
         m_pfnNotify = NULL;
+#ifdef _WIN64
+        SetAlignment(__alignof(T));
+#endif
     }
     virtual ~CMemPool()
     {
@@ -36,7 +39,12 @@ public:
     }
 #else
     // Inline in the static constructors (e.g. 0x9AC7A0).
-    CMemPool() : CAllocPool(qwTypeName, sizeof(T), nCount) {}
+    CMemPool() : CAllocPool(qwTypeName, sizeof(T), nCount)
+    {
+#ifdef _WIN64
+        SetAlignment(__alignof(T));
+#endif
+    }
     virtual ~CMemPool() {}
 #endif
 

@@ -34,6 +34,9 @@ COFF machine field, including detection of missing files.
 - The client pooled STL allocator compiles with modern MSVC. Its native test verifies actual
   standard-string allocations return to the pool, all small-block size classes, repeated reuse,
   container growth/copy/destruction, 32-byte alignment and allocation-size overflow rejection.
+- Engine object/instance pools pass x86 and AMD64 tests in both server and client builds:
+  block growth/ownership, native links, 32-byte typed alignment, destruction, full-width vtable
+  reuse and client size classes. Native block headers reserve separate guard bytes.
 - GFXFileManager.dll builds as AMD64 and is staged into ServerFiles/, SMC/ and Client/.
   Native x64 and x86 tests load the actual DLL, create/write/read plain files, and create,
   close/reopen and read an encrypted PK2 container. Cross-architecture tests also passed:
