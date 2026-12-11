@@ -163,7 +163,7 @@ void StartTeleport(CGObjPC* pPC, AJ_TELEPORT_POINT* pPoint, float fTimer)
 {
     pPC->SaveCurPosAsLastTelPosition();
     pPC->StopMove(pPC->GetMoveAngle(), 1);
-    ((CGObjChar*)pPC)->SetTeleportState((DWORD)pPoint, 1, 3, fTimer, AJ_TARGET_POINT);
+    ((CGObjChar*)pPC)->SetTeleportState(pPoint, 1, 3, fTimer, AJ_TARGET_POINT);
 }
 
 const WORD MSG_TELEPORT_3833_ACK    = 0xB51C;

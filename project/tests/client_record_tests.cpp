@@ -8,6 +8,7 @@
 #endif
 #include "SilkroadOnline/Client/client/ObjGeneralInfo.h"
 #include "SilkroadOnline/Client/client/SLight.h"
+#include "SilkroadOnline/Client/client/CRTDunBlock.h"
 #include "GFXFileManager/JArchiveFm.h"
 
 static void Require(bool condition, const char* message)

@@ -65,7 +65,7 @@ public:
     static int ForwardSelectObject(CGObjChar* pChar, CGObjChar* pTarget);   // 0x605310 slot 13
 };
 
-C_ASSERT(sizeof(CWorldContextController) == 4);
+C_ASSERT(sizeof(CWorldContextController) == (sizeof(void*) == 8 ? 8 : 4));
 
 // The forwarding slots 3 .. 13 of a controller that keeps the objects' defaults.
 #define WORLD_CONTEXT_CONTROLLER_FORWARD_SLOTS()                                            \
@@ -137,7 +137,7 @@ public:
     const RefGameWorld*     m_pWorldRef;        // +04 slot 2
 };
 
-C_ASSERT(sizeof(CDataDrivenWorldContextController) == 8);
+C_ASSERT(sizeof(CDataDrivenWorldContextController) == (sizeof(void*) == 8 ? 16 : 8));
 
 // ---------------------------------------------------------------------------------------------
 // CDataDrivenWCC_NormalizeA (vftable 0xB0133C, 14 slots, 0x14 bytes): the controller of the
@@ -166,4 +166,4 @@ public:
     BOOL    m_bNoPartyRestrictExp;      // +10 NOTEXIST_PARTY_RESTRICTION_EXP "ON"
 };
 
-C_ASSERT(sizeof(CDataDrivenWCC_NormalizeA) == 0x14);
+C_ASSERT(sizeof(CDataDrivenWCC_NormalizeA) == (sizeof(void*) == 8 ? 32 : 0x14));

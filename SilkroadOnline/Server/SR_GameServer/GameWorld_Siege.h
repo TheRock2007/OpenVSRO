@@ -196,7 +196,7 @@ public:
     CEVENTHandler*  m_pPartyHandler;    // +24 set by OnUpdate_InitialSpawn
 };
 
-C_ASSERT(sizeof(OnLeaveWorld) == 0x28);
+C_ASSERT(sizeof(OnLeaveWorld) == (sizeof(void*) == 8 ? 64 : 0x28));
 }
 
 class CGameWorld_RocFront : public CGameWorld

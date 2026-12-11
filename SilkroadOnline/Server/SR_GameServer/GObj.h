@@ -519,7 +519,7 @@ public:
     virtual int IsAccomplishedCollectionBook_Theme(DWORD dwArg1); // 207
     virtual int IsAccomplishedCollectionBook_Theme2(DWORD dwArg1); // 208 second of the log name
     virtual int IsRegisteredCollectionBook_Item(DWORD dwArg1, DWORD dwArg2); // 209
-    virtual int IsRegisteredCollectionBook_Item2(DWORD dwArg1); // 210 second of the log name
+    virtual int IsRegisteredCollectionBook_Item2(const char* pszCodeName); // 210 second of the log name
 };
 
 C_ASSERT(sizeof(IGObj) == sizeof(void*));

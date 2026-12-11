@@ -223,3 +223,21 @@ framing and round-trip without serializing native string or pointer internals.
 The latest full AMD64 GameServer attempt still fails in item pointer conversions,
 composite timed jobs, world-controller and arena layouts. The client EXE and launcher
 are also incomplete. Passing focused tests does not establish gameplay compatibility.
+
+## Typed summon and teleport follow-up
+
+GItemExpendable.cpp now compiles as AMD64 with pointer-truncation errors enabled.
+Summoner lookup returns CInstanceCOS*, siege/mercenary lookup vectors hold actual
+reference-row pointers, and teleport-state calls pass const void* directly. Collection
+book lookups take const char*. Related code uses named inventory, reference ID, level,
+HP and resource-name fields rather than inherited byte offsets. Fixed-width IDs and
+numeric timed-job log slots retain their original meaning.
+
+Measured AMD64 guards now cover composite item jobs, world controllers, Roc leave
+handlers and point-arena/NPC data. The complete updated GameServer links as x86 and
+passes native_tests/spot_tests. AMD64 still fails in damage contexts and further
+storage-operation/object declarations; no AMD64 GameServer EXE is claimed.
+
+Client dungeon block/object declarations also retain x86 guards beside measured
+AMD64 offsets. The client_record_tests translation unit compiles those declarations;
+their loader remains field-by-field and fixed-width. The AMD64 resource tests pass.

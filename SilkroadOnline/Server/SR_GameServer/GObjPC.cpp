@@ -2962,10 +2962,10 @@ void CGObjChar::SetJobState(BYTE byValue)
 // pushed): the teleport state (byte 0x10) changes and the state message (kind 11) goes out;
 // with a state below 4 a teleport job runs after the delay (at least 0.1 s). With the state
 // already set, target data of kind 5 (AJ_TARGET_POINT) is freed.
-void CGObjChar::SetTeleportState(DWORD dwData, BYTE b2, BYTE b3, float f, DWORD dw)
+void CGObjChar::SetTeleportState(const void* pData, BYTE b2, BYTE b3, float f, DWORD dw)
 {
     CGObjPC* pPC = AsPC(this);
-    void* pTarget = (void*)dwData;
+    void* pTarget = const_cast<void*>(pData);
     if (b2 == pPC->GetTeleportState())
     {
         if (dw == AJ_TARGET_POINT && pTarget)
@@ -9572,7 +9572,7 @@ int CGObjPC::UseTeleport(const DWORD* pTarget, int nFlag)
         }
         if (!pLink->pTargetTeleport)
             BSAssertFail();
-        SetTeleportState(reinterpret_cast<DWORD>(pLink->pTargetTeleport), 1, 3, 0.01f, 1);   // flt_B45DF8
+        SetTeleportState(pLink->pTargetTeleport, 1, 3, 0.01f, 1);   // flt_B45DF8
         return 0;
     }
     CMsg* pMsg = AllocMsgForPeer(0x300C);
@@ -11177,9 +11177,9 @@ int CGObjPC::IsRegisteredCollectionBook_Item(DWORD dwArg1, DWORD dwArg2)
 }
 
 // CGObjPC::vf210 (0x4F2AD0): the item by its code name.
-int CGObjPC::IsRegisteredCollectionBook_Item2(DWORD dwArg1)
+int CGObjPC::IsRegisteredCollectionBook_Item2(const char* pszCodeName)
 {
-    return m_Block22C0.IsItemRegisteredByName((const char*)dwArg1);
+    return m_Block22C0.IsItemRegisteredByName(pszCodeName);
 }
 
 // ---------------------------------------------------------------------------------------------

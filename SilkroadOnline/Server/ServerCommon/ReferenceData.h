@@ -1935,7 +1935,7 @@ public:
     const RefOptionalTeleport* FindOptionalTeleport(DWORD dwID);                    // 0x4A1F00
     const BYTE* FindA34ByName(const std::string& strName);                          // 0x4A2030
     DWORD FindFortressIDOfWorld(const std::string& strWorldCodeName);               // 0x4A21E0
-    DWORD GetObjListValue(const std::string& strCodeName, BYTE byIndex);            // 0x4A25C0
+    RefSiegeLvlSummonMonsterData* GetObjListValue(const std::string& strCodeName, BYTE byIndex);            // 0x4A25C0
     BOOL HasA0CValue(DWORD dwValue, DWORD dwKey);                                   // 0x4A2B00
     const RefSkill* FindSkillByCodeName(const std::string& strCodeName);            // 0x495690
     // The fortress ID of the code name (compared without case), 0 without one.

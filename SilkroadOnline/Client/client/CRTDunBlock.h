@@ -118,26 +118,27 @@ private:
     CRTDunBlock(const CRTDunBlock&);
     CRTDunBlock& operator=(const CRTDunBlock&);
 };
-C_ASSERT(offsetof(CRTDunBlock, m_pOwner)           == 0x004);
-C_ASSERT(offsetof(CRTDunBlock, m_dwFlags)          == 0x014);
-C_ASSERT(offsetof(CRTDunBlock, m_strFile)          == 0x034);
-C_ASSERT(offsetof(CRTDunBlock, m_afBounds)         == 0x050);
-C_ASSERT(offsetof(CRTDunBlock, m_pFog)             == 0x070);
-C_ASSERT(offsetof(CRTDunBlock, m_Objects)          == 0x074);
-C_ASSERT(offsetof(CRTDunBlock, m_DynamicObjects)   == 0x084);
-C_ASSERT(offsetof(CRTDunBlock, m_nDynamicObjects)  == 0x094);
-C_ASSERT(offsetof(CRTDunBlock, m_Lights)           == 0x098);
-C_ASSERT(offsetof(CRTDunBlock, m_aLayers)          == 0x0A8);
-C_ASSERT(offsetof(CRTDunBlock, m_strRegionName)    == 0x0D8);
-C_ASSERT(offsetof(CRTDunBlock, m_pFogModel)        == 0x0F4);
-C_ASSERT(offsetof(CRTDunBlock, m_vMotionDirection) == 0x0FC);
-C_ASSERT(offsetof(CRTDunBlock, m_byMotionMode)     == 0x10C);
-C_ASSERT(offsetof(CRTDunBlock, m_vMotionStart)     == 0x110);
-C_ASSERT(offsetof(CRTDunBlock, m_dwMotionPeriod)   == 0x11C);
-C_ASSERT(offsetof(CRTDunBlock, m_nNameIndex)       == 0x12C);
-C_ASSERT(offsetof(CRTDunBlock, m_nPortalId)        == 0x134);
-C_ASSERT(offsetof(CRTDunBlock, m_PortalVertices)   == 0x138);
-C_ASSERT(sizeof(CRTDunBlock) == 0x148);
+// Runtime layout only: Load decodes dungeon resource fields individually.
+C_ASSERT(offsetof(CRTDunBlock, m_pOwner) == (sizeof(void*) == 8 ? 8 : 0x004));
+C_ASSERT(offsetof(CRTDunBlock, m_dwFlags) == (sizeof(void*) == 8 ? 36 : 0x014));
+C_ASSERT(offsetof(CRTDunBlock, m_strFile) == (sizeof(void*) == 8 ? 72 : 0x034));
+C_ASSERT(offsetof(CRTDunBlock, m_afBounds) == (sizeof(void*) == 8 ? 104 : 0x050));
+C_ASSERT(offsetof(CRTDunBlock, m_pFog) == (sizeof(void*) == 8 ? 136 : 0x070));
+C_ASSERT(offsetof(CRTDunBlock, m_Objects) == (sizeof(void*) == 8 ? 144 : 0x074));
+C_ASSERT(offsetof(CRTDunBlock, m_DynamicObjects) == (sizeof(void*) == 8 ? 168 : 0x084));
+C_ASSERT(offsetof(CRTDunBlock, m_nDynamicObjects) == (sizeof(void*) == 8 ? 192 : 0x094));
+C_ASSERT(offsetof(CRTDunBlock, m_Lights) == (sizeof(void*) == 8 ? 200 : 0x098));
+C_ASSERT(offsetof(CRTDunBlock, m_aLayers) == (sizeof(void*) == 8 ? 224 : 0x0A8));
+C_ASSERT(offsetof(CRTDunBlock, m_strRegionName) == (sizeof(void*) == 8 ? 296 : 0x0D8));
+C_ASSERT(offsetof(CRTDunBlock, m_pFogModel) == (sizeof(void*) == 8 ? 328 : 0x0F4));
+C_ASSERT(offsetof(CRTDunBlock, m_vMotionDirection) == (sizeof(void*) == 8 ? 344 : 0x0FC));
+C_ASSERT(offsetof(CRTDunBlock, m_byMotionMode) == (sizeof(void*) == 8 ? 360 : 0x10C));
+C_ASSERT(offsetof(CRTDunBlock, m_vMotionStart) == (sizeof(void*) == 8 ? 364 : 0x110));
+C_ASSERT(offsetof(CRTDunBlock, m_dwMotionPeriod) == (sizeof(void*) == 8 ? 376 : 0x11C));
+C_ASSERT(offsetof(CRTDunBlock, m_nNameIndex) == (sizeof(void*) == 8 ? 392 : 0x12C));
+C_ASSERT(offsetof(CRTDunBlock, m_nPortalId) == (sizeof(void*) == 8 ? 400 : 0x134));
+C_ASSERT(offsetof(CRTDunBlock, m_PortalVertices) == (sizeof(void*) == 8 ? 408 : 0x138));
+C_ASSERT(sizeof(CRTDunBlock) == (sizeof(void*) == 8 ? 432 : 0x148));
 
 // 0x11140A0 ("S00007"): the pool CDungeonObj draws its blocks from (New = the factory 0xC20BF0).
 extern CMemPool<0x5330303030370000ui64, CRTDunBlock, 100, 1> g_dunBlockPool;

@@ -59,8 +59,8 @@ public:
     CCompositeItemWork* m_pWork;    // +14
 };
 
-C_ASSERT(FIELD_OFFSET(CTJ_CompositeItemKeeper, m_pWork) == 0x14);
-C_ASSERT(sizeof(CTJ_CompositeItemKeeper) == 0x18);
+C_ASSERT(FIELD_OFFSET(CTJ_CompositeItemKeeper, m_pWork) == (sizeof(void*) == 8 ? 40 : 0x14));
+C_ASSERT(sizeof(CTJ_CompositeItemKeeper) == (sizeof(void*) == 8 ? 48 : 0x18));
 
 // The pool of the composite item keepers (0xD15C98; the dynamic initializer 0x657D80 passes no
 // init function and 500 items per block, the name as in the sibling pools; defined in

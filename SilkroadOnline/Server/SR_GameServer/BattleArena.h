@@ -39,11 +39,11 @@ struct SBattleArenaNPCData
     BYTE        m_ab3C[0x10];       // +3C
 };
 
-C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwPoints) == 0x28);
+C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwPoints) == (sizeof(void*) == 8 ? 44 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwRespawnSec) == 0x30);
+C_ASSERT(FIELD_OFFSET(SBattleArenaNPCData, m_dwRespawnSec) == (sizeof(void*) == 8 ? 52 : 0x30));
 
-C_ASSERT(sizeof(SBattleArenaNPCData) == 0x4C);
+C_ASSERT(sizeof(SBattleArenaNPCData) == (sizeof(void*) == 8 ? 80 : 0x4C));
 
 // CBattleArenaInfoOccupy (the occupy arena): BattleArenaInfoOccupy.h.
 

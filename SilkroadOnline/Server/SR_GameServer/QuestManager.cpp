@@ -593,7 +593,7 @@ IGOBJ_STUB_Z(int, IsRegisteredCollectionBook_Item, (DWORD, DWORD),
              "## Illegal ##  IGObj::IsRegisteredCollectionBook_Item(DWORD) TypeID: %u")
 
 // 210 0x57FBF0
-IGOBJ_STUB_Z(int, IsRegisteredCollectionBook_Item2, (DWORD),
+IGOBJ_STUB_Z(int, IsRegisteredCollectionBook_Item2, (const char*),
              "## Illegal ##  IGObj::IsRegisteredCollectionBook_Item(LPCTSTR) TypeID: %u")
 
 // ---------------------------------------------------------------------------------------------

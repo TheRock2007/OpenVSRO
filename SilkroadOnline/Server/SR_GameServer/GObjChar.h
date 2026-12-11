@@ -525,7 +525,7 @@ public:
     // sub_4E0B50: character in eax, dwData in edi (freed when the teleport state equals b2 and dw
     // is 5), the other four pushed (ret 0x10).
     void SetJobState(BYTE byValue);                         // SM address at the definition
-    void SetTeleportState(DWORD dwData, BYTE b2, BYTE b3, float f, DWORD dw); // SM address at the definition
+    void SetTeleportState(const void* pData, BYTE b2, BYTE b3, float f, DWORD dw); // SM address at the definition
     void SetStateByte11(BYTE byValue);                      // SM address at the definition
     void SetStateByte13(BYTE byValue);                      // SM address at the definition
     void ApplyJobEquipMove();                               // 0x4F0C90

@@ -36,12 +36,14 @@ struct SDunBlockObject
     CCompoundObj*   pObject;        // +0x6C the model
     int             nPortalId;      // +0x70 portals only
 };
-C_ASSERT(offsetof(SDunBlockObject, strPath)     == 0x1C);
-C_ASSERT(offsetof(SDunBlockObject, dwFlags)     == 0x38);
-C_ASSERT(offsetof(SDunBlockObject, vPosition)   == 0x3C);
-C_ASSERT(offsetof(SDunBlockObject, vScale)      == 0x54);
-C_ASSERT(offsetof(SDunBlockObject, fRadiusSq)   == 0x60);
-C_ASSERT(offsetof(SDunBlockObject, nLightIndex) == 0x68);
-C_ASSERT(offsetof(SDunBlockObject, pObject)     == 0x6C);
-C_ASSERT(offsetof(SDunBlockObject, nPortalId)   == 0x70);
-C_ASSERT(sizeof(SDunBlockObject) == 0x74);
+// CRTDunBlock::Load reads fields separately. These are native memory offsets;
+// the resource file does not contain the strings' internals or the model pointer.
+C_ASSERT(offsetof(SDunBlockObject, strPath) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(offsetof(SDunBlockObject, dwFlags) == (sizeof(void*) == 8 ? 64 : 0x38));
+C_ASSERT(offsetof(SDunBlockObject, vPosition) == (sizeof(void*) == 8 ? 68 : 0x3C));
+C_ASSERT(offsetof(SDunBlockObject, vScale) == (sizeof(void*) == 8 ? 92 : 0x54));
+C_ASSERT(offsetof(SDunBlockObject, fRadiusSq) == (sizeof(void*) == 8 ? 104 : 0x60));
+C_ASSERT(offsetof(SDunBlockObject, nLightIndex) == (sizeof(void*) == 8 ? 112 : 0x68));
+C_ASSERT(offsetof(SDunBlockObject, pObject) == (sizeof(void*) == 8 ? 120 : 0x6C));
+C_ASSERT(offsetof(SDunBlockObject, nPortalId) == (sizeof(void*) == 8 ? 128 : 0x70));
+C_ASSERT(sizeof(SDunBlockObject) == (sizeof(void*) == 8 ? 136 : 0x74));

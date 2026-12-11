@@ -11,6 +11,7 @@
 #include "SR_GameServer/PotionRecovery.h"
 
 class CGObjPC;
+class CInstanceCOS;
 
 struct RefObjItem;
 class CDateTime;
@@ -118,7 +119,7 @@ private:
     // summoner item (slot 21) in the owner's inventory slot 13 .. 111 (slot 350) whose data
     // (slot 303) has a DWORD +4; returns that DWORD with result 1. A slot out of range: 3;
     // otherwise 0x18B8. *ppItem is the slot's item (not for a slot out of range).
-    DWORD FindSummonerItem(BYTE bySlot, CGItem** ppItem, WORD* pwResult);
+    CInstanceCOS* FindSummonerItem(BYTE bySlot, CGItem** ppItem, WORD* pwResult);
     // sub_49ED20 (mode in al, result in ebx; reference pushed): the owner's guild (2 without);
     // mode 1 needs sub_5C5730 of the guild (0x18E5), mode 2 its absence (0x18E3); the member's
     // siege authority must share a bit with the low byte of Params[4] (0x18E6).
@@ -381,6 +382,7 @@ class CGItem;
 class CGObjChar;
 
 class CGObjPC;
+class CInstanceCOS;
 
 class CReferenceData;
 

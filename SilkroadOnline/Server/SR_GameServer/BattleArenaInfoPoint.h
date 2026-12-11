@@ -91,20 +91,20 @@ public:
     BYTE                                                m_bScorePending;    // +BC
 };
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_adwScore) == 0x60);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_adwScore) == (sizeof(void*) == 8 ? 128 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_mapPoints) == 0x68);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_mapPoints) == (sizeof(void*) == 8 ? 136 : 0x68));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_mapMonster) == 0x74);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_mapMonster) == (sizeof(void*) == 8 ? 152 : 0x74));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_listRespawn) == 0x80);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_listRespawn) == (sizeof(void*) == 8 ? 168 : 0x80));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_aTop) == 0x8C);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_aTop) == (sizeof(void*) == 8 ? 184 : 0x8C));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_byTopCount) == 0xB4);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_byTopCount) == (sizeof(void*) == 8 ? 224 : 0xB4));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_dwLastScoreTick) == 0xB8);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_dwLastScoreTick) == (sizeof(void*) == 8 ? 228 : 0xB8));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_bScorePending) == 0xBC);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfoPoint, m_bScorePending) == (sizeof(void*) == 8 ? 232 : 0xBC));
 
-C_ASSERT(sizeof(CBattleArenaInfoPoint) == 0xC0);
+C_ASSERT(sizeof(CBattleArenaInfoPoint) == (sizeof(void*) == 8 ? 240 : 0xC0));
