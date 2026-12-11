@@ -59,9 +59,9 @@ struct SIFTVariable : public IInterfaceVariable
     void* m_pValue;     // +28 pooled element pointer (type selected by m_nType)
 };
 
-C_ASSERT(FIELD_OFFSET(SIFTVariable, m_bFlag) == 0x24);
-C_ASSERT(FIELD_OFFSET(SIFTVariable, m_pValue) == 0x28);
-C_ASSERT(sizeof(SIFTVariable) == 0x2C);
+C_ASSERT(FIELD_OFFSET(SIFTVariable, m_bFlag) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(SIFTVariable, m_pValue) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(sizeof(SIFTVariable) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // NOTE: the copy of a SIFTVariable (compiler-generated, used by the std::map node) copies m_pValue
 // shallowly -- source and copy share one pooled element and both dtors free it (BUG, original).

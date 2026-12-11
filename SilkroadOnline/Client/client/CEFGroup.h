@@ -11,7 +11,7 @@
 class CEFElement;
 class CEFUpdater;
 
-C_ASSERT(sizeof(CEELinkedList<CEFElement>) == 0x30);
+C_ASSERT(sizeof(CEELinkedList<CEFElement>) == (sizeof(void*) == 8 ? 56 : 0x30));
 
 // CEFGroup (RTTI .?AVCEFGroup@@, base CEFChunkRefObj<CEFGroup,8192>; vftable 0xE0EC4C, 5 slots, chunk
 // table 0xE0EC44; sizeof 0x78, pool 0x01114D60). One emission group: the elements one source element
@@ -70,14 +70,14 @@ public:
     BYTE                        m_bDetachRotation;      // +0x74 a negative matrix depth: new elements drop the rotation
 };
 
-C_ASSERT(offsetof(CEFGroup, m_bEmissionFinished)   == 0x10);
-C_ASSERT(offsetof(CEFGroup, m_pPrevSourceGroup)    == 0x14);
-C_ASSERT(offsetof(CEFGroup, m_pPrevUpdaterGroup)   == 0x1C);
-C_ASSERT(offsetof(CEFGroup, m_pUpdater)            == 0x24);
-C_ASSERT(offsetof(CEFGroup, m_pSourceElement)      == 0x28);
-C_ASSERT(offsetof(CEFGroup, m_elements)            == 0x30);
-C_ASSERT(offsetof(CEFGroup, m_fEmitted)            == 0x60);
-C_ASSERT(offsetof(CEFGroup, m_pPositionAnchor)     == 0x64);
-C_ASSERT(offsetof(CEFGroup, m_pDisplacementSource) == 0x70);
-C_ASSERT(offsetof(CEFGroup, m_bDetachRotation)     == 0x74);
-C_ASSERT(sizeof(CEFGroup) == 0x78);
+C_ASSERT(offsetof(CEFGroup, m_bEmissionFinished) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(CEFGroup, m_pPrevSourceGroup) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(offsetof(CEFGroup, m_pPrevUpdaterGroup) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(offsetof(CEFGroup, m_pUpdater) == (sizeof(void*) == 8 ? 64 : 0x24));
+C_ASSERT(offsetof(CEFGroup, m_pSourceElement) == (sizeof(void*) == 8 ? 72 : 0x28));
+C_ASSERT(offsetof(CEFGroup, m_elements) == (sizeof(void*) == 8 ? 80 : 0x30));
+C_ASSERT(offsetof(CEFGroup, m_fEmitted) == (sizeof(void*) == 8 ? 136 : 0x60));
+C_ASSERT(offsetof(CEFGroup, m_pPositionAnchor) == (sizeof(void*) == 8 ? 144 : 0x64));
+C_ASSERT(offsetof(CEFGroup, m_pDisplacementSource) == (sizeof(void*) == 8 ? 168 : 0x70));
+C_ASSERT(offsetof(CEFGroup, m_bDetachRotation) == (sizeof(void*) == 8 ? 176 : 0x74));
+C_ASSERT(sizeof(CEFGroup) == (sizeof(void*) == 8 ? 184 : 0x78));

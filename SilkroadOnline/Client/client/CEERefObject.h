@@ -32,7 +32,7 @@ public:
     unsigned int  m_referenceCount;        // +0x08: compared with zero by RequestRetirement
 };
 
-C_ASSERT(offsetof(CEERefObject, m_retirementRequested)  == 0x04);
-C_ASSERT(offsetof(CEERefObject, m_retirementDispatched) == 0x05);
-C_ASSERT(offsetof(CEERefObject, m_referenceCount)       == 0x08);
-C_ASSERT(sizeof(CEERefObject) == 0x0C);
+C_ASSERT(offsetof(CEERefObject, m_retirementRequested) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CEERefObject, m_retirementDispatched) == (sizeof(void*) == 8 ? 9 : 0x05));
+C_ASSERT(offsetof(CEERefObject, m_referenceCount) == (sizeof(void*) == 8 ? 12 : 0x08));
+C_ASSERT(sizeof(CEERefObject) == (sizeof(void*) == 8 ? 16 : 0x0C));

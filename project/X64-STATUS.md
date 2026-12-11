@@ -268,3 +268,22 @@ patch-server connectivity, launching the game and live SQL/gameplay remain untes
 Remaining unbuilt AMD64 programs: SR_GameServer.exe and sro_client.exe. The complete target
 must continue reporting failure until both build and all required runtime dependencies and
 integration checks are satisfied.
+
+## Client effect declaration and lifetime checks
+
+The IInterfaceVariable/SIFTVariable, effect reference/group/element and render-data
+memory declarations now retain their original x86 guards beside measured AMD64 guards.
+The effect lists retain their actual compiler pointer-to-member representation, including
+40-byte lists of complete groups and 56-byte lists of forward-declared elements on AMD64.
+Render vertices remain 24 bytes and serialized render states remain nine DWORDs (36 bytes).
+SEFRenderData serializes resource names/counts separately, never native resource pointers.
+
+client_record_tests now links the real CEERefObject and engine pool implementations. It
+checks immediate/deferred retirement, virtual retirement-hook dispatch, intrusive-list
+insert/remove/pop/clear, full-width launcher handles and the original resource archive
+round trips. These tests pass on both architectures. Variant payload copying and rendering
+are not covered; the inherited SIFTVariable shallow-copy issue remains documented in its header.
+
+The next observed game-client failures are further effect/engine declarations and native
+pointer assumptions. sro_client.exe remains unbuilt on AMD64; successful tests of these
+components do not imply a working client.

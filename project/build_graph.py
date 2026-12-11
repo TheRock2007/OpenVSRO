@@ -145,12 +145,16 @@ def load_targets():
         record_compile = builder.compiler(
             ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
              '/DSRO_CLIENT','/IJMX_Library\\BSLib\\ClientStl','/I.','/IJMX_Library',
+             '/ISilkroadOnline\\Client',
              '/IThirdParty\\DirectX\\DX90\\Include'],
             builder.out + r'\obj\client_record_tests')
         record_test = builder.out + r'\tests\client_record_tests.exe'
         builder.link(record_test, ['/nologo','/SUBSYSTEM:CONSOLE'], record_compile([
             r'project\tests\client_record_tests.cpp',
             r'SilkroadOnline\Client\client\ObjGeneralInfo.cpp',
+            r'SilkroadOnline\Client\client\CEERefObject.cpp',
+            r'JMX_Library\EngineCommon\AllocPool.cpp',
+            r'JMX_Library\EngineCommon\MemPoolManager.cpp',
             r'JMX_Library\GFXFileManager\JArchiveFm.cpp',
             r'JMX_Library\BSLib\PoolSpinLock.cpp']) + ['kernel32.lib'])
         builder.alias('client_record_tests', record_test)

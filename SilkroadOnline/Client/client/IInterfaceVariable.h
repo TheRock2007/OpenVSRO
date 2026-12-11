@@ -32,6 +32,6 @@ struct IInterfaceVariable
     int     m_nType;        // +20 pool/type index (-1 = none)
 };
 
-C_ASSERT(FIELD_OFFSET(IInterfaceVariable, m_strName) == 0x04);
-C_ASSERT(FIELD_OFFSET(IInterfaceVariable, m_nType) == 0x20);
-C_ASSERT(sizeof(IInterfaceVariable) == 0x24);
+C_ASSERT(FIELD_OFFSET(IInterfaceVariable, m_strName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(IInterfaceVariable, m_nType) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(sizeof(IInterfaceVariable) == (sizeof(void*) == 8 ? 48 : 0x24));

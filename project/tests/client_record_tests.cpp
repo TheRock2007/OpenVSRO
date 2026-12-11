@@ -11,6 +11,18 @@
 #include "SilkroadOnline/Client/client/CRTDunBlock.h"
 #include "GFXFileManager/JArchiveFm.h"
 #include "Common/Framework/LauncherHandle.h"
+#include "SilkroadOnline/Client/client/CEERefObject.h"
+#include "SilkroadOnline/Client/client/CEELinkedList.h"
+#include "SilkroadOnline/Client/client/SIFTVariable.h"
+#include "SilkroadOnline/Client/client/CEFRenderSystem.h"
+#include "SilkroadOnline/Client/client/CEFElement.h"
+
+bool BSAssertDialog(int, const char*, const char*, ...)
+{
+    fputs("FAIL: production engine-pool assertion\n", stderr);
+    abort();
+    return false; // VC2005 does not infer the CRT abort path as non-returning here.
+}
 
 static void Require(bool condition, const char* message)
 {
@@ -56,8 +68,59 @@ static void CheckRecord(size_t length)
     Require(archive.m_pCur == archive.m_pEnd, "reader consumes exactly one record");
 }
 
+struct EffectReference : public CEERefObject
+{
+    EffectReference() : calls(0) {}
+    virtual void OnRetirementReady() { ++calls; }
+    unsigned calls;
+};
+
+struct EffectNode
+{
+    EffectNode* previous;
+    EffectNode* next;
+};
+
+static void CheckEffectState()
+{
+    EffectReference ready;
+    Require(ready.m_referenceCount == 0 && !ready.m_retirementRequested &&
+            !ready.m_retirementDispatched, "effect reference initializes native state");
+    Require(ready.RequestRetirement() == 1 && ready.calls == 1 &&
+            ready.m_retirementRequested && ready.m_retirementDispatched,
+            "unreferenced effect dispatches the production retirement hook");
+    EffectReference held;
+    held.m_referenceCount = 2;
+    held.RequestRetirement();
+    Require(held.calls == 0 && held.m_retirementRequested && !held.m_retirementDispatched,
+            "referenced effect defers retirement");
+    held.m_referenceCount = 0;
+    held.RequestRetirement();
+    Require(held.calls == 1 && held.m_retirementDispatched, "effect dispatches after references are released");
+
+    CEELinkedList<EffectNode> list(&EffectNode::previous, &EffectNode::next);
+    EffectNode first = {}, second = {}, middle = {};
+    list.Append(&first);
+    list.Append(&second);
+    list.InsertBefore(&middle, &second);
+    Require(list.GetCount() == 3 && list.GetHead() == &first && list.GetTail() == &second &&
+            list.GetNext(&first) == &middle && list.GetPrev(&second) == &middle,
+            "effect list retains native links and pointer-to-member selectors");
+    Require(list.Remove(&middle) == &second && list.GetCount() == 2 &&
+            list.GetNext(&first) == &second && list.GetPrev(&second) == &first,
+            "effect list removes an interior node without corrupting its neighbors");
+    Require(list.PopFront() == &first && !first.previous && !first.next &&
+            list.GetHead() == &second && !second.previous,
+            "effect list pops and clears native node links");
+    Require(list.PopFront() == &second && !list.GetTail() && !list.PopFront(),
+            "effect list handles the last node and empty state");
+    list.Clear();
+    Require(list.GetCount() == 0 && !list.GetHead() && !list.GetTail(), "effect list clears its native endpoints");
+}
+
 int main()
 {
+    CheckEffectState();
     const UINT_PTR handleValue = sizeof(void*) == 8
         ? static_cast<UINT_PTR>(0x1234567887654321ui64) : static_cast<UINT_PTR>(0x87654321u);
     HWND window = reinterpret_cast<HWND>(handleValue);
