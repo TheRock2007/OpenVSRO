@@ -12,6 +12,7 @@ There are no separate competing build configurations in project/ or the IDE.
 ./build.ps1
 ./build.ps1 -Target @('servers','gameserver','smc_all','framework_resources')
 ./build.ps1 -Target client
+./build.ps1 -Target gameserver,client -KeepGoing
 ./build.ps1 -Target launcher
 ./build.ps1 -Configuration Release -Rebuild
 ./build.ps1 -Architecture x86 -Target server_suite
@@ -40,7 +41,8 @@ Legacy flat output is preserved under _Build/legacy during migration; only match
 EXE/DLL files are transferred to product folders, without replacing existing product files.
 Fast and Release share an architecture directory; command/define changes trigger Ninja rebuilds.
 `-Rebuild` cleans the selected target's dependency graph, without deleting other module outputs.
-`-Jobs` controls concurrency. Selected binaries are verified by their real PE COFF machine field.
+`-KeepGoing` collects independent compiler failures with Ninja `-k 0`; it still returns failure
+when any requested product fails. `-Jobs` controls concurrency. Selected binaries are verified by their real PE COFF machine field.
 A missing or mismatched required output fails the build.
 
 The installed MSVC v143 toolset is used for the AMD64 C++ migration. The source still uses legacy

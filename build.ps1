@@ -6,6 +6,7 @@ param(
     [ValidateRange(1,64)][int]$Jobs = 8,
     [string[]]$BuildOption = @(),
     [switch]$Rebuild,
+    [switch]$KeepGoing,
     [switch]$CleanOnly,
     [switch]$IncludeIDE
 )
@@ -70,7 +71,7 @@ try {
     $log = Join-Path $logs ("{0}-{1}-{2}.log" -f $Architecture,$Configuration,(Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
     @{
         architecture=$Architecture; configuration=$Configuration; jobs=$Jobs;
-        targets=@($Target); options=@($BuildOption); rebuild=[bool]$Rebuild
+        targets=@($Target); options=@($BuildOption); rebuild=[bool]$Rebuild; keep_going=[bool]$KeepGoing
     } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $requestPath -Encoding UTF8
     $names = @('OPENVSRO_VSROOT','OPENVSRO_MSVC_VERSION','OPENVSRO_MT_DIR')
     $saved = @{}

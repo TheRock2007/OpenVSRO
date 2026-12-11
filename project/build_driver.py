@@ -52,7 +52,10 @@ def build(request, report):
     if request['rebuild']:
         status = subprocess.call([str(ROOT/backend.NINJA),'-f',str(out/'build.ninja'),'-t','clean']+targets,cwd=ROOT)
         if status: return status, expected, []
-    command = [str(ROOT / backend.NINJA), '-f', str(out/'build.ninja'), '-j', str(request['jobs'])] + targets
+    command = [str(ROOT / backend.NINJA), '-f', str(out/'build.ninja'), '-j', str(request['jobs'])]
+    if request.get('keep_going', False):
+        command += ['-k', '0']
+    command += targets
     status = run_native(command, report)
     if any(target in targets for target in ('complete','certification','certification_tests')):
         cargo = shutil.which('cargo')
