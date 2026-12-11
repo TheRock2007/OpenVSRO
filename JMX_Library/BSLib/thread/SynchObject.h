@@ -98,6 +98,13 @@ public:
     BOOL          m_bAcquired;
 };
 
+#ifdef _WIN64
+// Native in-memory layouts with the release MSVC STL; no serialized data uses these classes.
+C_ASSERT(FIELD_OFFSET(CSynchObject, m_strName) == 0x10);
+C_ASSERT(FIELD_OFFSET(CCriticalSectionBS, m_cs) == 0x30);
+C_ASSERT(sizeof(CCriticalSectionBS) == 0x58);
+#else
 C_ASSERT(FIELD_OFFSET(CSynchObject, m_strName) == 8);
 C_ASSERT(FIELD_OFFSET(CCriticalSectionBS, m_cs) == 36);
 C_ASSERT(sizeof(CCriticalSectionBS) == 60);
+#endif

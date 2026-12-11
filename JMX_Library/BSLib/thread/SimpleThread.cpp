@@ -12,7 +12,9 @@ CSimpleThread::CSimpleThread()
     // The original starts the thread through a thunk written into the object (heap memory, which
     // faults under DEP); here StartProc gets the object and the argument instead, the thunk
     // bytes stay unused.
+#ifndef _WIN64
     InitThunk((DWORD_PTR)ThunkProc, this);
+#endif
 }
 
 namespace
@@ -31,6 +33,23 @@ unsigned __stdcall CSimpleThread::StartProc(void* pParam)
     SIMPLE_THREAD_START start = *(SIMPLE_THREAD_START*)pParam;
     delete (SIMPLE_THREAD_START*)pParam;
     return ThunkProc(start.pThis, start.pArg);
+}
+
+unsigned __stdcall CSimpleThread::ThunkProc(CSimpleThread* pThis, void* pArg)
+{
+    pThis->Run(pArg);
+    return 0;
+}
+
+BOOL CSimpleThread::Close()
+{
+    if (!m_hThread)
+        return FALSE;
+    WaitForSingleObject(m_hThread, g_bBSDebugAsserted ? 100 : INFINITE);
+    CloseHandle(m_hThread);
+    m_hThread = NULL;
+    m_bSuspended = TRUE;
+    return TRUE;
 }
 
 CSimpleThread::~CSimpleThread()

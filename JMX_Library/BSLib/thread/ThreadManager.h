@@ -38,7 +38,7 @@ struct THREAD_DESC
     unsigned        dwStackSize;    // +10
 };
 
-C_ASSERT(sizeof(THREAD_DESC) == 20);
+C_ASSERT(sizeof(THREAD_DESC) == (sizeof(void*) == 8 ? 32 : 20));
 
 // Ideal-processor selection for CThreadManager::CreateThreads.
 struct THREAD_AFFINITY
@@ -67,11 +67,19 @@ public:
     CCriticalSectionBS  m_cs;           // +44
 };
 
+#ifdef _WIN64
+C_ASSERT(FIELD_OFFSET(CThreadControl, m_desc) == 0x18);
+C_ASSERT(FIELD_OFFSET(CThreadControl, m_dwKey) == 0x38);
+C_ASSERT(FIELD_OFFSET(CThreadControl, m_pManager) == 0x48);
+C_ASSERT(FIELD_OFFSET(CThreadControl, m_cs) == 0x50);
+C_ASSERT(sizeof(CThreadControl) == 0xA8);
+#else
 C_ASSERT(FIELD_OFFSET(CThreadControl, m_desc) == 0x20);
 C_ASSERT(FIELD_OFFSET(CThreadControl, m_dwKey) == 0x34);
 C_ASSERT(FIELD_OFFSET(CThreadControl, m_pManager) == 0x40);
 C_ASSERT(FIELD_OFFSET(CThreadControl, m_cs) == 0x44);
 C_ASSERT(sizeof(CThreadControl) == 0x80);
+#endif
 
 typedef DWORD (WINAPI* PFN_SETTHREADIDEALPROCESSOR)(HANDLE hThread, DWORD dwIdealProcessor);
 
@@ -115,7 +123,14 @@ public:
     PFN_SETTHREADIDEALPROCESSOR m_pfnSetThreadIdealProcessor;   // +50
 };
 
+#ifdef _WIN64
+C_ASSERT(FIELD_OFFSET(CThreadManager, m_mapThreads) == 0x10);
+C_ASSERT(FIELD_OFFSET(CThreadManager, m_cs) == 0x20);
+C_ASSERT(FIELD_OFFSET(CThreadManager, m_pfnSetThreadIdealProcessor) == 0x78);
+C_ASSERT(sizeof(CThreadManager) == 0x80);
+#else
 C_ASSERT(FIELD_OFFSET(CThreadManager, m_mapThreads) == 8);
 C_ASSERT(FIELD_OFFSET(CThreadManager, m_cs) == 0x14);
 C_ASSERT(FIELD_OFFSET(CThreadManager, m_pfnSetThreadIdealProcessor) == 0x50);
 C_ASSERT(sizeof(CThreadManager) == 0x54);
+#endif

@@ -35,7 +35,7 @@ struct CRuntimeClass
     CRuntimeClass*  m_pBaseClass;                       // +10
 };
 
-C_ASSERT(sizeof(CRuntimeClass) == 20);
+C_ASSERT(sizeof(CRuntimeClass) == (sizeof(void*) == 8 ? 40 : 20));
 #endif
 
 // Declares the static record, GetRuntimeClass and (DYNCREATE) the factory / deleter pair.
@@ -81,7 +81,7 @@ public:
     BOOL IsKindOf(const CRuntimeClass* pClass) const;
 };
 
-C_ASSERT(sizeof(CBase) == 4);
+C_ASSERT(sizeof(CBase) == sizeof(void*));
 
 // The worker object a task's threads run (CThreadControl calls Run). Initialize is called once
 // by Proactor_Create with the owning CTask.
@@ -107,9 +107,17 @@ public:
     CCriticalSectionBS  m_cs;           // +10
 };
 
+#ifdef _WIN64
+C_ASSERT(FIELD_OFFSET(CServiceObject, m_nActive) == 8);
+C_ASSERT(FIELD_OFFSET(CServiceObject, m_pOwner) == 0x10);
+C_ASSERT(FIELD_OFFSET(CServiceObject, m_pParam) == 0x18);
+C_ASSERT(FIELD_OFFSET(CServiceObject, m_cs) == 0x20);
+C_ASSERT(sizeof(CServiceObject) == 0x78);
+#else
 C_ASSERT(FIELD_OFFSET(CServiceObject, m_nActive) == 4);
 C_ASSERT(FIELD_OFFSET(CServiceObject, m_cs) == 0x10);
 C_ASSERT(sizeof(CServiceObject) == 0x4C);
+#endif
 
 // Base of the objects that dispatch socket I/O (proactors and peer processes).
 class CServiceObjectSock : public CServiceObject
@@ -129,4 +137,4 @@ public:
     virtual IQue<CMsg*>* GetSendQueue();                 // 8
 };
 
-C_ASSERT(sizeof(CServiceObjectSock) == 0x4C);
+C_ASSERT(sizeof(CServiceObjectSock) == sizeof(CServiceObject));
