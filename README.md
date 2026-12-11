@@ -1,3 +1,14 @@
+# OpenVSRO - TheRock2007 fork
+
+Development branch: `development`. See [the fork workflow](project/README.md) for setup,
+build scripts, named fix publishing, and upstream integration.
+
+**Native x64 is a migration goal, not a completed port.** The original servers target
+x86/VC2005. The experimental AMD64 build exposes real C++ ABI blockers; see
+[x64 status](project/X64-STATUS.md). Use `Build-Project.cmd -Architecture x86` for the baseline.
+
+The original project's documentation follows.
+
 # VSRO_Rewrite
 
 C++ rewrite of the Joymax Silkroad Online (vSRO) server modules, based on the IDA analysis in
