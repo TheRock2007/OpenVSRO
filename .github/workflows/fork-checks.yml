@@ -24,6 +24,9 @@ jobs:
       - name: Setup server toolchain
         shell: powershell
         run: ./tools/setup.ps1
+      - name: Validate upstream integration workflow
+        shell: powershell
+        run: python project/tests/test_workflow.py
       - name: Build and verify x86 PE headers
         shell: powershell
         run: ./project/build.ps1 -Architecture x86

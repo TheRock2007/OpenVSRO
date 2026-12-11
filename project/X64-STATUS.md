@@ -3,6 +3,17 @@
 Upstream baseline: `438cdc709afe55e323c835a49fc3a654b6e18c54`.
 Goal: native x64 server modules. **Not achieved by the tooling setup.**
 
+## Verified baseline
+
+- All eight x86 server executables built successfully through the fork wrapper:
+  GatewayServer, DownloadServer, MachineManager, FarmManager, AgentServer, GlobalManager,
+  SR_ShardManager and SR_GameServer.
+- Their COFF machine fields were verified as `0x014C`; outputs are in `build/x86/fast/bin`.
+- Both root CMD and PowerShell wrappers were also verified from outside the source directory.
+- Local integration tests passed for upstream review, a merge without a commit, backup branch
+  creation, conflict handling, merge abort, and rejection of an uncommitted working tree.
+- No server was started and no database or live-client compatibility test was performed.
+
 ## Verified blockers
 
 An actual GatewayServer compile with the installed Visual Studio AMD64 compiler and Windows
@@ -18,6 +29,19 @@ SDK fails in the existing C++ declarations. Examples:
   names or redesigned explicit retention once compilation reaches the link stage.
 - Local original DLLs must be audited: a native AMD64 process cannot load an x86 DLL.
   Each required dependency needs an AMD64 build, replacement, or an explicit process boundary.
+
+The local runtime inventory found 22 EXE/DLL files, all x86. A concrete external dependency is
+`XTrap4Server.dll`: `JMX_CommonServers/AgentServer/XTrap.cpp:35` loads it in-process;
+`XTrap_Initialize` fails when loading fails. The repository contains the interface/wrapper,
+not the implementation source needed to rebuild that DLL. A compatible AMD64 implementation
+is required to preserve this behavior in an entirely native AMD64 deployment. The existing
+`AGENT_XTRAP_DETECTION_OFF` option does not remove the DLL load or its initialization.
+No anti-cheat checks were disabled as part of the tooling setup.
+
+The static source inventory examined 4,255 C/C++ files and matched 13,043 layout assertion
+lines, 2,551 possible pointer-to-32-bit conversion lines, 500 raw-offset candidates, and eight
+inline-assembly candidates. These counts include all upstream source scopes and possible
+false positives; they are not a count of confirmed server defects.
 
 The generator preserves assertions and treats pointer truncation warnings C4302/C4311/C4312
 as errors. It deliberately does not claim that bypassing assertions is a port.
