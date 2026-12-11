@@ -19,7 +19,7 @@ class __single_inheritance CMainWindow;
 // Handler of a division manager message: pMsg, or pMassive (pMsg NULL) for a massive message.
 typedef void (CMainWindow::*PFN_CUL_MSG_HANDLER)(CMsg* pMsg,
                                                  ServerFramework::CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_CUL_MSG_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_CUL_MSG_HANDLER) == (sizeof(void*) == 8 ? 8 : 4));
 
 // Opcodes of the division manager the window uses.
 enum
@@ -64,7 +64,7 @@ struct CUL_PERIOD_ROW
     std::map<WORD, DWORD>   mapUserCount;   // +20 shard ID -> users
 };
 
-C_ASSERT(sizeof(CUL_PERIOD_ROW) == 0x2C);
+C_ASSERT(sizeof(CUL_PERIOD_ROW) == (sizeof(void*) == 8 ? 48 : 0x2C));
 
 // The periods of the "All Shards" list by the text of their begin time.
 typedef std::map<std::string, CUL_PERIOD_ROW*> CulPeriodRowMap;
@@ -109,7 +109,7 @@ public:
     int                 m_nColumns;             // +40094 columns of the list
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_hList) == 0x40078);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_nColumns) == 0x40094);
-C_ASSERT(sizeof(CMainWindow) == 0x40098);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_hList) == (sizeof(void*) == 8 ? 524488 : 0x40078));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_nColumns) == (sizeof(void*) == 8 ? 524544 : 0x40094));
+C_ASSERT(sizeof(CMainWindow) == (sizeof(void*) == 8 ? 524552 : 0x40098));

@@ -45,8 +45,8 @@ public:
     CMainWindow     m_Window;       // +4
 };
 
-C_ASSERT(FIELD_OFFSET(CUserStatistics, m_Window) == 4);
-C_ASSERT(sizeof(CUserStatistics) == 0x144);
+C_ASSERT(FIELD_OFFSET(CUserStatistics, m_Window) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(sizeof(CUserStatistics) == (sizeof(void*) == 8 ? 432 : 0x144));
 
 extern CUserStatistics g_UserStatistics;    // 0x1003D118
 

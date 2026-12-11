@@ -22,4 +22,4 @@ private:
     std::vector<__int64> m_serials;
 };
 
-C_ASSERT(sizeof(CGuildItemWindow) == 0x94);
+C_ASSERT(sizeof(CGuildItemWindow) == (sizeof(void*) == 8 ? 248 : 0x94));

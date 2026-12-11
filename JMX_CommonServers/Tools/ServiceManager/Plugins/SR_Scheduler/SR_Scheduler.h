@@ -52,7 +52,7 @@ public:
     CMainWindow     m_Window;       // +4
 };
 
-C_ASSERT(FIELD_OFFSET(CSR_Scheduler, m_Window) == 4);
-C_ASSERT(sizeof(CSR_Scheduler) == 0x80298);
+C_ASSERT(FIELD_OFFSET(CSR_Scheduler, m_Window) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(sizeof(CSR_Scheduler) == (sizeof(void*) == 8 ? 1049680 : 0x80298));
 
 extern CSR_Scheduler g_SRScheduler;     // 0x100D20A8

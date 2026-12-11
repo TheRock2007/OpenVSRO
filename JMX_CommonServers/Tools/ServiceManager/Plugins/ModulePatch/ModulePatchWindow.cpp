@@ -1,3 +1,4 @@
+#include "BSNet/SessionEvent.h"
 #include "ModulePatchWindow.h"
 #include "ServerFramework/GdiUtil.h"
 #include "Tools/ServiceManager/Framework/WindowClass.h"
@@ -38,7 +39,7 @@ namespace
     {
         RECT bounds = { x, y, x + width, y + height };
         if (control.CreateWin32Window(exStyle, type, text, WS_CHILD | WS_VISIBLE,
-                                      parent, module, bounds, reinterpret_cast<HMENU>(id)))
+                                      parent, module, bounds, reinterpret_cast<HMENU>(static_cast<INT_PTR>(id))))
             control.SetFont(font);
     }
 
@@ -759,10 +760,12 @@ bool CModulePatchWindow::OnMsg(CMsg* msg, CMassiveMsg* massive)
     case FileCompleted:
     case FileFailed:
         {
-            if (msg->GetUnreadSize() < 2 * sizeof(DWORD))
+            if (msg->GetUnreadSize() < sizeof(DWORD) +
+                (msg->GetOpcode() == FileCompleted ? sizeof(DWORD_PTR) : sizeof(DWORD)))
                 return true;
-            DWORD transfer, context;
-            *msg >> transfer >> context;
+            DWORD transfer;
+            *msg >> transfer;
+            DWORD_PTR context = ReadSessionEventContext(msg);
             if (!m_activeFileSession || transfer != m_activeFileSession || transfer != msg->m_dwSessionID)
                 return true;
             if (msg->GetOpcode() == FileCompleted && context)

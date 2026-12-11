@@ -28,8 +28,8 @@ public:
     char* m_pReserved;          // +40  búfer de 1 MB que solo se reserva y se libera
 };
 
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_line) == 4);
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pBuffer) == 32);
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pCursor) == 36);
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pReserved) == 40);
-C_ASSERT(sizeof(CRefDataParser2) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_line) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pBuffer) == (sizeof(void*) == 8 ? 56 : 32));
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pCursor) == (sizeof(void*) == 8 ? 64 : 36));
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pReserved) == (sizeof(void*) == 8 ? 72 : 40));
+C_ASSERT(sizeof(CRefDataParser2) == (sizeof(void*) == 8 ? 80 : 0x2C));

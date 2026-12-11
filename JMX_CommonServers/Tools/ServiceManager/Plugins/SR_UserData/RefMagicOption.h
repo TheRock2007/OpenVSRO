@@ -35,13 +35,13 @@ public:
     std::vector<DWORD>  m_vecList2;                 // +1F8 emptied by Parse, never filled
 };
 
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_dwID) == 0x8);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_strAttrType) == 0x28);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_dwMLevel) == 0x44);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwParam) == 0x50);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwExcFunc) == 0x90);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_astrAvailItemGroup) == 0xA8);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwReqClass) == 0x1C0);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_vecList1) == 0x1E8);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, m_vecList2) == 0x1F8);
-C_ASSERT(sizeof(RefMagicOption) == 0x208);
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_dwID) == (sizeof(void*) == 8 ? 12 : 0x8));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_strAttrType) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_dwMLevel) == (sizeof(void*) == 8 ? 80 : 0x44));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwParam) == (sizeof(void*) == 8 ? 92 : 0x50));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwExcFunc) == (sizeof(void*) == 8 ? 156 : 0x90));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_astrAvailItemGroup) == (sizeof(void*) == 8 ? 184 : 0xA8));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_adwReqClass) == (sizeof(void*) == 8 ? 504 : 0x1C0));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_vecList1) == (sizeof(void*) == 8 ? 544 : 0x1E8));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, m_vecList2) == (sizeof(void*) == 8 ? 568 : 0x1F8));
+C_ASSERT(sizeof(RefMagicOption) == (sizeof(void*) == 8 ? 592 : 0x208));

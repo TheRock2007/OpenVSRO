@@ -35,7 +35,7 @@ public:
     HWND    m_hAllianceList;    // +84  list 1073
 };
 
-C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hMemberList) == 0x80);
-C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hAllianceList) == 0x84);
-C_ASSERT(sizeof(CGuildWindow) == 0x88);
+C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hMemberList) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CGuildWindow, m_hAllianceList) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CGuildWindow) == (sizeof(void*) == 8 ? 232 : 0x88));

@@ -76,7 +76,7 @@ private:
 
 public:
     typedef void (CMainWindow::*PFN_UD_MSG_HANDLER)(CMsg*, ServerFramework::CMassiveMsg*);
-    C_ASSERT(sizeof(PFN_UD_MSG_HANDLER) == 4);
+    C_ASSERT(sizeof(PFN_UD_MSG_HANDLER) == sizeof(void*));
     PFN_UD_MSG_HANDLER      m_aHandler[0xFFFF];         // +70
     CTabWindow              m_TabWindow;                // +4006C
     CUserWindow             m_UserWindow;               // +40120
@@ -92,16 +92,16 @@ public:
     CSiegeFortressWindow    m_SiegeFortressWindow;      // +406C0
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == 0x70);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == 0x4006C);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_UserWindow) == 0x40120);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_CharacterWindow) == 0x401B4);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_ItemWindow) == 0x40238);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_SkillWindow) == 0x402E0);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_GuildWindow) == 0x40368);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_QuestWindow) == 0x403F0);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_PetWindow) == 0x40490);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_GuildItemWindow) == 0x40518);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TrijobRankingWindow) == 0x405AC);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TrainingCampWindow) == 0x40638);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_SiegeFortressWindow) == 0x406C0);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == (sizeof(void*) == 8 ? 524464 : 0x4006C));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_UserWindow) == (sizeof(void*) == 8 ? 524736 : 0x40120));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_CharacterWindow) == (sizeof(void*) == 8 ? 524976 : 0x401B4));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_ItemWindow) == (sizeof(void*) == 8 ? 525200 : 0x40238));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_SkillWindow) == (sizeof(void*) == 8 ? 525480 : 0x402E0));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_GuildWindow) == (sizeof(void*) == 8 ? 525712 : 0x40368));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_QuestWindow) == (sizeof(void*) == 8 ? 525944 : 0x403F0));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_PetWindow) == (sizeof(void*) == 8 ? 526200 : 0x40490));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_GuildItemWindow) == (sizeof(void*) == 8 ? 526432 : 0x40518));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TrijobRankingWindow) == (sizeof(void*) == 8 ? 526680 : 0x405AC));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TrainingCampWindow) == (sizeof(void*) == 8 ? 526920 : 0x40638));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_SiegeFortressWindow) == (sizeof(void*) == 8 ? 527152 : 0x406C0));

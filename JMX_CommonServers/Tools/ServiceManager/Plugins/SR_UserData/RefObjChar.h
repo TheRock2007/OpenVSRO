@@ -47,11 +47,11 @@ public:
     BYTE        m_byTextureType;        // +238
 };
 
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_dwLvl) == 0x1A8);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_byInventorySize) == 0x1D0);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_wCanStore) == 0x1D2);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_wMaxPassenger) == 0x1D8);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_dwPD) == 0x1E0);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_adwDefaultSkill) == 0x210);
-C_ASSERT(FIELD_OFFSET(RefObjChar, m_byTextureType) == 0x238);
-C_ASSERT(sizeof(RefObjChar) == 0x23C);
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_dwLvl) == (sizeof(void*) == 8 ? 472 : 0x1A8));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_byInventorySize) == (sizeof(void*) == 8 ? 512 : 0x1D0));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_wCanStore) == (sizeof(void*) == 8 ? 514 : 0x1D2));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_wMaxPassenger) == (sizeof(void*) == 8 ? 520 : 0x1D8));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_dwPD) == (sizeof(void*) == 8 ? 528 : 0x1E0));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_adwDefaultSkill) == (sizeof(void*) == 8 ? 576 : 0x210));
+C_ASSERT(FIELD_OFFSET(RefObjChar, m_byTextureType) == (sizeof(void*) == 8 ? 616 : 0x238));
+C_ASSERT(sizeof(RefObjChar) == (sizeof(void*) == 8 ? 624 : 0x23C));

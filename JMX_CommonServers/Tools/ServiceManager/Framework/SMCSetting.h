@@ -41,5 +41,5 @@ C_ASSERT(FIELD_OFFSET(sSMCSetting, szPasswordMD5) == 0x314);
 C_ASSERT(FIELD_OFFSET(sSMCSetting, szSSNumber2MD5) == 0x418);
 C_ASSERT(FIELD_OFFSET(sSMCSetting, bySecurityGroup) == 0x51C);
 C_ASSERT(FIELD_OFFSET(sSMCSetting, bLoggedIn) == 0x520);
-C_ASSERT(FIELD_OFFSET(sSMCSetting, mapSection) == 0x524);
-C_ASSERT(sizeof(sSMCSetting) == 0x530);
+C_ASSERT(FIELD_OFFSET(sSMCSetting, mapSection) == (sizeof(void*) == 8 ? 1320 : 0x524));
+C_ASSERT(sizeof(sSMCSetting) == (sizeof(void*) == 8 ? 1336 : 0x530));

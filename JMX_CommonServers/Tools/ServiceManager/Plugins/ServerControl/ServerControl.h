@@ -46,7 +46,7 @@ public:
     CServerControlWindow    m_Window;       // +4
 };
 
-C_ASSERT(FIELD_OFFSET(CServerControl, m_Window) == 4);
+C_ASSERT(FIELD_OFFSET(CServerControl, m_Window) == (sizeof(void*) == 8 ? 8 : 4));
 
 extern CServerControl g_ServerControl;      // 0x1005B488
 

@@ -130,15 +130,15 @@ private:
     static CGameRefData* s_pInstance;       // 0x100D6BBC
 };
 
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapChar) == 12);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSkill) == 24);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSkillMastery) == 36);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapQuest) == 48);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOption) == 60);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOptAssign) == 72);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapLevelExpOffset) == 84);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSiegeFortress) == 96);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOptionSet) == 108);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapServerEventID) == 120);
-C_ASSERT(FIELD_OFFSET(CGameRefData, m_hashText) == 132);
-C_ASSERT(sizeof(CGameRefData) == 0xAC);
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapChar) == (sizeof(void*) == 8 ? 16 : 12));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSkill) == (sizeof(void*) == 8 ? 32 : 24));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSkillMastery) == (sizeof(void*) == 8 ? 48 : 36));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapQuest) == (sizeof(void*) == 8 ? 64 : 48));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOption) == (sizeof(void*) == 8 ? 80 : 60));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOptAssign) == (sizeof(void*) == 8 ? 96 : 72));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapLevelExpOffset) == (sizeof(void*) == 8 ? 112 : 84));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapSiegeFortress) == (sizeof(void*) == 8 ? 128 : 96));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapMagicOptionSet) == (sizeof(void*) == 8 ? 144 : 108));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_mapServerEventID) == (sizeof(void*) == 8 ? 160 : 120));
+C_ASSERT(FIELD_OFFSET(CGameRefData, m_hashText) == (sizeof(void*) == 8 ? 176 : 132));
+C_ASSERT(sizeof(CGameRefData) == (sizeof(void*) == 8 ? 240 : 0xAC));

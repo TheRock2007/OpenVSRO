@@ -30,8 +30,8 @@ public:
     std::string m_strNoticeCondition;   // +B4
 };
 
-C_ASSERT(FIELD_OFFSET(RefQuest, m_strCodeName) == 0x8);
-C_ASSERT(FIELD_OFFSET(RefQuest, m_byLevel) == 0x24);
-C_ASSERT(FIELD_OFFSET(RefQuest, m_strNameString) == 0x28);
-C_ASSERT(FIELD_OFFSET(RefQuest, m_strNoticeCondition) == 0xB4);
-C_ASSERT(sizeof(RefQuest) == 0xD0);
+C_ASSERT(FIELD_OFFSET(RefQuest, m_strCodeName) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(FIELD_OFFSET(RefQuest, m_byLevel) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(RefQuest, m_strNameString) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(RefQuest, m_strNoticeCondition) == (sizeof(void*) == 8 ? 216 : 0xB4));
+C_ASSERT(sizeof(RefQuest) == (sizeof(void*) == 8 ? 248 : 0xD0));

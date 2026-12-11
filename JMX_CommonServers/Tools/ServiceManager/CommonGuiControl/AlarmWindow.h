@@ -48,4 +48,4 @@ protected:
     DWORD m_frequency;              // +0x98
 };
 
-C_ASSERT(sizeof(CAlarmWindow) == 0x9C);
+C_ASSERT(sizeof(CAlarmWindow) == (sizeof(void*) == 8 ? 256 : 0x9C));

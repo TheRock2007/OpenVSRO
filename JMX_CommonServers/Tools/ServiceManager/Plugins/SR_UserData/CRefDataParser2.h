@@ -29,7 +29,7 @@ public:
     char*       m_pWork;        // +28  1 MB, not used
 };
 
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_LineParser) == 0x4);
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pBuffer) == 0x20);
-C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pWork) == 0x28);
-C_ASSERT(sizeof(CRefDataParser2) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_LineParser) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pBuffer) == (sizeof(void*) == 8 ? 56 : 0x20));
+C_ASSERT(FIELD_OFFSET(CRefDataParser2, m_pWork) == (sizeof(void*) == 8 ? 72 : 0x28));
+C_ASSERT(sizeof(CRefDataParser2) == (sizeof(void*) == 8 ? 80 : 0x2C));

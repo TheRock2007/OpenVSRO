@@ -48,12 +48,12 @@ public:
     DWORD       m_dwLastSendTick;       // +3E4
 };
 
-C_ASSERT(FIELD_OFFSET(CSMNet, m_NetEngine) == 0x4);
-C_ASSERT(FIELD_OFFSET(CSMNet, m_pTask) == 0x3D8);
-C_ASSERT(FIELD_OFFSET(CSMNet, m_dwSessionID) == 0x3DC);
-C_ASSERT(FIELD_OFFSET(CSMNet, m_bConnected) == 0x3E0);
-C_ASSERT(FIELD_OFFSET(CSMNet, m_dwLastSendTick) == 0x3E4);
-C_ASSERT(sizeof(CSMNet) == 0x3E8);
+C_ASSERT(FIELD_OFFSET(CSMNet, m_NetEngine) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(CSMNet, m_pTask) == (sizeof(void*) == 8 ? 1496 : 0x3D8));
+C_ASSERT(FIELD_OFFSET(CSMNet, m_dwSessionID) == (sizeof(void*) == 8 ? 1504 : 0x3DC));
+C_ASSERT(FIELD_OFFSET(CSMNet, m_bConnected) == (sizeof(void*) == 8 ? 1508 : 0x3E0));
+C_ASSERT(FIELD_OFFSET(CSMNet, m_dwLastSendTick) == (sizeof(void*) == 8 ? 1512 : 0x3E4));
+C_ASSERT(sizeof(CSMNet) == (sizeof(void*) == 8 ? 1520 : 0x3E8));
 
 // 0x4ED6F0 and the pointer the plugins get (dword_4ED000, set by Start).
 extern CSMNet g_SMNet;

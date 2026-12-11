@@ -54,6 +54,6 @@ public:
     HWND    m_hRankType;    // +88  type combo box (1047)
 };
 
-C_ASSERT(FIELD_OFFSET(CTrijobRankingWindow, m_hList) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CTrijobRankingWindow, m_hRankType) == 0x88);
-C_ASSERT(sizeof(CTrijobRankingWindow) == 0x8C);
+C_ASSERT(FIELD_OFFSET(CTrijobRankingWindow, m_hList) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CTrijobRankingWindow, m_hRankType) == (sizeof(void*) == 8 ? 232 : 0x88));
+C_ASSERT(sizeof(CTrijobRankingWindow) == (sizeof(void*) == 8 ? 240 : 0x8C));

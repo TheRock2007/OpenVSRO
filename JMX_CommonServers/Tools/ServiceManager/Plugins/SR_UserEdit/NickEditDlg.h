@@ -29,4 +29,4 @@ public:
     std::string m_newNickname;    // +180
 };
 
-C_ASSERT(sizeof(CNickEditDlg) == 208);
+C_ASSERT(sizeof(CNickEditDlg) == (sizeof(void*) == 8 ? 304 : 208));

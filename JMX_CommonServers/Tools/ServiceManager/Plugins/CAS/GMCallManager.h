@@ -67,5 +67,5 @@ public:
     static CGMCallManager* s_pInstance;     // 0x101143E0
 };
 
-C_ASSERT(FIELD_OFFSET(CGMCallManager, m_mapWaiting) == 0xC);
-C_ASSERT(sizeof(CGMCallManager) == 0x18);
+C_ASSERT(FIELD_OFFSET(CGMCallManager, m_mapWaiting) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(sizeof(CGMCallManager) == (sizeof(void*) == 8 ? 32 : 0x18));

@@ -31,8 +31,8 @@ public:
     std::string m_strFocusIcon;         // +84
 };
 
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_strNameCode) == 0x8);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_dwGroupNum) == 0x24);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_dwTabID) == 0x60);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_strIcon) == 0x68);
-C_ASSERT(sizeof(RefSkillMastery) == 0xA0);
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_strNameCode) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_dwGroupNum) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_dwTabID) == (sizeof(void*) == 8 ? 120 : 0x60));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, m_strIcon) == (sizeof(void*) == 8 ? 128 : 0x68));
+C_ASSERT(sizeof(RefSkillMastery) == (sizeof(void*) == 8 ? 192 : 0xA0));

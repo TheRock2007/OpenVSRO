@@ -39,7 +39,7 @@ public:
     HWND    m_hItemList;    // +84  inventory of a pet (1092)
 };
 
-C_ASSERT(FIELD_OFFSET(CPetWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CPetWindow, m_hPetList) == 0x80);
-C_ASSERT(FIELD_OFFSET(CPetWindow, m_hItemList) == 0x84);
-C_ASSERT(sizeof(CPetWindow) == 0x88);
+C_ASSERT(FIELD_OFFSET(CPetWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CPetWindow, m_hPetList) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CPetWindow, m_hItemList) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CPetWindow) == (sizeof(void*) == 8 ? 232 : 0x88));

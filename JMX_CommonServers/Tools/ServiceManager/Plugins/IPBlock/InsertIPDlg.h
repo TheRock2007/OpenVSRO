@@ -52,7 +52,7 @@ public:
     std::string m_strDescription;   // +D8
 };
 
-C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_hIPBegin) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_strIPBegin) == 0x84);
-C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_strDescription) == 0xD8);
-C_ASSERT(sizeof(CInsertIPDlg) == 0xF4);
+C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_hIPBegin) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_strIPBegin) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(FIELD_OFFSET(CInsertIPDlg, m_strDescription) == (sizeof(void*) == 8 ? 320 : 0xD8));
+C_ASSERT(sizeof(CInsertIPDlg) == (sizeof(void*) == 8 ? 352 : 0xF4));

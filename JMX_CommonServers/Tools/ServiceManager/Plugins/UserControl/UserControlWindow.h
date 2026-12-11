@@ -97,9 +97,9 @@ public:
     CTabWindow                              m_TabWindow;    // +40248
 };
 
-C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_btnQuery) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_editUserID) == 0x15C);
-C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_UserList) == 0x1CC);
-C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_listUser) == 0x240);
-C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_TabWindow) == 0x40248);
-C_ASSERT(sizeof(CUserControlWindow) == 0x402D8);
+C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_btnQuery) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_editUserID) == (sizeof(void*) == 8 ? 576 : 0x15C));
+C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_UserList) == (sizeof(void*) == 8 ? 760 : 0x1CC));
+C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_listUser) == (sizeof(void*) == 8 ? 952 : 0x240));
+C_ASSERT(FIELD_OFFSET(CUserControlWindow, m_TabWindow) == (sizeof(void*) == 8 ? 525248 : 0x40248));
+C_ASSERT(sizeof(CUserControlWindow) == (sizeof(void*) == 8 ? 525480 : 0x402D8));

@@ -35,4 +35,4 @@ public:
     static const char* GetSeverityName(DWORD dwFlags);
 };
 
-C_ASSERT(sizeof(CLogWindow) == 112);
+C_ASSERT(sizeof(CLogWindow) == (sizeof(void*) == 8 ? 184 : 112));

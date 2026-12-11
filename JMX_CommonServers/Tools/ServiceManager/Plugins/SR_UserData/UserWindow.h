@@ -85,8 +85,8 @@ public:
     std::list<UD_USER_ROW*>     m_listUser;     // +88  rows of the answers
 };
 
-C_ASSERT(FIELD_OFFSET(CUserWindow, m_hList) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CUserWindow, m_nShardCount) == 0x80);
-C_ASSERT(FIELD_OFFSET(CUserWindow, m_bQueried) == 0x85);
-C_ASSERT(FIELD_OFFSET(CUserWindow, m_listUser) == 0x88);
-C_ASSERT(sizeof(CUserWindow) == 0x94);
+C_ASSERT(FIELD_OFFSET(CUserWindow, m_hList) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CUserWindow, m_nShardCount) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CUserWindow, m_bQueried) == (sizeof(void*) == 8 ? 221 : 0x85));
+C_ASSERT(FIELD_OFFSET(CUserWindow, m_listUser) == (sizeof(void*) == 8 ? 224 : 0x88));
+C_ASSERT(sizeof(CUserWindow) == (sizeof(void*) == 8 ? 240 : 0x94));

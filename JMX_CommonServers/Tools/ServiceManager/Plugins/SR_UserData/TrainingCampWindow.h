@@ -34,7 +34,7 @@ public:
     HWND    m_hBuffList;        // +84  buff status (1107)
 };
 
-C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hMemberList) == 0x80);
-C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hBuffList) == 0x84);
-C_ASSERT(sizeof(CTrainingCampWindow) == 0x88);
+C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hMemberList) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CTrainingCampWindow, m_hBuffList) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CTrainingCampWindow) == (sizeof(void*) == 8 ? 232 : 0x88));

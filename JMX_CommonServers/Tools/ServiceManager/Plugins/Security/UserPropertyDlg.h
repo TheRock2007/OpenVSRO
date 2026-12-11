@@ -69,8 +69,8 @@ public:
     HWND            m_hContentGroup;    // +28C
 };
 
-C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_byMode) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_NewUser) == 0x7D);
-C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_pUser) == 0x284);
-C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_hContentGroup) == 0x28C);
-C_ASSERT(sizeof(CUserPropertyDlg) == 0x290);
+C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_byMode) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_NewUser) == (sizeof(void*) == 8 ? 209 : 0x7D));
+C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_pUser) == (sizeof(void*) == 8 ? 728 : 0x284));
+C_ASSERT(FIELD_OFFSET(CUserPropertyDlg, m_hContentGroup) == (sizeof(void*) == 8 ? 744 : 0x28C));
+C_ASSERT(sizeof(CUserPropertyDlg) == (sizeof(void*) == 8 ? 752 : 0x290));

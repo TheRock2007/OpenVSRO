@@ -15,8 +15,8 @@ struct SM_TAB_ITEM
     HWND        hWnd;           // +30  the plugin window
 };
 C_ASSERT(FIELD_OFFSET(SM_TAB_ITEM, strName) == 0x10);
-C_ASSERT(FIELD_OFFSET(SM_TAB_ITEM, clrText) == 0x2C);
-C_ASSERT(sizeof(SM_TAB_ITEM) == 0x34);
+C_ASSERT(FIELD_OFFSET(SM_TAB_ITEM, clrText) == (sizeof(void*) == 8 ? 48 : 0x2C));
+C_ASSERT(sizeof(SM_TAB_ITEM) == (sizeof(void*) == 8 ? 64 : 0x34));
 
 typedef std::list<SM_TAB_ITEM*> SMTabItemList;
 

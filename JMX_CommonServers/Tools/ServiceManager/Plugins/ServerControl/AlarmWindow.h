@@ -62,7 +62,7 @@ public:
     std::set<WORD>      m_setAlarmBody;     // +94  bodies with a row
 };
 
-C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_bAlarm) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_hList) == 0x84);
-C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_setAlarmBody) == 0x94);
-C_ASSERT(sizeof(CAlarmWindow) == 0xA0);
+C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_bAlarm) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_hList) == (sizeof(void*) == 8 ? 216 : 0x84));
+C_ASSERT(FIELD_OFFSET(CAlarmWindow, m_setAlarmBody) == (sizeof(void*) == 8 ? 240 : 0x94));
+C_ASSERT(sizeof(CAlarmWindow) == (sizeof(void*) == 8 ? 256 : 0xA0));

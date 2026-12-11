@@ -1,3 +1,4 @@
+#include "ServerFramework/CertRecordCodec.h"
 #include "ServerArchitecture.h"
 
 #include <stdio.h>
@@ -30,7 +31,7 @@ static void ReadRecordList(CMassiveMsg* pMassive, std::list<T*>* pList)
     while (byMore == 1)
     {
         T* pRecord = new T;
-        pMassive->Read(pRecord, sizeof(T));
+        ReadCertRecord(pMassive, *pRecord);
         pList->push_back(pRecord);
         pMassive->Read(&byMore, 1);
     }

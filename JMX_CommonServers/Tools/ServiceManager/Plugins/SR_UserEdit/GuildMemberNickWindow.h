@@ -43,4 +43,4 @@ private:
     MemberNickMap m_nicknames;    // +220 CharName -> NickName
 };
 
-C_ASSERT(sizeof(CGuildMemberNickWindow) == 232);
+C_ASSERT(sizeof(CGuildMemberNickWindow) == (sizeof(void*) == 8 ? 344 : 232));

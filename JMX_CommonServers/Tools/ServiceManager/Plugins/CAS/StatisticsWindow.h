@@ -47,5 +47,5 @@ public:
     int     m_nColumns;     // +84
 };
 
-C_ASSERT(FIELD_OFFSET(CStatisticsWindow, m_nColumns) == 0x84);
-C_ASSERT(sizeof(CStatisticsWindow) == 0x88);
+C_ASSERT(FIELD_OFFSET(CStatisticsWindow, m_nColumns) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CStatisticsWindow) == (sizeof(void*) == 8 ? 232 : 0x88));

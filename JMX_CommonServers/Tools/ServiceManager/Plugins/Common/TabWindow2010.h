@@ -71,8 +71,8 @@ public:
     std::string     m_strFontFace;      // +98  "Arial"
 };
 
-C_ASSERT(FIELD_OFFSET(CTabWindow, m_listTab) == 0x70);
-C_ASSERT(FIELD_OFFSET(CTabWindow, m_pSelected) == 0x84);
-C_ASSERT(FIELD_OFFSET(CTabWindow, m_nRows) == 0x90);
-C_ASSERT(FIELD_OFFSET(CTabWindow, m_strFontFace) == 0x98);
-C_ASSERT(sizeof(CTabWindow) == 0xB4);
+C_ASSERT(FIELD_OFFSET(CTabWindow, m_listTab) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CTabWindow, m_pSelected) == (sizeof(void*) == 8 ? 216 : 0x84));
+C_ASSERT(FIELD_OFFSET(CTabWindow, m_nRows) == (sizeof(void*) == 8 ? 232 : 0x90));
+C_ASSERT(FIELD_OFFSET(CTabWindow, m_strFontFace) == (sizeof(void*) == 8 ? 240 : 0x98));
+C_ASSERT(sizeof(CTabWindow) == (sizeof(void*) == 8 ? 272 : 0xB4));

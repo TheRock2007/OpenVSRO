@@ -43,5 +43,5 @@ public:
     char*   m_pField;       // +C   1 MB
 };
 
-C_ASSERT(FIELD_OFFSET(CRefDataParser, m_pCursor) == 0x8);
-C_ASSERT(sizeof(CRefDataParser) == 0x10);
+C_ASSERT(FIELD_OFFSET(CRefDataParser, m_pCursor) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(sizeof(CRefDataParser) == (sizeof(void*) == 8 ? 32 : 0x10));

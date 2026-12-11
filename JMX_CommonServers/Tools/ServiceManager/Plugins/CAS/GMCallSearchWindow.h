@@ -73,6 +73,6 @@ public:
     GMCallLogMap    m_mapRow;       // +8C
 };
 
-C_ASSERT(FIELD_OFFSET(CGMCallSearchWindow, m_nColumns) == 0x88);
-C_ASSERT(FIELD_OFFSET(CGMCallSearchWindow, m_mapRow) == 0x8C);
-C_ASSERT(sizeof(CGMCallSearchWindow) == 0x98);
+C_ASSERT(FIELD_OFFSET(CGMCallSearchWindow, m_nColumns) == (sizeof(void*) == 8 ? 232 : 0x88));
+C_ASSERT(FIELD_OFFSET(CGMCallSearchWindow, m_mapRow) == (sizeof(void*) == 8 ? 240 : 0x8C));
+C_ASSERT(sizeof(CGMCallSearchWindow) == (sizeof(void*) == 8 ? 256 : 0x98));

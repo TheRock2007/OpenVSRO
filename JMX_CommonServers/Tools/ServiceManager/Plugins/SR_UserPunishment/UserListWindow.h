@@ -58,7 +58,7 @@ class __single_inheritance CUserListWindow;
 // Handler of a division manager message: pMsg, or pMassive (pMsg NULL) for a massive message.
 typedef void (CUserListWindow::*PFN_UP_USERLIST_HANDLER)(CMsg* pMsg,
                                                          ServerFramework::CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_UP_USERLIST_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_UP_USERLIST_HANDLER) == (sizeof(void*) == 8 ? 8 : 4));
 
 // The page "UserList" (vftable 0x10078354, 18 slots, 0x4008C bytes): the dialog 101 with the
 // user ID, the queries by ID, of the blocked and of the expired accounts, the account list and
@@ -104,8 +104,8 @@ public:
     BYTE                    m_byQuery;              // +40088 the last query
 };
 
-C_ASSERT(FIELD_OFFSET(CUserListWindow, m_aHandler) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CUserListWindow, m_listAccount) == 0x40078);
-C_ASSERT(FIELD_OFFSET(CUserListWindow, m_hList) == 0x40084);
-C_ASSERT(FIELD_OFFSET(CUserListWindow, m_byQuery) == 0x40088);
-C_ASSERT(sizeof(CUserListWindow) == 0x4008C);
+C_ASSERT(FIELD_OFFSET(CUserListWindow, m_aHandler) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CUserListWindow, m_listAccount) == (sizeof(void*) == 8 ? 524488 : 0x40078));
+C_ASSERT(FIELD_OFFSET(CUserListWindow, m_hList) == (sizeof(void*) == 8 ? 524504 : 0x40084));
+C_ASSERT(FIELD_OFFSET(CUserListWindow, m_byQuery) == (sizeof(void*) == 8 ? 524512 : 0x40088));
+C_ASSERT(sizeof(CUserListWindow) == (sizeof(void*) == 8 ? 524520 : 0x4008C));

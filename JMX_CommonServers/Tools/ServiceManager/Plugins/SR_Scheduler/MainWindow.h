@@ -41,7 +41,7 @@ public:
     CScheduleLog        m_Log;              // +40214
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == 0x70);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_Controler) == 0x124);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_Log) == 0x40214);
-C_ASSERT(sizeof(CMainWindow) == 0x80294);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_Controler) == (sizeof(void*) == 8 ? 456 : 0x124));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_Log) == (sizeof(void*) == 8 ? 525168 : 0x40214));
+C_ASSERT(sizeof(CMainWindow) == (sizeof(void*) == 8 ? 1049672 : 0x80294));

@@ -17,7 +17,7 @@ class __single_inheritance CMainWindow;
 
 // Handler of a division manager message: pMsg, or pMassive (pMsg NULL) for a massive message.
 typedef void (CMainWindow::*PFN_UC_MSG_HANDLER)(CMsg* pMsg, ServerFramework::CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_UC_MSG_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_UC_MSG_HANDLER) == (sizeof(void*) == 8 ? 8 : 4));
 
 // The plugin's tab page (vftable 0x1006FBC8, 2 slots, 0x803D4 bytes): a window "UserControl"
 // holding a tab window (cyan selected header) with the only page "UserControl", and the table of
@@ -52,7 +52,7 @@ public:
     CUserControlWindow  m_Page;                 // +400FC
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == 0x70);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == 0x4006C);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_Page) == 0x400FC);
-C_ASSERT(sizeof(CMainWindow) == 0x803D4);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_aHandler) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == (sizeof(void*) == 8 ? 524464 : 0x4006C));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_Page) == (sizeof(void*) == 8 ? 524696 : 0x400FC));
+C_ASSERT(sizeof(CMainWindow) == (sizeof(void*) == 8 ? 1050176 : 0x803D4));

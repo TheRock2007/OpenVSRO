@@ -33,6 +33,6 @@ public:
     int     m_nShardID;     // +80  shard of the last "Query" (-1 until then)
 };
 
-C_ASSERT(FIELD_OFFSET(CCharacterWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CCharacterWindow, m_nShardID) == 0x80);
-C_ASSERT(sizeof(CCharacterWindow) == 0x84);
+C_ASSERT(FIELD_OFFSET(CCharacterWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CCharacterWindow, m_nShardID) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(sizeof(CCharacterWindow) == (sizeof(void*) == 8 ? 224 : 0x84));

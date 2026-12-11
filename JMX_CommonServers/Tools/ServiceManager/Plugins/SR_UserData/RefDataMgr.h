@@ -105,14 +105,14 @@ public:
                                                             //      TextQuest
 };
 
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapChar) == 0xC);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapSkill) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapQuest) == 0x30);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapSiegeFortress) == 0x60);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapMagicOptionGroup) == 0x6C);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapServerEventID) == 0x78);
-C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapText) == 0x84);
-C_ASSERT(sizeof(CRefDataMgr) == 0xAC);
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapChar) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapSkill) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapQuest) == (sizeof(void*) == 8 ? 64 : 0x30));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapSiegeFortress) == (sizeof(void*) == 8 ? 128 : 0x60));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapMagicOptionGroup) == (sizeof(void*) == 8 ? 144 : 0x6C));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapServerEventID) == (sizeof(void*) == 8 ? 160 : 0x78));
+C_ASSERT(FIELD_OFFSET(CRefDataMgr, m_mapText) == (sizeof(void*) == 8 ? 176 : 0x84));
+C_ASSERT(sizeof(CRefDataMgr) == (sizeof(void*) == 8 ? 240 : 0xAC));
 
 // 0x100BF39C
 extern CRefDataMgr* g_pRefDataMgr;

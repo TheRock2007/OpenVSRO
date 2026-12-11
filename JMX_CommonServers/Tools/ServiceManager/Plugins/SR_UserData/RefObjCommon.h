@@ -93,17 +93,17 @@ public:
     std::string m_strAssocFile2_128;    // +18C
 };
 
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_byService) == 0x4);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_wTypeID) == 0x6);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwID) == 0x8);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strCodeName128) == 0xC);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strObjName128) == 0x28);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_pOrgObj) == 0x60);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strNameStrID128) == 0x64);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwDecayTime) == 0x9C);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwRarity) == 0xA4);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwPrice) == 0xB4);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwEventID) == 0x118);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strAssocFileObj128) == 0x11C);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strAssocFile2_128) == 0x18C);
-C_ASSERT(sizeof(RefObjCommon) == 0x1A8);
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_byService) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_wTypeID) == (sizeof(void*) == 8 ? 10 : 0x6));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwID) == (sizeof(void*) == 8 ? 12 : 0x8));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strCodeName128) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strObjName128) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_pOrgObj) == (sizeof(void*) == 8 ? 112 : 0x60));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strNameStrID128) == (sizeof(void*) == 8 ? 120 : 0x64));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwDecayTime) == (sizeof(void*) == 8 ? 184 : 0x9C));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwRarity) == (sizeof(void*) == 8 ? 192 : 0xA4));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwPrice) == (sizeof(void*) == 8 ? 208 : 0xB4));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_dwEventID) == (sizeof(void*) == 8 ? 308 : 0x118));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strAssocFileObj128) == (sizeof(void*) == 8 ? 312 : 0x11C));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, m_strAssocFile2_128) == (sizeof(void*) == 8 ? 440 : 0x18C));
+C_ASSERT(sizeof(RefObjCommon) == (sizeof(void*) == 8 ? 472 : 0x1A8));

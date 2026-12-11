@@ -64,10 +64,10 @@ public:
     std::vector<std::string>    m_vecChatLine;      // +D4   0x10005040
 };
 
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_hDlgInstance) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_dwSessionID) == 0x90);
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_wShardID) == 0x98);
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_strCharName) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_strChatLog) == 0xB8);
-C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_vecChatLine) == 0xD4);
-C_ASSERT(sizeof(CGMCallDlg) == 0xE4);
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_hDlgInstance) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_dwSessionID) == (sizeof(void*) == 8 ? 236 : 0x90));
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_wShardID) == (sizeof(void*) == 8 ? 244 : 0x98));
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_strCharName) == (sizeof(void*) == 8 ? 248 : 0x9C));
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_strChatLog) == (sizeof(void*) == 8 ? 280 : 0xB8));
+C_ASSERT(FIELD_OFFSET(CGMCallDlg, m_vecChatLine) == (sizeof(void*) == 8 ? 312 : 0xD4));
+C_ASSERT(sizeof(CGMCallDlg) == (sizeof(void*) == 8 ? 336 : 0xE4));

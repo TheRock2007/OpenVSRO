@@ -26,6 +26,6 @@ public:
     std::string m_astrAvailMOpt[25];    // +8   MOptName128 of the options ("xxx" when unused)
 };
 
-C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, m_byRace) == 0x4);
-C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, m_astrAvailMOpt) == 0x8);
-C_ASSERT(sizeof(RefMagicOptAssign) == 0x2C4);
+C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, m_byRace) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, m_astrAvailMOpt) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(sizeof(RefMagicOptAssign) == (sizeof(void*) == 8 ? 816 : 0x2C4));

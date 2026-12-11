@@ -36,8 +36,8 @@ public:
     ColumnMap m_mapColumn;      // +16
 };
 
-C_ASSERT(FIELD_OFFSET(CLineParser, m_pCursor) == 4);
-C_ASSERT(FIELD_OFFSET(CLineParser, m_pLine) == 8);
-C_ASSERT(FIELD_OFFSET(CLineParser, m_pToken) == 12);
-C_ASSERT(FIELD_OFFSET(CLineParser, m_mapColumn) == 16);
-C_ASSERT(sizeof(CLineParser) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CLineParser, m_pCursor) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CLineParser, m_pLine) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CLineParser, m_pToken) == (sizeof(void*) == 8 ? 24 : 12));
+C_ASSERT(FIELD_OFFSET(CLineParser, m_mapColumn) == (sizeof(void*) == 8 ? 32 : 16));
+C_ASSERT(sizeof(CLineParser) == (sizeof(void*) == 8 ? 48 : 0x1C));

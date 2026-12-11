@@ -19,7 +19,7 @@ class __single_inheritance CScheduleLog;
 // message.
 typedef void (CScheduleLog::*PFN_SH_LOG_MSG_HANDLER)(CMsg* pMsg,
                                                      ServerFramework::CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_SH_LOG_MSG_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_SH_LOG_MSG_HANDLER) == (sizeof(void*) == 8 ? 8 : 4));
 
 // A row of _LogSchedule as the page reads it from 0x8020 (0x70 bytes; ctor 0x10007790, dtor
 // 0x10007800).
@@ -34,9 +34,9 @@ struct SH_SCHEDULE_LOG_ROW
     TIMESTAMP_STRUCT    tsOccurrence;       // +60
 };
 
-C_ASSERT(FIELD_OFFSET(SH_SCHEDULE_LOG_ROW, dwServerBodyID) == 0x20);
-C_ASSERT(FIELD_OFFSET(SH_SCHEDULE_LOG_ROW, tsOccurrence) == 0x60);
-C_ASSERT(sizeof(SH_SCHEDULE_LOG_ROW) == 0x70);
+C_ASSERT(FIELD_OFFSET(SH_SCHEDULE_LOG_ROW, dwServerBodyID) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(SH_SCHEDULE_LOG_ROW, tsOccurrence) == (sizeof(void*) == 8 ? 120 : 0x60));
+C_ASSERT(sizeof(SH_SCHEDULE_LOG_ROW) == (sizeof(void*) == 8 ? 136 : 0x70));
 
 // The page "Schedule Log" (vftable 0x1007E70C, 18 slots, 0x40080 bytes): the dialog 102 with the
 // shard combo box, the time range, "Query", "Copy To Clipboard" and the list of the
@@ -76,6 +76,6 @@ public:
     HWND                    m_hShard;               // +4007C 1047
 };
 
-C_ASSERT(FIELD_OFFSET(CScheduleLog, m_aHandler) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CScheduleLog, m_hList) == 0x40078);
-C_ASSERT(sizeof(CScheduleLog) == 0x40080);
+C_ASSERT(FIELD_OFFSET(CScheduleLog, m_aHandler) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CScheduleLog, m_hList) == (sizeof(void*) == 8 ? 524488 : 0x40078));
+C_ASSERT(sizeof(CScheduleLog) == (sizeof(void*) == 8 ? 524504 : 0x40080));

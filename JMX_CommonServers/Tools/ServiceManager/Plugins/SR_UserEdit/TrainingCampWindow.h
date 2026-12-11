@@ -34,4 +34,4 @@ private:
     std::string m_character;      // +132
 };
 
-C_ASSERT(sizeof(CTrainingCampWindow) == 160);
+C_ASSERT(sizeof(CTrainingCampWindow) == (sizeof(void*) == 8 ? 256 : 160));

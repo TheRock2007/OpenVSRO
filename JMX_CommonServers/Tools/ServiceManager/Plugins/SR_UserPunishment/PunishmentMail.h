@@ -12,9 +12,9 @@ struct UP_MAIL_TEMPLATE
     std::string strText;        // +38 the contents of the "text" file
 };
 
-C_ASSERT(FIELD_OFFSET(UP_MAIL_TEMPLATE, strSubject) == 0x1C);
-C_ASSERT(FIELD_OFFSET(UP_MAIL_TEMPLATE, strText) == 0x38);
-C_ASSERT(sizeof(UP_MAIL_TEMPLATE) == 0x54);
+C_ASSERT(FIELD_OFFSET(UP_MAIL_TEMPLATE, strSubject) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(UP_MAIL_TEMPLATE, strText) == (sizeof(void*) == 8 ? 64 : 0x38));
+C_ASSERT(sizeof(UP_MAIL_TEMPLATE) == (sizeof(void*) == 8 ? 96 : 0x54));
 
 typedef std::list<std::string>          UPStringList;
 typedef std::list<UP_MAIL_TEMPLATE*>    UPMailTemplateList;
@@ -65,7 +65,7 @@ public:
     PFN_SEND_MAIL       m_pfnSendMail;      // +3C
 };
 
-C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_listTemplate) == 0xC);
-C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_strOriginator) == 0x18);
-C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_hMailSender) == 0x38);
-C_ASSERT(sizeof(CPunishmentMail) == 0x40);
+C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_listTemplate) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_strOriginator) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(FIELD_OFFSET(CPunishmentMail, m_hMailSender) == (sizeof(void*) == 8 ? 72 : 0x38));
+C_ASSERT(sizeof(CPunishmentMail) == (sizeof(void*) == 8 ? 88 : 0x40));

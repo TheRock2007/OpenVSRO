@@ -39,7 +39,7 @@ public:
     std::string m_strStatus;    // +84  the last status text
 };
 
-C_ASSERT(FIELD_OFFSET(CQuestWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CQuestWindow, m_hList) == 0x80);
-C_ASSERT(FIELD_OFFSET(CQuestWindow, m_strStatus) == 0x84);
-C_ASSERT(sizeof(CQuestWindow) == 0xA0);
+C_ASSERT(FIELD_OFFSET(CQuestWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CQuestWindow, m_hList) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CQuestWindow, m_strStatus) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CQuestWindow) == (sizeof(void*) == 8 ? 256 : 0xA0));

@@ -19,11 +19,11 @@ struct UC_CONTENT_USER
 };
 
 C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, strUserID) == 0x8);
-C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, byContentID) == 0x24);
-C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, wShardID) == 0x26);
-C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, byIPType) == 0x28);
-C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, stLogin) == 0x2A);
-C_ASSERT(sizeof(UC_CONTENT_USER) == 0x3C);
+C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, byContentID) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, wShardID) == (sizeof(void*) == 8 ? 42 : 0x26));
+C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, byIPType) == (sizeof(void*) == 8 ? 44 : 0x28));
+C_ASSERT(FIELD_OFFSET(UC_CONTENT_USER, stLogin) == (sizeof(void*) == 8 ? 46 : 0x2A));
+C_ASSERT(sizeof(UC_CONTENT_USER) == (sizeof(void*) == 8 ? 64 : 0x3C));
 
 // Control ID of the list view.
 enum
@@ -52,5 +52,5 @@ public:
     int     m_nColumns;     // +70
 };
 
-C_ASSERT(FIELD_OFFSET(CUserListWindow, m_nColumns) == 0x70);
-C_ASSERT(sizeof(CUserListWindow) == 0x74);
+C_ASSERT(FIELD_OFFSET(CUserListWindow, m_nColumns) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(sizeof(CUserListWindow) == (sizeof(void*) == 8 ? 192 : 0x74));

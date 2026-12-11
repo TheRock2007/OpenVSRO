@@ -40,8 +40,8 @@ public:
     HWND    m_hRequestList;     // +90  list 1123: siege requests
 };
 
-C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hFortress) == 0x80);
-C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hMemberList) == 0x84);
-C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hRequestList) == 0x90);
-C_ASSERT(sizeof(CSiegeFortressWindow) == 0x94);
+C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hFortress) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hMemberList) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(FIELD_OFFSET(CSiegeFortressWindow, m_hRequestList) == (sizeof(void*) == 8 ? 248 : 0x90));
+C_ASSERT(sizeof(CSiegeFortressWindow) == (sizeof(void*) == 8 ? 256 : 0x94));

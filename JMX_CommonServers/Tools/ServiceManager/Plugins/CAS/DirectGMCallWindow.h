@@ -36,5 +36,5 @@ public:
     HWND    m_hShard;   // +80
 };
 
-C_ASSERT(FIELD_OFFSET(CDirectGMCallWindow, m_hShard) == 0x80);
-C_ASSERT(sizeof(CDirectGMCallWindow) == 0x84);
+C_ASSERT(FIELD_OFFSET(CDirectGMCallWindow, m_hShard) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(sizeof(CDirectGMCallWindow) == (sizeof(void*) == 8 ? 224 : 0x84));

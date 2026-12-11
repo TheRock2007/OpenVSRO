@@ -25,4 +25,4 @@ private:
     std::vector<UD_BIND_OPTION> m_bindOptions;
 };
 
-C_ASSERT(sizeof(CItemWindow) == 0xA8);
+C_ASSERT(sizeof(CItemWindow) == (sizeof(void*) == 8 ? 280 : 0xA8));

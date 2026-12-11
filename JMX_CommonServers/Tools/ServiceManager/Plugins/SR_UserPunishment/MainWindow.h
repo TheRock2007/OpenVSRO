@@ -42,7 +42,7 @@ public:
     CPunishmentWindow   m_Punishment;       // +4018C
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == 0x70);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_UserList) == 0x100);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_Punishment) == 0x4018C);
-C_ASSERT(sizeof(CMainWindow) == 0x802A4);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_TabWindow) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_UserList) == (sizeof(void*) == 8 ? 416 : 0x100));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_Punishment) == (sizeof(void*) == 8 ? 524936 : 0x4018C));
+C_ASSERT(sizeof(CMainWindow) == (sizeof(void*) == 8 ? 1049648 : 0x802A4));

@@ -81,19 +81,19 @@ public:
     DWORD       m_adwParam[50];                 // +198
 };
 
-C_ASSERT(FIELD_OFFSET(RefSkill, m_dwID) == 0x4);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_strBasic_Code) == 0xC);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_strBasic_Name) == 0x28);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_dwBasic_Original) == 0x60);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_byBasic_Level) == 0x64);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_byTarget_Required) == 0x9C);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_adwReqCommon_Mastery) == 0xA8);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_abyReqCommon_MasteryLevel) == 0xB0);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_adwReqLearn_Skill) == 0xBC);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_abyReqLearn_SkillLevel) == 0xC8);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_wConsume_HPRatio) == 0xEC);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_dwUI_SkillRow) == 0x100);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_strUI_IconFile) == 0x10C);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_strUI_SkillName) == 0x128);
-C_ASSERT(FIELD_OFFSET(RefSkill, m_adwParam) == 0x198);
-C_ASSERT(sizeof(RefSkill) == 0x260);
+C_ASSERT(FIELD_OFFSET(RefSkill, m_dwID) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_strBasic_Code) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_strBasic_Name) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_dwBasic_Original) == (sizeof(void*) == 8 ? 112 : 0x60));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_byBasic_Level) == (sizeof(void*) == 8 ? 116 : 0x64));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_byTarget_Required) == (sizeof(void*) == 8 ? 172 : 0x9C));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_adwReqCommon_Mastery) == (sizeof(void*) == 8 ? 184 : 0xA8));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_abyReqCommon_MasteryLevel) == (sizeof(void*) == 8 ? 192 : 0xB0));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_adwReqLearn_Skill) == (sizeof(void*) == 8 ? 204 : 0xBC));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_abyReqLearn_SkillLevel) == (sizeof(void*) == 8 ? 216 : 0xC8));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_wConsume_HPRatio) == (sizeof(void*) == 8 ? 252 : 0xEC));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_dwUI_SkillRow) == (sizeof(void*) == 8 ? 272 : 0x100));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_strUI_IconFile) == (sizeof(void*) == 8 ? 288 : 0x10C));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_strUI_SkillName) == (sizeof(void*) == 8 ? 320 : 0x128));
+C_ASSERT(FIELD_OFFSET(RefSkill, m_adwParam) == (sizeof(void*) == 8 ? 448 : 0x198));
+C_ASSERT(sizeof(RefSkill) == (sizeof(void*) == 8 ? 648 : 0x260));

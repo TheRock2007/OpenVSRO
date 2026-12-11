@@ -51,7 +51,7 @@ public:
     CasItemMap  m_mapItem;      // +90
 };
 
-C_ASSERT(FIELD_OFFSET(CSearchWindow, m_hList) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CSearchWindow, m_nColumns) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CSearchWindow, m_mapItem) == 0x90);
-C_ASSERT(sizeof(CSearchWindow) == 0x9C);
+C_ASSERT(FIELD_OFFSET(CSearchWindow, m_hList) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CSearchWindow, m_nColumns) == (sizeof(void*) == 8 ? 240 : 0x8C));
+C_ASSERT(FIELD_OFFSET(CSearchWindow, m_mapItem) == (sizeof(void*) == 8 ? 248 : 0x90));
+C_ASSERT(sizeof(CSearchWindow) == (sizeof(void*) == 8 ? 264 : 0x9C));

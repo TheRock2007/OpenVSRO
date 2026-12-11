@@ -112,11 +112,11 @@ public:
     int             m_nNextColor;           // +13C
 };
 
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_hFrontDC) == 0x70);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_fMinValue) == 0x90);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_szValueLabel) == 0xA0);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_bShowLegend) == 0x120);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_bDetailStatistics) == 0x128);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_mapGraph) == 0x12C);
-C_ASSERT(FIELD_OFFSET(CMainWindow, m_nNextColor) == 0x13C);
-C_ASSERT(sizeof(CMainWindow) == 0x140);
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_hFrontDC) == (sizeof(void*) == 8 ? 184 : 0x70));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_fMinValue) == (sizeof(void*) == 8 ? 232 : 0x90));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_szValueLabel) == (sizeof(void*) == 8 ? 248 : 0xA0));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_bShowLegend) == (sizeof(void*) == 8 ? 376 : 0x120));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_bDetailStatistics) == (sizeof(void*) == 8 ? 392 : 0x128));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_mapGraph) == (sizeof(void*) == 8 ? 400 : 0x12C));
+C_ASSERT(FIELD_OFFSET(CMainWindow, m_nNextColor) == (sizeof(void*) == 8 ? 420 : 0x13C));
+C_ASSERT(sizeof(CMainWindow) == (sizeof(void*) == 8 ? 424 : 0x140));

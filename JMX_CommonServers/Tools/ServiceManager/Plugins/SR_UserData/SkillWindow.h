@@ -37,7 +37,7 @@ public:
     HWND    m_hSkillList;       // +84  list 1056: the skills ("Mastery" = ID, "Description")
 };
 
-C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hShard) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hMasteryList) == 0x80);
-C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hSkillList) == 0x84);
-C_ASSERT(sizeof(CSkillWindow) == 0x88);
+C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hShard) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hMasteryList) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CSkillWindow, m_hSkillList) == (sizeof(void*) == 8 ? 224 : 0x84));
+C_ASSERT(sizeof(CSkillWindow) == (sizeof(void*) == 8 ? 232 : 0x88));

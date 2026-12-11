@@ -29,4 +29,4 @@ public:
     DWORD m_newHonorPoint;        // +156 sin inicializar hasta OnOK
 };
 
-C_ASSERT(sizeof(CTrainingCampMemberHonorPointEditDlg) == 160);
+C_ASSERT(sizeof(CTrainingCampMemberHonorPointEditDlg) == (sizeof(void*) == 8 ? 248 : 160));

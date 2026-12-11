@@ -36,6 +36,6 @@ public:
     FieldMap    m_mapField;     // +10
 };
 
-C_ASSERT(FIELD_OFFSET(CLineParser, m_pCursor) == 0x4);
-C_ASSERT(FIELD_OFFSET(CLineParser, m_mapField) == 0x10);
-C_ASSERT(sizeof(CLineParser) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CLineParser, m_pCursor) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(CLineParser, m_mapField) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(sizeof(CLineParser) == (sizeof(void*) == 8 ? 48 : 0x1C));

@@ -51,11 +51,11 @@ static std::string GetTrijobLevelName(BYTE level)
 // 0x1001AFD0
 CCharTrijobWindow::CCharTrijobWindow()
 {
-    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_shard) == 136);
-    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_character) == 140);
-    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_current) == 168);
-    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_edit) == 182);
-    C_ASSERT(sizeof(CCharTrijobWindow) == 196);
+    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_shard) == (sizeof(void*) == 8 ? 232 : 136));
+    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_character) == (sizeof(void*) == 8 ? 240 : 140));
+    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_current) == (sizeof(void*) == 8 ? 272 : 168));
+    C_ASSERT(FIELD_OFFSET(CCharTrijobWindow, m_edit) == (sizeof(void*) == 8 ? 286 : 182));
+    C_ASSERT(sizeof(CCharTrijobWindow) == (sizeof(void*) == 8 ? 304 : 196));
     m_shard = 0;
     memset(&m_current, 0, sizeof(m_current));
     memset(&m_edit, 0, sizeof(m_edit));

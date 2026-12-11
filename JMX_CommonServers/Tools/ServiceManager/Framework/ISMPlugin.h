@@ -63,13 +63,17 @@ struct sPluginCreateInfo
     PFN_SM_LOG              pfnLog;         // +24  log line to the console's log window
 };
 
-C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pSetting) == 0xC);
-C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, dwReserved) == 0x10);
-C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pPlugin) == 0x1C);
-C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pfnLog) == 0x24);
-C_ASSERT(sizeof(sPluginCreateInfo) == 0x28);
+C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pSetting) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, dwReserved) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pPlugin) == (sizeof(void*) == 8 ? 56 : 0x1C));
+C_ASSERT(FIELD_OFFSET(sPluginCreateInfo, pfnLog) == (sizeof(void*) == 8 ? 72 : 0x24));
+C_ASSERT(sizeof(sPluginCreateInfo) == (sizeof(void*) == 8 ? 80 : 0x28));
 
 typedef bool (__cdecl* PFN_CREATE_PLUGIN)(sPluginCreateInfo* pInfo);
 
 // Decorated name the console looks up with GetProcAddress.
+#ifdef _WIN64
+#define SM_CREATE_PLUGIN_EXPORT "?CreatePlugin@@YA_NPEAUsPluginCreateInfo@@@Z"
+#else
 #define SM_CREATE_PLUGIN_EXPORT "?CreatePlugin@@YA_NPAUsPluginCreateInfo@@@Z"
+#endif

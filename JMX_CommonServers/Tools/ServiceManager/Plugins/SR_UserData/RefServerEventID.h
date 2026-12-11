@@ -18,4 +18,4 @@ public:
     DWORD   m_dwID;     // +4
 };
 
-C_ASSERT(sizeof(RefServerEventID) == 8);
+C_ASSERT(sizeof(RefServerEventID) == (sizeof(void*) == 8 ? 16 : 8));

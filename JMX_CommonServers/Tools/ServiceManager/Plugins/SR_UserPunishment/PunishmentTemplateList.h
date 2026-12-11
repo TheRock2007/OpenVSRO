@@ -28,10 +28,10 @@ struct UP_PUNISH_TEMPLATE
     std::string strGuide;       // +40
 };
 
-C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, strType) == 0x1C);
-C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, dwCount) == 0x38);
-C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, strGuide) == 0x40);
-C_ASSERT(sizeof(UP_PUNISH_TEMPLATE) == 0x5C);
+C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, strType) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, dwCount) == (sizeof(void*) == 8 ? 64 : 0x38));
+C_ASSERT(FIELD_OFFSET(UP_PUNISH_TEMPLATE, strGuide) == (sizeof(void*) == 8 ? 72 : 0x40));
+C_ASSERT(sizeof(UP_PUNISH_TEMPLATE) == (sizeof(void*) == 8 ? 104 : 0x5C));
 
 typedef std::vector<UP_PUNISH_TEMPLATE*> UPPunishTemplateVector;
 
@@ -68,5 +68,5 @@ public:
     UPPunishTemplateVector  m_vecTemplate;  // +C
 };
 
-C_ASSERT(FIELD_OFFSET(CPunishmentTemplateList, m_vecTemplate) == 0xC);
-C_ASSERT(sizeof(CPunishmentTemplateList) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CPunishmentTemplateList, m_vecTemplate) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(sizeof(CPunishmentTemplateList) == (sizeof(void*) == 8 ? 40 : 0x1C));

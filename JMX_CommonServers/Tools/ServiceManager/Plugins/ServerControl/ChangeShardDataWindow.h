@@ -41,8 +41,8 @@ public:
     CERT_SHARD*     m_pShard;           // +A0
 };
 
-C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_byChange) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_strName) == 0x80);
-C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_wMaxUser) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_pShard) == 0xA0);
-C_ASSERT(sizeof(CChangeShardDataWindow) == 0xA4);
+C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_byChange) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_strName) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_wMaxUser) == (sizeof(void*) == 8 ? 248 : 0x9C));
+C_ASSERT(FIELD_OFFSET(CChangeShardDataWindow, m_pShard) == (sizeof(void*) == 8 ? 256 : 0xA0));
+C_ASSERT(sizeof(CChangeShardDataWindow) == (sizeof(void*) == 8 ? 264 : 0xA4));

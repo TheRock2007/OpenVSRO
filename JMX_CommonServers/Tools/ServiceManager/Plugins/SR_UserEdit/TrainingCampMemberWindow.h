@@ -59,4 +59,4 @@ private:
     MemberMap m_rows;             // +168
 };
 
-C_ASSERT(sizeof(CTrainingCampMemberWindow) == 180);
+C_ASSERT(sizeof(CTrainingCampMemberWindow) == (sizeof(void*) == 8 ? 288 : 180));

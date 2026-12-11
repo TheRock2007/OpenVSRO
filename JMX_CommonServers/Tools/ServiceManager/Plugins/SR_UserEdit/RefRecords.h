@@ -112,20 +112,20 @@ struct RefObjCommon
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefObjCommon, Service) == 4);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, TypeID) == 6);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, ID) == 8);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, CodeName128) == 12);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, dwOrgObjLink) == 96);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, NameStrID128) == 100);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, DecayTime) == 156);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, Rarity) == 164);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, CanThrow) == 177);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, Price) == 180);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, EventID) == 280);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, AssocFileObj128) == 284);
-C_ASSERT(FIELD_OFFSET(RefObjCommon, AssocFile2_128) == 396);
-C_ASSERT(sizeof(RefObjCommon) == 424);
+C_ASSERT(FIELD_OFFSET(RefObjCommon, Service) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, TypeID) == (sizeof(void*) == 8 ? 10 : 6));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, ID) == (sizeof(void*) == 8 ? 12 : 8));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, CodeName128) == (sizeof(void*) == 8 ? 16 : 12));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, dwOrgObjLink) == (sizeof(void*) == 8 ? 112 : 96));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, NameStrID128) == (sizeof(void*) == 8 ? 120 : 100));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, DecayTime) == (sizeof(void*) == 8 ? 184 : 156));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, Rarity) == (sizeof(void*) == 8 ? 192 : 164));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, CanThrow) == (sizeof(void*) == 8 ? 205 : 177));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, Price) == (sizeof(void*) == 8 ? 208 : 180));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, EventID) == (sizeof(void*) == 8 ? 308 : 280));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, AssocFileObj128) == (sizeof(void*) == 8 ? 312 : 284));
+C_ASSERT(FIELD_OFFSET(RefObjCommon, AssocFile2_128) == (sizeof(void*) == 8 ? 440 : 396));
+C_ASSERT(sizeof(RefObjCommon) == (sizeof(void*) == 8 ? 472 : 424));
 
 // RefObjChar (vtable 0x100BBF54, 572 bytes): una fila de CharacterData.txt. Constructor
 // (dentro de 0x10045130): el de RefObjCommon y CanStore a 0.
@@ -164,14 +164,14 @@ struct RefObjChar : public RefObjCommon
     BYTE            TextureType;                // +568
 };
 
-C_ASSERT(FIELD_OFFSET(RefObjChar, Lvl) == 424);
-C_ASSERT(FIELD_OFFSET(RefObjChar, InventorySize) == 464);
-C_ASSERT(FIELD_OFFSET(RefObjChar, CanStore) == 466);
-C_ASSERT(FIELD_OFFSET(RefObjChar, MaxPassenger) == 472);
-C_ASSERT(FIELD_OFFSET(RefObjChar, KO_RecoverTime) == 524);
-C_ASSERT(FIELD_OFFSET(RefObjChar, DefaultSkill) == 528);
-C_ASSERT(FIELD_OFFSET(RefObjChar, TextureType) == 568);
-C_ASSERT(sizeof(RefObjChar) == 0x23C);
+C_ASSERT(FIELD_OFFSET(RefObjChar, Lvl) == (sizeof(void*) == 8 ? 472 : 424));
+C_ASSERT(FIELD_OFFSET(RefObjChar, InventorySize) == (sizeof(void*) == 8 ? 512 : 464));
+C_ASSERT(FIELD_OFFSET(RefObjChar, CanStore) == (sizeof(void*) == 8 ? 514 : 466));
+C_ASSERT(FIELD_OFFSET(RefObjChar, MaxPassenger) == (sizeof(void*) == 8 ? 520 : 472));
+C_ASSERT(FIELD_OFFSET(RefObjChar, KO_RecoverTime) == (sizeof(void*) == 8 ? 572 : 524));
+C_ASSERT(FIELD_OFFSET(RefObjChar, DefaultSkill) == (sizeof(void*) == 8 ? 576 : 528));
+C_ASSERT(FIELD_OFFSET(RefObjChar, TextureType) == (sizeof(void*) == 8 ? 616 : 568));
+C_ASSERT(sizeof(RefObjChar) == (sizeof(void*) == 8 ? 624 : 0x23C));
 
 // RefObjItem (vtable 0x100BBF5C, 1312 bytes): una fila de ItemData.txt. Constructor 0x100453D0.
 struct RefObjItem : public RefObjCommon
@@ -244,21 +244,21 @@ struct RefObjItem : public RefObjCommon
     BYTE            ChildItemCount;             // +1309
 };
 
-C_ASSERT(FIELD_OFFSET(RefObjItem, MaxStack) == 424);
-C_ASSERT(FIELD_OFFSET(RefObjItem, ItemClass) == 440);
-C_ASSERT(FIELD_OFFSET(RefObjItem, PD_L) == 456);
-C_ASSERT(FIELD_OFFSET(RefObjItem, BR_L) == 492);
-C_ASSERT(FIELD_OFFSET(RefObjItem, MDInt_U) == 536);
-C_ASSERT(FIELD_OFFSET(RefObjItem, Quivered) == 540);
-C_ASSERT(FIELD_OFFSET(RefObjItem, PAttackMax_U) == 588);
-C_ASSERT(FIELD_OFFSET(RefObjItem, PAttackInc) == 592);
-C_ASSERT(FIELD_OFFSET(RefObjItem, MAInt_Max_U) == 644);
-C_ASSERT(FIELD_OFFSET(RefObjItem, CHR_U) == 664);
-C_ASSERT(FIELD_OFFSET(RefObjItem, Param) == 668);
-C_ASSERT(FIELD_OFFSET(RefObjItem, Desc128) == 748);
-C_ASSERT(FIELD_OFFSET(RefObjItem, MaxMagicOptCount) == 1308);
-C_ASSERT(FIELD_OFFSET(RefObjItem, ChildItemCount) == 1309);
-C_ASSERT(sizeof(RefObjItem) == 0x520);
+C_ASSERT(FIELD_OFFSET(RefObjItem, MaxStack) == (sizeof(void*) == 8 ? 472 : 424));
+C_ASSERT(FIELD_OFFSET(RefObjItem, ItemClass) == (sizeof(void*) == 8 ? 488 : 440));
+C_ASSERT(FIELD_OFFSET(RefObjItem, PD_L) == (sizeof(void*) == 8 ? 504 : 456));
+C_ASSERT(FIELD_OFFSET(RefObjItem, BR_L) == (sizeof(void*) == 8 ? 540 : 492));
+C_ASSERT(FIELD_OFFSET(RefObjItem, MDInt_U) == (sizeof(void*) == 8 ? 584 : 536));
+C_ASSERT(FIELD_OFFSET(RefObjItem, Quivered) == (sizeof(void*) == 8 ? 588 : 540));
+C_ASSERT(FIELD_OFFSET(RefObjItem, PAttackMax_U) == (sizeof(void*) == 8 ? 636 : 588));
+C_ASSERT(FIELD_OFFSET(RefObjItem, PAttackInc) == (sizeof(void*) == 8 ? 640 : 592));
+C_ASSERT(FIELD_OFFSET(RefObjItem, MAInt_Max_U) == (sizeof(void*) == 8 ? 692 : 644));
+C_ASSERT(FIELD_OFFSET(RefObjItem, CHR_U) == (sizeof(void*) == 8 ? 712 : 664));
+C_ASSERT(FIELD_OFFSET(RefObjItem, Param) == (sizeof(void*) == 8 ? 716 : 668));
+C_ASSERT(FIELD_OFFSET(RefObjItem, Desc128) == (sizeof(void*) == 8 ? 800 : 748));
+C_ASSERT(FIELD_OFFSET(RefObjItem, MaxMagicOptCount) == (sizeof(void*) == 8 ? 1440 : 1308));
+C_ASSERT(FIELD_OFFSET(RefObjItem, ChildItemCount) == (sizeof(void*) == 8 ? 1441 : 1309));
+C_ASSERT(sizeof(RefObjItem) == (sizeof(void*) == 8 ? 1448 : 0x520));
 
 // RefSkill (vtable 0x100BBF64, 608 bytes): una fila de SkillData.txt (la columna Service se lee
 // y se descarta). Constructor 0x100454A0.
@@ -336,20 +336,20 @@ struct RefSkill
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefSkill, ID) == 4);
-C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Code) == 12);
-C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Name) == 40);
-C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Original) == 96);
-C_ASSERT(FIELD_OFFSET(RefSkill, Action_Range) == 152);
-C_ASSERT(FIELD_OFFSET(RefSkill, TargetEtc_SelectDeadBody) == 167);
-C_ASSERT(FIELD_OFFSET(RefSkill, ReqCommon_MasteryLevel) == 176);
-C_ASSERT(FIELD_OFFSET(RefSkill, ReqLearn_SkillLevel) == 200);
-C_ASSERT(FIELD_OFFSET(RefSkill, Consume_HPRatio) == 236);
-C_ASSERT(FIELD_OFFSET(RefSkill, AI_SkillType) == 264);
-C_ASSERT(FIELD_OFFSET(RefSkill, UI_IconFile) == 268);
-C_ASSERT(FIELD_OFFSET(RefSkill, UI_SkillStudy_Desc) == 380);
-C_ASSERT(FIELD_OFFSET(RefSkill, Param) == 408);
-C_ASSERT(sizeof(RefSkill) == 0x260);
+C_ASSERT(FIELD_OFFSET(RefSkill, ID) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Code) == (sizeof(void*) == 8 ? 16 : 12));
+C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Name) == (sizeof(void*) == 8 ? 48 : 40));
+C_ASSERT(FIELD_OFFSET(RefSkill, Basic_Original) == (sizeof(void*) == 8 ? 112 : 96));
+C_ASSERT(FIELD_OFFSET(RefSkill, Action_Range) == (sizeof(void*) == 8 ? 168 : 152));
+C_ASSERT(FIELD_OFFSET(RefSkill, TargetEtc_SelectDeadBody) == (sizeof(void*) == 8 ? 183 : 167));
+C_ASSERT(FIELD_OFFSET(RefSkill, ReqCommon_MasteryLevel) == (sizeof(void*) == 8 ? 192 : 176));
+C_ASSERT(FIELD_OFFSET(RefSkill, ReqLearn_SkillLevel) == (sizeof(void*) == 8 ? 216 : 200));
+C_ASSERT(FIELD_OFFSET(RefSkill, Consume_HPRatio) == (sizeof(void*) == 8 ? 252 : 236));
+C_ASSERT(FIELD_OFFSET(RefSkill, AI_SkillType) == (sizeof(void*) == 8 ? 280 : 264));
+C_ASSERT(FIELD_OFFSET(RefSkill, UI_IconFile) == (sizeof(void*) == 8 ? 288 : 268));
+C_ASSERT(FIELD_OFFSET(RefSkill, UI_SkillStudy_Desc) == (sizeof(void*) == 8 ? 416 : 380));
+C_ASSERT(FIELD_OFFSET(RefSkill, Param) == (sizeof(void*) == 8 ? 448 : 408));
+C_ASSERT(sizeof(RefSkill) == (sizeof(void*) == 8 ? 648 : 0x260));
 
 // RefSkillMastery (vtable 0x100BBF6C, 160 bytes): una fila de SkillMasteryData.txt (la segunda
 // columna, el nombre, se lee y se descarta). Constructor 0x1003D980.
@@ -377,13 +377,13 @@ struct RefSkillMastery
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, NameCode) == 8);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, GroupNum) == 36);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, TabID) == 96);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, WeaponType) == 101);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, IconFile) == 104);
-C_ASSERT(FIELD_OFFSET(RefSkillMastery, FocusIconFile) == 132);
-C_ASSERT(sizeof(RefSkillMastery) == 0xA0);
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, NameCode) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, GroupNum) == (sizeof(void*) == 8 ? 48 : 36));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, TabID) == (sizeof(void*) == 8 ? 120 : 96));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, WeaponType) == (sizeof(void*) == 8 ? 125 : 101));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, IconFile) == (sizeof(void*) == 8 ? 128 : 104));
+C_ASSERT(FIELD_OFFSET(RefSkillMastery, FocusIconFile) == (sizeof(void*) == 8 ? 160 : 132));
+C_ASSERT(sizeof(RefSkillMastery) == (sizeof(void*) == 8 ? 192 : 0xA0));
 
 // RefQuest (vtable 0x100BBF74, 208 bytes): una fila de QuestData.txt (Service y DescName se leen
 // y se descartan). Constructor 0x1003DA20.
@@ -410,11 +410,11 @@ struct RefQuest
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefQuest, CodeName) == 8);
-C_ASSERT(FIELD_OFFSET(RefQuest, Level) == 36);
-C_ASSERT(FIELD_OFFSET(RefQuest, NameString) == 40);
-C_ASSERT(FIELD_OFFSET(RefQuest, NoticeCondition) == 180);
-C_ASSERT(sizeof(RefQuest) == 0xD0);
+C_ASSERT(FIELD_OFFSET(RefQuest, CodeName) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(RefQuest, Level) == (sizeof(void*) == 8 ? 48 : 36));
+C_ASSERT(FIELD_OFFSET(RefQuest, NameString) == (sizeof(void*) == 8 ? 56 : 40));
+C_ASSERT(FIELD_OFFSET(RefQuest, NoticeCondition) == (sizeof(void*) == 8 ? 216 : 180));
+C_ASSERT(sizeof(RefQuest) == (sizeof(void*) == 8 ? 248 : 0xD0));
 
 // RefMagicOption (vtable 0x100BBF7C, 520 bytes): una fila de MagicOption.txt. Constructor
 // 0x1003DAF0.
@@ -446,16 +446,16 @@ struct RefMagicOption
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefMagicOption, ID) == 8);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, MOptName128) == 12);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, MLevel) == 68);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, Param) == 80);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, ExcFunc) == 144);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, AvailItemGroup) == 168);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, ReqClass) == 448);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, vecAvailItem) == 488);
-C_ASSERT(FIELD_OFFSET(RefMagicOption, vecReqClassItem) == 504);
-C_ASSERT(sizeof(RefMagicOption) == 0x208);
+C_ASSERT(FIELD_OFFSET(RefMagicOption, ID) == (sizeof(void*) == 8 ? 12 : 8));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, MOptName128) == (sizeof(void*) == 8 ? 16 : 12));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, MLevel) == (sizeof(void*) == 8 ? 80 : 68));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, Param) == (sizeof(void*) == 8 ? 92 : 80));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, ExcFunc) == (sizeof(void*) == 8 ? 156 : 144));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, AvailItemGroup) == (sizeof(void*) == 8 ? 184 : 168));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, ReqClass) == (sizeof(void*) == 8 ? 504 : 448));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, vecAvailItem) == (sizeof(void*) == 8 ? 544 : 488));
+C_ASSERT(FIELD_OFFSET(RefMagicOption, vecReqClassItem) == (sizeof(void*) == 8 ? 568 : 504));
+C_ASSERT(sizeof(RefMagicOption) == (sizeof(void*) == 8 ? 592 : 0x208));
 
 // RefMagicOptAssign (vtable 0x100BBF84, 708 bytes): una fila de MagicOptionAssign.txt (la columna
 // Service se lee y se descarta). El constructor va dentro de 0x1003C8C0.
@@ -478,10 +478,10 @@ struct RefMagicOptAssign
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, Race) == 4);
-C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, TID4) == 6);
-C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, AvailMOpt) == 8);
-C_ASSERT(sizeof(RefMagicOptAssign) == 0x2C4);
+C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, Race) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, TID4) == (sizeof(void*) == 8 ? 10 : 6));
+C_ASSERT(FIELD_OFFSET(RefMagicOptAssign, AvailMOpt) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(sizeof(RefMagicOptAssign) == (sizeof(void*) == 8 ? 816 : 0x2C4));
 
 // RefLevelExpOffset (vtable 0x100BBF8C, 40 bytes): una fila de LevelData.txt (Exp_M, Cost_M,
 // Cost_ST y GUST_Mob_Exp se leen y se descartan). El constructor va dentro de 0x1003CA30.
@@ -539,15 +539,15 @@ struct RefSiegeFortress
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, FortressID) == 8);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, LinkedTeleportCodeName) == 96);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, Scale) == 124);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, MaxAdmission) == 126);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, TaxTargets) == 130);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, RequestFee) == 132);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, CrestPath128) == 136);
-C_ASSERT(FIELD_OFFSET(RefSiegeFortress, RequestNPCName128) == 164);
-C_ASSERT(sizeof(RefSiegeFortress) == 0xC0);
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, FortressID) == (sizeof(void*) == 8 ? 12 : 8));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, LinkedTeleportCodeName) == (sizeof(void*) == 8 ? 112 : 96));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, Scale) == (sizeof(void*) == 8 ? 144 : 124));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, MaxAdmission) == (sizeof(void*) == 8 ? 146 : 126));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, TaxTargets) == (sizeof(void*) == 8 ? 150 : 130));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, RequestFee) == (sizeof(void*) == 8 ? 152 : 132));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, CrestPath128) == (sizeof(void*) == 8 ? 160 : 136));
+C_ASSERT(FIELD_OFFSET(RefSiegeFortress, RequestNPCName128) == (sizeof(void*) == 8 ? 192 : 164));
+C_ASSERT(sizeof(RefSiegeFortress) == (sizeof(void*) == 8 ? 224 : 0xC0));
 
 // RefServerEventID (vtable 0x100BBF9C, 8 bytes): una columna de RefServerEventID.txt. El
 // constructor va dentro de 0x1003CDE0.
@@ -566,5 +566,5 @@ struct RefServerEventID
     }
 };
 
-C_ASSERT(FIELD_OFFSET(RefServerEventID, ID) == 4);
-C_ASSERT(sizeof(RefServerEventID) == 8);
+C_ASSERT(FIELD_OFFSET(RefServerEventID, ID) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(sizeof(RefServerEventID) == (sizeof(void*) == 8 ? 16 : 8));

@@ -32,8 +32,8 @@ struct UD_BIND_OPTION
 C_ASSERT(FIELD_OFFSET(UD_BIND_OPTION, byOptLvl) == 8);
 C_ASSERT(FIELD_OFFSET(UD_BIND_OPTION, dwParam2) == 0x14);
 C_ASSERT(FIELD_OFFSET(UD_BIND_OPTION, strOptType) == 0x18);
-C_ASSERT(FIELD_OFFSET(UD_BIND_OPTION, strOptName) == 0x34);
-C_ASSERT(sizeof(UD_BIND_OPTION) == 0x50);
+C_ASSERT(FIELD_OFFSET(UD_BIND_OPTION, strOptName) == (sizeof(void*) == 8 ? 56 : 0x34));
+C_ASSERT(sizeof(UD_BIND_OPTION) == (sizeof(void*) == 8 ? 88 : 0x50));
 
 // Modal dialog "BindOptionList" (dialog 118, 0x94 bytes) that CMainWindow::OnCharDataAck builds on
 // the stack for the answer 0x8002 kind 18: the binding options of an item in a list view.
@@ -70,7 +70,7 @@ public:
     int                         m_nColumn;      // +90
 };
 
-C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_hList) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_vecOption) == 0x80);
-C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_nColumn) == 0x90);
-C_ASSERT(sizeof(CChildBindOptWindow) == 0x94);
+C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_hList) == (sizeof(void*) == 8 ? 208 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_vecOption) == (sizeof(void*) == 8 ? 216 : 0x80));
+C_ASSERT(FIELD_OFFSET(CChildBindOptWindow, m_nColumn) == (sizeof(void*) == 8 ? 240 : 0x90));
+C_ASSERT(sizeof(CChildBindOptWindow) == (sizeof(void*) == 8 ? 248 : 0x94));
