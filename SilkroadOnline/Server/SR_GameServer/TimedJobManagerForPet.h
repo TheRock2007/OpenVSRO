@@ -55,4 +55,4 @@ public:
     virtual BOOL PostInsertJob(AQ_TimedJob* pJob, int nArg2);               // 9
 };
 
-C_ASSERT(sizeof(CTimedJobManagerForPet) == 0x124);
+C_ASSERT(sizeof(CTimedJobManagerForPet) == (sizeof(void*) == 8 ? 440 : 0x124));

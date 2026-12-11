@@ -655,7 +655,7 @@ void CGObjChar::OnRelationNotify(CGObjChar* pChar, DWORD dwFlags)
     }
 }
 
-int CGObjChar::TakeDamage(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjChar::TakeDamage(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     void* pController = m_WorldContext.m_pController;
     if (!pController)
@@ -1480,7 +1480,7 @@ BOOL CGObjChar::IsSelfOrOwnCOS(CGObjChar* pObj)
 // ---------------------------------------------------------------------------------------------
 // The interactions, the item drop, the teleport check and the share of a kill
 
-void CGObjChar::WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg)
+void CGObjChar::WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg)
 {
     CGObjChar* pPC = (CGObjChar*)dwArg1;
     // The interactions of the object for this player: CGObj's set copied.
@@ -1533,8 +1533,8 @@ void CGObjChar::WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg)
     }
 }
 
-int CGObjChar::ForceDropItem(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4,
-                             DWORD dwArg5, DWORD dwArg6, DWORD dwArg7, DWORD dwArg8)
+int CGObjChar::ForceDropItem(DWORD_PTR dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD_PTR dwArg4,
+                             DWORD dwArg5, DWORD dwArg6, DWORD dwArg7, DWORD_PTR dwArg8)
 {
     const char* pszCodeName = (const char*)dwArg1;
     int nCount = (int)dwArg2;
@@ -1688,7 +1688,7 @@ int CGObjChar::UseTeleport(const DWORD* pTarget, int nFlag)
 void CGObjChar::RaisePartyEvent(CGObjChar* pTarget, BYTE byKind)
 {
     GOBJ_PARTY_INFO* pInfo = new GOBJ_PARTY_INFO;
-    if (pTarget->GetPartyInfo((DWORD)pInfo) && (pInfo->byFlags & 1) && (pInfo->byFlags & 2))
+    if (pTarget->GetPartyInfo(pInfo) && (pInfo->byFlags & 1) && (pInfo->byFlags & 2))
     {
         // A shared party: the share of slot 325.
         SharePartyEvent(pTarget, byKind);
@@ -1769,7 +1769,7 @@ void CGObjChar::DistributePartyEvent(GOBJ_PARTY_SHARE* pShare, CGObjChar* pTarge
     {
         // Every member of the party of the target in range.
         GOBJ_PARTY_INFO info;                                   // sub_4A7630
-        if (!pTarget->GetPartyInfo((DWORD)&info))
+        if (!pTarget->GetPartyInfo(&info))
             BSAssertFail();
         std::vector<DWORD>::iterator itEnd = info.vecMemberJID.end();
         for (std::vector<DWORD>::iterator it = info.vecMemberJID.begin(); it != itEnd; ++it)
@@ -2181,7 +2181,7 @@ PFN_CHAR_MSG_HANDLER g_apfnCharMsgHandler[0x800];
 // The index of the last message slot 376 dispatched (word_D6DE14).
 WORD g_wLastCharMsgIndex;
 
-C_ASSERT(sizeof(PFN_CHAR_MSG_HANDLER) == 8);
+C_ASSERT(sizeof(PFN_CHAR_MSG_HANDLER) == (sizeof(void*) == 8 ? 16 : 8));
 
 // ---------------------------------------------------------------------------------------------
 // The scheduler callbacks (vcall thunks of the slots, registered by the constructor)
@@ -2262,7 +2262,7 @@ BYTE& CGObjChar::SendAbnormalFlag()
 // (+0x1C10) with (pArg, nValue): ecx is pushed last, so it is the first argument.
 void CGObjChar::ApplySetItemOptLevel2ThisGroup(int nValue, void* pArg)
 {
-    (&m_Inventory)->ApplySetItemOptLevel2ThisGroup((DWORD)pArg,
+    (&m_Inventory)->ApplySetItemOptLevel2ThisGroup((DWORD_PTR)pArg,
                                             (DWORD)nValue);
 }
 

@@ -22,10 +22,10 @@ public:
     virtual int CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 5
     virtual int CanEnterJobMode(CGObjChar* pChar, DWORD dwKind, WORD* pwResult);   // 6
     virtual int IsFreeForJobMode(CGObjChar* pChar);                         // 7
-    virtual int Slot08(CGObjChar* pChar, int nValue);                       // 8
+    virtual int Slot08(CGObjChar* pChar, INT_PTR nValue);                       // 8
     virtual int Die(CGObjChar* pChar);                                      // 9
-    virtual int TakeDamage(CGObjChar* pChar, int nArg1, int nArg2, int nArg3, int nArg4,
-                           int nArg5);                                      // 10
+    virtual INT_PTR TakeDamage(CGObjChar* pChar, INT_PTR nArg1, int nArg2, int nArg3, int nArg4,
+                           INT_PTR nArg5);                                      // 10
     virtual int Slot11(CGObjChar* pChar);                                   // 11
     virtual int Slot12(CGObjChar* pChar);                                   // 12
     virtual int SelectObject(CGObjChar* pChar, CGObjChar* pTarget);         // 13

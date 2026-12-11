@@ -35,7 +35,7 @@ int CQEVChinsBox::OnEvent06(IGObj* pObj, int /*nEvent*/, int /*nKind*/, IGObj* p
     float fPercent = m_afDropRatio[0] * fFactor;
     if (!g_pEventGameServer->CheckPercent(fPercent))
         return 0;
-    return pObj->ForceDropItem((DWORD)(DWORD_PTR)m_apszDropItem[0], 1, pPlayer->GetGameID(), 0, 0,
+    return pObj->ForceDropItem((DWORD_PTR)m_apszDropItem[0], 1, pPlayer->GetGameID(), 0, 0,
                                0, 0, 0);
 }
 

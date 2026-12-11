@@ -556,7 +556,7 @@ int CQNO_EU_EASTEU_21::CheckRaise(DWORD dwPlayer, DWORD dwItem)
         return 0;
     }
     GOBJ_PARTY_INFO info;
-    if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+    if (pPlayer->GetPartyInfo(&info))
     {
         if (*(const DWORD*)info.ab0D != pPlayer->GetJID())
         {

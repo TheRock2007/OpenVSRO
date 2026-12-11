@@ -299,7 +299,7 @@ int CQTUTORIAL2_CH_2::OnMissionTalkText(IGObj* pNPC, int nEvent, int nKind, IGOb
         if (pPlayer->GetQuestStatus(dwQuestID) == 4 ||
             !TalkDialogMission(pPlayer, pMission, this, pHandler, pNPC, nKind))
         {
-            if (pPlayer->GetQuestAchievementCountByName((DWORD)(DWORD_PTR)T.pszCodeName) == 1 &&
+            if (pPlayer->GetQuestAchievementCountByName(T.pszCodeName) == 1 &&
                 pPlayer->GetQuestStatusByName((DWORD)(DWORD_PTR)T.pszNextQuest) == 4 && nKind != 1)
             {
                 if (pPlayer->GetRecvQuestCount() >= 0x21)

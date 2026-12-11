@@ -37,10 +37,10 @@ inline const RefSkill* SkillRow(const RefSkill* pSkill)
     return pSkill;
 }
 
-// A parameter pointer (RefSkill::m_apParamValue, SKILLPTR_* place nOffset) as a DWORD.
-inline DWORD SkillExt(const RefSkill* pSkill, int nOffset)
+// Test for a local parameter pointer without narrowing its address.
+inline bool SkillExt(const RefSkill* pSkill, int nOffset)
 {
-    return (DWORD)SkillRow(pSkill)->ParamValueAt(nOffset);
+    return SkillRow(pSkill)->ParamValueAt(nOffset) != NULL;
 }
 
 // +0x250 / +0x4E8 / +0x50C: a pointer to a DWORD (a parameter ID or a range bonus), NULL without.

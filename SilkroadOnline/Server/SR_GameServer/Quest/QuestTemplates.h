@@ -1080,7 +1080,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
         IGObj* pPlayer = NULL;                                                              \
         pArg->Read(&pPlayer, 4);                                                            \
         GOBJ_PARTY_INFO info;                                                               \
-        if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) || !(info.byFlags & 1)          \
+        if (!pPlayer->GetPartyInfo(&info) || !(info.byFlags & 1)          \
             || !(info.byFlags & 2))                                                         \
         {                                                                                   \
             pPlayer->SendQuestEventMessage(                                                 \
@@ -1142,7 +1142,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
         if (pos.wGameWorldID != g_InstanceWorld.wGameWorldID)                               \
             return 2;                                                                       \
         GOBJ_PARTY_INFO info;                                                               \
-        if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) && (info.byFlags & 1)            \
+        if (pPlayer->GetPartyInfo(&info) && (info.byFlags & 1)            \
             && (info.byFlags & 2))                                                          \
             return 0;                                                                       \
         pPlayer->SendQuestEventMessage((DWORD)(DWORD_PTR)"UIIT_MSG_QUEST_INS_CONDITION", 1, 0); \
@@ -1644,7 +1644,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
                 continue;                                                                   \
             pUser->SetCharacterState(13, 0);                                                \
             GOBJ_PARTY_INFO party;                                                          \
-            if (pUser->GetPartyInfo((DWORD)(DWORD_PTR)&party) == 1 && (party.byFlags & 1)   \
+            if (pUser->GetPartyInfo(&party) == 1 && (party.byFlags & 1)   \
                 && (party.byFlags & 2) && pUser->GetQuestStatus(NS::g_dwQuestID) != 4)      \
                 pUser->RaiseEvent(NS::g_dwQuestID, 4, 0, (DWORD)(DWORD_PTR)pDead);          \
             info.x.setID.insert((DWORD)pUser->GetID64());                                   \
@@ -2346,7 +2346,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
                 continue;                                                                   \
             pUser->SetCharacterState(13, 0);                                                \
             GOBJ_PARTY_INFO party;                                                          \
-            if (pUser->GetPartyInfo((DWORD)(DWORD_PTR)&party) == 1 && (party.byFlags & 1)   \
+            if (pUser->GetPartyInfo(&party) == 1 && (party.byFlags & 1)   \
                 && (party.byFlags & 2) && pUser->GetQuestStatus(NS::g_dwQuestID) != 4)      \
                 pUser->RaiseEvent(NS::g_dwQuestID, 4, 0, (DWORD)(DWORD_PTR)pDead);          \
             info.x.setID.insert((DWORD)pUser->GetID64());                                   \

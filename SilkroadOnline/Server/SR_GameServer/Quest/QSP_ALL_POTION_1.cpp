@@ -436,7 +436,7 @@ int CQSP_ALL_POTION_1::RaiseEvent(DWORD dwArg1, DWORD dwEvent, DWORD dwKind, DWO
         BYTE byLevel = pPlayer->GetLevel();
         if (byLevel < 20)
             return byLevel;
-        return pMonster->ForceDropItem((DWORD)(DWORD_PTR)s_pszItem02, 1, pPlayer->GetGameID(), 0, 0,
+        return pMonster->ForceDropItem((DWORD_PTR)s_pszItem02, 1, pPlayer->GetGameID(), 0, 0,
                                        0, 0, 0);
     }
     case 8:

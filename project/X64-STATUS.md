@@ -287,3 +287,25 @@ are not covered; the inherited SIFTVariable shallow-copy issue remains documente
 The next observed game-client failures are further effect/engine declarations and native
 pointer assumptions. sro_client.exe remains unbuilt on AMD64; successful tests of these
 components do not imply a working client.
+
+## Damage, party and interaction context follow-up
+
+The damage virtual dispatch chain preserves native attacker/hit-context pointers across
+players, NPCs, mobs, COS and world controllers. Numeric damage amounts and flags retain
+their original widths. The inherited self-hit result can carry the hit context, so the
+local result also uses INT_PTR. Death-result pointers, dealt-damage context and related
+world-controller target/error pointers no longer pass through 32-bit argument slots.
+Party output takes a local pointer, quest-name achievement lookup takes const char*, and
+interaction/drop calls preserve the native pointer arguments while keeping IDs/counts DWORD.
+
+Storage-operation, summoned-COS and pet timed-job declarations have measured AMD64 guards
+with the x86 guards retained. The character member-function-pointer guard accounts for the
+native multiple-inheritance representation. The skill-parameter presence helper now tests
+for NULL directly instead of narrowing a pointer to DWORD; owner presence checks do likewise.
+
+GObjChar.cpp and GCharAbnormalStatusMgr.cpp pass native syntax compilation. The complete
+updated GameServer links on x86 and native_tests, spot_tests and client_record_tests all
+pass. The newest AMD64 GameServer attempt still fails at GCharAutoCommandActor.cpp lines
+970/1044: automatic-command pointers enter the inherited DWORD event/AI dispatch interface.
+That event route and additional not-yet-compiled source still require migration. No native
+GameServer or game-client runtime success is claimed.

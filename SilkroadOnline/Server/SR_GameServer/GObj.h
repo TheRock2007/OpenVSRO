@@ -360,7 +360,7 @@ public:
     virtual BYTE GetLevel();                                // 73
     virtual BYTE GetMaxLevel();                             // 74
     virtual BYTE GetMonsterClass();                         // 75
-    virtual int GetPartyInfo(DWORD dwArg1);                 // 76
+    virtual int GetPartyInfo(void* dwArg1);                 // 76
     virtual int AttachCustomTeleportCapability(const GOBJ_SPAWN_INFO* pInfo); // 77
     virtual void* RegisterEventHandler(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 78
     virtual int UnregisterEventHandler(DWORD dwArg1);       // 79
@@ -396,7 +396,7 @@ public:
     virtual BOOL SaveQuestNow(DWORD dwArg1);                // 104
     virtual WORD GetQuestAchievementCount(DWORD dwArg1);    // 105
     virtual int GetQuestEndDate(DWORD dwArg1, DWORD dwArg2); // 106
-    virtual WORD GetQuestAchievementCountByName(DWORD dwArg1); // 107
+    virtual WORD GetQuestAchievementCountByName(const char* pszCodeName); // 107
     virtual BOOL AddQuestAchievementCount(DWORD dwArg1);    // 108
     virtual BOOL SetQuestAchievementCount(DWORD dwArg1, DWORD dwArg2); // 109
     virtual BYTE GetRecvQuestCount();                       // 110
@@ -454,8 +454,8 @@ public:
     virtual BYTE GetGender();                               // 147
     virtual void AddDisplayEffect(const char* pszFormat, ...); // 148
     // 149
-    virtual int ForceDropItem(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4, DWORD dwArg5,
-                              DWORD dwArg6, DWORD dwArg7, DWORD dwArg8);
+    virtual int ForceDropItem(DWORD_PTR dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD_PTR dwArg4, DWORD dwArg5,
+                              DWORD dwArg6, DWORD dwArg7, DWORD_PTR dwArg8);
     virtual __int64* GetWorldLayerData(const char* pszName); // 150
     virtual void SetWorldLayerData(const char* pszName, const __int64* pValue); // 151
     virtual GObjUserMap* GetInstanceWorldUsers();           // 152
@@ -599,7 +599,7 @@ public:
     virtual const char* GetCodeName();                      // 58
     virtual void* GetPosInfo(void* pOut);                     // 61
     virtual BYTE GetLifeState();                            // 62
-    virtual int GetPartyInfo(DWORD dwArg1) { return 0; }    // 76
+    virtual int GetPartyInfo(void* dwArg1) { return 0; }    // 76
     virtual int AttachCustomTeleportCapability(const GOBJ_SPAWN_INFO* pInfo); // 77 (GOBJ_SPAWN_INFO*)
     virtual void* RegisterEventHandler(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 78
     virtual int UnregisterEventHandler(DWORD dwArg1);       // 79
@@ -641,7 +641,7 @@ public:
     virtual __int64 GetID64() = 0;                          // 224
     virtual void ClearDirty(unsigned int nGroup);           // 225
     virtual BYTE SetSpawnLifeState();                       // 226
-    virtual void WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg); // 227
+    virtual void WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg); // 227
     virtual BOOL HasAvailableInteraction(BYTE byKind);      // 228
     virtual void RemoveAvailableInteraction(BYTE byKind);   // 229
     virtual void SetDirection(float fAngle);                // 230

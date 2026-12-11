@@ -98,7 +98,7 @@ int CQNO_RM_MEETROC_6::OnEvent04(IGObj* pPlayer, int nEvent, int nKind, IGObj* p
         return 0;
     pPlayer->SetEventResultInfo(m_dwID, 0, 0);
     GOBJ_PARTY_INFO info;
-    if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) || !(info.byFlags & 1) ||
+    if (!pPlayer->GetPartyInfo(&info) || !(info.byFlags & 1) ||
         !(info.byFlags & 2))
         return 0;
     for (size_t i = 0; i < m_vecMissionHandler.size(); ++i)

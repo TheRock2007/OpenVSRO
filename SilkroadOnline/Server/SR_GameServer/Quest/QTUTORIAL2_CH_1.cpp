@@ -372,7 +372,7 @@ int CQTUTORIAL2_CH_1::TalkTutorialMissions(IGObj* pNPC, int nKind, IGObj* pPlaye
             CheckComplete(pPlayer, 0, 1, NULL, 0);
             return 0;
         }
-        if (pPlayer->GetQuestAchievementCountByName((DWORD)(DWORD_PTR)talk.pszQuest) != 1 ||
+        if (pPlayer->GetQuestAchievementCountByName(talk.pszQuest) != 1 ||
             pPlayer->GetQuestStatusByName((DWORD)(DWORD_PTR)talk.pszNextQuest) != 4 || nKind == 1)
         {
             DWORD dwPage = pMenu->m_dwPage;

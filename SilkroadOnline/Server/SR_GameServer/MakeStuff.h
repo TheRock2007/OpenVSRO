@@ -147,7 +147,7 @@ public:
     BOOL CreateResult();
 };
 
-C_ASSERT(sizeof(CMakeStuff_Compound) == 8);
+C_ASSERT(sizeof(CMakeStuff_Compound) == (sizeof(void*) == 8 ? 16 : 8));
 
 // ---------------------------------------------------------------------------------------------
 // Magic parameter codes

@@ -869,7 +869,7 @@ int CQEV_WINTER_EVENT_2009::OnEvent06(IGObj* pObj, int /*nEvent*/, int /*nKind*/
         return 0;
     if (!g_pEventGameServer->CheckPercent(m_afDropRatio[0]))
         return 0;
-    pObj->ForceDropItem((DWORD)(DWORD_PTR)m_apszDropItem[0], (DWORD)m_nDropItemCount2,
+    pObj->ForceDropItem((DWORD_PTR)m_apszDropItem[0], (DWORD)m_nDropItemCount2,
                         pPlayer->GetGameID(), 0, 0, 0, 0, 0);
     return 0;
 }

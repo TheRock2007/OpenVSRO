@@ -172,7 +172,7 @@ BOOL CGPCInventoryOP::AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg
 
 // CGPCInventoryOP::vf42 (0x4BB680): the equipped set items of the set get the OptLevel and
 // are applied to the owner again; stops at the first that fails.
-void CGPCInventoryOP::ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD dwArg1, 
+void CGPCInventoryOP::ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD_PTR dwArg1,
                                                      DWORD dwArg2)
 {
     for (int i = 0; i < GSTORAGEOP_EQUIP_SLOTS; ++i)

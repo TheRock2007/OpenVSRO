@@ -34,11 +34,11 @@ public:
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
                             DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212 (0x4D4B10)
     virtual void Release();                                 // 214 (0x4D4A00)
-    virtual void WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg) {} // 227 (nullsub_2)
+    virtual void WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg) {} // 227 (nullsub_2)
     virtual void WriteToStream(CByteStream* pStream, int nMode); // 294 (0x4D4B90)
     virtual int DieDefault();                               // 306 GS45 (0x529F70)
     virtual int DieInSiege();                               // 307 GS45 (0x52D120)
-    virtual void OnDeath(DWORD dwArg1) {}                   // 311 (nullsub_4)
+    virtual void OnDeath(DWORD_PTR dwArg1) {}                   // 311 (nullsub_4)
     virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 (0x4D4A70)
     virtual void OnTick1s();                                // 364 (0x4D4A30)
     virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2); // 373 (0x4D4AB0)
@@ -104,13 +104,13 @@ public:
     // 0x4D6190: HP, HGP and the abnormal states (bit 1 cleared).
     virtual void WriteVitalInfo(BYTE byMode, CMsg* pMsg);   // 310
     // 0x4D6870: a dead pet loses experience to its killer.
-    virtual void OnDeath(DWORD dwArg1);                     // 311
+    virtual void OnDeath(DWORD_PTR dwArg1);                     // 311
     // 0x4D6180: jumps to CGObjCOS_Pet::BackupDB.
     virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320
     virtual int CreateInventory(DWORD dwArg1) { return 1; } // 349 (ReturnConst_1_4)
     // 0x4D68C0: the experience of the attackers (a party shares its part); the attacker with
     // the most damage.
-    virtual CGObjChar* DistributeExp(DWORD dwArg1);         // 399
+    virtual CGObjChar* DistributeExp(DWORD_PTR dwArg1);         // 399
     // 0x4D6DB0: CGObjCOS::SendOwnerState without bit 2.
     virtual void SendOwnerState(BYTE byMask);               // 402
 

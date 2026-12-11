@@ -1166,7 +1166,7 @@ int CQNO_TQ_BAEKRYOUNG_17::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGO
                 return ShowBaek17Menu(this, pPlayer, "SN_TALK_QNO_TQ_BAEKRYEONG_17_25");
             }
             GOBJ_PARTY_INFO info;
-            if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+            if (!pPlayer->GetPartyInfo(&info))
             {
                 pMenu->m_dwPage = 2;
                 return ShowBaek17Menu(this, pPlayer, "SN_TALK_QNO_TQ_BAEKRYEONG_17_25");
@@ -1271,7 +1271,7 @@ int CQNO_TQ_BAEKRYOUNG_17::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGO
         }
         {
             GOBJ_PARTY_INFO info;
-            if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+            if (pPlayer->GetPartyInfo(&info))
             {
                 if (*(const DWORD*)info.ab0D == pPlayer->GetJID())
                 {
@@ -2220,7 +2220,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnInstanceInvitaionAnswered::Handle(CGameEventArg* pAr
     if (pos.wGameWorldID != Baek17StageWorld(pData->m_bStarted))
         return 2;
     GOBJ_PARTY_INFO info;
-    if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) && (info.byFlags & 1)
+    if (pPlayer->GetPartyInfo(&info) && (info.byFlags & 1)
         && (info.byFlags & 2))
         return 0;
     pPlayer->SendQuestEventMessage((DWORD)(DWORD_PTR)"UIIT_MSG_QUEST_INS_CONDITION", 1, 0);
@@ -2351,7 +2351,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnDeadForWhiteSnake::Handle(CGameEventArg* pArg)
             continue;
         pUser->SetCharacterState(13, 0);
         GOBJ_PARTY_INFO party;
-        if (pUser->GetPartyInfo((DWORD)(DWORD_PTR)&party) == 1 && (party.byFlags & 1)
+        if (pUser->GetPartyInfo(&party) == 1 && (party.byFlags & 1)
             && (party.byFlags & 2) && pUser->GetQuestStatus(g_dwQuestID) != 4)
             pUser->RaiseEvent(g_dwQuestID, 4, 0, (DWORD)(DWORD_PTR)pDead);
         info.x.setID.insert((DWORD)pUser->GetID64());
@@ -2652,7 +2652,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnUpdate::Handle(CGameEventArg* pArg)
                 request.Param.m_dwEmptyRemainTime = 60000;
                 request.Param.m_b24 = 26;
                 GOBJ_PARTY_INFO info;
-                if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+                if (!pPlayer->GetPartyInfo(&info))
                     return 2;
                 for (std::vector<DWORD>::iterator it = info.vecMemberJID.begin();
                      it != info.vecMemberJID.end(); ++it)

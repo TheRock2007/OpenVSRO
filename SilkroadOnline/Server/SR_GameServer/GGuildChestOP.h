@@ -14,4 +14,4 @@ public:
     GSTORAGEOP_DECLARE_POOL(CGGuildChestOP)
 };
 
-C_ASSERT(sizeof(CGGuildChestOP) == 0x0C);
+C_ASSERT(sizeof(CGGuildChestOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

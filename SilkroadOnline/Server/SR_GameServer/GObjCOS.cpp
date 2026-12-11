@@ -658,7 +658,7 @@ int CGObjCOS::CanChangeRegion(CRegion* pFrom, CRegion* pTo)
     return 0;
 }
 
-void CGObjCOS::OnDeath(DWORD dwArg1)
+void CGObjCOS::OnDeath(DWORD_PTR dwArg1)
 {
     if (m_pOwner && IsVehicle() == 1)
     {

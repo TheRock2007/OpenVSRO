@@ -749,7 +749,7 @@ void CGObj::RemoveAvailableInteraction(BYTE byKind)
 
 // CGObj::vf227 (0x484F70): sub_484EE0 (object in eax, message in edi: the count as a BYTE,
 // then the kinds), then the spawn description with interaction 28.
-void CGObj::WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg)
+void CGObj::WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg)
 {
     BYTE byCount = (BYTE)m_setInteraction.size();
     pMsg->WriteBytes(&byCount, 1);

@@ -14,4 +14,4 @@ public:
     GSTORAGEOP_DECLARE_POOL(CGNPCInventoryOP)
 };
 
-C_ASSERT(sizeof(CGNPCInventoryOP) == 0x0C);
+C_ASSERT(sizeof(CGNPCInventoryOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

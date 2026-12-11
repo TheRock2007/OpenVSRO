@@ -404,7 +404,7 @@ int CQTutorial2Step3<TQuest>::OnMissionTalk(IGObj* pNPC, int nEvent, int nKind, 
                                nKind))
         {
             if (pPlayer->GetQuestAchievementCountByName(
-                    (DWORD)(DWORD_PTR)Text().pszCodeName) == 1 &&
+                    Text().pszCodeName) == 1 &&
                 pPlayer->GetQuestStatusByName((DWORD)(DWORD_PTR)Text().pszNextQuest) == 4 &&
                 nKind != 1)
             {

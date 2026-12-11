@@ -181,7 +181,7 @@ int CQNO_CA_WAREHOUSE_2::UpdateSpots(IGObj* pPlayer, IGObj* pNPC)
     int nResult = pPlayer->UnregisterSpotByQuest(m_dwID);
     if (!pNPC)
         return nResult;
-    WORD wDone = pPlayer->GetQuestAchievementCountByName((DWORD)(DWORD_PTR)"QNO_CA_WAREHOUSE_1");
+    WORD wDone = pPlayer->GetQuestAchievementCountByName("QNO_CA_WAREHOUSE_1");
     if (!wDone)
         return wDone;
     int nGrade = g_pEventGameServer->GetLevelGrade(pPlayer->GetLevel(),

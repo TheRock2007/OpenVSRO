@@ -243,7 +243,7 @@ IGOBJ_STUB_Z(BYTE, GetMaxLevel, (), IGOBJ_E("GetMaxLevel"))                     
 
 IGOBJ_STUB_Z(BYTE, GetMonsterClass, (), IGOBJ_E("GetMonsterClass"))                   // 75 0x57F290
 
-IGOBJ_STUB_Z(int, GetPartyInfo, (DWORD), IGOBJ_E("GetPartyInfo"))                     // 76 0x57F380
+IGOBJ_STUB_Z(int, GetPartyInfo, (void*), IGOBJ_E("GetPartyInfo"))                     // 76 0x57F380
 
 // 77 0x57E2D0
 IGOBJ_STUB_Z(int, AttachCustomTeleportCapability, (const GOBJ_SPAWN_INFO*),
@@ -319,7 +319,7 @@ IGOBJ_STUB_A(BOOL, SaveQuestNow, (DWORD), IGOBJ_E("SaveQuestNow"))              
 IGOBJ_STUB_Z(WORD, GetQuestAchievementCount, (DWORD), IGOBJ_E("GetQuestAchievementCount"))
 
 // 107 0x57E840
-IGOBJ_STUB_Z(WORD, GetQuestAchievementCountByName, (DWORD),
+IGOBJ_STUB_Z(WORD, GetQuestAchievementCountByName, (const char*),
              IGOBJ_E("GetQuestAchievementCountByName"))
 
 // 108 0x57E870
@@ -429,7 +429,7 @@ IGOBJ_STUB_Z(BYTE, GetGender, (), IGOBJ_E("GetGender"))                         
 IGOBJ_STUB_V(AddDisplayEffect, (const char*, ...), IGOBJ_E("AddDisplayEffect"))      // 148 0x57EFF0
 
 // 149 0x57F020
-IGOBJ_STUB_Z(int, ForceDropItem, (DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD),
+IGOBJ_STUB_Z(int, ForceDropItem, (DWORD_PTR, DWORD, DWORD, DWORD_PTR, DWORD, DWORD, DWORD, DWORD_PTR),
              IGOBJ_E("ForceDropItem"))
 
 // 151 0x57D5A0

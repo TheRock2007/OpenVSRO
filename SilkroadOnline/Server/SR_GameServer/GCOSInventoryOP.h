@@ -15,4 +15,4 @@ public:
     GSTORAGEOP_DECLARE_POOL(CGCOSInventoryOP)
 };
 
-C_ASSERT(sizeof(CGCOSInventoryOP) == 0x0C);
+C_ASSERT(sizeof(CGCOSInventoryOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

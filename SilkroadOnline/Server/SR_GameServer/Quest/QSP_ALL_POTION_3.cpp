@@ -274,7 +274,7 @@ int CQSP_ALL_POTION_3::RaiseEvent(DWORD dwArg1, DWORD dwEvent, DWORD dwKind, DWO
         {
             return 0;
         }
-        return pMonster->ForceDropItem((DWORD)(DWORD_PTR)s_pszItem01, 1, pPlayer->GetGameID(), 0,
+        return pMonster->ForceDropItem((DWORD_PTR)s_pszItem01, 1, pPlayer->GetGameID(), 0,
                                        0, 0, 0, 0);
     }
     case 8:

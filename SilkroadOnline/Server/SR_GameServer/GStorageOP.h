@@ -128,7 +128,7 @@ public:
     virtual BOOL AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg);     // 39
     virtual BOOL CanPushItem(CGStorage* pStorage, DWORD dwArg);                   // 40
     virtual BYTE GetLatestAvailableSlot(CGStorage* pStorage);                     // 41
-    virtual void ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD dwArg1, 
+    virtual void ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD_PTR dwArg1,
                                                 DWORD dwArg2);                  // 42
     virtual void UpdateRentItemInEquipSlot(CGStorage* pStorage);                  // 43
     // CGStorageOP::vf44 (0x4B9A80): back to the pool.

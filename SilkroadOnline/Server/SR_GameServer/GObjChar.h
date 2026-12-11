@@ -169,8 +169,8 @@ public:
     // CGObjChar::vf147 (0x4A66E0): CharGender of the reference.
     virtual BYTE GetGender();                               // 147
     // CGObjChar::vf149 (0x4AA680): drops a new item at the character.
-    virtual int ForceDropItem(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4, DWORD dwArg5,
-                              DWORD dwArg6, DWORD dwArg7, DWORD dwArg8); // 149
+    virtual int ForceDropItem(DWORD_PTR dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD_PTR dwArg4, DWORD dwArg5,
+                              DWORD dwArg6, DWORD dwArg7, DWORD_PTR dwArg8); // 149
     // CGObjChar::vf156 (0x4A9550)
     virtual BOOL SetAvailableInteractionPerGObj(DWORD dwArg1); // 156
     // CGObjChar::vf172 (0x4A8260): CGObj::EnterWorld, then the last place.
@@ -195,7 +195,7 @@ public:
     // CGObjChar::vf219 (0x4A8680): slot 9 of the world context controller.
     virtual void Despawn();                                 // 219
     // CGObjChar::vf227 (0x4A95A0)
-    virtual void WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg); // 227
+    virtual void WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg); // 227
     // CGObjChar::vf291 / vf292 (0x4A9C70 / 0x4A9C60): CGObjMobile's.
     virtual BYTE ReadMoveState(CMsg* pMsg);                 // 291
     virtual void WriteMoveState(CMsg* pMsg, BYTE byValue);  // 292
@@ -217,7 +217,7 @@ public:
     virtual int UseTeleport(const DWORD* pTarget, int nFlag); // 309
     // The mask and the levels of the abnormal states (GS24, CGCharAbnormalStatusMgr).
     virtual void WriteVitalInfo(BYTE byMode, CMsg* pMsg) = 0; // 310
-    virtual void OnDeath(DWORD dwArg1) {}                   // 311 (nullsub 0x9BF500)
+    virtual void OnDeath(DWORD_PTR dwArg1) {}                   // 311 (nullsub 0x9BF500)
     // sub_4A66B0 (0x4A66B0): asserts.
     virtual int OffsetItemDurability(DWORD dwArg1, DWORD dwArg2); // 312 (asserts, 0)
     // CGObjChar::vf313 (0x4A8510): the HP / MP / abnormal change message (0x3057).
@@ -228,14 +228,14 @@ public:
     virtual void SendParam140();                            // 315
     // CGObjChar::vf316 (0x4A73F0)
     virtual void OnRelationNotify(CGObjChar* pChar, DWORD dwFlags); // 316
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 317 GS45
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 318 GS45
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 317 GS45
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 318 GS45
     // CGObjChar::vf319 (0x4A7500): slot 10 of the world context controller.
-    virtual int TakeDamage(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 319
+    virtual INT_PTR TakeDamage(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 319
     // CGObjChar::vf320 (0x4A7180): the save of a player or a COS.
     virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320
     virtual int vf321() { return 1; }                       // 321 (0x5ECFD0)
-    virtual void OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3) {} // 322 (nullsub 0x934DA0)
+    virtual void OnDamageDealt(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3) {} // 322 (nullsub 0x934DA0)
     // CGObjChar::vf323 (0x4A8660): the relation manager notifies.
     virtual void NotifyRelations(DWORD dwFlags);            // 323
     // CGObjChar::vf324 / vf325 / vf326 (0x4A7540 / 0x4A76F0 / 0x4A7C20): the event of a

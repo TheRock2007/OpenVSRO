@@ -40,7 +40,7 @@ public:
     virtual void ApplyOwnerGuildBonus(BOOL bRemoveWithout);  // 403
 };
 
-C_ASSERT(sizeof(CGObjCOS_Mercenary) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Mercenary) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
 // GObjCOS_Assaulter.cpp: CGObjCOS_Assaulter, an assaulter of a player (TypeID 1-2-3-8).
 
@@ -70,7 +70,7 @@ public:
     virtual void OnTick30s() {}                             // 368 (nullsub 0x66B100)
 };
 
-C_ASSERT(sizeof(CGObjCOS_Assaulter) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Assaulter) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
 // GObjCOS_Captured.cpp: CGObjCOS_Captured, a captured monster of a player (TypeID 1-2-3-6).
 
@@ -105,7 +105,7 @@ public:
     virtual int FollowOwner();                              // 401
 };
 
-C_ASSERT(sizeof(CGObjCOS_Captured) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Captured) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
 // GObjCOS_Follower.cpp: CGObjCOS_Follower, a follower of a player (TypeID 1-2-3-7).
 
@@ -137,4 +137,4 @@ public:
     virtual int FollowOwner();                              // 401
 };
 
-C_ASSERT(sizeof(CGObjCOS_Follower) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Follower) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));

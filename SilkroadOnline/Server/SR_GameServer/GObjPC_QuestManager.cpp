@@ -768,9 +768,8 @@ void* CGObjPC_QuestManager::GetQuestEndDate(DWORD dwQuestID, void* pOut)
 
 // sub_571450: the achievement count of the quest of the code name; a code name the quest manager
 // does not know is logged.
-WORD CGObjPC_QuestManager::GetAchievementCountByName(DWORD dwName)
+WORD CGObjPC_QuestManager::GetAchievementCountByName(const char* pszCodeName)
 {
-    const char* pszCodeName = (const char*)dwName;
     const BYTE* pQuest = GetSingleton_CQuestManager()->FindQuestByCodeName(pszCodeName);
     if (!pQuest)
     {

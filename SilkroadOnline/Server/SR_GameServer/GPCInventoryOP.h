@@ -20,7 +20,7 @@ public:
     // CGPCInventoryOP::vf39 (0x4BB580): dwArg is the PCData of the player.
     virtual BOOL AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg);     // 39
     // CGPCInventoryOP::vf42 (0x4BB680): dwArg1 the SetID, dwArg2 the OptLevel (BYTE).
-    virtual void ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD dwArg1,
+    virtual void ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD_PTR dwArg1,
                                                 DWORD dwArg2);                  // 42
     // CGPCInventoryOP::vf43 (0x4BB730)
     virtual void UpdateRentItemInEquipSlot(CGStorage* pStorage);                  // 43
@@ -29,4 +29,4 @@ public:
     GSTORAGEOP_DECLARE_POOL(CGPCInventoryOP)
 };
 
-C_ASSERT(sizeof(CGPCInventoryOP) == 0x0C);
+C_ASSERT(sizeof(CGPCInventoryOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

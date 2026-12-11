@@ -249,7 +249,7 @@ int CBattleArenaInfo::DropTicket(CGObj* pVictim, CGObj* pKiller)
     if (!nResult)
         return nResult;
     DWORD dwOwnerID = pKiller->GetGameID();
-    return pVictim->ForceDropItem((DWORD)(DWORD_PTR)"ITEM_ETC_BATTLE_ARENA_TICKET", 1, dwOwnerID,
+    return pVictim->ForceDropItem((DWORD_PTR)"ITEM_ETC_BATTLE_ARENA_TICKET", 1, dwOwnerID,
                                   0, 0, 0, 0, 0);
 }
 

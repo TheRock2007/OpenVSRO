@@ -176,7 +176,7 @@ int CQNO_WC_PRIEST3_1::RaiseEvent(DWORD dwArg1, DWORD dwEvent, DWORD dwKind, DWO
         IGObj* pPlayer = pArg4;
         if (!GetQuestData<sPriest3QuestData>(pPlayer, m_dwID))
             return 0;
-        pMonster->ForceDropItem((DWORD)(DWORD_PTR)s_pszItem01, 1, pPlayer->GetGameID(), 0, 0, 0,
+        pMonster->ForceDropItem((DWORD_PTR)s_pszItem01, 1, pPlayer->GetGameID(), 0, 0, 0,
                                 0, 0);
         return pPlayer->SetEventResultInfo(m_dwID, 6, 1);
     }

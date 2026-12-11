@@ -503,7 +503,7 @@ BOOL Shop_HasSpecialTradeQuest(CGObjNPCNPC* pNPC, CGObjPC* pPC)
     pNPC->GetSpecialTradeQuestName(&strQuest);
     if (strQuest.empty())
         return TRUE;
-    return pPC->GetQuestAchievementCountByName((DWORD)(DWORD_PTR)strQuest.c_str()) != 0;
+    return pPC->GetQuestAchievementCountByName(strQuest.c_str()) != 0;
 }
 
 // A 64-bit amount the binary asserts to fit an int (0 .. 0x7FFFFFFE).

@@ -543,7 +543,7 @@ void Skill::sSkillActor::SummonTick(CGObjChar* pChar)
         }
     }
     pTargetObj->GetCurHP();
-    pTarget->TakeDamage((int)pChar, (WORD)dwDamage, (WORD)dwDamage, 1, 0);
+    pTarget->TakeDamage((INT_PTR)pChar, (WORD)dwDamage, (WORD)dwDamage, 1, 0);
     pTargetObj->GetCurHP();
     if (pTargetObj->GetLifeState() == 2 || pTargetObj->GetLifeState() == 3)
         dwDamage |= 0x8000;
@@ -1014,7 +1014,7 @@ int Kind3_Engage(CGObjChar* pChar, Skill::sSkillActor* pAction, const RefSkill* 
                 CGObjChar* pFound = NULL;
                 if (pTarget->FindTarget(pObj->m_dwGameID, &pFound, 0) == 1)
                 {
-                    pTarget->TakeDamage((int)pChar, 0, 0, 1, 0);
+                    pTarget->TakeDamage((INT_PTR)pChar, 0, 0, 1, 0);
                     pBuff->pData->dwCasterID = pObj->m_dwGameID;
                     CGObj* pFoundObj = GObj_Cast(pFound);
                     if (pFoundObj->IsChar() == 1 || pFoundObj->IsStruct())
@@ -1084,13 +1084,13 @@ int Kind3_Engage(CGObjChar* pChar, Skill::sSkillActor* pAction, const RefSkill* 
                 // The target takes notice of the caster (a hit of 0).
                 if (pTargetObj->IsPC())
                 {
-                    pTarget->TakeDamage((int)pChar, 0, 0, 1, 0);
+                    pTarget->TakeDamage((INT_PTR)pChar, 0, 0, 1, 0);
                 }
                 else if (pTargetObj->IsCOS())
                 {
                     CGObjChar* pOwner = static_cast<CGObjCOS*>(pTargetObj)->GetOwner();
                     if (pOwner)
-                        pOwner->TakeDamage((int)pChar, 0, 0, 1, 0);
+                        pOwner->TakeDamage((INT_PTR)pChar, 0, 0, 1, 0);
                 }
                 else
                 {

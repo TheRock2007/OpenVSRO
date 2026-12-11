@@ -35,7 +35,7 @@ int CFlagWorldContextController::IsFreeForJobMode(CGObjChar* pChar)
 }
 
 // CFlagWorldContextController::vf08
-int CFlagWorldContextController::Slot08(CGObjChar* pChar, int nValue)
+int CFlagWorldContextController::Slot08(CGObjChar* pChar, INT_PTR nValue)
 {
-    return static_cast<CGObjPC*>(pChar)->vf405((DWORD)nValue);
+    return static_cast<CGObjPC*>(pChar)->vf405((DWORD_PTR)nValue);
 }

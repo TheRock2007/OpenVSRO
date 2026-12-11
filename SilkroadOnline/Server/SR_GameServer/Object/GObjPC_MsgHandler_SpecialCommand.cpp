@@ -242,7 +242,7 @@ void GMSummonMonster(CMsg* pMsg, CGObjPC* pPC, CMsg* pAck, WORD wCommand, char* 
             return;
         }
         if (byKill)
-            pMob->TakeDamage((int)pPC, pMob->GetMaxHP(), 0, 1, 0);
+            pMob->TakeDamage((INT_PTR)pPC, pMob->GetMaxHP(), 0, 1, 0);
     }
     const char* pszCodeName = pMob->GetCodeName() ? pMob->GetCodeName() : NULL;
     WriteResult(pAck, 1, wCommand);
@@ -560,8 +560,8 @@ BOOL GMDropItem(CGObjPC* pPC, const BYTE* pRefObj, BYTE byCount, BYTE* pbyPlus, 
             byQuantity = pRefObj[0x198];
     }
     const char* pszCodeName = ((const std::string*)(pRefObj + 0x10))->c_str();
-    return pPC->ForceDropItem((DWORD)pszCodeName, byQuantity, 0, (DWORD)pbyPlus, 0, 1, 0,
-                              (DWORD)pRent);
+    return pPC->ForceDropItem((DWORD_PTR)pszCodeName, byQuantity, 0, (DWORD_PTR)pbyPlus, 0, 1, 0,
+                              (DWORD_PTR)pRent);
 }
 
 const DWORD ED_JOB_VERSION = 100;
@@ -923,7 +923,7 @@ void CGObjPC::OnGMCommandReq(CMsg* pMsg)
         if (pMsg->ReadForwardOnly<BYTE>())
             pMob->SetLifeState(3, 0xFF, 0.0f);
         else
-            pMob->TakeDamage((int)this, pMob->GetMaxHP(), 0, 1, 0);
+            pMob->TakeDamage((INT_PTR)this, pMob->GetMaxHP(), 0, 1, 0);
         GMFormat(szLog, GM_LOG_SIZE, "KillMob: [%s]", strCodeName.c_str());
         break;
     }

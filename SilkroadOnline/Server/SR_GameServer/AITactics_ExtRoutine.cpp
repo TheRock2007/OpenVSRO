@@ -993,7 +993,7 @@ int AI::CTactics::Handler_546CA0(DWORD dwFlags, DWORD dwFound, DWORD dwObj, DWOR
         if (!pChecked)
             return 0;
     }
-    if (pChecked && !pMaster->CallController8((int)(DWORD_PTR)pChecked))
+    if (pChecked && !pMaster->CallController8((INT_PTR)pChecked))
         return 0;
     float fDist = m_pOwner->GetPlaceDistance(pTarget);
     if (!AI_IsInRange((const DWORD*)(DWORD_PTR)dwRange, fDist))
@@ -1042,7 +1042,7 @@ int AI::CTactics::Handler_546E60(DWORD dwFlags, DWORD dwFound, DWORD dwObj, DWOR
         if (!pChecked)
             return 0;
     }
-    if (pChecked && !pMaster->CallController8((int)(DWORD_PTR)pChecked))
+    if (pChecked && !pMaster->CallController8((INT_PTR)pChecked))
         return 0;
     if (pMaster->m_dwLastAttackerID != pTarget->m_dwGameID)
         return 0;

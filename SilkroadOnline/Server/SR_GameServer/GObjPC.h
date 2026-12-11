@@ -381,7 +381,7 @@ public:
     virtual BYTE GetJobState();                             // 71 0x4DDC80 GObjPC.cpp
     virtual BYTE GetTeleportState();                        // 72 0x4DDC90 GObjPC.cpp
     virtual BYTE GetMaxLevel();                             // 74 0x4EF470
-    virtual int GetPartyInfo(DWORD dwArg1);                 // 76 0x4F09D0
+    virtual int GetPartyInfo(void* dwArg1);                 // 76 0x4F09D0
     // 84 0x4EC930
     virtual int ShowMenu(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4, DWORD dwArg5,
                          DWORD dwArg6, DWORD dwArg7, DWORD dwArg8);
@@ -407,7 +407,7 @@ public:
     virtual BOOL SaveQuestNow(DWORD dwArg1);                // 104 0x4ECF80
     virtual WORD GetQuestAchievementCount(DWORD dwArg1);    // 105 0x4ECFA0
     virtual int GetQuestEndDate(DWORD dwArg1, DWORD dwArg2); // 106 0x4ECFC0
-    virtual WORD GetQuestAchievementCountByName(DWORD dwArg1); // 107 0x4ECFE0
+    virtual WORD GetQuestAchievementCountByName(const char* pszCodeName); // 107 0x4ECFE0
     virtual BOOL AddQuestAchievementCount(DWORD dwArg1);    // 108 0x4ED000
     virtual BOOL SetQuestAchievementCount(DWORD dwArg1, DWORD dwArg2); // 109 0x4ED030
     virtual BYTE GetRecvQuestCount();                       // 110 0x4ED020
@@ -519,7 +519,7 @@ public:
     // 0x699D80 (folded: an assert, then retn 8; C111)
     virtual void SetID64(__int64 nID64) { BSAssertFail(); } // 223
     virtual __int64 GetID64();                              // 224 0x4DDCC0 GObjPC.cpp
-    virtual void WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg); // 227 0x4EF0C0
+    virtual void WriteAvailableInteractions(DWORD_PTR dwArg1, CMsg* pMsg); // 227 0x4EF0C0
     virtual void SetRegion(void* pRegion);                  // 235 0x4E6FE0
     virtual BYTE ReadMoveState(CMsg* pMsg);                 // 291 0x4E6130
     virtual void WriteMoveState(CMsg* pMsg, BYTE byValue);  // 292 0x4E6040
@@ -534,16 +534,16 @@ public:
     virtual int DieInSiege();                               // 307 0x52CDB0
     virtual int UseTeleport(const DWORD* pTarget, int nFlag); // 309 0x4EF480
     virtual void WriteVitalInfo(BYTE byMode, CMsg* pMsg);   // 310 0x4E6330
-    virtual void OnDeath(DWORD dwArg1);                     // 311 0x4E67E0
+    virtual void OnDeath(DWORD_PTR dwArg1);                     // 311 0x4E67E0
     virtual int OffsetItemDurability(DWORD dwArg1, DWORD dwArg2); // 312 0x4E7100
     virtual BYTE SendVitalChange();                         // 313 0x4E3F30
     // 317 0x52AA30
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5);
     // 318 0x52D860
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5);
     virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 0x4E63F0
     virtual int vf321();                                    // 321 0x4DDCD0 GObjPC.cpp
-    virtual void OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 322 0x4E27C0
+    virtual void OnDamageDealt(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3); // 322 0x4E27C0
     virtual void NotifyRelations(DWORD dwFlags);            // 323 0x4EBD50
     virtual int vf329(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 329 0x4E8F20
     virtual int vf330(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 330 0x4E8FC0
@@ -591,17 +591,17 @@ public:
     virtual int vf400(DWORD dwArg1);                        // 400 0x4EC600
     virtual int vf401(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 401 0x529770
     virtual int vf402(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 402 0x52CA40 (jumps to 401)
-    virtual int vf403(DWORD dwArg1);                        // 403 0x52B6D0
-    virtual int vf404(DWORD dwArg1);                        // 404 0x52DA50
-    virtual int vf405(DWORD dwArg1);                        // 405 0x52BC10
+    virtual int vf403(DWORD_PTR dwArg1);                        // 403 0x52B6D0
+    virtual int vf404(DWORD_PTR dwArg1);                        // 404 0x52DA50
+    virtual int vf405(DWORD_PTR dwArg1);                        // 405 0x52BC10
     virtual int vf406(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3); // 406 0x52BC90
-    virtual int vf407(DWORD dwArg1, DWORD dwArg2);          // 407 0x52BD70
+    virtual int vf407(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 407 0x52BD70
     virtual int vf408() { return 0; }                       // 408 0x559C70 ReturnConst_0_6
-    virtual int vf409(DWORD dwArg1, DWORD dwArg2);          // 409 0x528F30
-    virtual int vf410(DWORD dwArg1);                        // 410 0x528CF0
+    virtual int vf409(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 409 0x528F30
+    virtual int vf410(DWORD_PTR dwArg1);                        // 410 0x528CF0
     virtual int vf411(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 411 0x528E90
     virtual int vf412() { return 0; }                       // 412 0x559C70 ReturnConst_0_6
-    virtual int vf413(DWORD dwArg1, DWORD dwArg2);          // 413 0x528F30
+    virtual int vf413(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 413 0x528F30
     virtual int vf414(DWORD dwArg1, DWORD dwArg2);          // 414 0x4EB670
     virtual int vf415();                                    // 415 0x52AA90
     virtual int vf416();                                    // 416 0x52D9B0
@@ -982,7 +982,7 @@ public:
     BOOL CheckItemCooldown(int* pnCoolID, CGItem* pItem);   // 0x4EB410
     // sub_4EB590 (player in eax, value in esi): slot 8 (+0x20) of the world context controller
     // with the value (asserted, 0 without a controller).
-    int CallController8(int nValue);                        // 0x4EB590
+    int CallController8(INT_PTR nValue);                        // 0x4EB590
     // sub_4EB620 (player in edi, other in esi): the other is a player whose job is the enemy of
     // the player's (thief 3 against trader / hunter, trader / hunter 1 / 2 against thief).
     BOOL IsJobEnemyOf(CGObjChar* pOther);                   // 0x4EB620

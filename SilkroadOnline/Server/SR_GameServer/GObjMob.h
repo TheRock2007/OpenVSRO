@@ -101,10 +101,10 @@ public:
     // CGObjMob::vf294 (0x4C1930)
     virtual void WriteToStream(CByteStream* pStream, int nMode); // 294
     // Provided by GS45: CGObjMob::vf317 (0x52A8E0) / vf318 (0x52D710).
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 317
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 318
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 317
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 318
     // CGObjMob::vf322 (0x4C1C30): a hit keeps a thief / hunter monster 20 s longer.
-    virtual void OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 322
+    virtual void OnDamageDealt(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3); // 322
     // CGObjMob::vf344 (0x4C1BF0): BCRadius scaled by the rarity.
     virtual WORD GetBCRadius();                             // 344
     // CGObjMob::vf346 (0x4C19F0): the HP parameter 3 by the rarity.
@@ -149,7 +149,7 @@ public:
     void LinkMob(BYTE byType, CGObjMob* pPartner);
     void UnlinkMob();
     // sub_4C2740 (monster in esi; CGObjChar::vf306): the pair is broken when the monster dies.
-    void BreakMobLink(int nArg1);
+    void BreakMobLink(INT_PTR nArg1);
 
 public:
     BYTE                m_byRarity;             // +1CD8

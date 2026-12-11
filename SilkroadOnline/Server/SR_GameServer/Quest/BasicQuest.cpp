@@ -3462,7 +3462,7 @@ int CBasicQuest::CheckParty(IGObj* pPlayer)
     {
         int nResult = 0;
         GOBJ_PARTY_INFO* pInfo = new GOBJ_PARTY_INFO;
-        if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)pInfo))
+        if (pPlayer->GetPartyInfo(pInfo))
         {
             BYTE byFlags = pInfo->byFlags;
             if ((byFlags & 1) && (byFlags & 2))
@@ -3526,7 +3526,7 @@ int CBasicQuest::GetStartState(IGObj* pPlayer, BYTE byParty)
         if (!IsInSharedParty(pPlayer))
             return 1;
         GOBJ_PARTY_INFO info;
-        if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+        if (!pPlayer->GetPartyInfo(&info))
             return 1;
         GOBJ_PLACE placeLeader;
         GOBJ_PLACE placeMine;
@@ -3552,7 +3552,7 @@ int CBasicQuest::GetStartState(IGObj* pPlayer, BYTE byParty)
 BYTE CBasicQuest::IsInSharedParty(IGObj* pPlayer)
 {
     GOBJ_PARTY_INFO info;
-    if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) && (info.byFlags & 1) && (info.byFlags & 2))
+    if (pPlayer->GetPartyInfo(&info) && (info.byFlags & 1) && (info.byFlags & 2))
         return 1;
     return 0;
 }

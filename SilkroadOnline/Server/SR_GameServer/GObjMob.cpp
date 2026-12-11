@@ -389,7 +389,7 @@ BOOL CGObjMob::ChangeRegionLink(void* pLink, DWORD dwArg2, BYTE byReason)
     return CGObjNPC::ChangeRegionLink(pLink, dwArg2, byReason);
 }
 
-void CGObjMob::OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3)
+void CGObjMob::OnDamageDealt(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3)
 {
     if (IsThiefMonster() || IsHunterMonster())
         m_dwLifeTime = 20000;
@@ -647,7 +647,7 @@ void CGObjMob::UnlinkMob()
     m_pLinkedMob = NULL;
 }
 
-void CGObjMob::BreakMobLink(int nArg1)
+void CGObjMob::BreakMobLink(INT_PTR nArg1)
 {
     if (m_byLinkType == MOB_LINK_SHARE_DEATH)
     {

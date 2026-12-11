@@ -325,12 +325,12 @@ int CSummonScrollEvent::OnEvent06(IGObj* pObj, int nEvent, int nKind, IGObj* pPl
         CReferenceData* pRef = GetSingleton_CGameReferenceData();
         int nGold = pRef->m_MagicOpt.PickDropGold(byLevel);
         if (nGold > 0)
-            pObj->ForceDropItem((DWORD)(DWORD_PTR)"ITEM_ETC_GOLD_03", (DWORD)(4 * nGold),
+            pObj->ForceDropItem((DWORD_PTR)"ITEM_ETC_GOLD_03", (DWORD)(4 * nGold),
                                 pPlayer->GetGameID(), 0, 1, 0, 0, 0);
     }
     int nIndex = PickPayItemIndex();
     DWORD dwCount = nIndex ? 1 : 2500;
-    return pObj->ForceDropItem((DWORD)(DWORD_PTR)m_apszPayItem[nIndex], dwCount,
+    return pObj->ForceDropItem((DWORD_PTR)m_apszPayItem[nIndex], dwCount,
                                pPlayer->GetGameID(), 0, 1, 0, 0, 0);
 }
 
@@ -403,7 +403,7 @@ int CSummonScrollEvent::CheckRaise(DWORD dwArg1, DWORD dwArg2)
     int nCount = 0;
     if (!g_pEventGameServer->CompareText(pItem->GetCodeName(), m_apszDropItem[0]))
     {
-        if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)pParty))
+        if (!pPlayer->GetPartyInfo(pParty))
         {
             nCount = 1;
             SendEventMessage(pPlayer, "SN_TALK_QEV_CH_EVENT_0729_03");

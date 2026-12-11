@@ -1108,7 +1108,7 @@ void CGObjCOS_GoldPet::LoseExpOnDeath(CGObjChar* pKiller)
     OffsetExpPoint(m_dwGameID, (DWORD)nExp, (int)(nExp >> 32), 0, 0, 0);
 }
 
-void CGObjCOS_GoldPet::OnDeath(DWORD dwArg1)
+void CGObjCOS_GoldPet::OnDeath(DWORD_PTR dwArg1)
 {
     if (GetLifeState() != 2)
         return;
@@ -1118,7 +1118,7 @@ void CGObjCOS_GoldPet::OnDeath(DWORD dwArg1)
     LoseExpOnDeath(pKiller);
 }
 
-CGObjChar* CGObjCOS_GoldPet::DistributeExp(DWORD dwArg1)
+CGObjChar* CGObjCOS_GoldPet::DistributeExp(DWORD_PTR dwArg1)
 {
     COSExpShareMap mapShare;
     COS_EXP_SHARE share;

@@ -2715,7 +2715,7 @@ void CGObjPC::OnSelectTargetOfReq(CMsg* pMsg)
             m_RelationMgr.DetachFirst(0);
             if (pTarget != this)
             {
-                pTarget->WriteAvailableInteractions((DWORD)this, pAck);
+                pTarget->WriteAvailableInteractions((DWORD_PTR)this, pAck);
                 if (pTarget->IsChar() && !pTarget->IsPet())
                 {
                     // The index 0 is what the IsPet test leaves in eax.

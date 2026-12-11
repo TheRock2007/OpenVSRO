@@ -115,9 +115,9 @@ public:
     // CGObjSiegeObject::vf313 (0x4CD290): a HP change of more than 100 is saved.
     virtual BYTE SendVitalChange();                                         // 313
     // 317 GS45 (0x52AA80)
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5);
     // 318 GS45 (0x52D8B0)
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5);
     // sub_4CEFE0 (CGObjNPC::LoadSiegeRefParams)
     virtual void LoadRefParams(DWORD dwArg1);                               // 346
     virtual int IsEnemyDefault(DWORD_PTR dwArg1) { return 1; }                  // 356 (0x677A00)

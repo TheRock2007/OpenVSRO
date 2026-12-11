@@ -196,7 +196,7 @@ WORD CGObjPC::PickItemIntoInventory(CGItem* pItem, STORAGE_UPDATE* pUpdate)
     if (pItem->PickUp(bySlot, (CGObjChar*)this) == 1)
     {
         // CGItem +0x14C, the owner (slot 321)
-        if ((DWORD)pItem->m_pOwner)
+        if (pItem->m_pOwner)
             BSAssertFail();
         pUpdate->m_adwParam[0] = 1;
         GetSingleton_CGame()->RemoveObject(GObj_Cast(pItem));

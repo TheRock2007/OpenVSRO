@@ -442,7 +442,7 @@ int CQNO_RM_OLDWOMAN_6::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj*
             }
             GOBJ_PARTY_INFO info;
             const char* pszText = "SN_TALK_QNO_RM_OLDWOMAN_6_26";
-            if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+            if (pPlayer->GetPartyInfo(&info))
             {
                 if (GetStartState(pPlayer, 1) == 5)
                 {
@@ -580,7 +580,7 @@ int CQNO_RM_OLDWOMAN_6::TryCreateInstance(IGObj* pPlayer)
     if (pPlayer->GetWorldID(&pos)->wGameWorldID != 1 || !IsInSharedParty(pPlayer))
         return 0;
     GOBJ_PARTY_INFO info;
-    if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info) &&
+    if (pPlayer->GetPartyInfo(&info) &&
         *(const DWORD*)info.ab0D == pPlayer->GetJID())
         CreateInstance(pPlayer);
     return 0;

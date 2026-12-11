@@ -385,7 +385,7 @@ BOOL CGObjPC::ChattingByProxyArg(DWORD dwText, DWORD dwArgs)
     return SendProxyChatArgs(dwText, dwArgs);
 }
 
-void CGObjNPC::OnDeath(DWORD dwArg1)
+void CGObjNPC::OnDeath(DWORD_PTR dwArg1)
 {
     if (GetLifeState() != 2)
         return;
@@ -458,7 +458,7 @@ int CGObjNPC::DropItems(CGObjChar* pKiller)
     return nResult;
 }
 
-CGObjChar* CGObjNPC::DistributeExp(DWORD dwArg)
+CGObjChar* CGObjNPC::DistributeExp(DWORD_PTR dwArg)
 {
     NPCExpShareMap mapShare;                                            // sub_4C4C60
     NPC_EXP_SHARE share;

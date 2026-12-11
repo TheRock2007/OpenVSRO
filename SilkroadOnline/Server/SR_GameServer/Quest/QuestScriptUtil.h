@@ -446,7 +446,7 @@ inline BOOL CreatePartyInstance(CBasicQuest* pQuest, IGObj* pLeader, DWORD dwDur
         return 0;
     }
     GOBJ_PARTY_INFO info;
-    if (!pLeader->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+    if (!pLeader->GetPartyInfo(&info))
         return 0;
     DWORD dwParty = *(const DWORD*)info.ab0D;
     for (std::vector<DWORD>::iterator it = info.vecMemberJID.begin();
@@ -824,7 +824,7 @@ inline int LeaderRaiseInstance(TQuest* pQuest, IGObj* pPlayer, const char* pszNo
         return 0;
     }
     GOBJ_PARTY_INFO info;
-    if (pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+    if (pPlayer->GetPartyInfo(&info))
     {
         if (*(const DWORD*)info.ab0D != pPlayer->GetJID())
         {

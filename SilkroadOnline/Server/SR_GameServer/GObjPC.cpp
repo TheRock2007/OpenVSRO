@@ -3769,7 +3769,7 @@ void CGObjPC::OnKill(const BYTE* pAttack, CGObjChar* pTarget, CGObjChar* pHit)
         case 3:
             if (GetCurHP() > 0)
             {
-                if (!CallController8((int)pTarget))
+                if (!CallController8((INT_PTR)pTarget))
                 {
                     OffsetTotalPK(1, FALSE);
                     int nTotalPK = ((CInstancePC*)m_pRecord)->TotalPK;
@@ -3810,7 +3810,7 @@ void CGObjPC::OnKill(const BYTE* pAttack, CGObjChar* pTarget, CGObjChar* pHit)
 // CGObjPC::vf322 (0x4E27C0): the player dealt damage to pTarget (a COS stands for its owner):
 // a kill (dwArg2) goes to sub_4E1F60 with the attack dwArg3, a player becomes a PK partner
 // (sub_4E25C0 with 1), byte 0x0D gets 1 and the state 0x13 ends.
-void CGObjPC::OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3)
+void CGObjPC::OnDamageDealt(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3)
 {
     CGObjChar* pHit = (CGObjChar*)dwArg1;
     if (!pHit)
@@ -4018,7 +4018,7 @@ void CGObjPC::OnAttackPC(CGObjChar* pOther, int nFlag)
         return;
     if (!nFlag)
         return;
-    if (CallController8((int)pB) && pB->m_map2030.size() == 0)
+    if (CallController8((INT_PTR)pB) && pB->m_map2030.size() == 0)
         return;
     RefreshPartner(this, pB->m_dwGameID);
     if (m_pLifeState[PC_STATE_PK] == 0)
@@ -4334,7 +4334,7 @@ void CGObjPC::RegenerateHPMP()
     {
         int nDamage = (int)(GetMaxHP() * 0.019999999552965164);   // dbl_B45EC8, (float)0.02
         if (GetSingleton_CGame()->m_pTownGuard)
-            TakeDamage((int)GetSingleton_CGame()->m_pTownGuard, nDamage, 0, 0x400, 0);
+            TakeDamage((INT_PTR)GetSingleton_CGame()->m_pTownGuard, nDamage, 0, 0x400, 0);
         return;
     }
     if (m_AbnormalStatus.m_dwMask & 0x20)
@@ -5798,7 +5798,7 @@ void CGObjPC::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGame
 
 // CGObjPC::vf311 (0x4E67E0): a dead player (life state 2) gets the penalty of his killer (the
 // ID +0x22A0, else the last attacker).
-void CGObjPC::OnDeath(DWORD dwArg1)
+void CGObjPC::OnDeath(DWORD_PTR dwArg1)
 {
     if (GetLifeState() != 2)
         return;
@@ -7488,7 +7488,7 @@ BOOL CGObjPC::CheckItemCooldown(int* pnCoolID, CGItem* pItem)
 // The world context controller and the ticks
 
 // sub_4EB590
-int CGObjPC::CallController8(int nValue)
+int CGObjPC::CallController8(INT_PTR nValue)
 {
     void* pController = m_WorldContext.m_pController;
     if (!pController)
@@ -8540,9 +8540,9 @@ int CGObjPC::GetQuestEndDate(DWORD dwArg1, DWORD dwArg2)
 }
 
 // 107 (0x4ECFE0)
-WORD CGObjPC::GetQuestAchievementCountByName(DWORD dwArg1)
+WORD CGObjPC::GetQuestAchievementCountByName(const char* pszCodeName)
 {
-    return m_QuestManager.GetAchievementCountByName(dwArg1);
+    return m_QuestManager.GetAchievementCountByName(pszCodeName);
 }
 
 // 108 (0x4ED000)
@@ -9391,7 +9391,7 @@ void CGObjPC::RefreshEventGuideData()
 
 // 227 (0x4EF0C0): the interactions of the object (sub_484EE0: the count, then the kinds), the
 // job state and, unless it is 4, the trijob level.
-void CGObjPC::WriteAvailableInteractions(DWORD /*dwArg1*/, CMsg* pMsg)
+void CGObjPC::WriteAvailableInteractions(DWORD_PTR /*dwArg1*/, CMsg* pMsg)
 {
     BYTE byJobState = GetJobState();
     BYTE byCount = (BYTE)m_setInteraction.size();
@@ -10276,7 +10276,7 @@ BOOL CGObjPC::EnableTalkMenuItem(DWORD dwArg1, DWORD dwArg2)
 }
 
 // 76 (0x4F09D0): the party info (sub_5BDD70); 0 without a party or an argument.
-int CGObjPC::GetPartyInfo(DWORD dwArg1)
+int CGObjPC::GetPartyInfo(void* dwArg1)
 {
     if (!m_pParty || !dwArg1)
         return 0;

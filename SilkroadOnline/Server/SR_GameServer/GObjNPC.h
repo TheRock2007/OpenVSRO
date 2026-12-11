@@ -112,10 +112,10 @@ public:
     // CGObjNPC::vf310 (0x4C3E00): bit 1 never goes out.
     virtual void WriteVitalInfo(BYTE byMode, CMsg* pMsg);   // 310
     // CGObjNPC::vf311 (0x4C42F0, GObjNPCSlots.cpp): the death of the NPC.
-    virtual void OnDeath(DWORD dwArg1);                     // 311
+    virtual void OnDeath(DWORD_PTR dwArg1);                     // 311
     // Provided by GS45: CGObjNPC::vf317 (0x52A940) / vf318 (0x52D770).
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 317
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 318
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 317
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 318
     // CGObjNPC::vf333 (0x4C0D90): pOut is a GOBJNPC_INFO333; returns pOut.
     virtual int vf333(DWORD dwArg1);                        // 333
     // CGObjNPC::vf346 (0x4C3730): the parameters of the reference object (RefObjChar).
@@ -131,7 +131,7 @@ public:
     virtual int DropItems(CGObjChar* pKiller);              // 398
     // CGObjNPC::vf399 (0x4C44A0, GObjNPCSlots.cpp): the experience of the damage map goes to the
     // players and parties; the character of the biggest damage share.
-    virtual CGObjChar* DistributeExp(DWORD dwArg);          // 399
+    virtual CGObjChar* DistributeExp(DWORD_PTR dwArg);          // 399
 
 public:
     NPCDamageMap        m_mapDamage;            // +1CA0 slot 399

@@ -163,7 +163,7 @@ public:
     // sub_4B9060
     void CheckRentalItemValidity();                         // 0x4B9060
     // sub_4B90D0
-    void ApplySetItemOptLevel2ThisGroup(DWORD dwArg1, DWORD dwArg2); // 0x4B90D0
+    void ApplySetItemOptLevel2ThisGroup(DWORD_PTR dwArg1, DWORD dwArg2); // 0x4B90D0
     // sub_4B9150: 0 / 0.
     BOOL PushItem(DWORD dwArg1, DWORD dwArg2);              // 0x4B9150
     // sub_4B91D0 (operation slot 2): NULL / NULL.

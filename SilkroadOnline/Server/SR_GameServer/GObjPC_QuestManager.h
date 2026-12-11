@@ -244,7 +244,7 @@ public:
     int SaveClearQuestNow(DWORD dwQuestID);                 // 0x571170
     WORD GetAchievementCount(DWORD dwQuestID);              // 0x5713D0
     void* GetQuestEndDate(DWORD dwQuestID, void* pOut);     // 0x5713F0
-    WORD GetAchievementCountByName(DWORD dwName);           // 0x571450
+    WORD GetAchievementCountByName(const char* pszCodeName);           // 0x571450
     BYTE GetRecvQuestCount();                               // 0x5714B0
     BOOL AddAchievementCount(DWORD dwQuestID);              // 0x571520
     BOOL SetAchievementCount(DWORD dwQuestID, BYTE byCount); // 0x571590

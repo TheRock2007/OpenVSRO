@@ -916,7 +916,7 @@ int CQNO_EU_IVY_3::CheckRaise(DWORD dwPlayer, DWORD dwItem)
         return 0;
     }
     GOBJ_PARTY_INFO info;
-    if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+    if (!pPlayer->GetPartyInfo(&info))
         return 0;
     if (*(const DWORD*)info.ab0D == pPlayer->GetJID())
         CreateInstance(pPlayer);
@@ -982,7 +982,7 @@ int QNO_EU_IVY_3::OnDeadForEventMonster::Handle(CGameEventArg* pArg)
     if (!pDead || !pKiller)
         return 2;
     GOBJ_PARTY_INFO party;
-    if (!pKiller->GetPartyInfo((DWORD)(DWORD_PTR)&party))
+    if (!pKiller->GetPartyInfo(&party))
         return 2;
     GOBJ_ENTRY_POINT entryDead;
     pDead->GetPosInfo(&entryDead);
@@ -1017,7 +1017,7 @@ int QNO_EU_IVY_3::OnDeadForEventMonster::Handle(CGameEventArg* pArg)
             continue;
         if (QuestScript::InquireItem(pMember, m_strItem.c_str(), 2, (DWORD)-1))
             continue;
-        pDead->ForceDropItem((DWORD)(DWORD_PTR)m_strItem.c_str(), 1, pMember->GetGameID(), 0, 0, 0, 0,
+        pDead->ForceDropItem((DWORD_PTR)m_strItem.c_str(), 1, pMember->GetGameID(), 0, 0, 0, 0,
                              0);
     }
     Unlink();

@@ -779,7 +779,7 @@ BYTE CGStorageOP::GetLatestAvailableSlot(CGStorage* pStorage)
 }
 
 // CGStorageOP::vf42 (0x4BAF90)
-void CGStorageOP::ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD dwArg1, 
+void CGStorageOP::ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD_PTR dwArg1,
                                                  DWORD dwArg2)
 {
     LogIllegal("CGStorageOP::ApplySetItemOptLevel2ThisGroup", 1030);

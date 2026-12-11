@@ -218,7 +218,7 @@ int CQNO_TQ_GENERALORDER_4::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IG
             }
             int nResult = 0;
             GOBJ_PARTY_INFO info;
-            if (!pPlayer->GetPartyInfo((DWORD)(DWORD_PTR)&info))
+            if (!pPlayer->GetPartyInfo(&info))
             {
                 pMenu->m_dwPage = 2;
                 nResult = QuestScript::ShowMenu(pPlayer, m_dwID, "SN_TALK_QNO_TQ_GENERALORDER_4_26",

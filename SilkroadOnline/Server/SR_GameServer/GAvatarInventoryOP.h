@@ -21,4 +21,4 @@ public:
     GSTORAGEOP_DECLARE_POOL(CGAvatarInventoryOP)
 };
 
-C_ASSERT(sizeof(CGAvatarInventoryOP) == 0x0C);
+C_ASSERT(sizeof(CGAvatarInventoryOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

@@ -124,7 +124,7 @@ BOOL ApplyDamage(CGObjChar* pChar, CGObjChar* pAttacker, int nDamage, WORD wHitK
                 SendDamageNotice(pChar, pChar, nDamage);
         }
         pChar->m_dwLastAttackerID = pAttacker->m_dwGameID;
-        pAttacker->OnDamageDealt((DWORD)pChar, bKilled, (DWORD)pHitInfo);
+        pAttacker->OnDamageDealt((DWORD_PTR)pChar, bKilled, (DWORD_PTR)pHitInfo);
         nLast = 0;
     }
     else if (wHitKind == 2)
@@ -182,7 +182,7 @@ CGObjChar* AddToDamageMap(CGObjNPC* pNPC, CGObjChar* pAttacker, int nDamage)
 
 // The death of a COS with an owner (CGObjCOS slots 306 / 307): the log, the owner releases
 // it (kind 2) and is told it is gone.
-void ReleaseFromOwner(CGObjCOS* pCOS, BYTE byOperation, DWORD dw10, DWORD dw14, BYTE byFlag)
+void ReleaseFromOwner(CGObjCOS* pCOS, BYTE byOperation, DWORD dw10, DWORD_PTR dw14, BYTE byFlag)
 {
     GetSingleton_CLogBuilder()->LogChar(NULL, (CGObjPC*)pCOS->m_pOwner, byOperation, dw10,
                                         dw14);
@@ -500,7 +500,7 @@ int CGObjChar::DieDefault()
     {
         CGObj::Despawn();
         DWORD dwResult = 0;
-        OnDeath((DWORD)&dwResult);
+        OnDeath((DWORD_PTR)&dwResult);
         if (m_pCmdSource && !IsPC())
             m_pCmdSource->OnEvent(0, 0, (WORD)dwResult);
         StopActions(0);
@@ -508,7 +508,7 @@ int CGObjChar::DieDefault()
     if (IsPC())
         RaiseEvent2(25, 0, this);
     if (IsMonster() && static_cast<CGObjMob*>(this)->Sub4C2700())
-        ((CGObjMob*)this)->BreakMobLink((int)CGame::FindObjectByID(m_dwLastAttackerID));
+        ((CGObjMob*)this)->BreakMobLink((INT_PTR)CGame::FindObjectByID(m_dwLastAttackerID));
     // IsMonster or sub_4C2700 is 0 when BreakMobLink is not called.
     return 0;
 }
@@ -581,9 +581,9 @@ int CGObjPC::SelectObject(CGObjChar* pObj)
             BYTE byGate = 0;
             if (GetLevel() >= 100)
                 byGate = 1;
-            if (m_QuestManager.GetAchievementCountByName((DWORD)"QNO_SD_MA_021"))
+            if (m_QuestManager.GetAchievementCountByName("QNO_SD_MA_021"))
                 byGate = 2;
-            if (m_QuestManager.GetAchievementCountByName((DWORD)"QNO_SD_HW_008"))
+            if (m_QuestManager.GetAchievementCountByName("QNO_SD_HW_008"))
                 byGate = 3;
             pAck->WriteBytes(&byGate, 1);
         }
@@ -633,7 +633,7 @@ int CGObjPC::SelectObject(CGObjChar* pObj)
         m_RelationMgr.DetachFirst(0);
         if (pTarget != this)
         {
-            pTarget->WriteAvailableInteractions((DWORD)this, pAck);
+            pTarget->WriteAvailableInteractions((DWORD_PTR)this, pAck);
             if (pTarget->IsChar() && !pTarget->IsPet())
             {
                 int nRange = 0x140;
@@ -685,7 +685,7 @@ int CGObjPC::DieInSiege()
 // CGObjPC::vf317 / vf318 (0x52AA30 / 0x52D860): the player is attacked (by the owner of an
 // attacking COS), then CGObjChar's. The player itself as the attacker leaves the caller's eax
 // (0 here).
-int CGObjPC::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjPC::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (pAttacker == this)
@@ -696,7 +696,7 @@ int CGObjPC::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int n
             pAttacker = ((CGObjCOS*)pAttacker)->m_pOwner;
         OnAttacked(pAttacker);                             // sub_4E1DF0
     }
-    return CGObjChar::TakeDamageDefault((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjChar::TakeDamageDefault((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
 // CGObjChar::vf307 (0x52D010)
@@ -706,7 +706,7 @@ int CGObjChar::DieInSiege()
     {
         CGObj::Despawn();
         DWORD dwResult = 0;
-        OnDeath((DWORD)&dwResult);
+        OnDeath((DWORD_PTR)&dwResult);
         if (m_pCmdSource && !IsPC())
             m_pCmdSource->OnEvent(0, 0, (WORD)dwResult);
         StopActions(0);
@@ -749,7 +749,7 @@ int CGObjCOS_Pet::DieDefault()
     int nLast = SetLifeState(2, 0xFF, 0.0f);
     if (m_pOwner)
     {
-        ReleaseFromOwner(this, 215, m_dwLastAttackerID, (DWORD)this, 8);
+        ReleaseFromOwner(this, 215, m_dwLastAttackerID, (DWORD_PTR)this, 8);
         nLast = 0;
     }
     return nLast;
@@ -761,7 +761,7 @@ int CGObjCOS_Pet::DieInSiege()
     int nLast = SetLifeState(2, 0xFF, 0.0f);
     if (m_pOwner)
     {
-        ReleaseFromOwner(this, 215, m_dwLastAttackerID, (DWORD)this, 8);
+        ReleaseFromOwner(this, 215, m_dwLastAttackerID, (DWORD_PTR)this, 8);
         nLast = 0;
     }
     return nLast;
@@ -894,7 +894,7 @@ int CGObjSiegeStruct::DieInSiege()
 // character (GetLifeState: the high bytes of a pointer and the state).
 
 // CGObjChar::vf317 (0x52A240)
-int CGObjChar::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjChar::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     // The hit info was loaded into eax before the compare.
@@ -949,7 +949,7 @@ int CGObjChar::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int
 }
 
 // CGObjChar::vf318 (0x52D460): no events; the fortress manager learns the hit and the kill.
-int CGObjChar::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjChar::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     int nDamage = nArg2;
@@ -992,20 +992,20 @@ int CGObjChar::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int
 
 // CGObjNPC::vf317 / vf318 (0x52A940 / 0x52D770): the damage map, then CGObjChar's with the
 // owner of a COS as the attacker.
-int CGObjNPC::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjNPC::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = AddToDamageMap(this, (CGObjChar*)nArg1, nArg2);
-    return CGObjChar::TakeDamageDefault((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjChar::TakeDamageDefault((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
-int CGObjNPC::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjNPC::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = AddToDamageMap(this, (CGObjChar*)nArg1, nArg2);
-    return CGObjChar::TakeDamageInSiege((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjChar::TakeDamageInSiege((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
 // CGObjMob::vf317 / vf318 (0x52A8E0 / 0x52D710): a hit thief or hunter monster lives 20 s more.
-int CGObjMob::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjMob::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjNPC::TakeDamageDefault(nArg1, nArg2, nArg3, nArg4, nArg5);
     int nResult = IsThiefMonster();
@@ -1016,7 +1016,7 @@ int CGObjMob::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int 
     return nResult;
 }
 
-int CGObjMob::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjMob::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjNPC::TakeDamageInSiege(nArg1, nArg2, nArg3, nArg4, nArg5);
     int nResult = IsThiefMonster();
@@ -1029,7 +1029,7 @@ int CGObjMob::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int 
 
 // CGObjCOS::vf317 / vf318 (0x52A1E0 / 0x52D400): the owner is attacked (by the owner of an
 // attacking COS); the attacker stays itself when the COS has no owner.
-int CGObjCOS::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjCOS::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (pAttacker == this)
@@ -1040,10 +1040,10 @@ int CGObjCOS::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int 
             pAttacker = COSOwnerOf(pAttacker);
         ((CGObjPC*)m_pOwner)->OnAttacked(pAttacker);
     }
-    return CGObjNPC::TakeDamageDefault((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjNPC::TakeDamageDefault((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
-int CGObjCOS::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjCOS::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (pAttacker == this)
@@ -1054,16 +1054,16 @@ int CGObjCOS::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int 
             pAttacker = COSOwnerOf(pAttacker);
         ((CGObjPC*)m_pOwner)->OnAttacked(pAttacker);
     }
-    return CGObjNPC::TakeDamageInSiege((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjNPC::TakeDamageInSiege((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
 // j_CGObjNPC::vf317 (0x52AA80): slot 317 of both siege classes jumps to CGObjNPC's.
-int CGObjSiegeObject::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjSiegeObject::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     return CGObjNPC::TakeDamageDefault(nArg1, nArg2, nArg3, nArg4, nArg5);
 }
 
-int CGObjPC::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjPC::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (pAttacker == this)
@@ -1074,7 +1074,7 @@ int CGObjPC::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int n
             pAttacker = ((CGObjCOS*)pAttacker)->m_pOwner;
         OnAttacked(pAttacker);
     }
-    return CGObjChar::TakeDamageInSiege((int)pAttacker, nArg2, nArg3, nArg4, nArg5);
+    return CGObjChar::TakeDamageInSiege((INT_PTR)pAttacker, nArg2, nArg3, nArg4, nArg5);
 }
 
 // CGObjPC::vf394 (0x5293A0): a COS target is checked itself, then its owner. Players: not the
@@ -1129,7 +1129,7 @@ int CGObjPC::CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3)
             return 1;
         if ((nArg2 & 2) && m_pLifeState[0x0C] == 0 && pTarget->m_pLifeState[0x0C] == 1)
             return 0;
-        if (CallController8((int)pTarget))                 // sub_4EB590
+        if (CallController8((INT_PTR)pTarget))                 // sub_4EB590
         {
             if (m_dw2178 && IsJobEnemyOf(pTarget) == 1)
                 return Refuse(pwError, 0x3019);
@@ -1370,7 +1370,7 @@ int CGObjPC::vf402(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 // CGObjPC::vf403 (0x52B6D0): both of level 20 and not the own COS; a monster, an attacker of
 // the player (map +0x2030), a murderer (byte 0x0C 2), a job enemy or a member of a hostile
 // guild.
-int CGObjPC::vf403(DWORD dwArg1)
+int CGObjPC::vf403(DWORD_PTR dwArg1)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (GetLevel() >= 20 && pTarget->GetLevel() >= 20 && !IsSelfOrOwnCOS(pTarget))
@@ -1391,14 +1391,14 @@ int CGObjPC::vf403(DWORD dwArg1)
     return 0;
 }
 
-int CGObjSiegeStruct::TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjSiegeStruct::TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     return CGObjNPC::TakeDamageDefault(nArg1, nArg2, nArg3, nArg4, nArg5);
 }
 
 // CGObjSiegeObject::vf318 (0x52D8B0): an object of type 2 takes from a player only the basic
 // attack of the weapon.
-int CGObjSiegeObject::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjSiegeObject::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (pAttacker && pAttacker->IsPC() && IsSiegeObjectType2())
@@ -1413,7 +1413,7 @@ int CGObjSiegeObject::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nAr
 
 // CGObjSiegeStruct::vf318 (0x52D920): only the basic attack of a player hurts a structure; a
 // structure of type 1 tells the fortress.
-int CGObjSiegeStruct::TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+INT_PTR CGObjSiegeStruct::TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5)
 {
     CGObjChar* pAttacker = (CGObjChar*)nArg1;
     if (!pAttacker || !pAttacker->IsPC())      // a damage tick whose caster is gone
@@ -1990,7 +1990,7 @@ int CGObjSiegeObject::CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR n
 
 // CGObjPC::vf404 (0x52DA50): not the own COS; a monster, an attacker of the player or a
 // murderer; else not of the alliance or the guild, and only during a siege.
-int CGObjPC::vf404(DWORD dwArg1)
+int CGObjPC::vf404(DWORD_PTR dwArg1)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (IsSelfOrOwnCOS(pTarget))
@@ -2012,7 +2012,7 @@ int CGObjPC::vf404(DWORD dwArg1)
 
 // CGObjPC::vf405 (0x52BC10): not the own COS, a flag world running; a monster, or the two are
 // enemies in the flag world.
-int CGObjPC::vf405(DWORD dwArg1)
+int CGObjPC::vf405(DWORD_PTR dwArg1)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (IsSelfOrOwnCOS(pTarget))
@@ -2043,7 +2043,7 @@ int CGObjPC::vf406(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3)
 }
 
 // CGObjPC::vf407 (0x52BD70): not enemies in the flag world, then slot 401.
-int CGObjPC::vf407(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::vf407(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (!pTarget)
@@ -2054,19 +2054,19 @@ int CGObjPC::vf407(DWORD dwArg1, DWORD dwArg2)
 }
 
 // CGObjPC::vf409 (0x528F30, slot 413 too, __stdcall): 0x18A2.
-int CGObjPC::vf409(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::vf409(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return Refuse((WORD*)dwArg2, 0x18A2);
 }
 
-int CGObjPC::vf413(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::vf413(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return Refuse((WORD*)dwArg2, 0x18A2);
 }
 
 // CGObjPC::vf410 (0x528CF0): not the own COS, in an arena world (sub_6676C0); a monster, or the
 // two are enemies in the arena.
-int CGObjPC::vf410(DWORD dwArg1)
+int CGObjPC::vf410(DWORD_PTR dwArg1)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (!pTarget || IsSelfOrOwnCOS(pTarget))

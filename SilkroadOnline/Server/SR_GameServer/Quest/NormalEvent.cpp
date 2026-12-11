@@ -592,7 +592,7 @@ int CNormalEvent::OnEvent06(IGObj* pObj, int nEvent, int nKind, IGObj* pPlayer)
     float fRatio = m_afDropRatio[nIndex] * fRate;
     if (!g_pEventGameServer->CheckPercent(fRatio))
         return 0;
-    return pObj->ForceDropItem((DWORD)(DWORD_PTR)m_apszDropItem[nIndex], 1, pPlayer->GetGameID(),
+    return pObj->ForceDropItem((DWORD_PTR)m_apszDropItem[nIndex], 1, pPlayer->GetGameID(),
                                0, 0, 0, 0, 0);
 }
 

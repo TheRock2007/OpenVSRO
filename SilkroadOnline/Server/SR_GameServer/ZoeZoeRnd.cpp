@@ -4050,7 +4050,7 @@ void Skill::sSkillActorData::ApplyHitResult(CGObjChar* pCaster,
                 DWORD dwAmount = pHit->dwDamage;
                 if (pHit->dw40)
                     dwAmount = (DWORD)pTarget->GetCurHP();
-                pTarget->TakeDamage((int)pCaster, (int)dwAmount, (int)pHit->dw1C, 1, 0);
+                pTarget->TakeDamage((INT_PTR)pCaster, (int)dwAmount, (int)pHit->dw1C, 1, 0);
                 if (GObj_Cast(pCaster)->IsPC() && dwAmount > 1)
                     pCaster->m_SkillBlock.RecoverLinks(dwAmount);
                 DWORD dwMask = pTarget->m_AbnormalStatus.m_dwMask;
@@ -4161,7 +4161,7 @@ void Skill::sSkillActor::ApplyEffects(CGObjChar* pChar)
                 {
                     DWORD dwOwnerID = Obj(pChar)->m_dwGameID;
                     const char* pszCode = pItemRef->CodeName128.c_str();
-                    pChar->ForceDropItem((DWORD)(DWORD_PTR)pszCode, 1, dwOwnerID, 0, 0, 0,
+                    pChar->ForceDropItem((DWORD_PTR)pszCode, 1, dwOwnerID, 0, 0, 0,
                                          Obj(pObj)->GetRefObjID(), 0);
                 }
             }
@@ -4913,7 +4913,7 @@ void CGCharSkillBlock::OnStatus24End(sGCharAbnormalStatus* pStatus)
     if (m_pOwner->GetCurHP() > (int)pStatus->dw1C)
     {
         pAttacker = CGame::FindObjectByID(pStatus->dwCasterID);
-        m_pOwner->TakeDamage((int)pAttacker, pStatus->dw1C, pStatus->dw1C, 1, (int)pStatus);
+        m_pOwner->TakeDamage((INT_PTR)pAttacker, pStatus->dw1C, pStatus->dw1C, 1, (INT_PTR)pStatus);
         if (m_pOwner->IsMercenarySiegeOrMonster())
         {
             SKILL_DAMAGE_EVENT ev;
@@ -4940,7 +4940,7 @@ void CGCharSkillBlock::OnStatus24End(sGCharAbnormalStatus* pStatus)
         int nHP2 = pOwner->GetCurHP();
         int nHP = pOwner->GetCurHP();
         pAttacker = CGame::FindObjectByID(pStatus->dwCasterID);
-        m_pOwner->TakeDamage((int)pAttacker, nHP, nHP2, 1, (int)pStatus);
+        m_pOwner->TakeDamage((INT_PTR)pAttacker, nHP, nHP2, 1, (INT_PTR)pStatus);
         byFlag = 0x80;
     }
 
@@ -7237,7 +7237,7 @@ void CGCharSkillBlock::ApplyDamageReturn(Skill::sDamageReturnData* pData)
         }
         int nHP3 = m_pOwner->GetCurHP();
         int nHP2 = m_pOwner->GetCurHP();
-        m_pOwner->TakeDamage((int)(INT_PTR)pSource, nHP2, nHP3, 1, 0);
+        m_pOwner->TakeDamage((INT_PTR)pSource, nHP2, nHP3, 1, 0);
         byFlags = 0x80;
     }
 

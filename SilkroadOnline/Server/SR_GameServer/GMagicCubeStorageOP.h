@@ -30,4 +30,4 @@ private:
     static int GetMaxStack(CInstanceItem* pRecord);
 };
 
-C_ASSERT(sizeof(CGMagicCubeStorageOP) == 0x0C);
+C_ASSERT(sizeof(CGMagicCubeStorageOP) == (sizeof(void*) == 8 ? 24 : 0x0C));

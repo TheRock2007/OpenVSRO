@@ -638,7 +638,7 @@ void CGStorage::CheckRentalItemValidity()
 }
 
 // sub_4B90D0
-void CGStorage::ApplySetItemOptLevel2ThisGroup(DWORD dwArg1, DWORD dwArg2)
+void CGStorage::ApplySetItemOptLevel2ThisGroup(DWORD_PTR dwArg1, DWORD dwArg2)
 {
     GSTORAGE_DISPATCH("CGStorage::ApplySetItemOptLevel2ThisGroup", 1918, , );
     pOP->ApplySetItemOptLevel2ThisGroup(this, dwArg1, dwArg2);

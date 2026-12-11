@@ -60,11 +60,11 @@ public:
     virtual int MoveBy(const Vector3* pStep);                 // 305
     virtual int DieDefault();                               // 306 GS45 (0x52A000)
     virtual int DieInSiege();                               // 307 GS45 (0x52D1B0)
-    virtual void OnDeath(DWORD dwArg1);                     // 311 (0x4D2CD0)
+    virtual void OnDeath(DWORD_PTR dwArg1);                     // 311 (0x4D2CD0)
     virtual void UpdateSpeed();                             // 314 (0x4D2AD0)
     // GS45 (0x52A1E0 / 0x52D400)
-    virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 317
-    virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 318
+    virtual INT_PTR TakeDamageDefault(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 317
+    virtual INT_PTR TakeDamageInSiege(INT_PTR nArg1, int nArg2, int nArg3, int nArg4, INT_PTR nArg5); // 318
     virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 (0x4D2010)
     // 0x4D2880 / 0x4D28B0 / 0x4D28E0: the side job tests of the owner (asserted).
     virtual int IsTraderSideJob();                          // 337
