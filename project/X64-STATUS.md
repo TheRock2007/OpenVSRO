@@ -309,3 +309,24 @@ pass. The newest AMD64 GameServer attempt still fails at GCharAutoCommandActor.c
 970/1044: automatic-command pointers enter the inherited DWORD event/AI dispatch interface.
 That event route and additional not-yet-compiled source still require migration. No native
 GameServer or game-client runtime success is claimed.
+
+## Latest complete-target audit
+
+The complete AMD64 build verifies 29 produced EXE/DLL paths with machine 0x8664,
+including the native launcher, SMC/plugins, seven server programs and CertificationServer.
+The two missing required outputs are exactly:
+
+- build/x64/ServerFiles/SR_GameServer.exe
+- build/x64/Client/sro_client.exe
+
+Fast-complete.json records success=false and the compiler failures. In the complete graph,
+further inventory-operation sources are reached: GPCInventoryOP.cpp still has an inherited
+in-use-flag offset guard, a PCData pointer passed through the DWORD linked-storage interface,
+and a raw owner/parameter offset and truncated modifier key. These require a coordinated
+storage-interface/caller port; widening a cast at the final use would lose the original address.
+The separate GameServer attempt also records the automatic-command event/AI dispatch blockers.
+Neither executable has been replaced with an x86 file or a placeholder.
+
+The public build root contains only x64/ and x86/. Logs and build reports remain under each
+architecture's _Build directory. All source changes through the verified damage/client-effect
+batch are published on the fork's development branch.
