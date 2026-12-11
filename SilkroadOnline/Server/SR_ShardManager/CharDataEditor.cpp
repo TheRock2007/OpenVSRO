@@ -338,7 +338,7 @@ bool CCharDataSelector::BuildReply()
     return true;
 }
 
-int CCharDataSelector::OnQueryRow(DWORD dwQuery, DWORD)
+int CCharDataSelector::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     AQ_DBQuery* pQuery = (AQ_DBQuery*)(DWORD_PTR)dwQuery;
     if (pQuery->m_bRowFetched)
@@ -1084,7 +1084,7 @@ void BuildSMCLog(const char* pszDesc, CCharDataEditor* pEditor, char* pszOut)
     }
 }
 
-int CCharDataEditor::OnQueryRow(DWORD dwQuery, DWORD)
+int CCharDataEditor::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     AQ_DBQuery* pQuery = (AQ_DBQuery*)(DWORD_PTR)dwQuery;
     if (!pQuery->m_bRowFetched)

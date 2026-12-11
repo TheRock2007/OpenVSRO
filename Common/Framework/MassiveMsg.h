@@ -73,10 +73,10 @@ public:
     CMsg*              m_pCurMsg;          // +40
 };
 
-C_ASSERT(sizeof(CMassiveMsg) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_nCurrentReadMsg) == 20);
-C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_wOpcode) == 30);
-C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_pCurMsg) == 40);
+C_ASSERT(sizeof(CMassiveMsg) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_nCurrentReadMsg) == (sizeof(void*) == 8 ? 32 : 20));
+C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_wOpcode) == (sizeof(void*) == 8 ? 42 : 30));
+C_ASSERT(FIELD_OFFSET(CMassiveMsg, m_pCurMsg) == (sizeof(void*) == 8 ? 56 : 40));
 
 extern CChunkAllocatorMT<CMassiveMsg> g_MassiveMsgPool;
 // Constructor arguments of g_MassiveMsgPool (a macro so that MassiveMsg.cpp keeps its lines).

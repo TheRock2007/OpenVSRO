@@ -278,7 +278,7 @@ BOOL CTJ_SkillKeeper::Start()
 }
 
 // sub_651480
-int CTJ_SkillKeeper::OnTrigger(DWORD dwKind, DWORD dwArg)
+int CTJ_SkillKeeper::OnTrigger(DWORD_PTR dwKind, DWORD_PTR dwArg)
 {
     if (dwKind == 1)
     {

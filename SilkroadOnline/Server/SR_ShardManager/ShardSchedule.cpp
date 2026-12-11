@@ -178,7 +178,7 @@ static void ResetRowBuffer(CDBQuery* pQuery)
     memset(pQuery->m_pBuffer, 0, nSize);
 }
 
-int CShard_ScheduleManager::OnScheduleDefineRow(DWORD dwQuery, DWORD /*dwUnused*/)
+int CShard_ScheduleManager::OnScheduleDefineRow(DWORD_PTR dwQuery, DWORD_PTR /*dwUnused*/)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (pQuery->m_bRowFetched)
@@ -188,7 +188,7 @@ int CShard_ScheduleManager::OnScheduleDefineRow(DWORD dwQuery, DWORD /*dwUnused*
     return 1;
 }
 
-int CShard_ScheduleManager::OnScheduleRow(DWORD dwQuery, DWORD /*dwUnused*/)
+int CShard_ScheduleManager::OnScheduleRow(DWORD_PTR dwQuery, DWORD_PTR /*dwUnused*/)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (pQuery->m_bRowFetched)

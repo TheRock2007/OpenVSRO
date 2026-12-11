@@ -2142,7 +2142,7 @@ PACKAGE_ITEM_ROW* AQ_StorageUpdaterForPacakageItem::AllocRow()
     return pRow;
 }
 
-int AQ_StorageUpdaterForPacakageItem::OnQueryRow(DWORD dwQuery, DWORD /*dwUnused*/)
+int AQ_StorageUpdaterForPacakageItem::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR /*dwUnused*/)
 {
     PackageItemQuery* pQuery = (PackageItemQuery*)(DWORD_PTR)dwQuery;
     if (!pQuery->m_bRowFetched)

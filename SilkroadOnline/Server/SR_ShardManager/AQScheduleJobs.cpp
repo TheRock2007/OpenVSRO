@@ -97,7 +97,7 @@ bool AQ_ScheduleInit::OnComplete()
     return AQ_Base::OnComplete();
 }
 
-int AQ_ScheduleInit::OnQueryRow(DWORD dwQuery, DWORD)
+int AQ_ScheduleInit::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     return WriteFlaggedRow(m_pResponse, dwQuery);
 }
@@ -136,7 +136,7 @@ bool AQ_ScheduleDefine::Execute()
     return true;
 }
 
-int AQ_ScheduleDefine::OnQueryRow(DWORD dwQuery, DWORD)
+int AQ_ScheduleDefine::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     return WriteFlaggedRow(m_pResponse, dwQuery);
 }
@@ -245,7 +245,7 @@ bool AQ_ScheduleChange::OnComplete()
     return AQ_Base::OnComplete();
 }
 
-int AQ_ScheduleChange::OnQueryRow(DWORD dwQuery, DWORD)
+int AQ_ScheduleChange::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     return WriteBareRow(m_pResponse, dwQuery);
 }
@@ -411,7 +411,7 @@ bool AQ_StandardShardScheduleInfo::Execute()
     return true;
 }
 
-int AQ_StandardShardScheduleInfo::OnQueryRow(DWORD dwQuery, DWORD)
+int AQ_StandardShardScheduleInfo::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     return WriteFlaggedRow(m_pResponse, dwQuery);
 }
@@ -572,7 +572,7 @@ bool AQ_ScheduleChangeStandardShard::OnFail()
     return true;
 }
 
-int AQ_ScheduleChangeStandardShard::OnQueryRow(DWORD dwQuery, DWORD)
+int AQ_ScheduleChangeStandardShard::OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     return WriteBareRow(m_pResponse, dwQuery);
 }

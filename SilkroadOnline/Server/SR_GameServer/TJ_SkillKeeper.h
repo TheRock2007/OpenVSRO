@@ -34,7 +34,7 @@ public:
 
     // sub_651480 (the trigger's slot 1): kind 1 stops the job at the next Update (no buff end
     // there: m_bStopRequested). Always 0.
-    int OnTrigger(DWORD dwKind, DWORD dwArg);
+    int OnTrigger(DWORD_PTR dwKind, DWORD_PTR dwArg);
     // sub_650D40 (skill ID in eax, ecx unused, character in ebx): a target block of the skill
     // (its duration capped at 'dura' with an assert) passes CheckSkillPreEngageCondition_2 (kind
     // 255); else the error goes to the player's COS owner (0xB070 {2, error}) or the character's
