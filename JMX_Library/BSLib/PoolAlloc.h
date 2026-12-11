@@ -26,7 +26,7 @@ class CPoolAlloc
 public:
     enum
     {
-        ALIGN       = 8,
+        ALIGN       = sizeof(void*) == 8 ? 16 : 8,
         MAX_BYTES   = 128,
         NFREELISTS  = MAX_BYTES / ALIGN,
         REFILL_OBJS = 20
@@ -36,6 +36,8 @@ public:
     static void* Allocate(size_t cb);
     // 0x406020
     static void Deallocate(void* p, size_t cb);
+
+    static size_t GetLiveSmallBlockCount();
 
 private:
     union FreeObj
@@ -215,7 +217,7 @@ template <bool bThreads>
 char* CPoolAlloc<bThreads>::ChunkAlloc(size_t cb, int& nObjs)
 {
     size_t cbTotal = cb * nObjs;
-    size_t cbLeft = s_pEndFree - s_pStartFree;
+    size_t cbLeft = s_pStartFree ? s_pEndFree - s_pStartFree : 0;
     while (cbLeft < cbTotal)
     {
         if (cbLeft >= cb)
@@ -237,14 +239,14 @@ char* CPoolAlloc<bThreads>::ChunkAlloc(size_t cb, int& nObjs)
             *ppList = reinterpret_cast<FreeObj*>(s_pStartFree);
         }
 
-        FreeObj* pNewChunk = static_cast<FreeObj*>(malloc(cbToGet + sizeof(FreeObj)));
+        FreeObj* pNewChunk = static_cast<FreeObj*>(malloc(cbToGet + RoundUp(sizeof(FreeObj))));
         s_pStartFree = reinterpret_cast<char*>(pNewChunk);
         char* pStart;
         if (pNewChunk != NULL)
         {
             pNewChunk->pNext = s_pChunks;
             s_pChunks = pNewChunk;
-            pStart = reinterpret_cast<char*>(pNewChunk) + sizeof(FreeObj);
+            pStart = reinterpret_cast<char*>(pNewChunk) + RoundUp(sizeof(FreeObj));
         }
         else
         {
@@ -272,7 +274,7 @@ char* CPoolAlloc<bThreads>::ChunkAlloc(size_t cb, int& nObjs)
             }
 
             s_pEndFree = NULL;
-            pNewChunk = static_cast<FreeObj*>(malloc(cbToGet + sizeof(FreeObj)));
+            pNewChunk = static_cast<FreeObj*>(malloc(cbToGet + RoundUp(sizeof(FreeObj))));
             if (pNewChunk == NULL)
             {
                 s_pStartFree = NULL;
@@ -280,7 +282,7 @@ char* CPoolAlloc<bThreads>::ChunkAlloc(size_t cb, int& nObjs)
             }
             pNewChunk->pNext = s_pChunks;
             s_pChunks = pNewChunk;
-            pStart = reinterpret_cast<char*>(pNewChunk) + sizeof(FreeObj);
+            pStart = reinterpret_cast<char*>(pNewChunk) + RoundUp(sizeof(FreeObj));
         }
         s_cbHeapSize += cbToGet;
         s_pEndFree = pStart + cbToGet;
@@ -291,4 +293,11 @@ char* CPoolAlloc<bThreads>::ChunkAlloc(size_t cb, int& nObjs)
     char* pResult = s_pStartFree;
     s_pStartFree += cbTotal;
     return pResult;
+}
+
+template <bool bThreads>
+size_t CPoolAlloc<bThreads>::GetLiveSmallBlockCount()
+{
+    CLockGuard guard;
+    return s_nAllocCount;
 }

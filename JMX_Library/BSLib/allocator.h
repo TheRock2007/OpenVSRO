@@ -17,20 +17,28 @@
 // (BSLib/allocator_nonthread.h).
 
 #include <new>
+#include <malloc.h>
 
 #include "BSLib/PoolAlloc.h"
 
 #ifdef SRO_CLIENT
+#define BSLIB_POOLED_ALLOCATOR_DEFINED 1
 
 _STD_BEGIN
 
 template<class _Ty>
 class allocator
+#if _MSC_VER < 1900
     : public _Allocator_base<_Ty>
+#endif
 {
 public:
+#if _MSC_VER >= 1900
+    typedef _Ty value_type;
+#else
     typedef _Allocator_base<_Ty> _Mybase;
     typedef typename _Mybase::value_type value_type;
+#endif
     typedef value_type* pointer;
     typedef value_type& reference;
     typedef const value_type* const_pointer;
@@ -55,16 +63,16 @@ public:
         return &_Val;
     }
 
-    allocator() _THROW0()
+    allocator() throw()
     {
     }
 
-    allocator(const allocator<_Ty>&) _THROW0()
+    allocator(const allocator<_Ty>&) throw()
     {
     }
 
     template<class _Other>
-    allocator(const allocator<_Other>&) _THROW0()
+    allocator(const allocator<_Other>&) throw()
     {
     }
 
@@ -77,7 +85,11 @@ public:
     // 0x445FC0 (4-byte elements)
     void deallocate(pointer _Ptr, size_type _Count)
     {
-        CPoolAlloc<true>::Deallocate(_Ptr, _Count * sizeof(_Ty));
+        if (!_Ptr) return;
+        if (__alignof(_Ty) > (sizeof(void*) == 8 ? 16 : 8))
+            _aligned_free(_Ptr);
+        else
+            CPoolAlloc<true>::Deallocate(_Ptr, _Count * sizeof(_Ty));
     }
 
     // 0x40FFC0 (char), 0x445580 (4-byte elements)
@@ -89,9 +101,13 @@ public:
         }
         else if (((size_t)(-1) / _Count) < sizeof(_Ty))
         {
-            throw bad_alloc(0);
+            throw bad_alloc();
         }
-        return static_cast<pointer>(CPoolAlloc<true>::Allocate(_Count * sizeof(_Ty)));
+        void* result = __alignof(_Ty) > (sizeof(void*) == 8 ? 16 : 8)
+            ? _aligned_malloc(_Count * sizeof(_Ty), __alignof(_Ty))
+            : CPoolAlloc<true>::Allocate(_Count * sizeof(_Ty));
+        if (!result) throw std::bad_alloc();
+        return static_cast<pointer>(result);
     }
 
     pointer allocate(size_type _Count, const void*)
@@ -101,15 +117,15 @@ public:
 
     void construct(pointer _Ptr, const _Ty& _Val)
     {
-        _Construct(_Ptr, _Val);
+        ::new (static_cast<void*>(_Ptr)) _Ty(_Val);
     }
 
     void destroy(pointer _Ptr)
     {
-        _Destroy(_Ptr);
+        _Ptr->~_Ty();
     }
 
-    size_t max_size() const _THROW0()
+    size_t max_size() const throw()
     {
         size_t _Count = (size_t)(-1) / sizeof(_Ty);
         return 0 < _Count ? _Count : 1;
@@ -117,13 +133,13 @@ public:
 };
 
 template<class _Ty, class _Other>
-inline bool operator==(const allocator<_Ty>&, const allocator<_Other>&) _THROW0()
+inline bool operator==(const allocator<_Ty>&, const allocator<_Other>&) throw()
 {
     return true;
 }
 
 template<class _Ty, class _Other>
-inline bool operator!=(const allocator<_Ty>&, const allocator<_Other>&) _THROW0()
+inline bool operator!=(const allocator<_Ty>&, const allocator<_Other>&) throw()
 {
     return false;
 }
@@ -143,16 +159,16 @@ public:
         typedef allocator<_Other> other;
     };
 
-    allocator() _THROW0()
+    allocator() throw()
     {
     }
 
-    allocator(const allocator<_Ty>&) _THROW0()
+    allocator(const allocator<_Ty>&) throw()
     {
     }
 
     template<class _Other>
-    allocator(const allocator<_Other>&) _THROW0()
+    allocator(const allocator<_Other>&) throw()
     {
     }
 
@@ -162,6 +178,14 @@ public:
         return *this;
     }
 };
+
+#if _MSC_VER >= 1900
+// Retain the pooled allocator when the modern STL rebinds container element types.
+template<class T>
+struct _Is_default_allocator<allocator<T>, void> : false_type {};
+template<class T>
+struct allocator_traits<allocator<T>> : _Normal_allocator_traits<allocator<T>> {};
+#endif
 
 _STD_END
 

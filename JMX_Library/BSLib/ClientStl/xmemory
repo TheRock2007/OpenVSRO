@@ -18,11 +18,26 @@
 #include <new>
 #include <xutility>
 
+#if _MSC_VER >= 1900
+// Load dependencies before the allocator rename and preserve their compiler attributes.
+#include <cstdint>
+#include <limits>
+#include <xatomic.h>
+#pragma push_macro("__declspec")
+// In xmemory this attribute is only an allocation-analysis hint. Its allocator token
+// must not be renamed into a nonexistent compiler attribute.
+#define __declspec(...)
+#endif
+
 #define allocator _Library_allocator
 // "../include/xmemory" from the library's include folder; no folder on the /I list of the
 // build has an include\xmemory next to it.
 #include <../include/xmemory>
 #undef allocator
+
+#if _MSC_VER >= 1900
+#pragma pop_macro("__declspec")
+#endif
 
 #ifndef _XMEMORY_
 #error The library's <xmemory> was not found.

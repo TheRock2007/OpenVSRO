@@ -2,6 +2,7 @@
 
 #include <stddef.h>
 #include <new>
+#include <malloc.h>
 
 #include "BSLib/PoolAlloc.h"
 
@@ -63,9 +64,13 @@ public:
         }
         else if (((size_t)-1) / n < sizeof(T))
         {
-            throw std::bad_alloc(NULL);
+            throw std::bad_alloc();
         }
-        return static_cast<pointer>(CPoolAlloc<true>::Allocate(n * sizeof(T)));
+        void* result = __alignof(T) > (sizeof(void*) == 8 ? 16 : 8)
+            ? _aligned_malloc(n * sizeof(T), __alignof(T))
+            : CPoolAlloc<true>::Allocate(n * sizeof(T));
+        if (!result) throw std::bad_alloc();
+        return static_cast<pointer>(result);
     }
 
     pointer allocate(size_type n, const void*)
@@ -76,7 +81,11 @@ public:
     // Instances such as 0x403ec0.
     void deallocate(pointer p, size_type n)
     {
-        CPoolAlloc<true>::Deallocate(p, n * sizeof(T));
+        if (!p) return;
+        if (__alignof(T) > (sizeof(void*) == 8 ? 16 : 8))
+            _aligned_free(p);
+        else
+            CPoolAlloc<true>::Deallocate(p, n * sizeof(T));
     }
 
     void construct(pointer p, const T& val)
