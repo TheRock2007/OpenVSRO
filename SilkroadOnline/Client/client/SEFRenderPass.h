@@ -17,5 +17,5 @@ struct SEFRenderPass
     LVector<SEFRenderBatch>::Type   batches;    // +0x08
 };
 
-C_ASSERT(offsetof(SEFRenderPass, batches) == 0x08);
-C_ASSERT(sizeof(SEFRenderPass) == 0x18);
+C_ASSERT(offsetof(SEFRenderPass, batches) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(sizeof(SEFRenderPass) == (sizeof(void*) == 8 ? 40 : 0x18));

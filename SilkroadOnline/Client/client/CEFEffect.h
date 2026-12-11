@@ -16,7 +16,7 @@ class CEFStoredEffect;
 class CEFUpdater;
 
 // CEELinkedList<CEFEffect> must see CEFEffect incomplete (the 0x30 list form of the original).
-C_ASSERT(sizeof(CEELinkedList<CEFEffect>) == 0x30);
+C_ASSERT(sizeof(CEELinkedList<CEFEffect>) == (sizeof(void*) == 8 ? 56 : 0x30));
 
 // CEFEffect (RTTI .?AVCEFEffect@@; bases CEFElement (+0x000), CEFChunkObj<CEFEffect,128> (+0x23C) and
 // IEasyFxEffect (+0x240); vftables 0xE0F5DC (6 slots) / 0xE0F5D4 (CEFElement's chunk) / 0xE0F5CC /
@@ -108,16 +108,16 @@ public:
     int                             m_bHidden;          // +0x2A0 the batched renderer skips the effect
 };
 
-C_ASSERT(offsetof(CEFEffect, m_pSource)          == 0x244);
-C_ASSERT(offsetof(CEFEffect, m_pRootGroup)       == 0x248);
-C_ASSERT(offsetof(CEFEffect, m_pPrevEffect)      == 0x24C);
-C_ASSERT(offsetof(CEFEffect, m_pUpdater)         == 0x254);
-C_ASSERT(offsetof(CEFEffect, m_elements)         == 0x258);
-C_ASSERT(offsetof(CEFEffect, m_bStarted)         == 0x288);
-C_ASSERT(offsetof(CEFEffect, m_nFrameStep)       == 0x28C);
-C_ASSERT(offsetof(CEFEffect, m_renderPasses)     == 0x290);
-C_ASSERT(offsetof(CEFEffect, m_bHidden)          == 0x2A0);
-C_ASSERT(sizeof(CEFEffect) == 0x2A8);
+C_ASSERT(offsetof(CEFEffect, m_pSource) == (sizeof(void*) == 8 ? 680 : 0x244));
+C_ASSERT(offsetof(CEFEffect, m_pRootGroup) == (sizeof(void*) == 8 ? 688 : 0x248));
+C_ASSERT(offsetof(CEFEffect, m_pPrevEffect) == (sizeof(void*) == 8 ? 696 : 0x24C));
+C_ASSERT(offsetof(CEFEffect, m_pUpdater) == (sizeof(void*) == 8 ? 712 : 0x254));
+C_ASSERT(offsetof(CEFEffect, m_elements) == (sizeof(void*) == 8 ? 720 : 0x258));
+C_ASSERT(offsetof(CEFEffect, m_bStarted) == (sizeof(void*) == 8 ? 776 : 0x288));
+C_ASSERT(offsetof(CEFEffect, m_nFrameStep) == (sizeof(void*) == 8 ? 780 : 0x28C));
+C_ASSERT(offsetof(CEFEffect, m_renderPasses) == (sizeof(void*) == 8 ? 784 : 0x290));
+C_ASSERT(offsetof(CEFEffect, m_bHidden) == (sizeof(void*) == 8 ? 808 : 0x2A0));
+C_ASSERT(sizeof(CEFEffect) == (sizeof(void*) == 8 ? 816 : 0x2A8));
 
 // 0xEDBC28 (links 0x24C / 0x250 set by the static initializer 0xD7B4A0): every running effect.
 extern CEELinkedList<CEFEffect> g_EFEffectList;

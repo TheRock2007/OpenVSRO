@@ -1663,6 +1663,7 @@ CLIENT = files(r"""
     SilkroadOnline\Client\client\GlobalEffectManager.cpp
     SilkroadOnline\Client\client\JArchiveMem.cpp
     SilkroadOnline\Client\client\MsgStreamBuffer.cpp
+    SilkroadOnline\Client\client\MsgStreamDiagnostics.cpp
     SilkroadOnline\Client\client\CNetProcessIn.cpp
     SilkroadOnline\Client\client\CNetProcessSecond.cpp
     SilkroadOnline\Client\client\SPlayerSkillLists.cpp

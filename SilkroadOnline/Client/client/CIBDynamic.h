@@ -34,9 +34,9 @@ public:
     BOOL                m_bDiscardNext;  // +0x28  the next Lock wraps with DISCARD (1 after ctor / Create)
 };
 
-C_ASSERT(sizeof(CIBDynamic<unsigned short>) == 0x2C);
-C_ASSERT(offsetof(CIBDynamic<unsigned short>, m_desc)         == 0x14);
-C_ASSERT(offsetof(CIBDynamic<unsigned short>, m_bDiscardNext) == 0x28);
+C_ASSERT(sizeof(CIBDynamic<unsigned short>) == (sizeof(void*) == 8 ? 56 : 0x2C));
+C_ASSERT(offsetof(CIBDynamic<unsigned short>, m_desc) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(offsetof(CIBDynamic<unsigned short>, m_bDiscardNext) == (sizeof(void*) == 8 ? 52 : 0x28));
 
 // 0xC1C5D0
 template<class T>

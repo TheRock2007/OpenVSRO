@@ -44,11 +44,11 @@ public:
     CIFTControl* m_pLastControl;    // +88 child list tail
 };
 
-C_ASSERT(sizeof(LMap<LString, CIFTControl*>::Type) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_strName) == 0x04);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_varRect) == 0x20);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_varFloat) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_mapControls) == 0x78);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_pFirstControl) == 0x84);
-C_ASSERT(FIELD_OFFSET(CIFTSection, m_pLastControl) == 0x88);
-C_ASSERT(sizeof(CIFTSection) == 0x8C);
+C_ASSERT(sizeof(LMap<LString, CIFTControl*>::Type) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_strName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_varRect) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_varFloat) == (sizeof(void*) == 8 ? 104 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_mapControls) == (sizeof(void*) == 8 ? 168 : 0x78));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_pFirstControl) == (sizeof(void*) == 8 ? 184 : 0x84));
+C_ASSERT(FIELD_OFFSET(CIFTSection, m_pLastControl) == (sizeof(void*) == 8 ? 192 : 0x88));
+C_ASSERT(sizeof(CIFTSection) == (sizeof(void*) == 8 ? 200 : 0x8C));

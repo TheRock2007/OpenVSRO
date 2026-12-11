@@ -56,5 +56,5 @@ public:
     SFrameTimeSmoother  m_Smoother;         // +40
 };
 
-C_ASSERT(FIELD_OFFSET(CETime, m_Smoother) == 0x40);
-C_ASSERT(sizeof(CETime) == 0x64);
+C_ASSERT(FIELD_OFFSET(CETime, m_Smoother) == (sizeof(void*) == 8 ? 72 : 0x40));
+C_ASSERT(sizeof(CETime) == (sizeof(void*) == 8 ? 112 : 0x64));

@@ -46,12 +46,12 @@ public:
     unsigned char   gap_1D[3];     // +0x1D
 };
 
-C_ASSERT(offsetof(CRTMesh, m_primitive) == 0x04);
-C_ASSERT(offsetof(CRTMesh, m_field10)   == 0x10);
-C_ASSERT(offsetof(CRTMesh, m_bufferA)   == 0x14);
-C_ASSERT(offsetof(CRTMesh, m_bufferB)   == 0x18);
-C_ASSERT(offsetof(CRTMesh, m_flag1C)    == 0x1C);
-C_ASSERT(sizeof(CRTMesh) == 0x20);
+C_ASSERT(offsetof(CRTMesh, m_primitive) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CRTMesh, m_field10) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(CRTMesh, m_bufferA) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(offsetof(CRTMesh, m_bufferB) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(offsetof(CRTMesh, m_flag1C) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(sizeof(CRTMesh) == (sizeof(void*) == 8 ? 56 : 0x20));
 
 // 0x01114260: the CRTMesh pool ("S00046"; static initialiser 0xD7A460).
 extern CMemPool<0x5330303034360000ui64, CRTMesh, 1000, 1> g_poolRTMesh;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string.h>
 #include <stddef.h>   // offsetof
 #include "SMsgMapEntry.h"
 
@@ -14,8 +15,8 @@ struct SMsgMap
     const SMsgMapEntry* pEntries;   // +0x04 ends with an entry whose nSig is 0
 };
 
-C_ASSERT(sizeof(SMsgMap) == 8);
-C_ASSERT(offsetof(SMsgMap, pEntries) == 4);
+C_ASSERT(sizeof(SMsgMap) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(offsetof(SMsgMap, pEntries) == (sizeof(void*) == 8 ? 8 : 4));
 
 // ---------------------------------------------------------------------------------------------------
 // Defining a class's message map (in the class's .cpp):
@@ -62,25 +63,17 @@ char (&MsgMapResultKind(TResult* pResult))[2];
     typedef char HandlerReturnsTheSignatureResult \
         [!MSGSIG_USES_RESULT(nSig) || sizeof(MsgMapResultKind((TResult*)0)) == 2 ? 1 : -1]
 
-// The SMsgMapHandler image of any member-function pointer: the code address is the pointer's first
-// dword in every MSVC representation, the this adjustment its second one (multiple / virtual /
-// unknown inheritance; the single-inheritance form has none).
+// MSVC member pointers begin with a native code address, followed by a 32-bit
+// this adjustment for multiple/general inheritance. Preserve both independently.
 template <class TMemberFn>
 inline SMsgMapHandler MsgMapHandlerFromPointer(TMemberFn pfnMember)
 {
-    union
-    {
-        TMemberFn   pfn;
-        DWORD       adwImage[4];
-    } image;
-    image.adwImage[0] = image.adwImage[1] = image.adwImage[2] = image.adwImage[3] = 0;
-    image.pfn = pfnMember;
-
-    SMsgMapHandler handler;
-    handler.pfn = reinterpret_cast<void*>(image.adwImage[0]);
-    handler.nThisAdjust = sizeof(TMemberFn) >= 8 ? (int)image.adwImage[1] : 0;
-    handler.nVbPtrOffset = 0;
-    handler.nVbIndex = 0;
+    BYTE image[sizeof(TMemberFn)];
+    memcpy(image, &pfnMember, sizeof(pfnMember));
+    SMsgMapHandler handler = { NULL, 0, 0, 0 };
+    memcpy(&handler.pfn, image, sizeof(handler.pfn));
+    if (sizeof(TMemberFn) >= sizeof(void*) + sizeof(int))
+        memcpy(&handler.nThisAdjust, image + sizeof(void*), sizeof(int));
     return handler;
 }
 

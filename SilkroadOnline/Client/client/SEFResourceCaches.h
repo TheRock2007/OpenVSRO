@@ -48,7 +48,7 @@ struct SEFResourceCaches
     AnimationCache  m_animations;   // +0x50
 };
 
-C_ASSERT(sizeof(SRefCache<LString, CEFMesh*>) == 0x28);
-C_ASSERT(offsetof(SEFResourceCaches, m_meshes)     == 0x28);
-C_ASSERT(offsetof(SEFResourceCaches, m_animations) == 0x50);
-C_ASSERT(sizeof(SEFResourceCaches) == 0x78);
+C_ASSERT(sizeof(SRefCache<LString, CEFMesh*>) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(SEFResourceCaches, m_meshes) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(SEFResourceCaches, m_animations) == (sizeof(void*) == 8 ? 128 : 0x50));
+C_ASSERT(sizeof(SEFResourceCaches) == (sizeof(void*) == 8 ? 192 : 0x78));

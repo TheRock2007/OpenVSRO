@@ -51,9 +51,9 @@ public:
     SIFTVariable* m_pSubSection;    // +5C cached "SubSection" (STRING)
 };
 
-C_ASSERT(sizeof(LMap<LString, SIFTVariable>::Type) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CIFTControl, m_mapVariables) == 0x3C);
-C_ASSERT(FIELD_OFFSET(CIFTControl, m_pParent) == 0x48);
-C_ASSERT(FIELD_OFFSET(CIFTControl, m_pRect) == 0x54);
-C_ASSERT(FIELD_OFFSET(CIFTControl, m_pSubSection) == 0x5C);
-C_ASSERT(sizeof(CIFTControl) == 0x60);
+C_ASSERT(sizeof(LMap<LString, SIFTVariable>::Type) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CIFTControl, m_mapVariables) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(CIFTControl, m_pParent) == (sizeof(void*) == 8 ? 88 : 0x48));
+C_ASSERT(FIELD_OFFSET(CIFTControl, m_pRect) == (sizeof(void*) == 8 ? 112 : 0x54));
+C_ASSERT(FIELD_OFFSET(CIFTControl, m_pSubSection) == (sizeof(void*) == 8 ? 128 : 0x5C));
+C_ASSERT(sizeof(CIFTControl) == (sizeof(void*) == 8 ? 136 : 0x60));

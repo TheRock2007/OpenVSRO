@@ -60,13 +60,13 @@ private:
     CTextureCache(const CTextureCache&);              // not defined
     CTextureCache& operator=(const CTextureCache&);   // not defined
 };
-C_ASSERT(sizeof(CTextureCache::PFN_LOAD) == 8);
-C_ASSERT(sizeof(CTextureCache) == 0x38);
-C_ASSERT(offsetof(CTextureCache, m_map)          == 0x0C);
-C_ASSERT(offsetof(CTextureCache, m_pOwner)       == 0x18);
-C_ASSERT(offsetof(CTextureCache, m_pfnLoad)      == 0x20);
-C_ASSERT(offsetof(CTextureCache, m_pfnRelease)   == 0x28);
-C_ASSERT(offsetof(CTextureCache, m_dwMaxEntries) == 0x30);
+C_ASSERT(sizeof(CTextureCache::PFN_LOAD) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(sizeof(CTextureCache) == (sizeof(void*) == 8 ? 88 : 0x38));
+C_ASSERT(offsetof(CTextureCache, m_map) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(offsetof(CTextureCache, m_pOwner) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(offsetof(CTextureCache, m_pfnLoad) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(offsetof(CTextureCache, m_pfnRelease) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(CTextureCache, m_dwMaxEntries) == (sizeof(void*) == 8 ? 80 : 0x30));
 
 // The media-texture cache of the game (g_Game.m_mediaTextures, 0x00EED508) for the rest of the
 // client (interface windows, text boards, the world's texture callbacks). Free functions of the

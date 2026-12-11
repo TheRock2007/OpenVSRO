@@ -18,4 +18,4 @@ public:
     virtual int  UploadVertices(const void* pSrc, int nSrcBytes, int* pOutStartVertex) = 0;  // slot 6
 };
 
-C_ASSERT(sizeof(IVBDynamic) == 4);
+C_ASSERT(sizeof(IVBDynamic) == (sizeof(void*) == 8 ? 8 : 4));

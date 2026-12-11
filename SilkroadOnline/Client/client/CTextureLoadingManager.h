@@ -74,14 +74,14 @@ public:
     BYTE*                                              m_pScratchBuffer;                      // +0x64
 };
 
-C_ASSERT(sizeof(CTextureLoadingManager) == 0x68);
-C_ASSERT(offsetof(CTextureLoadingManager, m_mapWork)       == 0x04);
-C_ASSERT(offsetof(CTextureLoadingManager, m_setRegistry)   == 0x10);
-C_ASSERT(offsetof(CTextureLoadingManager, m_csWork)        == 0x1C);
-C_ASSERT(offsetof(CTextureLoadingManager, m_csRegistry)    == 0x34);
-C_ASSERT(offsetof(CTextureLoadingManager, m_apFileManager) == 0x4C);
-C_ASSERT(offsetof(CTextureLoadingManager, m_nScratchCapacity) == 0x60);
-C_ASSERT(offsetof(CTextureLoadingManager, m_pScratchBuffer)   == 0x64);
+C_ASSERT(sizeof(CTextureLoadingManager) == (sizeof(void*) == 8 ? 176 : 0x68));
+C_ASSERT(offsetof(CTextureLoadingManager, m_mapWork) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CTextureLoadingManager, m_setRegistry) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(CTextureLoadingManager, m_csWork) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(offsetof(CTextureLoadingManager, m_csRegistry) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(offsetof(CTextureLoadingManager, m_apFileManager) == (sizeof(void*) == 8 ? 120 : 0x4C));
+C_ASSERT(offsetof(CTextureLoadingManager, m_nScratchCapacity) == (sizeof(void*) == 8 ? 160 : 0x60));
+C_ASSERT(offsetof(CTextureLoadingManager, m_pScratchBuffer) == (sizeof(void*) == 8 ? 168 : 0x64));
 
 // 0x110F5E8: the singleton, set in the ctor, consumed by CTextureRuntime and the worker thread.
 extern CTextureLoadingManager* g_pRTTextureLoadingManager;

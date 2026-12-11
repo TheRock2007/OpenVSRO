@@ -35,4 +35,4 @@ struct SFrameTimeSmoother
 };
 
 C_ASSERT(FIELD_OFFSET(SFrameTimeSmoother, m_listStep) == 0x18);
-C_ASSERT(sizeof(SFrameTimeSmoother) == 0x24);
+C_ASSERT(sizeof(SFrameTimeSmoother) == (sizeof(void*) == 8 ? 40 : 0x24));

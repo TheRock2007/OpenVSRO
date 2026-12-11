@@ -188,20 +188,20 @@ private:
     CRStateMgr(const CRStateMgr&);              // not defined
     CRStateMgr& operator=(const CRStateMgr&);   // not defined
 };
-C_ASSERT(sizeof(CRStateMgr) == 0xA40);
-C_ASSERT(offsetof(CRStateMgr, m_adwRenderState)       == 0x004);
-C_ASSERT(offsetof(CRStateMgr, m_dwFVF)                == 0x404);
-C_ASSERT(offsetof(CRStateMgr, m_apTexture)            == 0x408);
-C_ASSERT(offsetof(CRStateMgr, m_adwTextureStageState) == 0x428);
-C_ASSERT(offsetof(CRStateMgr, m_adwSamplerState)      == 0x828);
-C_ASSERT(offsetof(CRStateMgr, m_adwLightEnable)       == 0x9C8);
-C_ASSERT(offsetof(CRStateMgr, m_light0Diffuse)        == 0x9F0);
-C_ASSERT(offsetof(CRStateMgr, m_light1Diffuse)        == 0xA10);
-C_ASSERT(offsetof(CRStateMgr, m_bTextureEnabled)      == 0xA20);
-C_ASSERT(offsetof(CRStateMgr, m_pTransformCache)      == 0xA24);
-C_ASSERT(offsetof(CRStateMgr, m_nPrimitiveCount)      == 0xA28);
-C_ASSERT(offsetof(CRStateMgr, m_pVertexShader)       == 0xA30);
-C_ASSERT(offsetof(CRStateMgr, m_mapPendingRenderState) == 0xA34);
+C_ASSERT(sizeof(CRStateMgr) == (sizeof(void*) == 8 ? 2680 : 0xA40));
+C_ASSERT(offsetof(CRStateMgr, m_adwRenderState) == (sizeof(void*) == 8 ? 8 : 0x004));
+C_ASSERT(offsetof(CRStateMgr, m_dwFVF) == (sizeof(void*) == 8 ? 1032 : 0x404));
+C_ASSERT(offsetof(CRStateMgr, m_apTexture) == (sizeof(void*) == 8 ? 1040 : 0x408));
+C_ASSERT(offsetof(CRStateMgr, m_adwTextureStageState) == (sizeof(void*) == 8 ? 1104 : 0x428));
+C_ASSERT(offsetof(CRStateMgr, m_adwSamplerState) == (sizeof(void*) == 8 ? 2128 : 0x828));
+C_ASSERT(offsetof(CRStateMgr, m_adwLightEnable) == (sizeof(void*) == 8 ? 2544 : 0x9C8));
+C_ASSERT(offsetof(CRStateMgr, m_light0Diffuse) == (sizeof(void*) == 8 ? 2584 : 0x9F0));
+C_ASSERT(offsetof(CRStateMgr, m_light1Diffuse) == (sizeof(void*) == 8 ? 2616 : 0xA10));
+C_ASSERT(offsetof(CRStateMgr, m_bTextureEnabled) == (sizeof(void*) == 8 ? 2632 : 0xA20));
+C_ASSERT(offsetof(CRStateMgr, m_pTransformCache) == (sizeof(void*) == 8 ? 2640 : 0xA24));
+C_ASSERT(offsetof(CRStateMgr, m_nPrimitiveCount) == (sizeof(void*) == 8 ? 2648 : 0xA28));
+C_ASSERT(offsetof(CRStateMgr, m_pVertexShader) == (sizeof(void*) == 8 ? 2656 : 0xA30));
+C_ASSERT(offsetof(CRStateMgr, m_mapPendingRenderState) == (sizeof(void*) == 8 ? 2664 : 0xA34));
 
 // 0x01112428: the render-state cache (and through its m_pDevice, the D3D9 device of every draw).
 extern CRStateMgr g_RStateMgr;

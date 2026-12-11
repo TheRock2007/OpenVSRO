@@ -22,7 +22,7 @@ struct SMsgMapEntry
     SMsgMapHandler  handler;        // +0x18 stored by the dynamic initializer
 };
 
-C_ASSERT(sizeof(SMsgMapEntry) == 0x28);
+C_ASSERT(sizeof(SMsgMapEntry) == (sizeof(void*) == 8 ? 48 : 0x28));
 C_ASSERT(offsetof(SMsgMapEntry, nSig)        == 0x10);
 C_ASSERT(offsetof(SMsgMapEntry, handler)     == 0x18);
 

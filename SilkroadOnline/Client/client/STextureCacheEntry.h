@@ -13,6 +13,6 @@ struct STextureCacheEntry
     IDirect3DTexture9*                             pTexture;     // +0x04 the loaded texture
     LList<const LString*>::Type::iterator          itLru;        // +0x08 position in the LRU list (8 B, checked iterator)
 };
-C_ASSERT(sizeof(STextureCacheEntry) == 0x10);
-C_ASSERT(offsetof(STextureCacheEntry, pTexture) == 0x04);
-C_ASSERT(offsetof(STextureCacheEntry, itLru)    == 0x08);
+C_ASSERT(sizeof(STextureCacheEntry) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(STextureCacheEntry, pTexture) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(STextureCacheEntry, itLru) == (sizeof(void*) == 8 ? 16 : 0x08));

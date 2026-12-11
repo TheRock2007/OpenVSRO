@@ -18,6 +18,6 @@ struct SMsgMapHandler
     int     nVbIndex;       // +0x0C
 };
 
-C_ASSERT(sizeof(SMsgMapHandler) == 0x10);
-C_ASSERT(offsetof(SMsgMapHandler, nThisAdjust) == 0x04);
-C_ASSERT(offsetof(SMsgMapHandler, nVbIndex)    == 0x0C);
+C_ASSERT(sizeof(SMsgMapHandler) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(offsetof(SMsgMapHandler, nThisAdjust) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(SMsgMapHandler, nVbIndex) == (sizeof(void*) == 8 ? 16 : 0x0C));

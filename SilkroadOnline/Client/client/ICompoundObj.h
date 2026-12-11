@@ -168,4 +168,4 @@ public:
 };
 
 // Only the +0 vptr is proven (G36); exact sizeof is unresolved. 4 (vptr-only) is the working hypothesis.
-C_ASSERT(sizeof(ICompoundObj) == 4);
+C_ASSERT(sizeof(ICompoundObj) == (sizeof(void*) == 8 ? 8 : 4));

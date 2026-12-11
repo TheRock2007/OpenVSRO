@@ -17,5 +17,5 @@ struct SEFRenderBatch
     LVector<CEFElement*>::Type  elements;   // +0x24 in render order
 };
 
-C_ASSERT(offsetof(SEFRenderBatch, elements) == 0x24);
-C_ASSERT(sizeof(SEFRenderBatch) == 0x34);
+C_ASSERT(offsetof(SEFRenderBatch, elements) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(sizeof(SEFRenderBatch) == (sizeof(void*) == 8 ? 64 : 0x34));

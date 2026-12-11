@@ -35,7 +35,7 @@ public:
     LList<CMsgStreamBuffer*>::Type  m_listSend;     // +1C send streams
 };
 
-C_ASSERT(FIELD_OFFSET(CClientMsg, m_listSend) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CClientMsg, m_listSend) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // 0x832C60 (__stdcall): delete a non-null stream through its scalar deleting destructor. A free helper,
 // not a member of either class.

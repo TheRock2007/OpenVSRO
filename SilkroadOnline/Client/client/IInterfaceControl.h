@@ -29,6 +29,6 @@ struct IInterfaceControl
     LString m_strTypeName;  // +20 text after ':' (type/class label)
 };
 
-C_ASSERT(FIELD_OFFSET(IInterfaceControl, m_strName) == 0x04);
-C_ASSERT(FIELD_OFFSET(IInterfaceControl, m_strTypeName) == 0x20);
-C_ASSERT(sizeof(IInterfaceControl) == 0x3C);
+C_ASSERT(FIELD_OFFSET(IInterfaceControl, m_strName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(IInterfaceControl, m_strTypeName) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(sizeof(IInterfaceControl) == (sizeof(void*) == 8 ? 72 : 0x3C));

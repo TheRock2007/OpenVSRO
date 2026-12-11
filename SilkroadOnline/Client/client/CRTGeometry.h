@@ -75,9 +75,9 @@ struct SCRTGeometryRangeElem
                                                                //        classification 0; stays empty in coverage)
 };
 C_ASSERT(offsetof(SCRTGeometryRangeElem, indices) == 0x10);
-C_ASSERT(offsetof(SCRTGeometryRangeElem, sourceRange) == 0x24);
-C_ASSERT(offsetof(SCRTGeometryRangeElem, primitives) == 0x28);
-C_ASSERT(sizeof(SCRTGeometryRangeElem) == 0x38);
+C_ASSERT(offsetof(SCRTGeometryRangeElem, sourceRange) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(offsetof(SCRTGeometryRangeElem, primitives) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(sizeof(SCRTGeometryRangeElem) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 // One material-coverage slot (44 bytes). CRTGeometry keeps five pooled vectors of these (one per variant).
 struct SCRTGeometryMaterialSlotElem
@@ -113,9 +113,9 @@ struct SCRTGeometryMaterialSlotElem
                                                                //        vertex count of all its ranges)
     LVector<CPrimMesh*>::Type primitives;                      // +0x1C  begin +0x20 the slot's meshes, one per range
 };
-C_ASSERT(offsetof(SCRTGeometryMaterialSlotElem, ranges) == 0x04);
-C_ASSERT(offsetof(SCRTGeometryMaterialSlotElem, primitives) == 0x1C);
-C_ASSERT(sizeof(SCRTGeometryMaterialSlotElem) == 0x2C);
+C_ASSERT(offsetof(SCRTGeometryMaterialSlotElem, ranges) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(SCRTGeometryMaterialSlotElem, primitives) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(sizeof(SCRTGeometryMaterialSlotElem) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // A pooled named cache record (0x50): two DWORD->DWORD hash maps, allocated from pool 0x1114368. Its
 // constructor (0xC40150) and destructor (0xC3BAE0) are the compiler-generated member ones.
@@ -124,8 +124,8 @@ struct SCRTGeometryCacheElem
     LHashMap<DWORD, DWORD>::Type valuesA;                      // +0x00
     LHashMap<DWORD, DWORD>::Type valuesB;                      // +0x28
 };
-C_ASSERT(offsetof(SCRTGeometryCacheElem, valuesB) == 0x28);
-C_ASSERT(sizeof(SCRTGeometryCacheElem) == 0x50);
+C_ASSERT(offsetof(SCRTGeometryCacheElem, valuesB) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(SCRTGeometryCacheElem) == (sizeof(void*) == 8 ? 128 : 0x50));
 
 // --------------------------------------------------------------------------------------------------
 // One runtime material batch (0x80). Pooled from 0x1114310; the first 0x30 bytes form the non-virtual
@@ -166,11 +166,11 @@ struct SCRTGeometryBatchElem
     IDirect3DTexture9* pTexture;                               // +0x78  the material's texture (CPrimMtrl::GetTexture)
     DWORD  dwMaterialFlags;                                    // +0x7C  source material +0x70 (CObjRenderer MTRL_*)
 };
-C_ASSERT(offsetof(SCRTGeometryBatchElem, meshes) == 0x18);
-C_ASSERT(offsetof(SCRTGeometryBatchElem, usedVertexCount) == 0x28);
-C_ASSERT(offsetof(SCRTGeometryBatchElem, materialId) == 0x30);
-C_ASSERT(offsetof(SCRTGeometryBatchElem, power) == 0x74);
-C_ASSERT(sizeof(SCRTGeometryBatchElem) == 0x80);
+C_ASSERT(offsetof(SCRTGeometryBatchElem, meshes) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(offsetof(SCRTGeometryBatchElem, usedVertexCount) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(offsetof(SCRTGeometryBatchElem, materialId) == (sizeof(void*) == 8 ? 64 : 0x30));
+C_ASSERT(offsetof(SCRTGeometryBatchElem, power) == (sizeof(void*) == 8 ? 132 : 0x74));
+C_ASSERT(sizeof(SCRTGeometryBatchElem) == (sizeof(void*) == 8 ? 152 : 0x80));
 
 // --------------------------------------------------------------------------------------------------
 
@@ -246,23 +246,27 @@ public:
     ModDataProgEquipPow*                            m_effectData;             // +0xC4  owned equipment glow (class id 0x70000)
 };
 
+#ifdef _WIN64
+C_ASSERT(sizeof(void*) == 8);
+#else
 C_ASSERT(sizeof(void*) == 4);
-C_ASSERT(sizeof(LString) == 0x1C);
-C_ASSERT(sizeof(LVector<CRTMesh*>::Type) == 0x10);
-C_ASSERT(sizeof(LList<DWORD>::Type) == 0x0C);
-C_ASSERT(sizeof(LMap<LString, SCRTGeometryCacheElem*>::Type) == 0x0C);
-C_ASSERT(sizeof(LHashMap<DWORD, DWORD>::Type) == 0x28);
-C_ASSERT(offsetof(CRTGeometry, m_owner) == 0x04);
-C_ASSERT(offsetof(CRTGeometry, m_meshes) == 0x08);
-C_ASSERT(offsetof(CRTGeometry, m_batches) == 0x18);
-C_ASSERT(offsetof(CRTGeometry, m_resource) == 0x28);
-C_ASSERT(offsetof(CRTGeometry, m_materialSet) == 0x2C);
-C_ASSERT(offsetof(CRTGeometry, m_namedCaches) == 0x30);
-C_ASSERT(offsetof(CRTGeometry, m_alternateMesh) == 0x3C);
-C_ASSERT(offsetof(CRTGeometry, m_hasGeometryData) == 0x40);
-C_ASSERT(offsetof(CRTGeometry, m_materialCoverageBuilt) == 0x44);
-C_ASSERT(offsetof(CRTGeometry, m_materialSlots) == 0x48);
-C_ASSERT(offsetof(CRTGeometry, m_field98) == 0x98);
-C_ASSERT(offsetof(CRTGeometry, m_materialOverrides) == 0x9C);
-C_ASSERT(offsetof(CRTGeometry, m_effectData) == 0xC4);
-C_ASSERT(sizeof(CRTGeometry) == 0xC8);
+#endif
+C_ASSERT(sizeof(LString) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(LVector<CRTMesh*>::Type) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(LList<DWORD>::Type) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(LMap<LString, SCRTGeometryCacheElem*>::Type) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(LHashMap<DWORD, DWORD>::Type) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(CRTGeometry, m_owner) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CRTGeometry, m_meshes) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(CRTGeometry, m_batches) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(offsetof(CRTGeometry, m_resource) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(CRTGeometry, m_materialSet) == (sizeof(void*) == 8 ? 72 : 0x2C));
+C_ASSERT(offsetof(CRTGeometry, m_namedCaches) == (sizeof(void*) == 8 ? 80 : 0x30));
+C_ASSERT(offsetof(CRTGeometry, m_alternateMesh) == (sizeof(void*) == 8 ? 96 : 0x3C));
+C_ASSERT(offsetof(CRTGeometry, m_hasGeometryData) == (sizeof(void*) == 8 ? 104 : 0x40));
+C_ASSERT(offsetof(CRTGeometry, m_materialCoverageBuilt) == (sizeof(void*) == 8 ? 108 : 0x44));
+C_ASSERT(offsetof(CRTGeometry, m_materialSlots) == (sizeof(void*) == 8 ? 112 : 0x48));
+C_ASSERT(offsetof(CRTGeometry, m_field98) == (sizeof(void*) == 8 ? 232 : 0x98));
+C_ASSERT(offsetof(CRTGeometry, m_materialOverrides) == (sizeof(void*) == 8 ? 240 : 0x9C));
+C_ASSERT(offsetof(CRTGeometry, m_effectData) == (sizeof(void*) == 8 ? 304 : 0xC4));
+C_ASSERT(sizeof(CRTGeometry) == (sizeof(void*) == 8 ? 312 : 0xC8));

@@ -47,11 +47,11 @@ public:
     BOOL                   m_bLocked;    // +0x10  locked flag
 };
 
-C_ASSERT(sizeof(IIndexBuffer<unsigned short>) == 0x14);
-C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_pIB)       == 0x04);
-C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_nCapacity) == 0x08);
-C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_nUsed)     == 0x0C);
-C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_bLocked)   == 0x10);
+C_ASSERT(sizeof(IIndexBuffer<unsigned short>) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_pIB) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_nCapacity) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_nUsed) == (sizeof(void*) == 8 ? 20 : 0x0C));
+C_ASSERT(offsetof(IIndexBuffer<unsigned short>, m_bLocked) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // 0xBEE090
 template<class T>

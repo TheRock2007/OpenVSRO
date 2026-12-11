@@ -4,9 +4,8 @@
 
 #include "BSLib/BSDebug.h"          // BSAssertDialog
 #include "EngineCommon/AllocPool.h" // CAllocPool::DumpMemory (static)
-#include "CGFXMainFrame.h"          // g_pMainFrame: the current process for the check assert
-#include "CProcess.h"
-#include "SGWndRuntimeClass.h"
+// The GUI supplies diagnostic context; payload storage has no GUI-layout dependency.
+const char* MsgStreamCurrentProcessName();
 
 // The MSG001 pool instance (0xEECD98). The stream nodes are its objects.
 CMemPool<0x4d53473030310000ui64, CMsgStreamBuffer::SMsgStreamNode, 20, 1> g_poolMsgStreamNode;
@@ -253,9 +252,7 @@ int CMsgStreamBuffer::CheckFullyRead()
     {
         DumpContents();
         // The class name of the current process (main frame +0x24, its slot 0 runtime-class record).
-        const SGWndRuntimeClass* pClass =
-            static_cast<const SGWndRuntimeClass*>(g_pMainFrame->m_pProcess->GetClassMetadataAddress());
-        result = BSAssertDialog(186, g_szAssertFile, g_szFmtCheck, pClass->pszName,
+        result = BSAssertDialog(186, g_szAssertFile, g_szFmtCheck, MsgStreamCurrentProcessName(),
                                 m_wMsgID, m_nRead, m_nWritten);
         if (!static_cast<BYTE>(result))
             __debugbreak();

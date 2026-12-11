@@ -20,4 +20,4 @@ struct IInterfaceSection
     virtual IInterfaceControl* FindControl(const LString& strName) = 0;             // slot 1
 };
 
-C_ASSERT(sizeof(IInterfaceSection) == 4);
+C_ASSERT(sizeof(IInterfaceSection) == (sizeof(void*) == 8 ? 8 : 4));

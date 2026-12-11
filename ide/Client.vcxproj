@@ -891,6 +891,7 @@
     <ClCompile Include="..\SilkroadOnline\Client\client\ModDataSound.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\ModDataTexAni.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\MsgStreamBuffer.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\client\MsgStreamDiagnostics.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\MtlMeshDataBatch.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\NavPlaceMath.cpp" />
     <ClCompile Include="..\SilkroadOnline\Client\client\NearestItemSearch.cpp" />

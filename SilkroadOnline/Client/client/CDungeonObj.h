@@ -66,7 +66,7 @@ public:
     virtual D3DLIGHT9* GetLight() = 0;                                 // slot 5
     virtual void SetDirectionalLight(const D3DLIGHT9* pLight) = 0;     // slot 6
 };
-C_ASSERT(sizeof(IDungeonObj) == 4);
+C_ASSERT(sizeof(IDungeonObj) == (sizeof(void*) == 8 ? 8 : 4));
 
 // -------------------------------------------------------------------------------------------------
 class CDungeonObj : public IDungeonObj
@@ -126,22 +126,22 @@ public:
     LVector<LString>::Type          m_stringListB;         // +0x18C string list B
 };
 
-C_ASSERT(sizeof(CDungeonObj)                              == 0x19C);
-C_ASSERT(offsetof(CDungeonObj, m_field04)                == 0x04);
-C_ASSERT(offsetof(CDungeonObj, m_blocks)                 == 0x08);
-C_ASSERT(offsetof(CDungeonObj, m_flaggedBlockIndices)    == 0x18);
-C_ASSERT(offsetof(CDungeonObj, m_activeBlocks)           == 0x28);
-C_ASSERT(offsetof(CDungeonObj, m_activeCount)            == 0x38);
-C_ASSERT(offsetof(CDungeonObj, m_bounds)                 == 0x3C);
-C_ASSERT(offsetof(CDungeonObj, m_ambient)                == 0x64);
-C_ASSERT(offsetof(CDungeonObj, m_vec84)                  == 0x84);
-C_ASSERT(offsetof(CDungeonObj, m_vec98)                  == 0x98);
-C_ASSERT(offsetof(CDungeonObj, m_generalInfo)            == 0xA4);
-C_ASSERT(offsetof(CDungeonObj, m_curBlockIndex)          == 0xD0);
-C_ASSERT(offsetof(CDungeonObj, m_curBlock)               == 0xD4);
-C_ASSERT(offsetof(CDungeonObj, m_light)                  == 0xD8);
-C_ASSERT(offsetof(CDungeonObj, m_cellGrid)               == 0x140);
-C_ASSERT(offsetof(CDungeonObj, m_word178)                == 0x178);
-C_ASSERT(offsetof(CDungeonObj, m_stringListA)            == 0x17C);
-C_ASSERT(offsetof(CDungeonObj, m_stringListB)            == 0x18C);
+C_ASSERT(sizeof(CDungeonObj) == (sizeof(void*) == 8 ? 512 : 0x19C));
+C_ASSERT(offsetof(CDungeonObj, m_field04) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CDungeonObj, m_blocks) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(CDungeonObj, m_flaggedBlockIndices) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(offsetof(CDungeonObj, m_activeBlocks) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(CDungeonObj, m_activeCount) == (sizeof(void*) == 8 ? 88 : 0x38));
+C_ASSERT(offsetof(CDungeonObj, m_bounds) == (sizeof(void*) == 8 ? 92 : 0x3C));
+C_ASSERT(offsetof(CDungeonObj, m_ambient) == (sizeof(void*) == 8 ? 132 : 0x64));
+C_ASSERT(offsetof(CDungeonObj, m_vec84) == (sizeof(void*) == 8 ? 164 : 0x84));
+C_ASSERT(offsetof(CDungeonObj, m_vec98) == (sizeof(void*) == 8 ? 184 : 0x98));
+C_ASSERT(offsetof(CDungeonObj, m_generalInfo) == (sizeof(void*) == 8 ? 200 : 0xA4));
+C_ASSERT(offsetof(CDungeonObj, m_curBlockIndex) == (sizeof(void*) == 8 ? 256 : 0xD0));
+C_ASSERT(offsetof(CDungeonObj, m_curBlock) == (sizeof(void*) == 8 ? 264 : 0xD4));
+C_ASSERT(offsetof(CDungeonObj, m_light) == (sizeof(void*) == 8 ? 272 : 0xD8));
+C_ASSERT(offsetof(CDungeonObj, m_cellGrid) == (sizeof(void*) == 8 ? 376 : 0x140));
+C_ASSERT(offsetof(CDungeonObj, m_word178) == (sizeof(void*) == 8 ? 456 : 0x178));
+C_ASSERT(offsetof(CDungeonObj, m_stringListA) == (sizeof(void*) == 8 ? 464 : 0x17C));
+C_ASSERT(offsetof(CDungeonObj, m_stringListB) == (sizeof(void*) == 8 ? 488 : 0x18C));
 C_ASSERT(sizeof(D3DLIGHT9)                               == 0x68);
