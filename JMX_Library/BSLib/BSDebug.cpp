@@ -39,9 +39,15 @@ typedef BOOL  (WINAPI* PFN_SYMINITIALIZE)(HANDLE, PCSTR, BOOL);
 typedef DWORD (WINAPI* PFN_SYMSETOPTIONS)(DWORD);
 typedef DWORD (WINAPI* PFN_SYMGETOPTIONS)();
 typedef DWORD (WINAPI* PFN_UNDECORATESYMBOLNAME)(PCSTR, PSTR, DWORD, DWORD);
-typedef BOOL  (WINAPI* PFN_SYMGETLINEFROMADDR)(HANDLE, DWORD, PDWORD, PIMAGEHLP_LINE);
-typedef BOOL  (WINAPI* PFN_SYMGETSYMFROMADDR)(HANDLE, DWORD, PDWORD, PIMAGEHLP_SYMBOL);
-typedef BOOL  (WINAPI* PFN_SYMGETMODULEINFO)(HANDLE, DWORD, PIMAGEHLP_MODULE);
+typedef BOOL  (WINAPI* PFN_SYMGETLINEFROMADDR)(HANDLE, DWORD_PTR, PDWORD, PIMAGEHLP_LINE);
+typedef BOOL  (WINAPI* PFN_SYMGETSYMFROMADDR)(HANDLE, DWORD_PTR, PDWORD_PTR, PIMAGEHLP_SYMBOL);
+typedef BOOL  (WINAPI* PFN_SYMGETMODULEINFO)(HANDLE, DWORD_PTR, PIMAGEHLP_MODULE);
+
+#ifdef _WIN64
+#define BS_DBGHELP_PROC(name) name "64"
+#else
+#define BS_DBGHELP_PROC(name) name
+#endif
 
 PFN_MINIDUMPWRITEDUMP                 g_pfnMiniDumpWriteDump;
 static PFN_STACKWALK                  g_pfnStackWalk;
@@ -55,8 +61,14 @@ static PFN_SYMGETLINEFROMADDR         g_pfnSymGetLineFromAddr;
 static PFN_SYMGETSYMFROMADDR          g_pfnSymGetSymFromAddr;
 static PFN_SYMGETMODULEINFO           g_pfnSymGetModuleInfo;
 
+#ifdef _WIN64
+// The Windows SDK owns these ABI records; require full-width instruction/module addresses.
+C_ASSERT(sizeof(((IMAGEHLP_MODULE*)0)->BaseOfImage) == 8);
+C_ASSERT(sizeof(((STACKFRAME*)0)->AddrPC.Offset) == 8);
+#else
 C_ASSERT(sizeof(IMAGEHLP_MODULE) == 572);
 C_ASSERT(sizeof(STACKFRAME) == 0xA4);
+#endif
 
 void BSDebugSetFlags(DWORD dwWithDebugger, DWORD dwWithoutDebugger)
 {
@@ -129,16 +141,16 @@ bool BSDebugLoadDbgHelp()
     }
 
     if ((g_pfnMiniDumpWriteDump = (PFN_MINIDUMPWRITEDUMP)GetProcAddress(g_hDbgHelp, "MiniDumpWriteDump")) &&
-        (g_pfnStackWalk = (PFN_STACKWALK)GetProcAddress(g_hDbgHelp, "StackWalk")) &&
-        (g_pfnSymFunctionTableAccess = (PFUNCTION_TABLE_ACCESS_ROUTINE)GetProcAddress(g_hDbgHelp, "SymFunctionTableAccess")) &&
-        (g_pfnSymGetModuleBase = (PGET_MODULE_BASE_ROUTINE)GetProcAddress(g_hDbgHelp, "SymGetModuleBase")) &&
+        (g_pfnStackWalk = (PFN_STACKWALK)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("StackWalk"))) &&
+        (g_pfnSymFunctionTableAccess = (PFUNCTION_TABLE_ACCESS_ROUTINE)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("SymFunctionTableAccess"))) &&
+        (g_pfnSymGetModuleBase = (PGET_MODULE_BASE_ROUTINE)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("SymGetModuleBase"))) &&
         (g_pfnSymInitialize = (PFN_SYMINITIALIZE)GetProcAddress(g_hDbgHelp, "SymInitialize")) &&
         (g_pfnSymSetOptions = (PFN_SYMSETOPTIONS)GetProcAddress(g_hDbgHelp, "SymSetOptions")) &&
         (g_pfnSymGetOptions = (PFN_SYMGETOPTIONS)GetProcAddress(g_hDbgHelp, "SymGetOptions")) &&
         (g_pfnUnDecorateSymbolName = (PFN_UNDECORATESYMBOLNAME)GetProcAddress(g_hDbgHelp, "UnDecorateSymbolName")) &&
-        (g_pfnSymGetLineFromAddr = (PFN_SYMGETLINEFROMADDR)GetProcAddress(g_hDbgHelp, "SymGetLineFromAddr")) &&
-        (g_pfnSymGetSymFromAddr = (PFN_SYMGETSYMFROMADDR)GetProcAddress(g_hDbgHelp, "SymGetSymFromAddr")) &&
-        (g_pfnSymGetModuleInfo = (PFN_SYMGETMODULEINFO)GetProcAddress(g_hDbgHelp, "SymGetModuleInfo")))
+        (g_pfnSymGetLineFromAddr = (PFN_SYMGETLINEFROMADDR)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("SymGetLineFromAddr"))) &&
+        (g_pfnSymGetSymFromAddr = (PFN_SYMGETSYMFROMADDR)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("SymGetSymFromAddr"))) &&
+        (g_pfnSymGetModuleInfo = (PFN_SYMGETMODULEINFO)GetProcAddress(g_hDbgHelp, BS_DBGHELP_PROC("SymGetModuleInfo"))))
     {
         g_pfnSymSetOptions((g_pfnSymGetOptions() & 0xFFFFFBE9) | 0x414);
         BuildSymbolSearchPath(szSearchPath);
@@ -236,20 +248,25 @@ LONG BSDebugWriteMiniDump(EXCEPTION_POINTERS* pExceptionInfo)
 }
 
 // "\tmodule: file.cpp (line)\n\t\tsymbol\n\n". Returns the length written.
-static int FormatStackFrame(char* pszOut, HANDLE hProcess, DWORD dwAddr)
+static int FormatStackFrame(char* pszOut, HANDLE hProcess, DWORD_PTR dwAddr)
 {
     BYTE symBuf[sizeof(IMAGEHLP_SYMBOL) + 520];
     IMAGEHLP_SYMBOL* pSym = (IMAGEHLP_SYMBOL*)symBuf;
     IMAGEHLP_MODULE mod;
     IMAGEHLP_LINE line;
-    DWORD dwDisp;
+    DWORD_PTR dwDisp;
+    DWORD dwLineDisp;
     char szFile[260];
     char szExt[260];
     char szUndecorated[260];
 
     memset(symBuf, 0, sizeof(symBuf));
     memset(&mod, 0, sizeof(mod));
+#ifdef _WIN64
+    pSym->SizeOfStruct = sizeof(IMAGEHLP_SYMBOL);
+#else
     pSym->SizeOfStruct = 544;
+#endif
     pSym->MaxNameLength = 520;
     mod.SizeOfStruct = sizeof(IMAGEHLP_MODULE);
 
@@ -271,7 +288,7 @@ static int FormatStackFrame(char* pszOut, HANDLE hProcess, DWORD dwAddr)
         line.FileName = NULL;
         line.Address = 0;
         line.SizeOfStruct = sizeof(IMAGEHLP_LINE);
-        if (g_pfnSymGetLineFromAddr(hProcess, dwAddr, &dwDisp, &line))
+        if (g_pfnSymGetLineFromAddr(hProcess, dwAddr, &dwLineDisp, &line))
         {
             _splitpath_s(line.FileName, NULL, 0, NULL, 0, szFile, 260, szExt, 260);
             StringCchPrintfA(pszOut + nLen, 520 - nLen, "%s%s (%d)", szFile, szExt, line.LineNumber);
@@ -301,20 +318,31 @@ static void WalkStack(CONTEXT* pContext)
     if (!BSDebugLoadDbgHelp())
         return;
 
-    typedef std::vector<DWORD, BSAlloc<DWORD>::Type> FrameVector;
+    typedef std::vector<DWORD_PTR, BSAlloc<DWORD_PTR>::Type> FrameVector;
     FrameVector frames;
     STACKFRAME sf;
     memset(&sf, 0, sizeof(sf));
+#ifdef _WIN64
+    CONTEXT walkContext = *pContext;
+    sf.AddrPC.Offset = walkContext.Rip;
+    sf.AddrFrame.Offset = walkContext.Rbp;
+    sf.AddrStack.Offset = walkContext.Rsp;
+#else
     sf.AddrPC.Offset = pContext->Eip;
-    sf.AddrPC.Mode = AddrModeFlat;
     sf.AddrFrame.Offset = pContext->Ebp;
-    sf.AddrFrame.Mode = AddrModeFlat;
     sf.AddrStack.Offset = pContext->Esp;
+#endif
+    sf.AddrPC.Mode = AddrModeFlat;
+    sf.AddrFrame.Mode = AddrModeFlat;
     sf.AddrStack.Mode = AddrModeFlat;
 
     for (unsigned i = 0; i < 64; ++i)
     {
+#ifdef _WIN64
+        if (!g_pfnStackWalk(IMAGE_FILE_MACHINE_AMD64, hProcess, hThread, &sf, &walkContext, NULL,
+#else
         if (!g_pfnStackWalk(IMAGE_FILE_MACHINE_I386, hProcess, hThread, &sf, NULL, NULL,
+#endif
                             g_pfnSymFunctionTableAccess, g_pfnSymGetModuleBase, NULL))
             break;
         if (i >= 3 && sf.AddrPC.Offset)

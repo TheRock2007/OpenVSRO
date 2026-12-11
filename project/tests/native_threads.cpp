@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "BSLib/thread/ThreadManager.h"
+#include "BSLib/thread/Task.h"
 
 // Test-only assertion sink. Production code still links BSDebug.cpp.
 BOOL g_bBSDebugAsserted = FALSE;

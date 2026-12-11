@@ -340,4 +340,3 @@ BOOL CThreadManager::StopThreads(CTask* pOwner)
     }
     return TRUE;
 }
-
