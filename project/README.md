@@ -44,13 +44,16 @@ A missing or mismatched required output fails the build.
 
 The installed MSVC v143 toolset is used for the AMD64 C++ migration. The source still uses legacy
 hash containers, so selecting a newer toolset alone does not make it compatible. Launcher also
-needs matching ATL/MFC components. The legacy x86 comparison uses the pinned VC2005 compiler.
+uses pinned official ATL/MFC v143 headers and AMD64 libraries under toolchain/atlmfc/14.44.35207.
+The legacy x86 comparison uses the pinned VC2005 compiler.
 
 `Setup-Project.ps1` configures repository-local Git settings, downloads Ninja, prepares pinned
-Microsoft D3DX9 AMD64 dependencies, and installs portable MSVC-target Rust under toolchain/.
+Microsoft D3DX9 and ATL/MFC AMD64 dependencies, and installs portable MSVC-target Rust under toolchain/.
 It does not modify the global PATH. `-IncludeX86Baseline` also fetches the legacy compiler.
 `-SkipToolchain` changes only repository Git settings. The x64 build bootstraps missing
-Ninja/D3DX/Rust dependencies when needed. Visual Studio C++ and a Windows SDK must be installed.
+Ninja/D3DX/ATL/MFC/Rust dependencies when needed. ATL/MFC payload URLs and SHA256 values are pinned in project/mfc-packages.json;
+setup verifies the original Microsoft packages before extracting them locally.
+Visual Studio C++ and a Windows SDK must be installed.
 
 An actual full C++ x64 build is still blocked by unported source/ABI assumptions and external
 libraries. See X64-STATUS.md. Do not disable layout assertions to manufacture a successful build.

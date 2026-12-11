@@ -26,6 +26,8 @@ foreach ($name in @('d3d9.lib','dsound.lib','ddraw.lib','dxguid.lib')) {
 }
 Copy-Item -LiteralPath (Join-Path $d3dx 'build\native\release\lib\x64\d3dx9.lib') -Destination $destination -Force
 Write-Host 'Prepared pinned D3DX9 headers, AMD64 import libraries and Microsoft runtime DLLs.'
+& python -I -B (Join-Path $PSScriptRoot 'setup_mfc.py')
+if ($LASTEXITCODE) { throw 'Pinned AMD64 ATL/MFC setup failed.' }
 if ($InstallRust) {
     $rustupHome = Join-Path $root 'toolchain\rustup'
     $cargoHome = Join-Path $root 'toolchain\cargo'

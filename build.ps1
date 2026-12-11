@@ -29,10 +29,14 @@ try {
         if ($option -match '^(OUT|FAST)=') { throw 'Use Architecture and Configuration to select the output directory.' }
     }
     if (-not (Test-Path 'toolchain\ninja\ninja.exe')) { & "$PSScriptRoot\toolchain\fetch_ninja.ps1" }
-    $needsClient = @($Target | Where-Object { $_ -in @('complete','client_suite','client','launcher') }).Count -gt 0
+    $needsClient = @($Target | Where-Object { $_ -in @('complete','client_suite','client','launcher','client_record_tests') }).Count -gt 0
+    $needsMfc = $Architecture -eq 'x64' -and @($Target | Where-Object { $_ -in @('complete','client_suite','launcher') }).Count -gt 0
+    $missingMfc = $needsMfc -and @(@('include\afxwin.h','include\atlbase.h','lib\x64\nafxcw.lib') | Where-Object {
+        -not (Test-Path (Join-Path 'toolchain\atlmfc\14.44.35207' $_))
+    }).Count -gt 0
     $needsRust = @($Target | Where-Object { $_ -in @('complete','certification','certification_tests') }).Count -gt 0
     $missingRust = $needsRust -and -not (Test-Path 'toolchain\cargo\bin\cargo.exe') -and -not (Get-Command cargo -ErrorAction SilentlyContinue)
-    if (($Architecture -eq 'x64' -and $needsClient -and -not (Test-Path 'toolchain\dx9\x64\d3dx9.lib')) -or $missingRust) {
+    if (($Architecture -eq 'x64' -and $needsClient -and -not (Test-Path 'toolchain\dx9\x64\d3dx9.lib')) -or $missingRust -or $missingMfc) {
         & "$PSScriptRoot\project\setup_dependencies.ps1" -InstallRust:$missingRust
     }
     if (@($Target | Where-Object { $_ -in @('complete','server_suite','smc_all','certification') }).Count) {

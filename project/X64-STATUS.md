@@ -88,8 +88,10 @@ A concrete required dependency is XTrap4Server.dll: AgentServer/XTrap.cpp loads 
 and initialization fails if loading fails. This repository contains its interface, not its
 implementation source. A compatible AMD64 implementation is required to preserve that feature.
 AGENT_XTRAP_DETECTION_OFF does not remove the load/initialization. No anti-cheat checks were
-disabled. Launcher also needs a matching native ATL/MFC toolset; modern compiler selection
-alone does not resolve either source ABI or external binary compatibility.
+disabled. Launcher now uses locally prepared official ATL/MFC packages matching MSVC 14.44.35207.
+All five Microsoft payload hashes are verified before extraction. The real native launcher
+build now passes the missing-MFC-header stage and fails on inherited application layout checks;
+modern compiler selection alone does not resolve source ABI or external binary compatibility.
 
 ## Reproduce and inspect
 

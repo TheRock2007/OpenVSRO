@@ -27,6 +27,8 @@ class NativeBuilder(BaseBuilder):
         if self.architecture == 'x64':
             flags = [f for f in flags if f not in ('/D_WIN32_WINNT=0x0500', '/wd4244', '/wd4267', '/IThirdParty\\DirectX\\DX90\\Include')]
             flags.insert(0, '/Itoolchain\\d3dx\\build\\native\\include')
+            if '/DBS_LINKS_MFC' in flags:
+                flags.insert(0, '/Itoolchain\\atlmfc\\14.44.35207\\include')
             flags += ['/D_WIN32_WINNT=0x0601', '/D_ITERATOR_DEBUG_LEVEL=0',
                       '/D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS', '/we4302', '/we4311', '/we4312']
         return super().compiler(flags, obj, folders)
@@ -34,6 +36,8 @@ class NativeBuilder(BaseBuilder):
     def link(self, path, flags, inputs, **kwargs):
         path = redirect_binary(self.out, path)
         if self.architecture == 'x64':
+            if path.lower().endswith('silkroad.exe'):
+                flags = list(flags) + ['/LIBPATH:toolchain\\atlmfc\\14.44.35207\\lib\\x64']
             flags = [f for f in flags if not f.upper().startswith('/BASE:')]
             flags = [f.replace('@@QAE@', '@@QEAA@') if f.startswith('/INCLUDE:') else f for f in flags]
             flags = [f.replace('CommonGuiControl.def', 'CommonGuiControl.x64.def')

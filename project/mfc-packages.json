@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Microsoft.VC.14.44.17.14.ATL.Headers.base",
+    "version": "14.44.35215",
+    "fileName": "Microsoft.VC.14.44.17.14.ATL.Headers.base.vsix",
+    "sha256": "5ab35192943cbc5e03c039b621661585b0ba3c0337e7c8306b154d3661b35b4c",
+    "size": 579886,
+    "url": "https://download.visualstudio.microsoft.com/download/pr/21aa3adf-5c7d-463b-af25-e82d1b5f26dd/5ab35192943cbc5e03c039b621661585b0ba3c0337e7c8306b154d3661b35b4c/Microsoft.VC.14.44.17.14.ATL.Headers.base.vsix"
+  },
+  {
+    "id": "Microsoft.VC.14.44.17.14.ATL.X64.base",
+    "version": "14.44.35215",
+    "fileName": "Microsoft.VC.14.44.17.14.ATL.X64.base.vsix",
+    "sha256": "ca1d4bdc0d5aca4504a6eec77833e52aee47c7eca983072e2aa253646d8d7318",
+    "size": 808456,
+    "url": "https://download.visualstudio.microsoft.com/download/pr/21aa3adf-5c7d-463b-af25-e82d1b5f26dd/ca1d4bdc0d5aca4504a6eec77833e52aee47c7eca983072e2aa253646d8d7318/Microsoft.VC.14.44.17.14.ATL.X64.base.vsix"
+  },
+  {
+    "id": "Microsoft.VC.14.44.17.14.MFC.Headers.base",
+    "version": "14.44.35215",
+    "fileName": "Microsoft.VC.14.44.17.14.MFC.Headers.base.vsix",
+    "sha256": "e73945495eb890716c0b404674e86ecf2d375ba823577caaefd522cec8286a2c",
+    "size": 2382619,
+    "url": "https://download.visualstudio.microsoft.com/download/pr/21aa3adf-5c7d-463b-af25-e82d1b5f26dd/e73945495eb890716c0b404674e86ecf2d375ba823577caaefd522cec8286a2c/Microsoft.VC.14.44.17.14.MFC.Headers.base.vsix"
+  },
+  {
+    "id": "Microsoft.VC.14.44.17.14.MFC.MBCS.X64.base",
+    "version": "14.44.35215",
+    "fileName": "Microsoft.VC.14.44.17.14.MFC.MBCS.X64.base.vsix",
+    "sha256": "53a4521a3526b71cd9df77e571b493a4b97277deac6fb253b83cc9cc06605d1a",
+    "size": 30748386,
+    "url": "https://download.visualstudio.microsoft.com/download/pr/21aa3adf-5c7d-463b-af25-e82d1b5f26dd/53a4521a3526b71cd9df77e571b493a4b97277deac6fb253b83cc9cc06605d1a/Microsoft.VC.14.44.17.14.MFC.MBCS.X64.base.vsix"
+  },
+  {
+    "id": "Microsoft.VC.14.44.17.14.MFC.X64.base",
+    "version": "14.44.35215",
+    "fileName": "Microsoft.VC.14.44.17.14.MFC.X64.base.vsix",
+    "sha256": "59a985ee7c67ecb8b6089e57b723d278eb8fbf10ae65fdb9e2b2fcf2baf63af6",
+    "size": 33368096,
+    "url": "https://download.visualstudio.microsoft.com/download/pr/21aa3adf-5c7d-463b-af25-e82d1b5f26dd/59a985ee7c67ecb8b6089e57b723d278eb8fbf10ae65fdb9e2b2fcf2baf63af6/Microsoft.VC.14.44.17.14.MFC.X64.base.vsix"
+  }
+]
