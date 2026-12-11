@@ -83,7 +83,7 @@ def main():
             findings.append({'group':label,'file':str(binary.relative_to(folder)),
                              'machine':f'0x{actual:04X}','matches_requested_architecture':actual==wanted,
                              'source_build_available':buildable,'note':note})
-    report=ROOT/'build'/args.architecture/'reports/runtime-dependencies.json'
+    report=ROOT/'build'/args.architecture/'_Build/reports/runtime-dependencies.json'
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps({'architecture':args.architecture,'binaries':findings},indent=2),encoding='utf-8')
     incompatible=[item for item in findings if not item['matches_requested_architecture']]

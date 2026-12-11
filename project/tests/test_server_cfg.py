@@ -7,7 +7,7 @@ from server_cfg import set_block_value
 
 
 def main():
-    path=ROOT/'build/x86/tests/server-cfg-test.cfg'
+    path=ROOT/'build/x86/_Build/tests/server-cfg-test.cfg'
     path.parent.mkdir(parents=True,exist_ok=True)
     for header in ['GatewayServer {\r\n','GatewayServer\r\n{\r\n']:
         original='// untouched\r\n'+header+'\tURL "http://host/{not-a-block}"\r\n}\r\nOther { Value 1 }\r\n'

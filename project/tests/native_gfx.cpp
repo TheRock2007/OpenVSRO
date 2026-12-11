@@ -19,7 +19,9 @@ static int __cdecl ReportError(int, const char* text, const char*)
 
 int main(int count, char** arguments)
 {
-    Require(count == 3, "DLL and private test directory supplied");
+    Require(count == 3 || (count == 4 && strcmp(arguments[3], "--read-existing") == 0),
+            "DLL and private test directory supplied");
+    const bool readExisting = count == 4;
     HMODULE library = LoadLibraryA(arguments[1]);
     Require(library != NULL, "native GFX DLL loaded");
     typedef int (__stdcall* Create)(DWORD, IFileManager**, DWORD);
@@ -37,7 +39,12 @@ int main(int count, char** arguments)
         char pack[MAX_PATH];
         sprintf_s(pack, "%s\\encrypted.pk2", arguments[2]);
         if (type == 1)
-            Require(manager->CreateContainer(pack, "native-test"), "encrypted pack created");
+        {
+            if (readExisting)
+                Require(manager->OpenContainer(pack, "native-test", 0), "foreign pack opened");
+            else
+                Require(manager->CreateContainer(pack, "native-test"), "encrypted pack created");
+        }
         else
         {
             char root[MAX_PATH];
@@ -47,16 +54,20 @@ int main(int count, char** arguments)
         }
         const char* filename = type == 1 ? "payload.bin" : "plain.bin";
         const char payload[] = "OpenVSRO native file manager\n";
-        HANDLE file = manager->CreateWriteFile(filename, sizeof(payload));
-        Require(file != INVALID_HANDLE_VALUE, "file created");
+        HANDLE file;
         DWORD transferred = 0;
-        Require(manager->Write(file, payload, sizeof(payload), &transferred)
-                && transferred == sizeof(payload), "file written");
-        Require(manager->Close(file), "writer closed");
-        if (type == 1)
+        if (!readExisting)
         {
-            manager->CloseContainer();
-            Require(manager->OpenContainer(pack, "native-test", 0), "encrypted pack reopened");
+            file = manager->CreateWriteFile(filename, sizeof(payload));
+            Require(file != INVALID_HANDLE_VALUE, "file created");
+            Require(manager->Write(file, payload, sizeof(payload), &transferred)
+                    && transferred == sizeof(payload), "file written");
+            Require(manager->Close(file), "writer closed");
+            if (type == 1)
+            {
+                manager->CloseContainer();
+                Require(manager->OpenContainer(pack, "native-test", 0), "encrypted pack reopened");
+            }
         }
         file = manager->Open(filename, GENERIC_READ, 0);
         Require(file != INVALID_HANDLE_VALUE, "file reopened");

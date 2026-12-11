@@ -49,6 +49,7 @@
     <ClInclude Include="..\JMX_Library\BSNet\QueMT.h" />
     <ClInclude Include="..\JMX_Library\BSNet\ScheduledCallbacker.h" />
     <ClInclude Include="..\JMX_Library\BSNet\Session.h" />
+    <ClInclude Include="..\JMX_Library\BSNet\SessionEvent.h" />
     <ClInclude Include="..\JMX_Library\BSNet\SessionTable.h" />
     <ClInclude Include="..\JMX_Library\BSNet\SockDatagram.h" />
     <ClInclude Include="..\JMX_Library\BSNet\SockListener.h" />

@@ -13,10 +13,11 @@ It includes sro_client.exe, Silkroad.exe, SMC, all 16 SMC plugins, CommonGuiCont
 GFXFileManager.dll and ServerFrameworkRes.dll. Microsoft D3DX runtime DLLs are staged and
 verified after a successful native client build.
 
-Only build/x64 and build/x86 exist at the build root. Each architecture owns its binaries,
-objects, libraries, logs, reports, requests, tests and Rust cache. Fast/Release share this
+Only build/x64 and build/x86 exist at the build root. Each architecture has ServerFiles, SMC, Certificate and Client product folders.
+Objects, libraries, symbols, imports, logs, reports, requests, tests and Rust caches are under
+_Build/. Fast/Release share this
 architecture directory; Ninja rebuilds when flags/defines change. The IDE configurations use
-these same commands and paths, including the bin/SMPlugins subdirectory.
+these same commands and paths, including the SMC/SMPlugins subdirectory.
 
 An actual full AMD64 attempt fails, and the driver records success=false rather than treating
 old or partial outputs as a successful build. Required outputs are verified individually by
@@ -24,8 +25,22 @@ COFF machine field, including detection of missing files.
 
 ## Verified successful work
 
+- Native AMD64 builds now produce GatewayServer.exe, DownloadServer.exe, FarmManager.exe,
+  AgentServer.exe, GlobalManager.exe and MachineManager.exe in ServerFiles/.
+- All five server variants of BSLib, BSNet and ServerFramework build as AMD64 (15 libraries).
+- smc.exe, CommonGuiControl.dll and all 16 SMC plugins build as AMD64. Native loader tests
+  load/unload every plugin, resolve its actual factory export, call the reserved-request rejection
+  path and verify all 28 GUI ordinal exports. GUI login and live administration remain untested.
+- The client pooled STL allocator compiles with modern MSVC. Its native test verifies actual
+  standard-string allocations return to the pool, all small-block size classes, repeated reuse,
+  container growth/copy/destruction, 32-byte alignment and allocation-size overflow rejection.
+- GFXFileManager.dll builds as AMD64 and is staged into ServerFiles/, SMC/ and Client/.
+  Native x64 and x86 tests load the actual DLL, create/write/read plain files, and create,
+  close/reopen and read an encrypted PK2 container. Cross-architecture tests also passed:
+  AMD64 reads an x86-created encrypted PK2/plain file, and x86 reads the AMD64-created files.
 - The x86 server_suite built 28 outputs with machine 0x014C: eight server EXEs, smc.exe,
   CommonGuiControl.dll, all 16 SMC plugins, GFXFileManager.dll and ServerFrameworkRes.dll.
+  Thread/file/wire, PK2, all plugin factories and pooled client allocator tests passed on x86.
 - CertificationServer.exe built natively with machine 0x8664 using portable MSVC-target Rust.
   Its test suite passed 40 tests; two original-server integration tests remain ignored.
 - ServerFrameworkRes.dll built as a resource-only AMD64 DLL with machine 0x8664.
@@ -54,9 +69,9 @@ The full, client and SMC AMD64 targets were each attempted:
 
 | Target | Current observed blocker |
 |---|---|
-| complete | In-memory x86 size/offset assertions in BSLib/file/IFile.h:107 and related file classes |
-| smc_all | The same unported shared file/framework declarations, before the full SMC build can complete |
-| client | The legacy ClientStl/xmemory and custom allocator implementation do not compile against the selected modern STL; further client object layout and DirectX/MFC work remains |
+| complete | Application ports remain in SR_ShardManager, SR_GameServer, client |
+| smc_all | Builds successfully; all plugin factory exports pass the native loader test |
+| client | Pooled STL allocator tests pass; client interface/engine object layouts and remaining pointer conversions still need migration |
 
 These are actual compiler failures, not missing architecture labels. Thousands of inherited
 in-memory assumptions and raw offset accesses still need per-type review. Fixed-width network,
@@ -85,9 +100,34 @@ alone does not resolve either source ABI or external binary compatibility.
 ./build.ps1 -Architecture x86 -Target server_suite
 ```
 
-Logs: build/<architecture>/logs. Required-output and success reports:
-build/<architecture>/reports/Fast-<target>.json. Examples include Fast-complete.json,
+Logs: build/<architecture>/_Build/logs. Required-output and success reports:
+build/<architecture>/_Build/reports/Fast-<target>.json. Examples include Fast-complete.json,
 Fast-client.json, Fast-smc_all.json, Fast-certification.json and Fast-server_suite.json.
 The report also records the compiler and SDK selected by the environment.
-Runtime dependency inventory: build/x64/reports/runtime-dependencies.json.
+Runtime dependency inventory: build/x64/_Build/reports/runtime-dependencies.json.
 Reviewed external changes and withheld requests: project/PR-REVIEW.md.
+
+## Follow-up build and product-layout corrections
+
+The System, SockSystem, IFile, CFileMem, CFileLegacy and CFileMM in-memory declarations now
+retain x86 checks and validate native pointer/handle layouts explicitly on AMD64. File size,
+position and context identifiers remain 32-bit. Native tests verify independent memory-file
+contexts, clamped writes, EOF, disk-file writing, mapped-file reading and cleanup.
+
+CertificationServer and ServerFrameworkRes build into Certificate/ and ServerFiles/ respectively;
+SMC and plugins build into SMC/, and the client/launcher into Client/. Compiler symbols and DLL
+import libraries are kept in _Build/. No legacy x86 DLL is copied into an AMD64 product folder.
+The driver records per-component exit codes, first compiler errors and missing outputs.
+Independent certification builds continue after a native compilation failure, while the overall
+result remains failure. Cargo's normal stderr no longer becomes NativeCommandError in PowerShell.
+
+The complete C++ AMD64 port is still incomplete. Core server libraries and six server programs
+now link, while remaining applications are checked independently. Do not confuse a successful
+library or selected-program build with a complete stack or tested gameplay.
+
+Database indicators and row counts use SQLLEN/SQLULEN. Local trigger arguments preserve native
+pointers. Gateway/Agent/GlobalManager relay contexts use stable 32-bit correlation IDs instead
+of truncating pointers; IDs are invalidated when objects return to pools. Certification record
+encoding retains the original six-, 559- and 40-byte wire layouts while keeping native pointers
+out of serialized records. Local FILE_DONE events carry native pointers; progress and session
+IDs retain their fixed widths. Native tests cover these contracts and known MD5/Blowfish vectors.

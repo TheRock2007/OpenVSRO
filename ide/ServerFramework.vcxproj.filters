@@ -40,6 +40,7 @@
   <ItemGroup>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\CertArch.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\CertData.h"><Filter>ServerFramework</Filter></ClInclude>
+    <ClInclude Include="..\JMX_ServerFramework\ServerFramework\CertRecordCodec.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\CrashDump.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\FileTransMgr.h"><Filter>ServerFramework</Filter></ClInclude>
     <ClInclude Include="..\JMX_ServerFramework\ServerFramework\GdiUtil.h"><Filter>ServerFramework</Filter></ClInclude>

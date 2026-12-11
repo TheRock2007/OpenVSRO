@@ -41,16 +41,18 @@ jobs:
           python project/tests/test_server_cfg.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python project/tests/test_cleanup.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python project/tests/test_layout.py
       - name: Build servers, SMC, plugins and source DLLs
         shell: powershell
-        run: ./build.ps1 -Architecture x86 -Target server_suite
+        run: ./build.ps1 -Architecture x86 -Target @('server_suite','native_tests','gfx_tests','smc_tests','client_allocator_tests')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: x86-baseline-reports
           path: |
-            build/x86/reports
-            build/x86/logs
+            build/x86/_Build/reports
+            build/x86/_Build/logs
   amd64-port-smoke:
     runs-on: windows-2022
     steps:
@@ -58,16 +60,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Test native AMD64 threading and resource DLL
+      - name: Test native AMD64 libraries, SMC plugins, PK2 and client allocation
         shell: powershell
-        run: ./build.ps1 -Architecture x64 -Target @('native_tests','framework_resources')
+        run: ./build.ps1 -Architecture x64 -Target @('native_tests','framework_resources','smc_tests','gfx_tests','client_allocator_tests')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: amd64-port-smoke-reports
           path: |
-            build/x64/reports
-            build/x64/logs
+            build/x64/_Build/reports
+            build/x64/_Build/logs
   requested-full-build:
     if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2022
@@ -90,5 +92,5 @@ jobs:
         with:
           name: requested-build-reports
           path: |
-            build/*/reports
-            build/*/logs
+            build/*/_Build/reports
+            build/*/_Build/logs

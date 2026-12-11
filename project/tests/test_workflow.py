@@ -37,7 +37,7 @@ def sync(repo, action, ok=True):
 
 
 def main():
-    folder = ROOT / 'build/x86/tests' / uuid.uuid4().hex
+    folder = ROOT / 'build/x86/_Build/tests' / uuid.uuid4().hex
     folder.mkdir(parents=True)
     source = folder / 'upstream'
     source.mkdir()

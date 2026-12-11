@@ -55,12 +55,14 @@
     <ClInclude Include="..\JMX_Library\BSLib\ChunkAllocator.h" />
     <ClInclude Include="..\JMX_Library\BSLib\CrashReport.h" />
     <ClInclude Include="..\JMX_Library\BSLib\IDPool.h" />
+    <ClInclude Include="..\JMX_Library\BSLib\PointerTokenMap.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAlloc.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolAllocator.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolSpinLock.h" />
     <ClInclude Include="..\JMX_Library\BSLib\PoolStl.h" />
     <ClInclude Include="..\JMX_Library\BSLib\Que.h" />
     <ClInclude Include="..\JMX_Library\BSLib\SingletonT.h" />
+    <ClInclude Include="..\JMX_Library\BSLib\DB\ArgStack.h"><Filter>DB</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\DB\CustomAllocator.h"><Filter>DB</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\DB\Database.h"><Filter>DB</Filter></ClInclude>
     <ClInclude Include="..\JMX_Library\BSLib\DB\DBQuery.h"><Filter>DB</Filter></ClInclude>

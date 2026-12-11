@@ -13,7 +13,7 @@ spec.loader.exec_module(cleanup)
 
 
 def main():
-    fixture=ROOT/'build/x86/tests'/('cleanup-'+uuid.uuid4().hex)
+    fixture=ROOT/'build/x86/_Build/tests'/('cleanup-'+uuid.uuid4().hex)
     fixture.mkdir(parents=True)
     subprocess.run(['git','init','-q',str(fixture)],check=True)
     (fixture/'source.cpp').write_text('source must remain\n')
@@ -31,7 +31,7 @@ def main():
     try: cleanup.remove_generated('source.cpp')
     except RuntimeError: pass
     else: raise AssertionError('Tracked source was not protected')
-    lock=fixture/'build/x64/.build.lock'
+    lock=fixture/'build/x64/_Build/.build.lock'
     lock.parent.mkdir(parents=True)
     helper_code='''import ctypes,sys
 from ctypes import wintypes

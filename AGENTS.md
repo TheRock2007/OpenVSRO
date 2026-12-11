@@ -15,6 +15,8 @@
 - The build root may contain only x64/ and x86/. Keep all logs, reports, caches and intermediates
   under the relevant architecture folder. Never recreate build/artifacts or loose build logs.
 - Fast and Release share build/<architecture>; Ninja tracks the active flags and rebuilds.
+- Group runnable outputs under ServerFiles/, SMC/ (with SMPlugins/), Certificate/ and Client/
+  inside each architecture. Put all build internals under _Build/. Do not recreate flat bin/.
 - Never overwrite sibling ServerFiles/Client/SMC/DB. Private configurations live in runtime/.
 - Build the x86 comparison with `build.cmd -Architecture x86 -Target server_suite`.
 - Full native target: `build.cmd`; client target: `build.cmd -Target client`.

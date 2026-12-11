@@ -6,23 +6,38 @@ import shutil
 import subprocess
 import sys
 import time
+import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 from build_graph import generate, binary_outputs, backend
 from verify_pe import machine
+from layout import prepare_layout, stage_configuration, stage_shared_library
 
 
-def build(request):
+def run_native(command, report):
+    process = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               text=True, encoding='utf-8', errors='replace')
+    errors = []
+    for line in process.stdout:
+        print(line, end='', flush=True)
+        if re.search(r'(?:fatal )?error (?:C\d+|LNK\d+)|CreateProcess failed', line) and len(errors) < 8:
+            errors.append(line.strip())
+    result = process.wait()
+    report['compiler_errors'] = errors
+    report.setdefault('components', []).append({'name': 'native', 'exit_code': result})
+    return result
+
+
+def build(request, report):
     architecture, configuration = request['architecture'], request['configuration']
     if architecture not in ('x64','x86') or configuration not in ('Fast','Release'):
         raise ValueError('Invalid build configuration.')
     if architecture == 'x64' and os.environ.get('VSCMD_ARG_TGT_ARCH','').lower() != 'x64':
         raise RuntimeError('AMD64 compiler environment was not initialized.')
-    out = ROOT / 'build' / architecture
-    if out.resolve() != ROOT.resolve() / 'build' / architecture:
-        raise RuntimeError('Build output is redirected outside its expected directory.')
+    arch, out = prepare_layout(architecture)
+    stage_configuration(arch, ROOT / 'runtime' / architecture)
     options = [item.split('=',1) for item in request.get('options',[])]
     if any(name in ('OUT','FAST') for name, _ in options):
         raise ValueError('Output and configuration cannot be overridden by build options.')
@@ -38,9 +53,7 @@ def build(request):
         status = subprocess.call([str(ROOT/backend.NINJA),'-f',str(out/'build.ninja'),'-t','clean']+targets,cwd=ROOT)
         if status: return status, expected, []
     command = [str(ROOT / backend.NINJA), '-f', str(out/'build.ninja'), '-j', str(request['jobs'])] + targets
-    status = subprocess.call(command, cwd=ROOT)
-    if status:
-        return status, expected, []
+    status = run_native(command, report)
     if any(target in targets for target in ('complete','certification','certification_tests')):
         cargo = shutil.which('cargo')
         if not cargo:
@@ -51,38 +64,52 @@ def build(request):
         command = [cargo,'test' if testing else 'build','--locked','--manifest-path', str(ROOT/'tools/CertificationServer/Cargo.toml'),
                    '--target',triple,'--target-dir',str(cargo_out),'--jobs',str(request['jobs'])]
         if configuration == 'Release': command.append('--release')
-        status = subprocess.call(command, cwd=ROOT)
-        if status: return status, expected, []
-        if not testing:
+        rust_status = subprocess.call(command, cwd=ROOT)
+        report.setdefault('components', []).append({'name': 'certification', 'exit_code': rust_status})
+        status = status or rust_status
+        if not testing and not rust_status:
             profile = 'release' if configuration == 'Release' else 'debug'
-            destination = out / 'bin/CertificationServer.exe'
+            destination = arch / 'Certificate/CertificationServer.exe'
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(cargo_out/triple/profile/'CertificationServer.exe', destination)
             expected.append(str(destination.relative_to(ROOT)))
-    if architecture == 'x64' and any(target in targets for target in ('complete','client_suite','client','launcher')):
+    if not status and architecture == 'x64' and any(target in targets for target in ('complete','client_suite','client','launcher')):
         for name in ('D3DX9_43.dll','D3DCompiler_43.dll'):
-            destination=out/'bin'/name
+            destination=arch/'Client'/name
             shutil.copy2(ROOT/'toolchain/d3dx/build/native/release/bin/x64'/name,destination)
             expected.append(str(destination.relative_to(ROOT)))
+    if not status:
+        expected += stage_shared_library(arch)
     expected_machine = {'x64':0x8664,'x86':0x14C}[architecture]
     verified = []
+    missing = []
     for relative in expected:
         path = ROOT / relative
-        if not path.is_file(): raise RuntimeError(f'Required output is missing: {relative}')
+        if not path.is_file():
+            missing.append(relative)
+            continue
         actual = machine(path)
         print(f'{"OK" if actual == expected_machine else "FAIL"} {relative}: machine=0x{actual:04X}', flush=True)
         if actual != expected_machine: raise RuntimeError(f'Wrong architecture: {relative}')
         verified.append({'path':relative,'machine':f'0x{actual:04X}'})
-    private=ROOT/'runtime'/architecture
-    if expected and private.exists():
-        (out/'bin').mkdir(exist_ok=True)
-        if (private/'Server.cfg').exists(): shutil.copy2(private/'Server.cfg',out/'bin/Server.cfg')
-        for config in (private/'SMC').glob('*.cfg'): shutil.copy2(config,out/'bin'/config.name)
-        if (private/'Config/Certification.xml').exists():
-            (out/'bin/Config').mkdir(exist_ok=True)
-            shutil.copy2(private/'Config/Certification.xml',out/'bin/Config/Certification.xml')
     if 'native_tests' in targets:
-        status = subprocess.call([str(out/'tests/native_threads.exe')], cwd=ROOT)
+        if (out/'tests/native_threads.exe').exists():
+            status = status or subprocess.call([str(out/'tests/native_threads.exe')], cwd=ROOT)
+    if 'gfx_tests' in targets and not status:
+        fixture = out / 'tests' / ('gfx-' + str(time.time_ns()))
+        fixture.mkdir(parents=True)
+        status = subprocess.call([str(out/'tests/native_gfx.exe'),
+                                  str(arch/'ServerFiles/GFXFileManager.dll'), str(fixture)], cwd=ROOT)
+    if 'smc_tests' in targets and not status:
+        status = subprocess.call([str(out/'tests/native_smc.exe'), str(arch/'SMC')], cwd=ROOT)
+    if 'client_allocator_tests' in targets and not status:
+        status = subprocess.call([str(out/'tests/native_client_alloc.exe')], cwd=ROOT)
+    report['missing_outputs'] = missing
+    if missing:
+        status = status or 1
+        print(f'{len(missing)} required output(s) are missing; this is not a complete build.', flush=True)
+    if status and report.get('compiler_errors'):
+        print('First compiler error: ' + report['compiler_errors'][0], flush=True)
     return status, expected, verified
 
 
@@ -93,14 +120,14 @@ def main():
                   windows_sdk=os.environ.get('WindowsSDKVersion'))
     status = 1
     try:
-        status, expected, verified = build(request)
+        status, expected, verified = build(request, report)
         report.update(success=status == 0, expected_outputs=expected, outputs=verified, exit_code=status)
     except Exception as error:
         report['error'] = str(error)
         print(f'Build error: {error}', file=sys.stderr)
     finally:
         report['finished'] = time.time()
-        directory = ROOT/'build'/request['architecture']/'reports'
+        directory = ROOT/'build'/request['architecture']/'_Build/reports'
         directory.mkdir(parents=True, exist_ok=True)
         label = '-'.join(request['targets'])
         path = directory/f"{request['configuration']}-{label}.json"

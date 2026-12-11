@@ -53,7 +53,7 @@ def main():
     report = {'source_files': source_count, 'candidate_counts': counts, 'findings': findings,
               'runtime_binaries': runtime,
               'note': 'Candidates need manual review. Wire/file formats can require fixed 32-bit layouts even on x64.'}
-    out = ROOT / 'build/x64/reports'
+    out = ROOT / 'build/x64/_Build/reports'
     out.mkdir(parents=True, exist_ok=True)
     (out / 'architecture.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
     lines = ['category\tfile\tline\ttext']

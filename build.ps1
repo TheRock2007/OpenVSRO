@@ -56,10 +56,10 @@ try {
     $sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Directory -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match '^\d+\.\d+\.\d+\.\d+$' -and (Test-Path (Join-Path $_.FullName 'x64\mt.exe')) } |
         Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
-    $requests = Join-Path $PSScriptRoot "build\$Architecture\requests"
-    $logs = Join-Path $PSScriptRoot "build\$Architecture\logs"
+    $requests = Join-Path $PSScriptRoot "build\$Architecture\_Build\requests"
+    $logs = Join-Path $PSScriptRoot "build\$Architecture\_Build\logs"
     New-Item -ItemType Directory -Force $requests,$logs | Out-Null
-    $lockPath = Join-Path $PSScriptRoot "build\$Architecture\.build.lock"
+    $lockPath = Join-Path $PSScriptRoot "build\$Architecture\_Build\.build.lock"
     try { $buildLock = [IO.File]::Open($lockPath,[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None) }
     catch { throw "Another $Architecture build is using this output directory." }
     $requestPath = Join-Path $requests ([guid]::NewGuid().ToString('N') + '.json')
@@ -86,7 +86,10 @@ try {
         Remove-Item -LiteralPath $requestPath -Force
     }
     Write-Host "Build log: $log"
-    if ($result) { throw "Build failed ($result). See the build log and build\$Architecture\reports." }
+    if ($result) {
+        Write-Host "BUILD FAILED ($result). See the compiler error above and build\$Architecture\_Build\reports." -ForegroundColor Red
+        exit $result
+    }
 } finally {
     if ($null -ne $buildLock) { $buildLock.Dispose() }
     Pop-Location

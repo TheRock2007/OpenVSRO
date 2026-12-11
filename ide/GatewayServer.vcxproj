@@ -38,55 +38,55 @@
     <Import Project="OpenVSRO.props" />
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x64\ServerFiles\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target gateway</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target gateway -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x64\bin\GatewayServer.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x64\ServerFiles\GatewayServer.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\GatewayServer.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\ServerFiles\GatewayServer.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\ServerFiles</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x86\ServerFiles\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target gateway</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target gateway -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x86\bin\GatewayServer.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x86\ServerFiles\GatewayServer.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\GatewayServer.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\ServerFiles\GatewayServer.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\ServerFiles</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|x64'">
-    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x64\ServerFiles\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target gateway</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target gateway -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x64\bin\GatewayServer.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x64\ServerFiles\GatewayServer.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\GatewayServer.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\ServerFiles\GatewayServer.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\ServerFiles</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|Win32'">
-    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x86\ServerFiles\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target gateway</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target gateway -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x86\bin\GatewayServer.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x86\ServerFiles\GatewayServer.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\GatewayServer.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\ServerFiles\GatewayServer.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\ServerFiles</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemGroup>

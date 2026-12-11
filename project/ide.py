@@ -1,6 +1,7 @@
 """Apply native x64 and explicit x86 baseline configurations to the generated IDE files."""
 from pathlib import Path
 import re
+from layout import product_relative
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,16 +33,18 @@ def configure_native():
             for platform,architecture in [('x64','x64'),('Win32','x86')]:
                 block=old.replace(f'{match.group(1)}|Win32',f'{configuration}|{platform}')
                 output=f'build\\{architecture}'
+                cache=output+'\\_Build'
                 if path.stem=='CertificationServer':
-                    executable=f'$(RepoRoot){output}\\bin\\CertificationServer.exe'
+                    executable=f'$(RepoRoot){output}\\Certificate\\CertificationServer.exe'
                 else:
                     output_match=re.search(r'<NMakeOutput>.*?\\bin\\(.*?)</NMakeOutput>',old)
-                    executable=f'$(RepoRoot){output}\\bin\\{output_match.group(1)}' if output_match else ''
-                values={'OutDir':f'$(RepoRoot){output}\\bin\\',
-                        'IntDir':f'$(RepoRoot){output}\\obj\\ide\\$(ProjectName)\\',
+                    executable=f'$(RepoRoot){output}\\{product_relative(output_match.group(1))}' if output_match else ''
+                directory=executable.rsplit('\\',1)[0] if executable else f'$(RepoRoot){cache}'
+                values={'OutDir':directory+'\\',
+                        'IntDir':f'$(RepoRoot){cache}\\obj\\ide\\$(ProjectName)\\',
                         'NMakeOutput':executable,
                         'LocalDebuggerCommand':executable,
-                        'LocalDebuggerWorkingDirectory':f'$(RepoRoot){output}\\bin'}
+                        'LocalDebuggerWorkingDirectory':directory}
                 if target:
                     command=f'$(OpenVsroBuild) -Architecture {architecture} -Configuration {configuration} -Target {target}'
                     values.update(NMakeBuildCommandLine=command,NMakeReBuildCommandLine=command+' -Rebuild',

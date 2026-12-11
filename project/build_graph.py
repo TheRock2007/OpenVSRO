@@ -5,8 +5,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'project'))
+from layout import redirect_binary
 spec = importlib.util.spec_from_file_location('upstream_ninja', ROOT / 'tools/gen_ninja.py')
 backend = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(backend)
@@ -15,8 +18,12 @@ BaseBuilder = backend.Builder
 
 class NativeBuilder(BaseBuilder):
     architecture = 'x64'
+    layout_report = None
 
     def compiler(self, flags, obj, folders=None):
+        flags = list(flags)
+        if self.layout_report:
+            flags.append('/d1reportSingleClassLayout' + self.layout_report)
         if self.architecture == 'x64':
             flags = [f for f in flags if f not in ('/D_WIN32_WINNT=0x0500', '/wd4244', '/wd4267', '/IThirdParty\\DirectX\\DX90\\Include')]
             flags.insert(0, '/Itoolchain\\d3dx\\build\\native\\include')
@@ -25,10 +32,22 @@ class NativeBuilder(BaseBuilder):
         return super().compiler(flags, obj, folders)
 
     def link(self, path, flags, inputs, **kwargs):
+        path = redirect_binary(self.out, path)
         if self.architecture == 'x64':
+            flags = [f for f in flags if not f.upper().startswith('/BASE:')]
             flags = [f.replace('@@QAE@', '@@QEAA@') if f.startswith('/INCLUDE:') else f for f in flags]
+            flags = [f.replace('CommonGuiControl.def', 'CommonGuiControl.x64.def')
+                     if f.upper().startswith('/DEF:') else f for f in flags]
         flags = list(flags) + ['/MACHINE:' + ('X64' if self.architecture == 'x64' else 'X86')]
+        if any(flag.upper().startswith('/DEBUG') for flag in flags):
+            flags.append('/PDB:' + self.out + '\\symbols\\' + Path(path).stem + '.pdb')
+        if '/DLL' in flags:
+            flags.append('/IMPLIB:' + self.out + '\\imports\\' + Path(path).stem + '.lib')
         return super().link(path, flags, inputs, **kwargs)
+
+    def alias(self, name, targets):
+        targets = [targets] if isinstance(targets, str) else list(targets)
+        return super().alias(name, [redirect_binary(self.out, target) for target in targets])
 
 
 original_load_targets = backend.load_targets
@@ -58,15 +77,46 @@ def load_targets():
                                                 if Path(source).name in reviewed_sources])
         builder.alias('debug_object', [obj for source,obj,_ in builder.compiles
                                       if obj == builder.out + r'\obj\BSLib\BSDebug.obj'])
+        builder.alias('database_objects', [obj for source,obj,_ in builder.compiles
+                                          if obj == builder.out + r'\obj\BSLib\Database.obj'
+                                          or obj == builder.out + r'\obj\BSLib\DBQuery.obj'])
+        builder.alias('foundation_libraries', [builder.out + '\\lib\\' + prefix + library + '.lib'
+                                              for prefix in ('', 'farm\\', 'agent\\', 'global\\', 'shard\\')
+                                              for library in ('BSLib', 'BSNet')])
         compile_test = builder.compiler(
-            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN','/IJMX_Library'],
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN','/I.','/IJMX_Library','/IJMX_ServerFramework'],
             builder.out + r'\obj\native_tests')
         objects = compile_test([
             r'project\tests\native_threads.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp',
-            r'JMX_Library\BSLib\thread\SimpleThread.cpp', r'JMX_Library\BSLib\thread\ServiceObject.cpp'])
+            r'JMX_Library\BSLib\thread\SimpleThread.cpp', r'JMX_Library\BSLib\thread\ServiceObject.cpp',
+            r'JMX_Library\BSLib\file\IFile.cpp', r'JMX_Library\BSLib\file\FileMem.cpp',
+            r'JMX_Library\BSLib\file\FileLegacy.cpp', r'JMX_Library\BSLib\file\FileMM.cpp',
+            r'JMX_Library\BSNet\security\MD5.cpp', r'JMX_Library\BSNet\security\BlowFish.cpp',
+            r'JMX_Library\BSNet\Msg.cpp'])
         executable = builder.out + r'\tests\native_threads.exe'
         builder.link(executable, ['/nologo','/SUBSYSTEM:CONSOLE'], objects + ['kernel32.lib'])
         builder.alias('native_tests', executable)
+        gfx_objects = compile_test([r'project\tests\native_gfx.cpp'])
+        gfx_test = builder.out + r'\tests\native_gfx.exe'
+        builder.link(gfx_test, ['/nologo','/SUBSYSTEM:CONSOLE'], gfx_objects + ['kernel32.lib'])
+        builder.alias('gfx_tests', [gfx_test, 'gfxfilemanager'])
+        smc_compile = builder.compiler(
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
+             '/I.','/IJMX_Library','/IJMX_ServerFramework','/IJMX_CommonServers'],
+            builder.out + r'\obj\smc_tests')
+        smc_test = builder.out + r'\tests\native_smc.exe'
+        builder.link(smc_test, ['/nologo','/SUBSYSTEM:CONSOLE'],
+                     smc_compile([r'project\tests\native_smc.cpp']) + ['kernel32.lib'])
+        builder.alias('smc_tests', [smc_test, 'smc_all'])
+        client_test_compile = builder.compiler(
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
+             '/DSRO_CLIENT','/IJMX_Library\\BSLib\\ClientStl','/IJMX_Library'],
+            builder.out + r'\obj\client_allocator_tests')
+        client_test = builder.out + r'\tests\native_client_alloc.exe'
+        builder.link(client_test, ['/nologo','/SUBSYSTEM:CONSOLE'],
+                     client_test_compile([r'project\tests\native_client_alloc.cpp',
+                                          r'JMX_Library\BSLib\PoolSpinLock.cpp']) + ['kernel32.lib'])
+        builder.alias('client_allocator_tests', client_test)
 
     module.describe = describe
     return module
@@ -79,8 +129,11 @@ backend.Builder = NativeBuilder
 def generate(architecture='x64', configuration='Fast', options=()):
     os.chdir(ROOT)
     NativeBuilder.architecture = architecture
-    out = rf'build\{architecture}'
-    macros = list(options) + [('FAST', '1' if configuration == 'Fast' else None), ('OUT', out)]
+    NativeBuilder.layout_report = next((value for name,value in options if name == 'LAYOUT_REPORT'), None)
+    if NativeBuilder.layout_report and not re.fullmatch(r'[A-Za-z_][A-Za-z_0-9:]*', NativeBuilder.layout_report):
+        raise ValueError('LAYOUT_REPORT must name one C++ class.')
+    out = rf'build\{architecture}\_Build'
+    macros = [(name,value) for name,value in options if name != 'LAYOUT_REPORT'] + [('FAST', '1' if configuration == 'Fast' else None), ('OUT', out)]
     graph = backend.generate(macros)
     manifest = ROOT / graph.out / 'build.ninja'
     text = manifest.read_text(encoding='latin-1')
@@ -89,7 +142,7 @@ def generate(architecture='x64', configuration='Fast', options=()):
         command += ' --option ' + subprocess.list2cmdline([f'{name}={value}'])
     text = re.sub(r'(?m)^  command = python -I tools\\gen_ninja.py.*$', lambda _: '  command = ' + command, text)
     text = text.replace('build.ninja: regen targets.py tools\\gen_ninja.py',
-                        'build.ninja: regen targets.py tools\\gen_ninja.py project\\build_graph.py')
+                        'build.ninja: regen targets.py tools\\gen_ninja.py project\\build_graph.py project\\layout.py')
     manifest.write_text(text, encoding='latin-1', newline='\n')
     return graph
 

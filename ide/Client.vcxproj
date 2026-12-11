@@ -38,55 +38,55 @@
     <Import Project="OpenVSRO.props" />
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x64\Client\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target client</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Release -Target client -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x64\bin\sro_client.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x64\Client\sro_client.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\Client\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x86\Client\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target client</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Release -Target client -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x86\bin\sro_client.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x86\Client\sro_client.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\Client\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|x64'">
-    <OutDir>$(RepoRoot)build\x64\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x64\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x64\Client\</OutDir>
+    <IntDir>$(RepoRoot)build\x64\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target client</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x64 -Configuration Fast -Target client -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x64\bin\sro_client.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x64\Client\sro_client.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x64\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x64\Client\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Fast|Win32'">
-    <OutDir>$(RepoRoot)build\x86\bin\</OutDir>
-    <IntDir>$(RepoRoot)build\x86\obj\ide\$(ProjectName)\</IntDir>
+    <OutDir>$(RepoRoot)build\x86\Client\</OutDir>
+    <IntDir>$(RepoRoot)build\x86\_Build\obj\ide\$(ProjectName)\</IntDir>
     <NMakeBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target client</NMakeBuildCommandLine>
     <NMakeReBuildCommandLine>$(OpenVsroBuild) -Architecture x86 -Configuration Fast -Target client -Rebuild</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
-    <NMakeOutput>$(RepoRoot)build\x86\bin\sro_client.exe</NMakeOutput>
+    <NMakeOutput>$(RepoRoot)build\x86\Client\sro_client.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);SRO_CLIENT;CLIENT_UI_LANGUAGE_OVERRIDE=4;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)JMX_Library\BSLib\ClientStl;$(RepoRoot)ThirdParty\libogg-1.1.3\include;$(RepoRoot)ThirdParty\libvorbis-1.2.0\include;$(RepoRoot)ThirdParty\jpeg-6b;$(RepoRoot)ThirdParty\zlib-1.1.4;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline</NMakeIncludeSearchPath>
-    <LocalDebuggerCommand>$(RepoRoot)build\x86\bin\sro_client.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\bin</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(RepoRoot)build\x86\Client\sro_client.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemGroup>

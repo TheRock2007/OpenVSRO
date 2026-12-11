@@ -144,7 +144,7 @@ def build_description():
     """The FAST configuration of targets.py (tools\\gen_ninja.py reads it)."""
     sys.path.insert(0, os.path.join(ROOT, 'project'))
     import build_graph
-    b, _ = build_graph.backend.describe([('FAST', '1'), ('DXSDK_LIB', ''), ('OUT', r'build\x64')])
+    b, _ = build_graph.backend.describe([('FAST', '1'), ('DXSDK_LIB', ''), ('OUT', r'build\x64\_Build')])
     return b
 
 
@@ -173,7 +173,9 @@ def project_settings(b, target, roots, flags_from):
         outs = b.aliases[target]
         if len(outs) == 1 and outs[0].lower().endswith(('.exe', '.dll')):
             # The path below the bin folder (SMC plugins: SMPlugins\\<name>.dll).
-            output = outs[0].split('\\bin\\', 1)[-1]
+            output = os.path.basename(outs[0])
+            if '\\SMPlugins\\' in outs[0]:
+                output = 'SMPlugins\\' + output
     paths = [(r[0] if isinstance(r, tuple) else r).replace('/', '\\') + '\\' for r in roots]
     source = flags_from or target
     compiles = reachable(b, source) if source else b.compiles

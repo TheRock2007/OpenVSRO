@@ -27,15 +27,13 @@ The explicit Win32 configurations are retained for the x86 comparison baseline.
 ```text
 build/
   x64/
-    bin/              EXE and DLL outputs; SMC plugins are in bin/SMPlugins
-    obj/              intermediate compiler files
-    lib/              static libraries
-    cargo/            Rust compiler cache
-    logs/             build logs
-    reports/          required outputs and verified PE machine types
-    tests/            generated tests and test binaries
+    ServerFiles/      server EXEs, shared server DLLs and Server.cfg
+    SMC/              smc.exe, GUI DLL, configuration and SMPlugins/
+    Certificate/      CertificationServer.exe and Config/Certification.xml
+    Client/           sro_client.exe, Silkroad.exe and client runtime DLLs
+    _Build/           objects, libraries, symbols, caches, logs, reports and tests
   x86/
-    ...               the same layout for the x86 baseline
+    ...               the same product layout for the x86 baseline
 ```
 
 There are no additional top-level folders or loose logs inside `build`.

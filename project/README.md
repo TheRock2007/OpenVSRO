@@ -15,6 +15,9 @@ There are no separate competing build configurations in project/ or the IDE.
 ./build.ps1 -Configuration Release -Rebuild
 ./build.ps1 -Architecture x86 -Target server_suite
 ./build.ps1 -Target native_tests
+./build.ps1 -Target smc_tests
+./build.ps1 -Target gfx_tests
+./build.ps1 -Target client_allocator_tests
 ./build.ps1 -Target certification_tests
 ```
 
@@ -26,8 +29,11 @@ sro_client.exe, Silkroad.exe and the Rust CertificationServer.exe.
 The program is named sro_client.exe in the source; there is no sto_client.exe target.
 
 Build outputs live only under `build/x64` and `build/x86`.
-Each contains bin, obj, lib, logs, reports and generated caches/tests as needed.
-SMC plugins retain their loader-required `bin/SMPlugins` subdirectory.
+Each contains ServerFiles, SMC, Certificate and Client product folders.
+SMC plugins retain their loader-required SMC/SMPlugins subdirectory. All objects, libraries,
+symbols, imports, logs, reports, requests, Rust caches and tests live under _Build/.
+Legacy flat output is preserved under _Build/legacy during migration; only matching-architecture
+EXE/DLL files are transferred to product folders, without replacing existing product files.
 Fast and Release share an architecture directory; command/define changes trigger Ninja rebuilds.
 `-Rebuild` cleans the selected target's dependency graph, without deleting other module outputs.
 `-Jobs` controls concurrency. Selected binaries are verified by their real PE COFF machine field.
@@ -61,9 +67,13 @@ The Server.cfg writer supports both brace styles and quoted URLs/braces.
 The Rust certification XML is copied from an existing local configuration or the supplied
 example. Database connection strings and service topology are not guessed.
 
-Successful builds copy prepared private configuration beside their output executables.
+Configuration is staged by component: ServerFiles/Server.cfg, SMC/*.cfg and
+Certificate/Config/Certification.xml. Shared GFXFileManager.dll is verified before being copied
+to its SMC/Client consumers. A failed native build does not prevent the independent Rust
+certification component from building, but the complete build still returns failure and lists
+missing outputs. Normal tool stderr is logged without synthetic PowerShell exceptions.
 Original runtime DLLs are inventoried, never copied wholesale into an AMD64 package.
-The report is build/<architecture>/reports/runtime-dependencies.json. It distinguishes available
+The report is build/<architecture>/_Build/reports/runtime-dependencies.json. It distinguishes available
 source builds from legacy binary-only inputs. XTrap4Server.dll is a concrete in-process x86
 external dependency with no implementation source in this repository. Server.cfg cannot change
 an executable's architecture. No original server configuration or sibling game files are overwritten.
@@ -119,7 +129,11 @@ is installed. Do not rebase published history or force-push.
 ```powershell
 python project/tests/test_workflow.py
 python project/tests/test_server_cfg.py
+python project/tests/test_layout.py
 ./build.ps1 -Target native_tests
+./build.ps1 -Target smc_tests
+./build.ps1 -Target gfx_tests
+./build.ps1 -Target client_allocator_tests
 ./build.ps1 -Architecture x86 -Target native_tests
 ./build.ps1 -Target certification_tests
 python project/audit_architecture.py --runtime C:\Joymax_Bins_VT\ServerFiles

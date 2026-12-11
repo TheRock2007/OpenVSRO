@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def assert_no_active_builds():
     for architecture in ('x64','x86'):
-        path=ROOT/'build'/architecture/'.build.lock'
+        path=ROOT/'build'/architecture/'_Build/.build.lock'
         if path.exists():
             try:
                 with path.open('ab'): pass
