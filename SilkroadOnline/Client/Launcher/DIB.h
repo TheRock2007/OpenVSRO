@@ -58,7 +58,7 @@ public:
     BOOL                m_bLoaded;      // +18
 };
 
-C_ASSERT(FIELD_OFFSET(CDIB, m_pInfo) == 4);
-C_ASSERT(FIELD_OFFSET(CDIB, m_pBits) == 0xC);
-C_ASSERT(FIELD_OFFSET(CDIB, m_bLoaded) == 0x18);
-C_ASSERT(sizeof(CDIB) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CDIB, m_pInfo) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CDIB, m_pBits) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(CDIB, m_bLoaded) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(sizeof(CDIB) == (sizeof(void*) == 8 ? 48 : 0x1C));

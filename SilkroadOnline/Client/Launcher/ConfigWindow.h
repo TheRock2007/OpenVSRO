@@ -116,15 +116,15 @@ public:
     LVector<int>::Type  m_vecLanguages;     // +1C0
 };
 
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_btnOK) == 0x74);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dcBack) == 0x124);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dcBg) == 0x138);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_rcClient) == 0x164);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_font) == 0x17C);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dw188) == 0x188);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_byGraphic) == 0x194);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_byMode) == 0x19A);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_pSoundOn) == 0x19C);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_pMode2) == 0x1BC);
-C_ASSERT(FIELD_OFFSET(CConfigWindow, m_vecLanguages) == 0x1C0);
-C_ASSERT(sizeof(CConfigWindow) == 0x1D0);
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_btnOK) == (sizeof(void*) == 8 ? 304 : 0x74));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dcBack) == (sizeof(void*) == 8 ? 672 : 0x124));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dcBg) == (sizeof(void*) == 8 ? 712 : 0x138));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_rcClient) == (sizeof(void*) == 8 ? 800 : 0x164));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_font) == (sizeof(void*) == 8 ? 832 : 0x17C));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_dw188) == (sizeof(void*) == 8 ? 852 : 0x188));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_byGraphic) == (sizeof(void*) == 8 ? 864 : 0x194));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_byMode) == (sizeof(void*) == 8 ? 870 : 0x19A));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_pSoundOn) == (sizeof(void*) == 8 ? 872 : 0x19C));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_pMode2) == (sizeof(void*) == 8 ? 936 : 0x1BC));
+C_ASSERT(FIELD_OFFSET(CConfigWindow, m_vecLanguages) == (sizeof(void*) == 8 ? 944 : 0x1C0));
+C_ASSERT(sizeof(CConfigWindow) == (sizeof(void*) == 8 ? 968 : 0x1D0));

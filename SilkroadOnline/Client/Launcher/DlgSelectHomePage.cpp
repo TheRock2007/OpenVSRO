@@ -51,7 +51,7 @@ void CDlgSelectHomePage::OpenLink(int nLink)
     LString strUrl = GetRefLinkUrl(nLink);
     if (strUrl.size() == 0)
         return;
-    if ((int)(INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL, SW_SHOWNORMAL)
+    if ((INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL, SW_SHOWNORMAL)
         < 32)
         ::MessageBoxA(NULL, "Explorer Execute ERROR", "Silkroad Online", 0);
 }

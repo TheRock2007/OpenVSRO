@@ -114,9 +114,16 @@ def load_targets():
             r'SilkroadOnline\Server\SR_GameServer\CharacterParam.cpp',
             r'JMX_Library\BSNet\Msg.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp']) + ['kernel32.lib'])
         builder.alias('spot_tests', spot_test)
-        gfx_objects = compile_test([r'project\tests\native_gfx.cpp'])
+        gfx_compile = builder.compiler(
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
+             '/DAUTOFILEMANAGER_LAUNCHER',
+             r'/DBS_CONTAINER_ALLOCATOR_HEADER=\"BSLib/PoolAllocator.h\"','/IJMX_Library'],
+            builder.out + r'\obj\gfx_tests')
+        gfx_objects = gfx_compile([r'project\tests\native_gfx.cpp',
+                                   r'JMX_Library\GFXFileManager\AutoFileManager.cpp',
+                                   r'JMX_Library\BSLib\PoolSpinLock.cpp'])
         gfx_test = builder.out + r'\tests\native_gfx.exe'
-        builder.link(gfx_test, ['/nologo','/SUBSYSTEM:CONSOLE'], gfx_objects + ['kernel32.lib'])
+        builder.link(gfx_test, ['/nologo','/SUBSYSTEM:CONSOLE'], gfx_objects + ['kernel32.lib','user32.lib'])
         builder.alias('gfx_tests', [gfx_test, 'gfxfilemanager'])
         smc_compile = builder.compiler(
             ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',

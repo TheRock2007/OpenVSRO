@@ -17,7 +17,7 @@ typedef LMap<LString, IFileManager*>::Type GFXFileManagerMap;
 #define LAUNCHER_PACK_KEY "169841"
 
 // 0x4215e0: callback handed to the DLL with every container (a shared "return 1" function).
-int __cdecl PackCallback();
+int __cdecl PackCallback(int, const char*, const char*);
 
 // The pack files of the file transfer manager: the DLL owner and the managers it created, by
 // container name (pack file name, or "WINDOWS_FILE_SYSTEM"). No vftable of its own.
@@ -40,8 +40,8 @@ public:
     GFXFileManagerMap   m_mapManagers;      // +C
 };
 
-C_ASSERT(FIELD_OFFSET(CPackFileManager, m_mapManagers) == 0xC);
-C_ASSERT(sizeof(CPackFileManager) == 0x18);
+C_ASSERT(FIELD_OFFSET(CPackFileManager, m_mapManagers) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(sizeof(CPackFileManager) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // Policies of the launcher's file transfer manager. The packer holds the pack file managers.
 class CUncompZlib
@@ -67,8 +67,8 @@ public:
 
 typedef CFileTransMgr<CUncompZlib, CPackerFM> CFileTransMgrFM;
 
-C_ASSERT(FIELD_OFFSET(CFileTransMgrFM, m_Packer) == 0x20);
-C_ASSERT(sizeof(CFileTransMgrFM) == 0x38);
+C_ASSERT(FIELD_OFFSET(CFileTransMgrFM, m_Packer) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(CFileTransMgrFM) == (sizeof(void*) == 8 ? 88 : 0x38));
 
 // Members the launcher's instance defines itself (FileTransMgrFM.cpp): the 2007 versions have
 // no assertions, and a received file goes through the policies.

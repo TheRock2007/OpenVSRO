@@ -1,4 +1,5 @@
 #include "Launcher/StdAfx.h"
+#include "Common/Framework/LauncherHandle.h"
 
 #include "Launcher/BSClientDlg.h"
 
@@ -125,7 +126,7 @@ namespace
         LString strUrl = GetRefLinkUrl(nLink);
         if (strUrl.size() == 0)
             return;
-        if ((int)(INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
+        if ((INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
                                         SW_SHOWNORMAL) < 32)
         {
             ::MessageBoxA(NULL, "Explorer Execute ERROR", "Silkroad Online", 0);
@@ -721,10 +722,10 @@ BYTE CBSClientDlg::ConnectGateway(DWORD* pdwUnused)
 
     m_byGatewayID = 0xFF;
     BYTE byGatewayID = 0xFF;
-    BYTE byResult = g_pClientNet->Start(1, (DWORD)(DWORD_PTR)m_hWnd, g_byContentID, "SR_Client",
+    BYTE byResult = g_pClientNet->Start(1, m_hWnd, g_byContentID, "SR_Client",
                                         m_dwVersion, &m_mapGateways, &byGatewayID,
                                         m_wGatewayPort, m_strClientPath,
-                                        (DWORD)(DWORD_PTR)pdwUnused, 0);
+                                        pdwUnused, 0);
     if (byResult == CLIENTNET_START_OK)
         m_byGatewayID = byGatewayID;
     return byResult;
@@ -786,7 +787,7 @@ void CBSClientDlg::CheckDirectX()
         LString strUrl = GetRefLinkUrl(LINK_DIRECTX);
         HINSTANCE hResult = ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
                                           SW_SHOWNORMAL);
-        if ((int)(INT_PTR)hResult < 32)
+        if ((INT_PTR)hResult < 32)
         {
             char szError[1024];
             sprintf(szError, "Explorer Execute Error (%d)", hResult);
@@ -955,8 +956,8 @@ void CBSClientDlg::OnBnClickedStart()
     si.dwFlags = 0;
 
     // <client> <launcher window handle> /<content ID> <division> <gateway ID>
-    char szWindow[16];
-    _itoa((int)(INT_PTR)GetSafeHwnd(), szWindow, 10);
+    char szWindow[LAUNCHER_HANDLE_TEXT_CAPACITY];
+    LauncherWindowToText(GetSafeHwnd(), szWindow);
     char szCommandLine[1024];
     sprintf(szCommandLine, "%s %s /%d %d %d", szClient, szWindow, g_byContentID, g_byDivision,
             m_byGatewayID);
@@ -1109,7 +1110,7 @@ LRESULT CBSClientDlg::OnPatchResult(WPARAM wParam, LPARAM lParam)
             char szFile[MAX_PATH];
             wsprintfA(szFile, "IEXPLORE.EXE");
             LString strUrl = GetRefLinkUrl(LINK_PATCH_DISABLED);
-            if ((int)(INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
+            if ((INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
                                             SW_SHOWNORMAL) < 32)
             {
                 ::MessageBoxA(NULL, GetUiText("UILM_MSG_FAILED_EXECUTE_EXPLORER").c_str(),

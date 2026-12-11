@@ -20,8 +20,8 @@ struct IMAGE_RESOURCE
     CDIB    dib;        // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(IMAGE_RESOURCE, dib) == 0x1C);
-C_ASSERT(sizeof(IMAGE_RESOURCE) == 0x38);
+C_ASSERT(FIELD_OFFSET(IMAGE_RESOURCE, dib) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(IMAGE_RESOURCE) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 typedef LList<IMAGE_RESOURCE>::Type ImageResourceList;
 

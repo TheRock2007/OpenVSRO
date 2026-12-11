@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "GFXFileManager/FileManager.h"
+#include "GFXFileManager/AutoFileManager.h"
 
 static void Require(bool condition, const char* message)
 {
@@ -11,8 +12,10 @@ static void Require(bool condition, const char* message)
     fflush(stdout);
 }
 
+static unsigned callbackCount = 0;
 static int __cdecl ReportError(int, const char* text, const char*)
 {
+    ++callbackCount;
     fprintf(stderr, "File manager: %s\n", text);
     return 1;
 }
@@ -78,6 +81,21 @@ int main(int count, char** arguments)
         Require(manager->Close(file), "reader closed");
         manager->CloseContainer();
         release(manager);
+    }
+    {
+        CAutoFileManager owner;
+        Require(owner.LoadDll(AUTOFM_STRING(arguments[1])), "production DLL owner loads native module");
+        char root[MAX_PATH];
+        sprintf_s(root, "%s\\", arguments[2]);
+        IFileManager* manager = owner.CreateObject(AUTOFM_STRING(root), 2, 1, &ReportError, "");
+        Require(manager && owner.m_nRef == 1, "production owner creates and counts a file manager");
+        const unsigned before = callbackCount;
+        Require(!manager->Close(INVALID_HANDLE_VALUE), "invalid file handle is rejected");
+        Require(callbackCount == before + 1, "DLL calls the original full-width callback through its owner");
+        manager->CloseContainer();
+        owner.ReleaseObject(manager);
+        Require(owner.m_nRef == 0 && owner.FreeDll() && owner.m_hDll == NULL,
+                "production owner releases managers and unloads the module");
     }
     FreeLibrary(library);
     printf("PASS: native %u-bit DLL factory, plain files and encrypted pack persistence\n",

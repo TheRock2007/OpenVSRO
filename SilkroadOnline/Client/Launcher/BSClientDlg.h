@@ -181,20 +181,20 @@ public:
     HANDLE              m_hLauncherMutex;       // +590  "Silkroad Online Launcher"
 };
 
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_btnMovie) == 0x74);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_hIcon) == 0x494);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dcBack) == 0x4A8);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dcPatch) == 0x4D0);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_byCurPanel) == 0x4E4);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_DownloadMgr) == 0x4F8);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_ArticleMgr) == 0x52C);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_strClientPath) == 0x554);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_mapGateways) == 0x55C);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_byGatewayID) == 0x568);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dwVersion) == 0x56C);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_vecDivisions) == 0x574);
-C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_bReviewShown) == 0x588);
-C_ASSERT(sizeof(CBSClientDlg) == 0x594);
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_btnMovie) == (sizeof(void*) == 8 ? 304 : 0x74));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_hIcon) == (sizeof(void*) == 8 ? 2512 : 0x494));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dcBack) == (sizeof(void*) == 8 ? 2536 : 0x4A8));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dcPatch) == (sizeof(void*) == 8 ? 2616 : 0x4D0));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_byCurPanel) == (sizeof(void*) == 8 ? 2656 : 0x4E4));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_DownloadMgr) == (sizeof(void*) == 8 ? 2696 : 0x4F8));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_ArticleMgr) == (sizeof(void*) == 8 ? 2776 : 0x52C));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_strClientPath) == (sizeof(void*) == 8 ? 2840 : 0x554));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_mapGateways) == (sizeof(void*) == 8 ? 2856 : 0x55C));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_byGatewayID) == (sizeof(void*) == 8 ? 2872 : 0x568));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_dwVersion) == (sizeof(void*) == 8 ? 2876 : 0x56C));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_vecDivisions) == (sizeof(void*) == 8 ? 2888 : 0x574));
+C_ASSERT(FIELD_OFFSET(CBSClientDlg, m_bReviewShown) == (sizeof(void*) == 8 ? 2916 : 0x588));
+C_ASSERT(sizeof(CBSClientDlg) == (sizeof(void*) == 8 ? 2936 : 0x594));
 
 // 0x4b8f64: content ID, the first byte of DIVISIONINFO.TXT (1 TestIn, 6 TestExt).
 extern BYTE g_byContentID;

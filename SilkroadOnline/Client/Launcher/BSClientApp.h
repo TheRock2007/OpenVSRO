@@ -28,7 +28,7 @@ struct SNAPSHOT_THREAD
     DWORD   dwProcessID;    // +14
 };
 
-C_ASSERT(sizeof(SNAPSHOT_THREAD) == 0x18);
+C_ASSERT(sizeof(SNAPSHOT_THREAD) == (sizeof(void*) == 8 ? 48 : 0x18));
 
 // The launcher's application object (theApp 0x4b8cc0, vftable 0x492b5c, message map
 // 0x492b08). Loads GFXFileManager.dll and Media.pk2 only while it reads its configuration (and
@@ -76,10 +76,10 @@ public:
     CAgreement          m_dlgAgreement;     // +CC
 };
 
-C_ASSERT(FIELD_OFFSET(CBSClientApp, m_pMediaPk2) == 0xA4);
-C_ASSERT(FIELD_OFFSET(CBSClientApp, m_Snapshot) == 0xB4);
-C_ASSERT(FIELD_OFFSET(CBSClientApp, m_dlgAgreement) == 0xCC);
-C_ASSERT(sizeof(CBSClientApp) == 0x1A0);
+C_ASSERT(FIELD_OFFSET(CBSClientApp, m_pMediaPk2) == (sizeof(void*) == 8 ? 376 : 0xA4));
+C_ASSERT(FIELD_OFFSET(CBSClientApp, m_Snapshot) == (sizeof(void*) == 8 ? 408 : 0xB4));
+C_ASSERT(FIELD_OFFSET(CBSClientApp, m_dlgAgreement) == (sizeof(void*) == 8 ? 456 : 0xCC));
+C_ASSERT(sizeof(CBSClientApp) == (sizeof(void*) == 8 ? 1008 : 0x1A0));
 
 // 0x4b8cc0
 extern CBSClientApp theApp;

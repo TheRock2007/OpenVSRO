@@ -13,7 +13,7 @@ struct DIVISION_STATUS
     float   fPing;          // +3C  ms; 100000 or more: no answer ("N/A")
 };
 
-C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, strName) == 0x04);
-C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, str20) == 0x20);
-C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, fPing) == 0x3C);
-C_ASSERT(sizeof(DIVISION_STATUS) == 0x40);
+C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, strName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, str20) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(DIVISION_STATUS, fPing) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(sizeof(DIVISION_STATUS) == (sizeof(void*) == 8 ? 80 : 0x40));

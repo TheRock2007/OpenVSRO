@@ -118,8 +118,8 @@ public:
     LList<CString>::Type m_listNames;       // +28  not used
 };
 
-C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_strClientPath) == 0xC);
-C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_dwFileCount) == 0x18);
-C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_mapFiles) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_listNames) == 0x28);
-C_ASSERT(sizeof(CDownloadMgr) == 0x34);
+C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_strClientPath) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_dwFileCount) == (sizeof(void*) == 8 ? 44 : 0x18));
+C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_mapFiles) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CDownloadMgr, m_listNames) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CDownloadMgr) == (sizeof(void*) == 8 ? 80 : 0x34));

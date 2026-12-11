@@ -76,10 +76,10 @@ public:
 
     // Initialises the engine on the first call, then connects to the first gateway of
     // pGateways that accepts (its ID goes to *pbyGatewayID). CLIENTNET_START_*.
-    virtual BYTE Start(DWORD dwStartMode, DWORD dwTaskParam, BYTE byLocale,
+    virtual BYTE Start(DWORD dwStartMode, HWND hNotifyWindow, BYTE byLocale,
                        const char* pszClientName, DWORD dwVersion,
                        const GatewayAddrMap* pGateways, BYTE* pbyGatewayID, WORD wPort,
-                       const char* pszClientPath, DWORD dwUnused,
+                       const char* pszClientPath, void* pUnused,
                        DWORD bUseMsgQueue);                                         // 0
     virtual void Shutdown();                                                        // 1
     // Only while connected to the gateway.

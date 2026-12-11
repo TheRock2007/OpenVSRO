@@ -78,13 +78,13 @@ public:
     COLORREF        m_crText;           // +100
 };
 
-C_ASSERT(sizeof(CImgComboBox::STATE_IMAGE) == 0x18);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_nID) == 0x54);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_rcItem) == 0x5C);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_dcBox) == 0x74);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_rcButton) == 0x84);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_aStates) == 0x94);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_pState) == 0xDC);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_pItemFont) == 0xE8);
-C_ASSERT(FIELD_OFFSET(CImgComboBox, m_brBack) == 0xF4);
-C_ASSERT(sizeof(CImgComboBox) == 0x104);
+C_ASSERT(sizeof(CImgComboBox::STATE_IMAGE) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_nID) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_rcItem) == (sizeof(void*) == 8 ? 240 : 0x5C));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_dcBox) == (sizeof(void*) == 8 ? 264 : 0x74));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_rcButton) == (sizeof(void*) == 8 ? 296 : 0x84));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_aStates) == (sizeof(void*) == 8 ? 312 : 0x94));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_pState) == (sizeof(void*) == 8 ? 432 : 0xDC));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_pItemFont) == (sizeof(void*) == 8 ? 448 : 0xE8));
+C_ASSERT(FIELD_OFFSET(CImgComboBox, m_brBack) == (sizeof(void*) == 8 ? 464 : 0xF4));
+C_ASSERT(sizeof(CImgComboBox) == (sizeof(void*) == 8 ? 488 : 0x104));

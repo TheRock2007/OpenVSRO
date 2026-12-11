@@ -1,3 +1,4 @@
+#include "Common/Framework/LauncherHandle.h"
 #include "client.h"
 #include <mmsystem.h>                           // timeGetTime
 #include <dbghelp.h>                            // MINIDUMP_EXCEPTION_INFORMATION (before BSDebug.h)
@@ -93,7 +94,7 @@ static void EnqueueLogMessage(const char* pszText)
 // mutexes must exist; then the launcher is told to close (WM_DESTROY) and waited for (5 s).
 static bool CheckLauncherHandshake(const char* pszCmdLine)
 {
-    HWND hLauncher = (HWND)(LONG_PTR)atol(pszCmdLine);
+    HWND hLauncher = LauncherWindowFromText(pszCmdLine);
     HANDLE hLauncherMutex = CreateMutexA(NULL, FALSE, "Silkroad Online Launcher");
     if ( GetLastError() != ERROR_ALREADY_EXISTS )
         return false;

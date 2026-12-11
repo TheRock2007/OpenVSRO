@@ -65,10 +65,10 @@ public:
     CheckButtonGroup    m_vecGroup;         // +D8  the other buttons of the group
 };
 
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_bLoaded) == 0x54);
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_dcMem) == 0x68);
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_dcImage) == 0x84);
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_bm) == 0xA8);
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_nHalfWidth) == 0xC8);
-C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_pszImage) == 0xD4);
-C_ASSERT(sizeof(CBitmapCheckButton) == 0xE8);
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_bLoaded) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_dcMem) == (sizeof(void*) == 8 ? 256 : 0x68));
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_dcImage) == (sizeof(void*) == 8 ? 312 : 0x84));
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_bm) == (sizeof(void*) == 8 ? 384 : 0xA8));
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_nHalfWidth) == (sizeof(void*) == 8 ? 432 : 0xC8));
+C_ASSERT(FIELD_OFFSET(CBitmapCheckButton, m_pszImage) == (sizeof(void*) == 8 ? 448 : 0xD4));
+C_ASSERT(sizeof(CBitmapCheckButton) == (sizeof(void*) == 8 ? 480 : 0xE8));

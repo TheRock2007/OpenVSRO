@@ -69,10 +69,10 @@ public:
     DWORD       m_bImageOnly;       // +D4  draw the normal image only (the review picture)
 };
 
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_back) == 0x54);
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_hover) == 0x90);
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_hCursor) == 0xA4);
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_rcInParent) == 0xB8);
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_byID) == 0xD0);
-C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_bImageOnly) == 0xD4);
-C_ASSERT(sizeof(CImgStaticWnd) == 0xD8);
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_back) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_hover) == (sizeof(void*) == 8 ? 352 : 0x90));
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_hCursor) == (sizeof(void*) == 8 ? 392 : 0xA4));
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_rcInParent) == (sizeof(void*) == 8 ? 416 : 0xB8));
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_byID) == (sizeof(void*) == 8 ? 448 : 0xD0));
+C_ASSERT(FIELD_OFFSET(CImgStaticWnd, m_bImageOnly) == (sizeof(void*) == 8 ? 452 : 0xD4));
+C_ASSERT(sizeof(CImgStaticWnd) == (sizeof(void*) == 8 ? 456 : 0xD8));

@@ -45,7 +45,7 @@ public:
     CString m_strText;          // +D0  IDC_AGREEMENT_TEXT
 };
 
-C_ASSERT(FIELD_OFFSET(CAgreement, m_btnOK) == 0x74);
-C_ASSERT(FIELD_OFFSET(CAgreement, m_nDisagree) == 0xC8);
-C_ASSERT(FIELD_OFFSET(CAgreement, m_strText) == 0xD0);
-C_ASSERT(sizeof(CAgreement) == 0xD4);
+C_ASSERT(FIELD_OFFSET(CAgreement, m_btnOK) == (sizeof(void*) == 8 ? 304 : 0x74));
+C_ASSERT(FIELD_OFFSET(CAgreement, m_nDisagree) == (sizeof(void*) == 8 ? 536 : 0xC8));
+C_ASSERT(FIELD_OFFSET(CAgreement, m_strText) == (sizeof(void*) == 8 ? 544 : 0xD0));
+C_ASSERT(sizeof(CAgreement) == (sizeof(void*) == 8 ? 552 : 0xD4));

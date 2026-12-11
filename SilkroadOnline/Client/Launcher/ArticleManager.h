@@ -53,4 +53,4 @@ protected:
     LVector<CImgStaticWnd*>::Type       m_vecTabs;      // +10 TAB_COUNT entries
 };
 
-C_ASSERT(sizeof(CArticleManager) == 0x20);
+C_ASSERT(sizeof(CArticleManager) == (sizeof(void*) == 8 ? 56 : 0x20));

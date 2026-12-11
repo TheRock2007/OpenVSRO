@@ -40,7 +40,7 @@ struct IMAGE_DC
     CBitmap*    pOldBitmap;     // +10
 };
 
-C_ASSERT(sizeof(IMAGE_DC) == 0x14);
+C_ASSERT(sizeof(IMAGE_DC) == (sizeof(void*) == 8 ? 40 : 0x14));
 
 // Deletes a child window object the launcher created with new and clears the pointer.
 template <class T>

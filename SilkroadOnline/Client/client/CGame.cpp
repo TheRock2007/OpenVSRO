@@ -2458,7 +2458,7 @@ int InitializeGatewayConnection()
     BindInstanceGuardPort();
 
     BYTE byGatewayId;
-    BYTE byResult = g_pClientNet->Start(2, (DWORD)(DWORD_PTR)g_Game.GetHWnd(), (BYTE)g_Game.m_settings.dwValue118,
+    BYTE byResult = g_pClientNet->Start(2, g_Game.GetHWnd(), (BYTE)g_Game.m_settings.dwValue118,
                                         "SR_Client", g_Game.m_settings.dwClientVersion, &mapGateways,
                                         &byGatewayId, g_Game.m_settings.wGatewayPort, g_Game.m_szProgramDir,
                                         0, 1);

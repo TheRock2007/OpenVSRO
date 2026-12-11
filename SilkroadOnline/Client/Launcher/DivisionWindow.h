@@ -73,11 +73,11 @@ public:
     CUdpPingClient          m_UdpPing;              // +220
 };
 
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_dcBack) == 0x74);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_dcBg) == 0x88);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_rcClient) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_ScrollBar) == 0xAC);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_vecStatus) == 0x200);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_vecButtons) == 0x210);
-C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_UdpPing) == 0x220);
-C_ASSERT(sizeof(CDivisionWindow) == 0x258);
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_dcBack) == (sizeof(void*) == 8 ? 304 : 0x74));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_dcBg) == (sizeof(void*) == 8 ? 344 : 0x88));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_rcClient) == (sizeof(void*) == 8 ? 380 : 0x9C));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_ScrollBar) == (sizeof(void*) == 8 ? 400 : 0xAC));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_vecStatus) == (sizeof(void*) == 8 ? 1008 : 0x200));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_vecButtons) == (sizeof(void*) == 8 ? 1032 : 0x210));
+C_ASSERT(FIELD_OFFSET(CDivisionWindow, m_UdpPing) == (sizeof(void*) == 8 ? 1056 : 0x220));
+C_ASSERT(sizeof(CDivisionWindow) == (sizeof(void*) == 8 ? 1136 : 0x258));

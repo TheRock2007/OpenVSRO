@@ -61,11 +61,11 @@ public:
     STATE_POS   m_posPressed;       // +AC
 };
 
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_byFlags) == 0x54);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_rcClient) == 0x60);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_bmpImage) == 0x70);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_bm) == 0x78);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_hCursor) == 0x98);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_strText) == 0xA0);
-C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_posPressed) == 0xAC);
-C_ASSERT(sizeof(CDlgHoverButton) == 0xB0);
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_byFlags) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_rcClient) == (sizeof(void*) == 8 ? 244 : 0x60));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_bmpImage) == (sizeof(void*) == 8 ? 264 : 0x70));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_bm) == (sizeof(void*) == 8 ? 280 : 0x78));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_hCursor) == (sizeof(void*) == 8 ? 328 : 0x98));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_strText) == (sizeof(void*) == 8 ? 344 : 0xA0));
+C_ASSERT(FIELD_OFFSET(CDlgHoverButton, m_posPressed) == (sizeof(void*) == 8 ? 360 : 0xAC));
+C_ASSERT(sizeof(CDlgHoverButton) == (sizeof(void*) == 8 ? 368 : 0xB0));

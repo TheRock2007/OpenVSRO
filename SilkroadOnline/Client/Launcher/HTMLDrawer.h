@@ -43,11 +43,11 @@ public:
     int         m_nSizeLevel;       // +1C  HTML font size 1..7 (<font size>)
 };
 
-C_ASSERT(FIELD_OFFSET(CHTMLFont, m_dSize) == 0x08);
-C_ASSERT(FIELD_OFFSET(CHTMLFont, m_wCharSet) == 0x14);
-C_ASSERT(FIELD_OFFSET(CHTMLFont, m_crColor) == 0x18);
-C_ASSERT(FIELD_OFFSET(CHTMLFont, m_nSizeLevel) == 0x1C);
-C_ASSERT(sizeof(CHTMLFont) == 0x20);
+C_ASSERT(FIELD_OFFSET(CHTMLFont, m_dSize) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CHTMLFont, m_wCharSet) == (sizeof(void*) == 8 ? 28 : 0x14));
+C_ASSERT(FIELD_OFFSET(CHTMLFont, m_crColor) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(FIELD_OFFSET(CHTMLFont, m_nSizeLevel) == (sizeof(void*) == 8 ? 36 : 0x1C));
+C_ASSERT(sizeof(CHTMLFont) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // One run of text (vftable 0x4959bc: CObject's GetRuntimeClass and Serialize; 0x50 bytes, the
 // size the layout allocates).
@@ -71,12 +71,12 @@ public:
     bool        m_bHover;           // +48  link under the mouse
 };
 
-C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_Font) == 0x08);
-C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_rc) == 0x28);
-C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_nLine) == 0x40);
-C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_nAscent) == 0x38);
-C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_bHover) == 0x48);
-C_ASSERT(sizeof(CHTMLAtom) == 0x50);
+C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_Font) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_rc) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_nLine) == (sizeof(void*) == 8 ? 80 : 0x40));
+C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_nAscent) == (sizeof(void*) == 8 ? 72 : 0x38));
+C_ASSERT(FIELD_OFFSET(CHTMLAtom, m_bHover) == (sizeof(void*) == 8 ? 96 : 0x48));
+C_ASSERT(sizeof(CHTMLAtom) == (sizeof(void*) == 8 ? 104 : 0x50));
 
 // The renderer (vftable 0x4959cc, 0x3C bytes), a member of CArticleWindow.
 class CHTMLDrawer
@@ -155,6 +155,6 @@ public:
     CObArray    m_arrLinks;         // +28  the link atoms
 };
 
-C_ASSERT(FIELD_OFFSET(CHTMLDrawer, m_arrLines) == 0x14);
-C_ASSERT(FIELD_OFFSET(CHTMLDrawer, m_arrLinks) == 0x28);
-C_ASSERT(sizeof(CHTMLDrawer) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CHTMLDrawer, m_arrLines) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(CHTMLDrawer, m_arrLinks) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CHTMLDrawer) == (sizeof(void*) == 8 ? 104 : 0x3C));

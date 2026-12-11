@@ -108,7 +108,7 @@ public:
     bool    m_bPositive;        // +10  sign of the last GetInt
 };
 
-C_ASSERT(sizeof(CTextLine) == 0x14);
+C_ASSERT(sizeof(CTextLine) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // The line source (0x3C bytes, always a local of its caller; its destructor 0x4380b0 is the
 // generated one). bLineStartComments, bAnyLineEnd and bSkipSpaces are TRUE for type.txt and the
@@ -156,4 +156,4 @@ protected:
     BOOL        m_bSkipSpaces;          // +38
 };
 
-C_ASSERT(sizeof(CTextParser) == 0x3C);
+C_ASSERT(sizeof(CTextParser) == (sizeof(void*) == 8 ? 88 : 0x3C));

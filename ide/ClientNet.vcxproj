@@ -76,6 +76,7 @@
     <ClInclude Include="..\Common\Framework\ED_Action.h" />
     <ClInclude Include="..\Common\Framework\ED_POS.h" />
     <ClInclude Include="..\Common\Framework\FileTransMgrFM.h" />
+    <ClInclude Include="..\Common\Framework\LauncherHandle.h" />
     <ClInclude Include="..\Common\Framework\MassiveMsg.h" />
     <ClInclude Include="..\Common\Framework\PeerTable.h" />
   </ItemGroup>

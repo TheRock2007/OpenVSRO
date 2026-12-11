@@ -94,13 +94,13 @@ public:
     CWnd*       m_pOldFocus;                // +150
 };
 
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_aBitmaps) == 0x54);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_aDCs) == 0x74);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_rcUp) == 0xB4);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_byUpState) == 0xF4);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_anWidth) == 0xF8);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_dcBack) == 0x118);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_nRange) == 0x128);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_ptDrag) == 0x138);
-C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_pOldFocus) == 0x150);
-C_ASSERT(sizeof(CImgScrollBar) == 0x154);
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_aBitmaps) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_aDCs) == (sizeof(void*) == 8 ? 296 : 0x74));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_rcUp) == (sizeof(void*) == 8 ? 424 : 0xB4));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_byUpState) == (sizeof(void*) == 8 ? 488 : 0xF4));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_anWidth) == (sizeof(void*) == 8 ? 492 : 0xF8));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_dcBack) == (sizeof(void*) == 8 ? 528 : 0x118));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_nRange) == (sizeof(void*) == 8 ? 560 : 0x128));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_ptDrag) == (sizeof(void*) == 8 ? 576 : 0x138));
+C_ASSERT(FIELD_OFFSET(CImgScrollBar, m_pOldFocus) == (sizeof(void*) == 8 ? 600 : 0x150));
+C_ASSERT(sizeof(CImgScrollBar) == (sizeof(void*) == 8 ? 608 : 0x154));

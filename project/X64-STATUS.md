@@ -89,8 +89,8 @@ and initialization fails if loading fails. This repository contains its interfac
 implementation source. A compatible AMD64 implementation is required to preserve that feature.
 AGENT_XTRAP_DETECTION_OFF does not remove the load/initialization. No anti-cheat checks were
 disabled. Launcher now uses locally prepared official ATL/MFC packages matching MSVC 14.44.35207.
-All five Microsoft payload hashes are verified before extraction. The real native launcher
-build now passes the missing-MFC-header stage and fails on inherited application layout checks;
+All five Microsoft payload hashes are verified before extraction. The native launcher
+build now succeeds after the application memory-layout and callback ports;
 modern compiler selection alone does not resolve source ABI or external binary compatibility.
 
 ## Reproduce and inspect
@@ -170,7 +170,8 @@ The final x86 run also passes native contract and spot serialization tests. The 
 seven AMD64 server programs, SMC/plugins, GFX and both allocation-pool variants were rebuilt
 or reverified successfully alongside these changes; their native tests pass.
 
-SR_GameServer.exe, sro_client.exe and Silkroad.exe still do not have successful AMD64 builds.
+SR_GameServer.exe and sro_client.exe still do not have successful AMD64 builds.
+Silkroad.exe now builds as AMD64; see the launcher validation below.
 Remaining GameServer class declarations, raw offsets and local pointer conversions continue
 to fail native compilation. The complete target must continue returning failure until all
 required AMD64 outputs are produced and verified.
@@ -221,8 +222,7 @@ SSO-boundary and heap-backed ASCII names preserve the original 16-byte scalar
 framing and round-trip without serializing native string or pointer internals.
 
 The latest full AMD64 GameServer attempt still fails in item pointer conversions,
-composite timed jobs, world-controller and arena layouts. The client EXE and launcher
-are also incomplete. Passing focused tests does not establish gameplay compatibility.
+composite timed jobs, world-controller and arena layouts. The game client EXE is also incomplete; the launcher subsequently built as AMD64. Passing focused tests does not establish gameplay compatibility.
 
 ## Typed summon and teleport follow-up
 
@@ -241,3 +241,30 @@ storage-operation/object declarations; no AMD64 GameServer EXE is claimed.
 Client dungeon block/object declarations also retain x86 guards beside measured
 AMD64 offsets. The client_record_tests translation unit compiles those declarations;
 their loader remains field-by-field and fixed-width. The AMD64 resource tests pass.
+
+## Native launcher build and focused validation
+
+Silkroad.exe now builds as AMD64 (PE 0x8664) in build/x64/Client and as x86
+(PE 0x014C) in build/x86/Client. Measured native guards cover its MFC UI classes,
+network data, peer table, file-transfer policies and archive streams. Original x86
+layout guards are retained. Wire IDs, file headers and resource structures remain fixed-width.
+
+CAutoFileManager accepts PFN_FM_CALLBACK directly on both architectures. PackCallback
+has the actual three-argument callback signature; callers no longer truncate function
+addresses. gfx_tests links the production DLL owner, loads the actual GFX DLL, checks
+manager ownership, triggers the callback through the DLL and verifies release/unload,
+alongside the existing plain-file and encrypted-PK2 persistence tests. These pass on x86
+and AMD64. No test opens a live game resource container.
+
+The network start context preserves HWND, and the launcher/client decimal command-line
+handshake shares native-width formatting/parsing. client_record_tests checks a value with
+nonzero upper pointer bits on AMD64, including parsing followed by ordinary client arguments.
+ShellExecute status comparisons also retain their native result width.
+
+test_launcher_resources.py verifies the PE machine, seven dialog templates and main icon
+of both launcher outputs by mapping resources without executing application code. GUI startup,
+patch-server connectivity, launching the game and live SQL/gameplay remain untested.
+
+Remaining unbuilt AMD64 programs: SR_GameServer.exe and sro_client.exe. The complete target
+must continue reporting failure until both build and all required runtime dependencies and
+integration checks are satisfied.

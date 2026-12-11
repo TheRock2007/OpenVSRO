@@ -15,11 +15,11 @@ struct CLIENTNET_SHARED : public SClientNetSharedBase<LString>
 {
 };
 
-C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, dwFileCount) == 0x20);
-C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, pCurrentFile) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, b34) == 0x34);
-C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, dw38) == 0x38);
-C_ASSERT(sizeof(CLIENTNET_SHARED) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, dwFileCount) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, pCurrentFile) == (sizeof(void*) == 8 ? 56 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, b34) == (sizeof(void*) == 8 ? 68 : 0x34));
+C_ASSERT(FIELD_OFFSET(CLIENTNET_SHARED, dw38) == (sizeof(void*) == 8 ? 72 : 0x38));
+C_ASSERT(sizeof(CLIENTNET_SHARED) == (sizeof(void*) == 8 ? 80 : 0x3C));
 
 // The launcher's network object (g_ClientNet 0x50cab0, vftable 32 slots). The framework base
 // has the slots 0..28 (launcher addresses: Start 0x402420, Shutdown 0x402950, RequestShardList /
@@ -49,8 +49,8 @@ public:
     virtual ~CClientNet();                                                          // 31
 };
 
-C_ASSERT(FIELD_OFFSET(CClientNet, m_NetEngine) == 8);
-C_ASSERT(sizeof(CClientNet) == 0x3E0);
+C_ASSERT(FIELD_OFFSET(CClientNet, m_NetEngine) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(sizeof(CClientNet) == (sizeof(void*) == 8 ? 1512 : 0x3E0));
 
 // 0x50ca70
 extern CLIENTNET_SHARED g_ClientNetShared;

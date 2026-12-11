@@ -64,10 +64,10 @@ public:
     HGDIOBJ             m_hOldFont;             // +B8
 };
 
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_byIndex) == 0x54);
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_rcClient) == 0x5C);
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcBack) == 0x78);
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcBg) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcSelect) == 0xA0);
-C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_hFont) == 0xB4);
-C_ASSERT(sizeof(CDivisionInfoButton) == 0xBC);
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_byIndex) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_rcClient) == (sizeof(void*) == 8 ? 248 : 0x5C));
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcBack) == (sizeof(void*) == 8 ? 280 : 0x78));
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcBg) == (sizeof(void*) == 8 ? 320 : 0x8C));
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_dcSelect) == (sizeof(void*) == 8 ? 360 : 0xA0));
+C_ASSERT(FIELD_OFFSET(CDivisionInfoButton, m_hFont) == (sizeof(void*) == 8 ? 400 : 0xB4));
+C_ASSERT(sizeof(CDivisionInfoButton) == (sizeof(void*) == 8 ? 416 : 0xBC));

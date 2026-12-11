@@ -30,6 +30,6 @@ public:
     DWORD   m_dw18;         // +18  set to 0, not used
 };
 
-C_ASSERT(FIELD_OFFSET(CMStream, m_pCur) == 4);
-C_ASSERT(FIELD_OFFSET(CMStream, m_dwRead) == 0x14);
-C_ASSERT(sizeof(CMStream) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CMStream, m_pCur) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CMStream, m_dwRead) == (sizeof(void*) == 8 ? 28 : 0x14));
+C_ASSERT(sizeof(CMStream) == (sizeof(void*) == 8 ? 40 : 0x1C));

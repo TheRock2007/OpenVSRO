@@ -20,7 +20,7 @@ struct DIVISION_GATEWAY
     LString     strAddress;     // +4   host name or IP
 };
 
-C_ASSERT(sizeof(DIVISION_GATEWAY) == 0x20);
+C_ASSERT(sizeof(DIVISION_GATEWAY) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 typedef LVector<DIVISION_GATEWAY>::Type DivisionGatewayVector;
 
@@ -31,8 +31,8 @@ struct DIVISION_INFO
     DivisionGatewayVector   vecGateways;    // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(DIVISION_INFO, vecGateways) == 0x1C);
-C_ASSERT(sizeof(DIVISION_INFO) == 0x2C);
+C_ASSERT(FIELD_OFFSET(DIVISION_INFO, vecGateways) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(DIVISION_INFO) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
 typedef LVector<DIVISION_INFO*>::Type DivisionVector;
 

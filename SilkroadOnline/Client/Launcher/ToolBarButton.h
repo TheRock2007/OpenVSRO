@@ -49,9 +49,9 @@ public:
     HGDIOBJ     m_hOldFont;             // +A8
 };
 
-C_ASSERT(FIELD_OFFSET(CToolBarButton, m_byIndex) == 0x54);
-C_ASSERT(FIELD_OFFSET(CToolBarButton, m_bHover) == 0x6C);
-C_ASSERT(FIELD_OFFSET(CToolBarButton, m_dcBack) == 0x78);
-C_ASSERT(FIELD_OFFSET(CToolBarButton, m_dcBg) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CToolBarButton, m_hFont) == 0xA0);
-C_ASSERT(sizeof(CToolBarButton) == 0xAC);
+C_ASSERT(FIELD_OFFSET(CToolBarButton, m_byIndex) == (sizeof(void*) == 8 ? 232 : 0x54));
+C_ASSERT(FIELD_OFFSET(CToolBarButton, m_bHover) == (sizeof(void*) == 8 ? 256 : 0x6C));
+C_ASSERT(FIELD_OFFSET(CToolBarButton, m_dcBack) == (sizeof(void*) == 8 ? 272 : 0x78));
+C_ASSERT(FIELD_OFFSET(CToolBarButton, m_dcBg) == (sizeof(void*) == 8 ? 312 : 0x8C));
+C_ASSERT(FIELD_OFFSET(CToolBarButton, m_hFont) == (sizeof(void*) == 8 ? 352 : 0xA0));
+C_ASSERT(sizeof(CToolBarButton) == (sizeof(void*) == 8 ? 376 : 0xAC));

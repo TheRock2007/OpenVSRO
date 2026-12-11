@@ -52,9 +52,9 @@ public:
     EMPTY_MEMBER        m_Empty;            // +10
 };
 
-C_ASSERT(FIELD_OFFSET(CDivisionManager, m_pParent) == 4);
-C_ASSERT(FIELD_OFFSET(CDivisionManager, m_pDivisions) == 0xC);
-C_ASSERT(FIELD_OFFSET(CDivisionManager, m_Empty) == 0x10);
+C_ASSERT(FIELD_OFFSET(CDivisionManager, m_pParent) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CDivisionManager, m_pDivisions) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(CDivisionManager, m_Empty) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // 0x4b9018
 extern CDivisionManager g_DivisionManager;

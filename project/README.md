@@ -12,6 +12,7 @@ There are no separate competing build configurations in project/ or the IDE.
 ./build.ps1
 ./build.ps1 -Target @('servers','gameserver','smc_all','framework_resources')
 ./build.ps1 -Target client
+./build.ps1 -Target launcher
 ./build.ps1 -Configuration Release -Rebuild
 ./build.ps1 -Architecture x86 -Target server_suite
 ./build.ps1 -Target native_tests
@@ -136,6 +137,7 @@ is installed. Do not rebase published history or force-push.
 python project/tests/test_workflow.py
 python project/tests/test_server_cfg.py
 python project/tests/test_layout.py
+python project/tests/test_launcher_resources.py --architecture x64
 ./build.ps1 -Target native_tests
 ./build.ps1 -Target smc_tests
 ./build.ps1 -Target gfx_tests

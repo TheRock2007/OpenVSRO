@@ -12,7 +12,7 @@ struct CLIENT_FARM : public SClientFarmBase<LString>
 {
 };
 
-C_ASSERT(sizeof(CLIENT_FARM) == 0x20);
+C_ASSERT(sizeof(CLIENT_FARM) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // A shard of the shard list of 0xA101 (0x28 bytes).
 struct CLIENT_SHARD
@@ -34,17 +34,17 @@ struct CLIENT_SHARD
     BYTE        byFarmID;               // +25 only sent in the list formats 1 and 4
 };
 
-C_ASSERT(FIELD_OFFSET(CLIENT_SHARD, wCurUsers) == 0x20);
-C_ASSERT(FIELD_OFFSET(CLIENT_SHARD, byFarmID) == 0x25);
-C_ASSERT(sizeof(CLIENT_SHARD) == 0x28);
+C_ASSERT(FIELD_OFFSET(CLIENT_SHARD, wCurUsers) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(CLIENT_SHARD, byFarmID) == (sizeof(void*) == 8 ? 45 : 0x25));
+C_ASSERT(sizeof(CLIENT_SHARD) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 // A notice of 0xA104 (0x48 bytes). The generated destructor is 0x402010.
 struct CLIENT_NOTICE : public SClientNoticeBase<LString>
 {
 };
 
-C_ASSERT(FIELD_OFFSET(CLIENT_NOTICE, Date) == 0x38);
-C_ASSERT(sizeof(CLIENT_NOTICE) == 0x48);
+C_ASSERT(FIELD_OFFSET(CLIENT_NOTICE, Date) == (sizeof(void*) == 8 ? 64 : 0x38));
+C_ASSERT(sizeof(CLIENT_NOTICE) == (sizeof(void*) == 8 ? 80 : 0x48));
 
 // The framework part of the state, with the launcher's locked pool (CPoolAllocator, as LString).
 typedef CClientNetDataBase<CPoolAllocator, CLIENT_FARM, CLIENT_SHARD, CLIENT_NOTICE>
@@ -78,19 +78,19 @@ public:
     CPeerTable              m_PeerTable;        // +248
 };
 
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_dwLoginToken) == 0x38);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_strServerHost) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_listPatchFiles) == 0xDC);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_FileTransMgr) == 0x104);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_strClientPath) == 0x13C);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_RecvQueue) == 0x15C);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_vecNotices) == 0x1BC);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_bUseMsgQueue) == 0x1CC);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_byLoginFlag) == 0x208);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_ServerAddr) == 0x20C);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_strLocalHostName) == 0x224);
-C_ASSERT(FIELD_OFFSET(CClientNetData, m_PeerTable) == 0x248);
-C_ASSERT(sizeof(CClientNetData) == 0x2A0);
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_dwLoginToken) == (sizeof(void*) == 8 ? 72 : 0x38));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_strServerHost) == (sizeof(void*) == 8 ? 160 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_listPatchFiles) == (sizeof(void*) == 8 ? 272 : 0xDC));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_FileTransMgr) == (sizeof(void*) == 8 ? 328 : 0x104));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_strClientPath) == (sizeof(void*) == 8 ? 416 : 0x13C));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_RecvQueue) == (sizeof(void*) == 8 ? 456 : 0x15C));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_vecNotices) == (sizeof(void*) == 8 ? 608 : 0x1BC));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_bUseMsgQueue) == (sizeof(void*) == 8 ? 632 : 0x1CC));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_byLoginFlag) == (sizeof(void*) == 8 ? 704 : 0x208));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_ServerAddr) == (sizeof(void*) == 8 ? 708 : 0x20C));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_strLocalHostName) == (sizeof(void*) == 8 ? 736 : 0x224));
+C_ASSERT(FIELD_OFFSET(CClientNetData, m_PeerTable) == (sizeof(void*) == 8 ? 784 : 0x248));
+C_ASSERT(sizeof(CClientNetData) == (sizeof(void*) == 8 ? 936 : 0x2A0));
 
 // 0x4cb9f4
 extern CClientNetData* g_pClientNetData;

@@ -10,6 +10,7 @@
 #include "SilkroadOnline/Client/client/SLight.h"
 #include "SilkroadOnline/Client/client/CRTDunBlock.h"
 #include "GFXFileManager/JArchiveFm.h"
+#include "Common/Framework/LauncherHandle.h"
 
 static void Require(bool condition, const char* message)
 {
@@ -57,6 +58,15 @@ static void CheckRecord(size_t length)
 
 int main()
 {
+    const UINT_PTR handleValue = sizeof(void*) == 8
+        ? static_cast<UINT_PTR>(0x1234567887654321ui64) : static_cast<UINT_PTR>(0x87654321u);
+    HWND window = reinterpret_cast<HWND>(handleValue);
+    char handleText[LAUNCHER_HANDLE_TEXT_CAPACITY];
+    LauncherWindowToText(window, handleText);
+    Require(LauncherWindowFromText(handleText) == window,
+            "launcher/client handshake retains all native handle bits");
+    Require(LauncherWindowFromText("123 /1 2 3") == reinterpret_cast<HWND>(UINT_PTR(123)),
+            "handshake accepts the remaining launcher command-line arguments");
     CheckRecord(0);
     CheckRecord(7);
     CheckRecord(15);

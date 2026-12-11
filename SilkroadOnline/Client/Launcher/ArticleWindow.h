@@ -80,12 +80,12 @@ public:
     bool            m_bOverLink;        // +274
 };
 
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_HTMLDrawer) == 0x74);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_Font) == 0xB0);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_ScrollBar) == 0xD0);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_back) == 0x224);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_bg) == 0x238);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_rcClient) == 0x24C);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_str268) == 0x268);
-C_ASSERT(FIELD_OFFSET(CArticleWindow, m_bOverLink) == 0x274);
-C_ASSERT(sizeof(CArticleWindow) == 0x278);
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_HTMLDrawer) == (sizeof(void*) == 8 ? 304 : 0x74));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_Font) == (sizeof(void*) == 8 ? 408 : 0xB0));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_ScrollBar) == (sizeof(void*) == 8 ? 448 : 0xD0));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_back) == (sizeof(void*) == 8 ? 1056 : 0x224));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_bg) == (sizeof(void*) == 8 ? 1096 : 0x238));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_rcClient) == (sizeof(void*) == 8 ? 1136 : 0x24C));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_str268) == (sizeof(void*) == 8 ? 1168 : 0x268));
+C_ASSERT(FIELD_OFFSET(CArticleWindow, m_bOverLink) == (sizeof(void*) == 8 ? 1192 : 0x274));
+C_ASSERT(sizeof(CArticleWindow) == (sizeof(void*) == 8 ? 1200 : 0x278));

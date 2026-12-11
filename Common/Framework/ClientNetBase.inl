@@ -16,10 +16,10 @@
 #include "Common/Framework/ClientProcessBase.h"
 
 template <class TData, class TShared>
-BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, DWORD dwTaskParam, BYTE byLocale,
+BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, HWND hNotifyWindow, BYTE byLocale,
                                            const char* pszClientName, DWORD dwVersion,
                                            const GatewayAddrMap* pGateways, BYTE* pbyGatewayID,
-                                           WORD wPort, const char* pszClientPath, DWORD,
+                                           WORD wPort, const char* pszClientPath, void*,
                                            DWORD bUseMsgQueue)
 {
     g_pClientNetData->m_bConnecting = 1;
@@ -52,7 +52,7 @@ BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, DWORD dwTaskParam,
         }
         if (!g_pBSNet->RegisterProactor(g_dwClientTaskID, NULL,
                                         &CClientProcess::classCClientProcess,
-                                        (void*)(DWORD_PTR)dwTaskParam))
+                                        hNotifyWindow))
         {
             Shutdown();
             g_pClientNetData->m_bConnecting = 0;
@@ -75,7 +75,7 @@ BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, DWORD dwTaskParam,
     g_pClientNetData->m_byLocale = byLocale;
     g_pClientNetData->m_dwVersion = dwVersion;
     g_pClientNetData->m_dwStartMode = dwStartMode;
-    g_pClientNetData->m_dwTaskParam = dwTaskParam;
+    g_pClientNetData->m_hNotifyWindow = hNotifyWindow;
 
     hostent* pHost = gethostbyname("localhost");
     if (!pHost)

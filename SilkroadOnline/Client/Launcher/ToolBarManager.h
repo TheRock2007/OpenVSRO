@@ -45,9 +45,9 @@ public:
     ToolBarButtonVector     m_vecButtons;       // +24
 };
 
-C_ASSERT(FIELD_OFFSET(CToolBarManager, m_strClientPath) == 8);
-C_ASSERT(FIELD_OFFSET(CToolBarManager, m_vecButtons) == 0x24);
-C_ASSERT(sizeof(CToolBarManager) == 0x34);
+C_ASSERT(FIELD_OFFSET(CToolBarManager, m_strClientPath) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CToolBarManager, m_vecButtons) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(sizeof(CToolBarManager) == (sizeof(void*) == 8 ? 72 : 0x34));
 
 // 0x4c9040
 extern CToolBarManager g_ToolBarManager;

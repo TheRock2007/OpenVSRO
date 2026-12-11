@@ -98,7 +98,7 @@ BOOL CToolBarManager::OnButtonClicked(BYTE byIndex)
         LString strUrl = GetRefLinkUrl(LINK_HOMEPAGE);
         if (strUrl.size() == 0)
             return FALSE;
-        if ((int)(INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
+        if ((INT_PTR)ShellExecuteA(NULL, "open", szFile, strUrl.c_str(), NULL,
                                         SW_SHOWNORMAL) < 32)
         {
             ::MessageBoxA(NULL, "Explorer Execute ERROR", "Silkroad Online", 0);

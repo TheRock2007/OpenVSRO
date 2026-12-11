@@ -35,3 +35,4 @@ toolchain/d3dx/
 toolchain/dx9/
 toolchain/rustup/
 toolchain/cargo/
+toolchain/atlmfc/

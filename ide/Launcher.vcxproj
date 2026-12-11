@@ -45,7 +45,7 @@
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\Client\Silkroad.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;AUTOFILEMANAGER_LAUNCHER;BS_LINKS_MFC;BS_CONTAINER_ALLOCATOR_HEADER=&quot;BSLib/PoolAllocator.h&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\atlmfc\14.44.35207\include;$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x64\Client\Silkroad.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -58,7 +58,7 @@
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x86\Client\Silkroad.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);AUTOFILEMANAGER_LAUNCHER;BS_LINKS_MFC;BS_CONTAINER_ALLOCATOR_HEADER=&quot;BSLib/PoolAllocator.h&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\atlmfc\14.44.35207\include;$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x86\Client\Silkroad.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -71,7 +71,7 @@
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x64\Client\Silkroad.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>WIN32;NDEBUG;_WIN64;_WINDOWS;_WIN32_WINNT=0x0601;WIN32_LEAN_AND_MEAN;_ITERATOR_DEBUG_LEVEL=0;AUTOFILEMANAGER_LAUNCHER;BS_LINKS_MFC;BS_CONTAINER_ALLOCATOR_HEADER=&quot;BSLib/PoolAllocator.h&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\atlmfc\14.44.35207\include;$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x64\Client\Silkroad.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x64\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -84,7 +84,7 @@
     <NMakeCleanCommandLine>$(OpenVsroBuild) -CleanOnly</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\x86\Client\Silkroad.exe</NMakeOutput>
     <NMakePreprocessorDefinitions>$(OpenVsroDefines);AUTOFILEMANAGER_LAUNCHER;BS_LINKS_MFC;BS_CONTAINER_ALLOCATOR_HEADER=&quot;BSLib/PoolAllocator.h&quot;;_WIN32_WINNT=0x0601;_ITERATOR_DEBUG_LEVEL=0;_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)toolchain\atlmfc\14.44.35207\include;$(RepoRoot)toolchain\d3dx\build\native\include;$(RepoRoot)SilkroadOnline\Client;$(RepoRoot)SilkroadOnline;$(RepoRoot)ThirdParty\zlib-1.1.4</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\x86\Client\Silkroad.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\x86\Client</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
