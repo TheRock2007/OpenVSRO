@@ -1,6 +1,6 @@
 #include "SR_GameServer/GCOSInventoryOP.h"
 
-C_ASSERT(FIELD_OFFSET(CGCOSInventoryOP, m_bInUse) == 0x08);
+C_ASSERT(FIELD_OFFSET(CGCOSInventoryOP, m_bInUse) == (sizeof(void*) == 8 ? 16 : 0x08));
 
 // sub_4BCCF0 / sub_4BCDB0 / sub_4BCEB0 (the pool), CGCOSInventoryOP::vf44 (0x4BB820).
 GSTORAGEOP_IMPLEMENT_POOL(CGCOSInventoryOP)

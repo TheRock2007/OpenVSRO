@@ -27,7 +27,7 @@ namespace
 {
 
 // The actions of the tactics (+E8) as the states call them.
-inline int AI_Act(AI::CTactics* pTactics, int nAction, DWORD dwParam1, DWORD dwParam2)
+inline int AI_Act(AI::CTactics* pTactics, int nAction, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     return (pTactics->*pTactics->m_apfnAction[nAction])(dwParam1, dwParam2);
 }
@@ -62,7 +62,7 @@ int CAIState::UpdateIdle()
 // ---------------------------------------------------------------------------------------------
 // IDLE / EMOTION
 
-int CAIState_IDLE::Enter(DWORD dwParam1, DWORD dwParam2)
+int CAIState_IDLE::Enter(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CAIState::Enter(dwParam1, dwParam2);
     m_dwDuration = AI_GetRandomDelay(GetStateID());
@@ -116,7 +116,7 @@ int CAIState_EMOTION::Update()
 // ---------------------------------------------------------------------------------------------
 // WANDER
 
-int CAIState_WANDER::Enter(DWORD dwParam1, DWORD dwParam2)
+int CAIState_WANDER::Enter(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pOwner = m_pTactics->m_pOwner;
     if (!(0.0f < pOwner->m_fRunSpeed))
@@ -167,7 +167,7 @@ int CAIState_WANDER::OnCSNM08(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // BATTLE
 
-int CAIState_BATTLE::Enter(DWORD dwParam1, DWORD dwParam2)
+int CAIState_BATTLE::Enter(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CAIState::Enter(dwParam1, dwParam2);
     m_pTactics->SetTimer(3, 100, 0, g_dwAITick, 0);
@@ -235,14 +235,14 @@ int CAIState_BATTLE::Leave()
     return 0;
 }
 
-int CAIState_BATTLE::OnCSNM02(DWORD dwParam1, DWORD dwParam2)
+int CAIState_BATTLE::OnCSNM02(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (AI_Act(m_pTactics, 5, dwParam1, 0))
         m_pTactics->ChangeState(AI_STATE_IDLE, 0, 0);
     return 0;
 }
 
-int CAIState_BATTLE::OnCSNM14(DWORD dwParam1, DWORD dwParam2)
+int CAIState_BATTLE::OnCSNM14(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (AI_Act(m_pTactics, 1, dwParam1, 0))
         m_pTactics->ChangeState(AI_STATE_IDLE, 0, 0);

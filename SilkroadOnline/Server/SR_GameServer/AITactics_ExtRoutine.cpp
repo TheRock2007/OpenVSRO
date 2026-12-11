@@ -1111,23 +1111,23 @@ BOOL AI::CTactics::Slot21(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 0: the skill attack
 
-int AI::CTactics::Act_5472A0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5472A0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (m_TimeManager.CheckTimer(5, g_dwAITick) <= 0)
         return 2;
-    DWORD dwSkill = m_pSkill->GetCurrentSkill();
-    if (!dwSkill)
+    const RefSkill* pSelectedSkill = m_pSkill->GetCurrentSkill();
+    if (!pSelectedSkill)
     {
-        m_pSkill->ChooseSkill(this, pTarget, &dwSkill);
-        if (!dwSkill)
+        m_pSkill->ChooseSkill(this, pTarget, &pSelectedSkill);
+        if (!pSelectedSkill)
             return 1;
     }
-    const RefSkill* pSkill = (const RefSkill*)(DWORD_PTR)dwSkill;
+    const RefSkill* pSkill = pSelectedSkill;
     m_pSkill->SetCurrentSkill(pSkill);
     SetSkillBattleRange(pTarget, pSkill);
     m_TimeManager.SetTimer(m_pSkill->m_dw48, 5, 0, g_dwAITick, 0);
-    if (!m_pSkill->CanUseSkill(this, pTarget, dwSkill))
+    if (!m_pSkill->CanUseSkill(this, pTarget, pSelectedSkill))
     {
         // Timer 5 is due again (its time 0).
         m_TimeManager.m_vecTimer.at(5).dwTime = 0;
@@ -1144,7 +1144,7 @@ int AI::CTactics::Act_5472A0(DWORD dwParam1, DWORD dwParam2)
 // Action 1: the aggro of an attack. dwParam1 points to the attack (attacker ID, damage, aggro
 // bonus, aggro percent); dwParam2 receives the target slot (0 current, 1 reserve, 2 none).
 
-int AI::CTactics::Act_5473C0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5473C0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     const int* pnAttack = (const int*)(DWORD_PTR)dwParam1;
     DWORD* pdwSlot = (DWORD*)(DWORD_PTR)dwParam2;
@@ -1216,7 +1216,7 @@ int AI::CTactics::Act_5473C0(DWORD dwParam1, DWORD dwParam2)
 // Action 2: the aggro of the party of an attacking player goes to the nearest monsters.
 // dwParam1 points to the attack (attacker ID, a value set to 0, the aggro).
 
-int AI::CTactics::Act_547570(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_547570(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     int* pnAttack = (int*)(DWORD_PTR)dwParam1;
     if (!pnAttack || !pnAttack[2])
@@ -1314,7 +1314,7 @@ int AI::CTactics::Act_547570(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 3: a running owner whose run speed differs from the reference gets 100 % speed.
 
-int AI::CTactics::Act_547860(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_547860(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pOwner = m_pOwner;
     if (pOwner->m_Move.bySpeedMode == 1)
@@ -1333,7 +1333,7 @@ int AI::CTactics::Act_547860(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 4: the target scans (dwParam1 nonzero: scan whatever m_b168 says)
 
-int AI::CTactics::Act_5478F0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5478F0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_pOwner->IsCOS() != 1 && m_TimeManager.CheckTimer(1, g_dwAITick) > 0
         && (dwParam1 || !m_b168 || m_b168 == 3))
@@ -1371,7 +1371,7 @@ int AI::CTactics::Act_5478F0(DWORD dwParam1, DWORD dwParam2)
     return 0;
 }
 
-int AI::CTactics::Act_547AD0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_547AD0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_TimeManager.CheckTimer(1, g_dwAITick) > 0 && (dwParam1 || !m_b168 || m_b168 == 3))
     {
@@ -1389,7 +1389,7 @@ int AI::CTactics::Act_547AD0(DWORD dwParam1, DWORD dwParam2)
 
 // The scan of a COS or mercenary owner (slot 19): its enemies, else the nearer target of the
 // leader +14C.
-int AI::CTactics::Act_547C70(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_547C70(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_TimeManager.CheckTimer(1, g_dwAITick) <= 0)
         return 0;
@@ -1447,7 +1447,7 @@ int AI::CTactics::Act_547C70(DWORD dwParam1, DWORD dwParam2)
 }
 
 // The scan of slot 21: the monsters around.
-int AI::CTactics::Act_547F40(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_547F40(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_TimeManager.CheckTimer(1, g_dwAITick) > 0)
     {
@@ -1467,7 +1467,7 @@ int AI::CTactics::Act_547F40(DWORD dwParam1, DWORD dwParam2)
 // Action 5: an attack (dwParam1 as for action 1) goes to action 1, then the target may change
 // (reference b20: 1 the attacker, 2 SelectTarget with the slot action 1 gave).
 
-int AI::CTactics::Act_548090(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548090(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     const int* pnAttack = (const int*)(DWORD_PTR)dwParam1;
     DWORD dwID = (DWORD)pnAttack[0];
@@ -1501,7 +1501,7 @@ int AI::CTactics::Act_548090(DWORD dwParam1, DWORD dwParam2)
 
 // 1 for the reference modes b89 1 and 2 (and 3 below HP grade 2), else 1 when the target is
 // out of the pursuit range.
-int AI::CTactics::Act_548120(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548120(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (m_pRef->dw90 & 4)
@@ -1517,7 +1517,7 @@ int AI::CTactics::Act_548120(DWORD dwParam1, DWORD dwParam2)
 
 // Tactics flag 4: a player with a trader's cart (a COS's owner) 15 nearer than the target
 // becomes the target.
-int AI::CTactics::Act_5481A0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5481A0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (!(m_pRef->dw90 & 4))
@@ -1544,7 +1544,7 @@ int AI::CTactics::Act_5481A0(DWORD dwParam1, DWORD dwParam2)
 }
 
 // Tactics flag 0x80: the same with a thief.
-int AI::CTactics::Act_548270(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548270(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (!(m_pRef->dw90 & 0x80))
@@ -1572,7 +1572,7 @@ int AI::CTactics::Act_548270(DWORD dwParam1, DWORD dwParam2)
 
 // Both flags: a target beyond the battle range is swapped for a reserve within it; 1 when the
 // squad refused it.
-int AI::CTactics::Act_548340(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548340(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (m_fBattleRange < m_pOwner->GetPlaceDistance(pTarget) && m_aTarget[1].dwID)
@@ -1591,7 +1591,7 @@ int AI::CTactics::Act_548340(DWORD dwParam1, DWORD dwParam2)
 // Action 7: the run mode against the target (dwParam1 the target, dwParam2 the BYTE mode: 0xFF
 // none, 1 beyond the reference range, 2 / 3 near / far after 5 s on the target)
 
-int AI::CTactics::Act_5483C0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5483C0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     BYTE* pbyMode = (BYTE*)(DWORD_PTR)dwParam2;
@@ -1616,7 +1616,7 @@ int AI::CTactics::Act_5483C0(DWORD dwParam1, DWORD dwParam2)
     return 2;
 }
 
-int AI::CTactics::Act_5484B0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5484B0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     BYTE* pbyMode = (BYTE*)(DWORD_PTR)dwParam2;
@@ -1646,7 +1646,7 @@ int AI::CTactics::Act_5484B0(DWORD dwParam1, DWORD dwParam2)
 
 // A monster follows its leader: 65 or more away it gives up; within its BC radius (and not
 // moving) it steps to a random place around the leader.
-int AI::CTactics::Act_5485B0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5485B0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     BYTE* pbyResult = (BYTE*)(DWORD_PTR)dwParam2;
     if (!m_dw14C || m_TimeManager.CheckTimer(7, g_dwAITick) <= 0)
@@ -1692,7 +1692,7 @@ int AI::CTactics::Act_5485B0(DWORD dwParam1, DWORD dwParam2)
 
 // A COS or mercenary (slot 19): gives up a living leader near enough in the regions once it
 // is 200 (a monster leader: its largest skill range + 200) or more away.
-int AI::CTactics::Act_5487B0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5487B0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     BYTE* pbyResult = (BYTE*)(DWORD_PTR)dwParam2;
     if (!m_dw14C || m_TimeManager.CheckTimer(7, g_dwAITick) <= 0)
@@ -1716,7 +1716,7 @@ int AI::CTactics::Act_5487B0(DWORD dwParam1, DWORD dwParam2)
 }
 
 // A pet (slot 18): gives up a living leader more than 66 away unless it is in state 3.
-int AI::CTactics::Act_5488B0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5488B0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     BYTE* pbyResult = (BYTE*)(DWORD_PTR)dwParam2;
     if (!m_dw14C || m_TimeManager.CheckTimer(7, g_dwAITick) <= 0)
@@ -1733,7 +1733,7 @@ int AI::CTactics::Act_5488B0(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 9: the call for help (once)
 
-int AI::CTactics::Act_548950(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548950(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     DWORD dwKind = m_pRef->dw90;
     // BUG(GS-991): the HP grade is never negative, so the call for help never happens.
@@ -1750,7 +1750,7 @@ int AI::CTactics::Act_548950(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 10: the run mode (dwParam2 the BYTE result: 1 run, 0 walk)
 
-int AI::CTactics::Act_5489B0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5489B0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     BYTE* pbyRun = (BYTE*)(DWORD_PTR)dwParam2;
     CGObjChar* pOwner = m_pOwner;
@@ -1783,7 +1783,7 @@ int AI::CTactics::Act_5489B0(DWORD dwParam1, DWORD dwParam2)
 
 // A pet or mercenary (slots 18 / 19): runs, at the speed of its owner (dwParam1 points to the
 // float distance to the owner: from 80 on the owner's run speed, x 1.25 while it runs).
-int AI::CTactics::Act_548A30(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548A30(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     float fDist = *(const float*)(DWORD_PTR)dwParam1;
     BYTE* pbyRun = (BYTE*)(DWORD_PTR)dwParam2;
@@ -1832,20 +1832,20 @@ int AI::CTactics::Act_548A30(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 11: the chase (dwParam1 the target)
 
-int AI::CTactics::Act_548BE0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_548BE0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     return AI_ChaseToSquadPlace(this, (CGObjChar*)(DWORD_PTR)dwParam1, true);
 }
 
 // A pet (slot 18): the same without the detour.
-int AI::CTactics::Act_549040(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_549040(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     return AI_ChaseToSquadPlace(this, (CGObjChar*)(DWORD_PTR)dwParam1, false);
 }
 
 // Tactics flags 4 / 0x80: straight to the squad place in the same world; elsewhere through
 // the dungeon portals when the navigation reports a collision.
-int AI::CTactics::Act_549460(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_549460(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (!(0.0f < m_pOwner->m_fRunSpeed))
@@ -1878,7 +1878,7 @@ int AI::CTactics::Act_549460(DWORD dwParam1, DWORD dwParam2)
 
 // 2 when the place is reached or lies farther from home than the owner; outside the home
 // radius the owner's heading is mixed in (50 .. 150 %); a free step of 3 tries.
-int AI::CTactics::Act_5496C0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_5496C0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_TimeManager.CheckTimer(0, g_dwAITick) <= 0)
         return 0;
@@ -1923,7 +1923,7 @@ int AI::CTactics::Act_5496C0(DWORD dwParam1, DWORD dwParam2)
 
 // Tactics flags 4 / 0x80: straight to the place in the same world, else through the dungeon
 // portals (1 when that fails).
-int AI::CTactics::Act_549970(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_549970(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (m_TimeManager.CheckTimer(0, g_dwAITick) <= 0)
         return 0;
@@ -1950,7 +1950,7 @@ int AI::CTactics::Act_549970(DWORD dwParam1, DWORD dwParam2)
 // 1 within the BC radius + 50 of the target; else to a random distance beside the target, on
 // the side the owner stands (the obstacle direction of the target's heading turned by 90
 // degrees).
-int AI::CTactics::Act_549AC0(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_549AC0(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     GOBJ_PLACE place = pTarget->GetPlace();
@@ -2012,7 +2012,7 @@ int AI::CTactics::Act_549AC0(DWORD dwParam1, DWORD dwParam2)
 // A pet or mercenary (slots 18 / 19): far from its master's region it warps to the master;
 // within 60 it stays; else it runs to its slot of the master's positioner (the master's own
 // way added when the master moves farther than the way).
-int AI::CTactics::Act_549F80(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_549F80(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (!(m_pOwner->m_fRunSpeed > 0.0f))
@@ -2073,7 +2073,7 @@ int AI::CTactics::Act_549F80(DWORD dwParam1, DWORD dwParam2)
     return AI_FinishChase(this, &vDir, fLen, fAngle, &ownerPlace, true, AI_MOVE_CHECK_NEAR_XZ);
 }
 
-int AI::CTactics::Act_54A440(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_54A440(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     CGObjChar* pTarget = (CGObjChar*)(DWORD_PTR)dwParam1;
     if (!pTarget || m_pOwner->m_fRunSpeed <= 0.0f)
@@ -2096,7 +2096,7 @@ int AI::CTactics::Act_54A440(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // Action 15: to a place (dwParam1 the GOBJ_PLACE); 2 when it is reached
 
-int AI::CTactics::Act_54A570(DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::Act_54A570(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     const GOBJ_PLACE* pPlace = (const GOBJ_PLACE*)(DWORD_PTR)dwParam1;
     if (m_TimeManager.CheckTimer(0, g_dwAITick) > 0)

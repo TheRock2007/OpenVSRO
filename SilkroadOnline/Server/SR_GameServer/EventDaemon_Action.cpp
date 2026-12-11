@@ -34,18 +34,23 @@
 #include "BSLib/DB/Database.h"
 
 // CEventDaemon_Action::vf01
-BOOL CEventDaemon_Action::Init(DWORD dwParam1, DWORD dwParam2)
+BOOL CEventDaemon_Action::Init(CGEventDaemon* pDaemon, ED_Action* pAction)
 {
-    m_dwParam1 = dwParam1;
-    m_dwParam2 = dwParam2;
+    m_pDaemon = pDaemon;
+    m_pAction = pAction;
     return TRUE;
+}
+
+EDA_SpawnGObj* CEDA_ObjSpawner::GetSpawnData() const
+{
+    return static_cast<EDA_SpawnGObj*>(m_pAction);
 }
 
 // CEventDaemon_Action::vf02
 BOOL CEventDaemon_Action::Reset()
 {
-    m_dwParam1 = 0;
-    m_dwParam2 = 0;
+    m_pDaemon = 0;
+    m_pAction = 0;
     return FALSE;
 }
 
@@ -95,8 +100,8 @@ void CEDA_ObjSpawner::Release()
 // CEDA_ObjSpawner::vf02
 BOOL CEDA_ObjSpawner::Reset()
 {
-    m_dwParam1 = 0;
-    m_dwParam2 = 0;
+    m_pDaemon = 0;
+    m_pAction = 0;
     m_nLevel = -1;
     return FALSE;
 }
@@ -409,7 +414,7 @@ void CEDA_ObjSpawner::SpawnMonsters(int nTick, int nTickCount)
             GetRandomPlace(&movePlace, &moveTarget, 50.0f);
             CCmdSource* pCmd = pMob->m_pCmdSource;
             if (pCmd)
-                pCmd->OnEvent(22, (DWORD)&moveTarget, 0);
+                pCmd->OnEvent(22, (DWORD_PTR)&moveTarget, 0);
             else
                 BSAssertFail();
         }
@@ -462,7 +467,7 @@ int CEDA_ObjSpawner::SpawnItem(const ED_POS* pPos, const RefObjCommon* pRef, WOR
 // description goes to every player as 0x300C {0x0C0B, text}. Without texts: asserted, nothing.
 void CEDA_MessageShower::OnTick(DWORD dwTick, DWORD dwTickCount)
 {
-    EDA_ShowMsg* pShow = (EDA_ShowMsg*)m_dwParam2;
+    EDA_ShowMsg* pShow = static_cast<EDA_ShowMsg*>(m_pAction);
     int nCount = (int)pShow->m_vecText.size();
     if (nCount <= 0)
     {

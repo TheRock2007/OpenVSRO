@@ -385,7 +385,7 @@ void CGObjMob::SetRegion(void* pRegion)
 BOOL CGObjMob::ChangeRegionLink(void* pLink, DWORD dwArg2, BYTE byReason)
 {
     if (pLink && m_pCmdSource)
-        m_pCmdSource->OnEvent(13, (DWORD)pLink, 0);
+        m_pCmdSource->OnEvent(13, (DWORD_PTR)pLink, 0);
     return CGObjNPC::ChangeRegionLink(pLink, dwArg2, byReason);
 }
 

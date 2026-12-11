@@ -323,7 +323,7 @@ int CGObjCOS::FollowOwner()
         COS_FOLLOW_ARG arg;
         arg.dwKind = 1;
         arg.dwOwnerID = m_pOwner->m_dwGameID;
-        return m_pCmdSource->OnEvent(11, (DWORD)&arg, 0);
+        return m_pCmdSource->OnEvent(11, (DWORD_PTR)&arg, 0);
     }
     BSAssertFail();
     return SetLifeState(3, 0xFF, 0.0f);
@@ -474,7 +474,7 @@ WORD CGObjCOS::OnOwnerCommand(CMsg* pMsg)
         pMsg->Read(*(COS_CMD_POS*)&place.x);
         if (!RegionID::IsNear(&GetPlace().wRegionID, &place.wRegionID))
             return 4;
-        m_pCmdSource->OnEvent(0x1B, (DWORD)&place, 0);
+        m_pCmdSource->OnEvent(0x1B, (DWORD_PTR)&place, 0);
         return 1;
     }
 

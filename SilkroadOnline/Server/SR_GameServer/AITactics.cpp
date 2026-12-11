@@ -469,7 +469,7 @@ LONG AI::CTactics::ReleaseCmdMsg(CMsg* pMsg)
     return GetSingleton_CGameAI()->ReleaseCmdMsg(pMsg);
 }
 
-int AI::CTactics::OnEvent(int nEvent, DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::OnEvent(int nEvent, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (!m_pCurState)
     {
@@ -819,7 +819,7 @@ int AI::CTactics::ResetSquad()
         m_adwSquadData[i] = 0;
     m_pSquad = NULL;
     m_dwSquadSlot = 0;
-    m_pSkill->m_dwTarget = 0;
+    m_pSkill->m_pCurrentSkill = 0;
     return 0;
 }
 
@@ -827,7 +827,7 @@ AI::CAISkill* AI::CTactics::ClearSkillTarget()
 {
     CAISkill* pSkill = m_pSkill;
     if (pSkill)
-        pSkill->m_dwTarget = 0;
+        pSkill->m_pCurrentSkill = 0;
     return pSkill;
 }
 
@@ -877,7 +877,7 @@ int AI::CTactics::ProcessMsg()
     return 1;
 }
 
-CAIState* AI::CTactics::ChangeState(int nState, DWORD dwParam1, DWORD dwParam2)
+CAIState* AI::CTactics::ChangeState(int nState, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     if (nState < 0 || nState >= AI_STATE_COUNT)
         BSAssertFail();
@@ -1693,12 +1693,12 @@ int AI::CTactics::SetTimer(int nID, UINT nInterval, UINT dwRandom, DWORD dwNow, 
 BYTE AI::CTactics::GetSkillRanges(DWORD* pdwRange, DWORD* pdwDefault)
 {
     CAISkill* pSkill = m_pSkill;
-    DWORD dwTarget = pSkill->m_dwTarget;
+    const RefSkill* pCurrentSkill = pSkill->m_pCurrentSkill;
     DWORD dwDefault = pSkill->m_dw48;
     *pdwDefault = dwDefault;
     *pdwRange = dwDefault;
-    if (dwTarget)
-        *pdwRange = *(const DWORD*)(dwTarget + 0x78);
+    if (pCurrentSkill)
+        *pdwRange = static_cast<DWORD>(pCurrentSkill->Action_ActionDuration);
     return 1;
 }
 

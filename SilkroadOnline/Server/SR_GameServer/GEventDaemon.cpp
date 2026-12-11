@@ -104,7 +104,7 @@ BOOL CGEventDaemon::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj*
         }
         if (pAction)
         {
-            if (pAction->Init((DWORD)(DWORD_PTR)this, (DWORD)(DWORD_PTR)pData))
+            if (pAction->Init(this, pData))
                 m_vecAction.push_back(pAction);
             else
                 pAction->Release();

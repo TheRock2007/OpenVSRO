@@ -3181,7 +3181,7 @@ BOOL CGObjPC::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pReco
         return FALSE;
     m_pRecord21D8 = pData->m_pChestInfo;
     pData->m_pChestInfo = NULL;
-    if (!m_Inventory.AttachLinkedStorageToItem((DWORD)pData))
+    if (!m_Inventory.AttachLinkedStorageToItem(pData))
         return FALSE;
     return CreateAlchemyMeritOps() != 0;
 }
@@ -3337,7 +3337,7 @@ BOOL CGObjPC::OnChestLoaded(PCData* pData)
                            (PCDATA_ITEM_ENTRY*)pSlots))
         return FALSE;
     pPC->m_Chest.RefreshEngagedCOSItem(&pData->m_vecCharData);
-    pPC->m_Chest.AttachLinkedStorageToItem((DWORD)pData);
+    pPC->m_Chest.AttachLinkedStorageToItem(pData);
     pPC->m_nChestGold = ((__int64)pData->m_dwGoldHigh << 32) | pData->m_dwGoldLow;
     pPC->SendChest();
     return TRUE;

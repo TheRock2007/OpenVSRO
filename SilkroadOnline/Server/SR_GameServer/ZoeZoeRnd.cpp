@@ -4129,7 +4129,7 @@ void Skill::sSkillActorData::ApplyHitResult(CGObjChar* pCaster,
                     ev.dwDamage2 -= GetSingleton_CFormulae()->CalcWeaponMagValue(pCaster, *pMwdt);
             }
             if (pHit->dwDamage || ev.dwDamage2 || ev.dw0C)
-                pTarget->m_pCmdSource->OnEvent(2, (DWORD)(DWORD_PTR)&ev, 0);
+                pTarget->m_pCmdSource->OnEvent(2, (DWORD_PTR)&ev, 0);
         }
         else if (GObj_Cast(pTarget)->IsPC() == 1)
         {
@@ -4706,7 +4706,7 @@ void Skill::sSkillActor::SummonMonsters(CGObjChar* pChar)
             SKILL_SUMMON_EVENT ev;
             ev.dwSummonerID = Obj(pChar)->m_dwGameID;
             ev.byKind = 2;
-            pNew->m_pCmdSource->OnEvent(11, (DWORD)(DWORD_PTR)&ev, 0);
+            pNew->m_pCmdSource->OnEvent(11, (DWORD_PTR)&ev, 0);
             if (bDrop)
             {
                 pNew->SetBodyMode(2, 0xFF, 0.0f, 0);
@@ -4931,7 +4931,7 @@ void CGCharSkillBlock::OnStatus24End(sGCharAbnormalStatus* pStatus)
                     ShareDamageWithLink(m_pOwner, (int*)&ev.dwDamage2);
                 }
             }
-            m_pOwner->m_pCmdSource->OnEvent(2, (DWORD)&ev, 0);
+            m_pOwner->m_pCmdSource->OnEvent(2, (DWORD_PTR)&ev, 0);
         }
     }
     else
@@ -5176,7 +5176,7 @@ void CGCharSkillBlock::ShareDamageWithLink(CGObjChar* pOwner, int* pnDamage)
     ev.dw10 = 0;
     ev.dwDamage = 0;
     ev.by14 = 0;
-    pOwner->m_pCmdSource->OnEvent(2, (DWORD)&ev, 0);
+    pOwner->m_pCmdSource->OnEvent(2, (DWORD_PTR)&ev, 0);
 }
 
 // sub_5A04A0: the share is amount / count of the list (a float); the two percentages of 'lkdh'
@@ -6548,7 +6548,7 @@ void CGCharSkillBlock::OnHeal(CGObjChar* pChar, const RefSkill* pSkill, int nAmo
         ev.dw0C = 0;
         if (GObj_Cast(pChar)->IsPC())
             ShareDamageWithLink(*itMember, (int*)&ev.dwDamage2);
-        (*itMember)->m_pCmdSource->OnEvent(2, (DWORD)&ev, 0);
+        (*itMember)->m_pCmdSource->OnEvent(2, (DWORD_PTR)&ev, 0);
     }
 }
 

@@ -1,6 +1,6 @@
 #include "SR_GameServer/GGuildChestOP.h"
 
-C_ASSERT(FIELD_OFFSET(CGGuildChestOP, m_bInUse) == 0x08);
+C_ASSERT(FIELD_OFFSET(CGGuildChestOP, m_bInUse) == (sizeof(void*) == 8 ? 16 : 0x08));
 
 // The pool initializers are not in this part (name string user sub_4BE480);
 // CGGuildChestOP::vf44 (0x4BC040).

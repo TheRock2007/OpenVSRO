@@ -77,7 +77,7 @@ public:
 
 AI_STATE_ALLOCATOR(CAISTATE_CUSTOM_SPAWN_SUMMON_SHYTAN)
 
-C_ASSERT(sizeof(CAllocator_CAISTATE_CUSTOM_SPAWN_SUMMON_SHYTAN) == 0x60);
+C_ASSERT(sizeof(CAllocator_CAISTATE_CUSTOM_SPAWN_SUMMON_SHYTAN) == (sizeof(void*) == 8 ? 152 : 0x60));
 
 // ---------------------------------------------------------------------------------------------
 // CAIStateManager (vftable 0xAF9AB4, 0x14 bytes; the object 0xCE21F0, 0xD6A978 points to it)
@@ -118,7 +118,7 @@ public:
     std::vector<CAIStateAllocator*> m_vecAllocator;     // +04 by custom state ID - 16
 };
 
-C_ASSERT(sizeof(CAIStateManager) == 0x14);
+C_ASSERT(sizeof(CAIStateManager) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // 0xCE21F0
 extern CAIStateManager g_AIStateManager;

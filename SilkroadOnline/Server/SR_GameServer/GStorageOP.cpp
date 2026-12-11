@@ -751,21 +751,21 @@ void CGStorageOP::CheckRentalItemValidity(CGStorage* pStorage)
 }
 
 // CGStorageOP::vf38 (0x4BAED0)
-BOOL CGStorageOP::PushItem(CGStorage* pStorage, DWORD dwArg1, DWORD dwArg2)
+BOOL CGStorageOP::PushItem(CGStorage* pStorage, STORAGE_UPDATE* pUpdate, CGStorage* pSource)
 {
     LogIllegal("CGStorageOP::PushItem", 988);
     return 0;
 }
 
 // CGStorageOP::vf39 (0x4BAF00)
-BOOL CGStorageOP::AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg)
+BOOL CGStorageOP::AttachLinkedStorageToItem(CGStorage* pStorage, PCData* pData)
 {
     LogIllegal("CGStorageOP::AttachLinkedStorageToItem", 1006);
     return 0;
 }
 
 // CGStorageOP::vf40 (0x4BAF30)
-BOOL CGStorageOP::CanPushItem(CGStorage* pStorage, DWORD dwArg)
+BOOL CGStorageOP::CanPushItem(CGStorage* pStorage, CGItem* pItem)
 {
     LogIllegal("CGStorageOP::CanPushItem", 1014);
     return 0;

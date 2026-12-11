@@ -165,13 +165,13 @@ public:
     // sub_4B90D0
     void ApplySetItemOptLevel2ThisGroup(DWORD_PTR dwArg1, DWORD dwArg2); // 0x4B90D0
     // sub_4B9150: 0 / 0.
-    BOOL PushItem(DWORD dwArg1, DWORD dwArg2);              // 0x4B9150
+    BOOL PushItem(STORAGE_UPDATE* pUpdate, CGStorage* pSource);              // 0x4B9150
     // sub_4B91D0 (operation slot 2): NULL / NULL.
-    CGItem* PopItemByUpdate(int nSlot);                     // 0x4B91D0
+    CGItem* PopItemByUpdate(STORAGE_UPDATE* pUpdate);                     // 0x4B91D0
     // sub_4B9240: 0 / 0.
-    BOOL AttachLinkedStorageToItem(DWORD dwArg);            // 0x4B9240
+    BOOL AttachLinkedStorageToItem(PCData* pData);            // 0x4B9240
     // sub_4B92B0: 0 / 0.
-    BOOL CanPushItem(DWORD dwArg);                          // 0x4B92B0
+    BOOL CanPushItem(CGItem* pItem);                          // 0x4B92B0
     // sub_4B9320: 0 / 0xFF.
     BYTE GetLatestAvailableSlot();                          // 0x4B9320
     // sub_4B93A0

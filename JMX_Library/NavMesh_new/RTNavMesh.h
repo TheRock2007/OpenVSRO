@@ -52,4 +52,4 @@ public:
     const std::string* m_pstrName;
 };
 
-C_ASSERT(sizeof(CRTNavMesh) == 0x14);
+C_ASSERT(sizeof(CRTNavMesh) == (sizeof(void*) == 8 ? 32 : 0x14));

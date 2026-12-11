@@ -72,7 +72,7 @@ struct sQuestCondition
 
 C_ASSERT(FIELD_OFFSET(sQuestCondition, m_byCountry) == 0x27);
 C_ASSERT(FIELD_OFFSET(sQuestCondition, m_vecAllItem) == 0x28);
-C_ASSERT(sizeof(sQuestCondition) == 0x48);
+C_ASSERT(sizeof(sQuestCondition) == (sizeof(void*) == 8 ? 88 : 0x48));
 
 // The NPCs of a quest (0x28 bytes at +0x310 and +0x3BC, new'd by slots 17 / 19 with the first
 // two DWORDs zero). The script sets them (chunk 42).
@@ -83,7 +83,7 @@ struct sQuestNPCList
     const char*     m_apszNPC[8];       // +08 the code names
 };
 
-C_ASSERT(sizeof(sQuestNPCList) == 0x28);
+C_ASSERT(sizeof(sQuestNPCList) == (sizeof(void*) == 8 ? 72 : 0x28));
 
 // The catch-monster target of a quest (0x0A bytes at +0x568, new'd zero by slots 17 / 19; set by
 // slot 91).
@@ -595,30 +595,30 @@ public:
     BASIC_QUEST_570             m_570;              // +570 1 / 1
 };
 
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_ScriptHost) == 0x44);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszScriptFunc) == 0x2C8);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_HandlerLinks) == 0x2F4);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bReady) == 0x300);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCondition) == 0x308);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apNPC) == 0x314);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler01) == 0x334);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler60) == 0x394);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pNPCList2) == 0x3BC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapValueList) == 0x3C0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMission) == 0x3EC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapReward) == 0x3FC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_abPreQuestCount) == 0x418);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMissionHandler) == 0x470);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dw484) == 0x484);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_byRewardKey) == 0x495);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwTalkMenuTitle) == 0x498);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkProgress) == 0x4C0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dwTalkMenuTitle) == 0x4E0);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkParty) == 0x4FC);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszAnswer) == 0x500);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bRepeatable) == 0x540);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCatchMonster) == 0x568);
-C_ASSERT(FIELD_OFFSET(CBasicQuest, m_570) == 0x570);
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_ScriptHost) == (sizeof(void*) == 8 ? 96 : 0x44));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszScriptFunc) == (sizeof(void*) == 8 ? 1384 : 0x2C8));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_HandlerLinks) == (sizeof(void*) == 8 ? 1472 : 0x2F4));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bReady) == (sizeof(void*) == 8 ? 1488 : 0x300));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCondition) == (sizeof(void*) == 8 ? 1496 : 0x308));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apNPC) == (sizeof(void*) == 8 ? 1520 : 0x314));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler01) == (sizeof(void*) == 8 ? 1584 : 0x334));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwNPCHandler60) == (sizeof(void*) == 8 ? 1680 : 0x394));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pNPCList2) == (sizeof(void*) == 8 ? 1720 : 0x3BC));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapValueList) == (sizeof(void*) == 8 ? 1728 : 0x3C0));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMission) == (sizeof(void*) == 8 ? 1792 : 0x3EC));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_mapReward) == (sizeof(void*) == 8 ? 1816 : 0x3FC));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_abPreQuestCount) == (sizeof(void*) == 8 ? 1856 : 0x418));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_vecMissionHandler) == (sizeof(void*) == 8 ? 1984 : 0x470));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dw484) == (sizeof(void*) == 8 ? 2012 : 0x484));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_byRewardKey) == (sizeof(void*) == 8 ? 2029 : 0x495));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_adwTalkMenuTitle) == (sizeof(void*) == 8 ? 2032 : 0x498));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkProgress) == (sizeof(void*) == 8 ? 2072 : 0x4C0));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_dwTalkMenuTitle) == (sizeof(void*) == 8 ? 2132 : 0x4E0));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pszTalkParty) == (sizeof(void*) == 8 ? 2184 : 0x4FC));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_apszAnswer) == (sizeof(void*) == 8 ? 2192 : 0x500));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_bRepeatable) == (sizeof(void*) == 8 ? 2284 : 0x540));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_pCatchMonster) == (sizeof(void*) == 8 ? 2328 : 0x568));
+C_ASSERT(FIELD_OFFSET(CBasicQuest, m_570) == (sizeof(void*) == 8 ? 2340 : 0x570));
 
 // The quests with a C++ class of their own (QSP_*_EXINVENTORY_*, QNO_TQ_FINDTHIEF_*, ...; one
 // .h / .cpp per quest under Quest\): a CBasicQuest built with the quest's code name; the
@@ -650,7 +650,7 @@ struct sQuestParam
     DWORD       m_dw20;             // +20
 };
 
-C_ASSERT(sizeof(sQuestParam) == 0x24);
+C_ASSERT(sizeof(sQuestParam) == (sizeof(void*) == 8 ? 40 : 0x24));
 
 #pragma pack(push, 1)
 
@@ -701,7 +701,7 @@ struct sQuestMission12 : public sQuestMissionHead
 
 C_ASSERT(FIELD_OFFSET(sQuestMission12, m_setWord) == 0x25);
 
-C_ASSERT(sizeof(sQuestMission12) == 0x3A);
+C_ASSERT(sizeof(sQuestMission12) == (sizeof(void*) == 8 ? 62 : 0x3A));
 
 // The mission objects built by the quest setups (chunks 81, 101, 104, 120, 121: operator new,
 // the constructor, then the quest's values). The kind in the name is the one their callers
@@ -855,7 +855,7 @@ struct sQuestMission9 : public sQuestMissionHead
     const char* m_pszQuestCodeName; // +19
 };
 
-C_ASSERT(sizeof(sQuestMission9) == 0x1D);
+C_ASSERT(sizeof(sQuestMission9) == (sizeof(void*) == 8 ? 33 : 0x1D));
 
 // The mission of kind 10 (change an item).
 struct sQuestMission10 : public sQuestMissionHead
@@ -901,7 +901,7 @@ struct sQuestMission13 : public sQuestMissionHead
     DWORD       m_dw1D;             // +1D (C124)
 };
 
-C_ASSERT(sizeof(sQuestMission13) == 0x21);
+C_ASSERT(sizeof(sQuestMission13) == (sizeof(void*) == 8 ? 37 : 0x21));
 #pragma pack(pop)
 
 // A world ID and layer pair, both 1 when constructed.

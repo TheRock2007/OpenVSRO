@@ -1821,9 +1821,9 @@ WORD CGObjPC::StorageOp_PushToLinkedStorage(STORAGE_UPDATE* pUpdate)
     }
     if (!pItem->HasID64())
         return 3;
-    if (!pLinked->CanPushItem((DWORD)pItem))
+    if (!pLinked->CanPushItem(pItem))
         return 0x188A;
-    return pLinked->PushItem((DWORD)pUpdate, (DWORD)pInventory) ? 1 : 2;
+    return pLinked->PushItem(pUpdate, pInventory) ? 1 : 2;
 }
 
 // Operation 0x28: a count of the storage of the item of slot +3 (TypeID 3-2-3-1) into the first
@@ -1846,7 +1846,7 @@ WORD CGObjPC::StorageOp_PopFromLinkedStorage(STORAGE_UPDATE* pUpdate)
     if (!pLinked)
         return 0x188B;
     pUpdate->SetLocalPointer(2, pHolder);
-    CGItem* pItem = pLinked->PopItemByUpdate((int)pUpdate);
+    CGItem* pItem = pLinked->PopItemByUpdate(pUpdate);
     if (!pItem || !pInventory->SetItem(pUpdate->m_bySlot, pItem))
         return 2;
     pUpdate->SetLocalPointer(1, pItem);

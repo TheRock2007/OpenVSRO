@@ -7,6 +7,7 @@
 
 class CGEventDaemon;
 struct EDA_SpawnGObj;
+struct ED_Action;
 struct RefObjCommon;
 struct ED_POS;
 struct NavPlace;
@@ -17,14 +18,14 @@ struct NavPlace;
 // come with later chunks.
 
 // CEventDaemon_Action (vftable 0xB02290, 5 slots; scalar deleting destructor 0x60EA80): the
-// base of the actions of an event daemon (CEDA_MessageShower, CEDA_ObjSpawner) with two DWORDs.
+// base of the actions of an event daemon (CEDA_MessageShower, CEDA_ObjSpawner) with two local object pointers.
 class CEventDaemon_Action
 {
 public:
     // 0x60EA80 (scalar deleting): only the vftable store.
     virtual ~CEventDaemon_Action() {}                                       // 0 (0x60EA80)
     // CEventDaemon_Action::vf01 (0x60EC30): stores both values; TRUE.
-    virtual BOOL Init(DWORD dwParam1, DWORD dwParam2);                      // 1
+    virtual BOOL Init(CGEventDaemon* pDaemon, ED_Action* pAction);                      // 1
     // CEventDaemon_Action::vf02 (0x60EA70): clears both values; FALSE.
     virtual BOOL Reset();                                                   // 2
     // Slot 3 is pure here (CEDA_MessageShower::vf03 0x60EC90, CEDA_ObjSpawner::vf03 0x60EDD0):
@@ -35,13 +36,13 @@ public:
     virtual void Release() = 0;                                             // 4
 
 public:
-    DWORD   m_dwParam1;     // +04
-    DWORD   m_dwParam2;     // +08
+    CGEventDaemon* m_pDaemon;     // +04
+    ED_Action* m_pAction;     // +08
 };
 
 // CEDA_ObjSpawner (vftable 0xB022C0, 0x18 bytes; pooled, CQue_CEDA_ObjSpawner 0xD15518): the
 // action that spawns the monsters (and the pandora box mobs) or items of an EDA_SpawnGObj.
-// m_dwParam1 is the daemon (CGEventDaemon), m_dwParam2 the spawn description (EDA_SpawnGObj).
+// m_pDaemon is the daemon (CGEventDaemon), m_pAction the spawn description (EDA_SpawnGObj).
 class CEDA_ObjSpawner : public CEventDaemon_Action
 {
 public:
@@ -51,8 +52,8 @@ public:
         : m_nLevel(-1),
           m_dwSpawnIndex(0)
     {
-        m_dwParam1 = 0;
-        m_dwParam2 = 0;
+        m_pDaemon = 0;
+        m_pAction = 0;
     }
     // CEDA_ObjSpawner::dtor (0x60EBB0; vector deleting 0x610D90): the vftables only.
     virtual ~CEDA_ObjSpawner() {}
@@ -71,8 +72,8 @@ public:
     // in-use byte set (no constructor call: the pool blocks are constructed).
     static CEDA_ObjSpawner* New();
 
-    CGEventDaemon* GetDaemon() const { return (CGEventDaemon*)m_dwParam1; }
-    EDA_SpawnGObj* GetSpawnData() const { return (EDA_SpawnGObj*)m_dwParam2; }
+    CGEventDaemon* GetDaemon() const { return m_pDaemon; }
+    EDA_SpawnGObj* GetSpawnData() const;
 
     // CEDA_ObjSpawner::DecideMonsterToSpawn (0x60EE10, __stdcall action, tick): mode 1 the
     // reference object of the list (in order with m_by20: the spawn index, or tick - 1 when it
@@ -124,7 +125,7 @@ public:
     static CChunkAllocatorST<CEDA_ObjSpawner> s_Pool;
 };
 
-C_ASSERT(sizeof(CEDA_ObjSpawner) == 0x18);
+C_ASSERT(sizeof(CEDA_ObjSpawner) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // CEDA_MessageShower (vftable 0xB022A8, 0x10 bytes; pooled, CQue_CEDA_MessageShower 0xB022D8):
 // the action that shows the texts of an EDA_ShowMsg.
@@ -134,8 +135,8 @@ public:
     // CEDA_MessageShower::ctor (0x60EAA0): both values 0.
     CEDA_MessageShower()
     {
-        m_dwParam1 = 0;
-        m_dwParam2 = 0;
+        m_pDaemon = 0;
+        m_pAction = 0;
     }
     // vector deleting 0x610D30: the vftables only.
     virtual ~CEDA_MessageShower() {}
@@ -158,4 +159,4 @@ public:
     static CChunkAllocatorST<CEDA_MessageShower> s_Pool;
 };
 
-C_ASSERT(sizeof(CEDA_MessageShower) == 0x10);
+C_ASSERT(sizeof(CEDA_MessageShower) == (sizeof(void*) == 8 ? 32 : 0x10));

@@ -66,13 +66,13 @@ public:
     RefPortalMap        m_mapPortal;                    // +18
 };
 
-C_ASSERT(FIELD_OFFSET(CRefBlock, m_dwID) == 0x04);
+C_ASSERT(FIELD_OFFSET(CRefBlock, m_dwID) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CRefBlock, m_pdwPortalPoints) == 0x10);
+C_ASSERT(FIELD_OFFSET(CRefBlock, m_pdwPortalPoints) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CRefBlock, m_mapPortal) == 0x18);
+C_ASSERT(FIELD_OFFSET(CRefBlock, m_mapPortal) == (sizeof(void*) == 8 ? 40 : 0x18));
 
-C_ASSERT(sizeof(CRefBlock) == 0x24);
+C_ASSERT(sizeof(CRefBlock) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 // sub_555850 (__cdecl): a block from the navigation data file: the ID and the counts (slot 1),
 // the point table, then the portals (a portal of a cell that already has one asserts and is
@@ -117,13 +117,13 @@ public:
     WORD*                       m_pwFastestCell;        // +18 [dest block][cur block]
 };
 
-C_ASSERT(FIELD_OFFSET(CRefDungeon, m_wRegionID) == 0x04);
+C_ASSERT(FIELD_OFFSET(CRefDungeon, m_wRegionID) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CRefDungeon, m_vecBlock) == 0x08);
+C_ASSERT(FIELD_OFFSET(CRefDungeon, m_vecBlock) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CRefDungeon, m_pwFastestCell) == 0x18);
+C_ASSERT(FIELD_OFFSET(CRefDungeon, m_pwFastestCell) == (sizeof(void*) == 8 ? 40 : 0x18));
 
-C_ASSERT(sizeof(CRefDungeon) == 0x1C);
+C_ASSERT(sizeof(CRefDungeon) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
 // sub_555CE0 (dungeon in ecx; __cdecl stream): a CRefBlock per slot (its ID must be the slot
 // index, else an assert), then the table. Returns the stream.

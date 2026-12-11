@@ -55,7 +55,7 @@ public:
     DWORD   m_dw08;     // +08
 };
 
-C_ASSERT(sizeof(CRTNavCell) == 0x0C);
+C_ASSERT(sizeof(CRTNavCell) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
 // CRTNavCellQuad (vftable 0xB4365C, 11 slots, 0x78 bytes; ctor 0x9A2650, copy ctor 0x9A55E0,
 // dtor 0x9C0FD0): a cell of the terrain mesh (the cell vector of CRTNavMeshTerrain +0x48;
@@ -114,8 +114,8 @@ public:
     std::vector<CRTNavEdge*> m_avecEdge[SIDE_COUNT];   // +38
 };
 
-C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_dwEdgeCount) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_ptMin) == 0x28);
-C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_avecEdge) == 0x38);
+C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_dwEdgeCount) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_ptMin) == (sizeof(void*) == 8 ? 52 : 0x28));
+C_ASSERT(FIELD_OFFSET(CRTNavCellQuad, m_avecEdge) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(sizeof(CRTNavCellQuad) == 0x78);
+C_ASSERT(sizeof(CRTNavCellQuad) == (sizeof(void*) == 8 ? 168 : 0x78));

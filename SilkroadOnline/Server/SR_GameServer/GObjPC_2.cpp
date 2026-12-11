@@ -1788,7 +1788,7 @@ int CGObjCOS::CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3)
     if (m_pOwner->CheckAttackableDefault(nArg1, nArg2, nArg3))
         return 1;
     if (m_pCmdSource)
-        m_pCmdSource->OnEvent(19, (DWORD)pTarget, *pwError);
+        m_pCmdSource->OnEvent(19, (DWORD_PTR)pTarget, *pwError);
     if (IsGoldPet())
     {
         CMsg* pMsg = m_pOwner->AllocMsgForPeer(0xB0C5);
@@ -1824,13 +1824,13 @@ int CGObjCOS::CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3)
     {
         // BUG(GS-894): out of sight is refused without an error code (*pwError is left).
         if (m_pCmdSource)
-            m_pCmdSource->OnEvent(19, (DWORD)pTarget, *pwError);
+            m_pCmdSource->OnEvent(19, (DWORD_PTR)pTarget, *pwError);
         return 0;
     }
     if (m_pOwner->CheckAttackableInSiege(nArg1, nArg2, nArg3))
         return 1;
     if (m_pCmdSource)
-        m_pCmdSource->OnEvent(19, (DWORD)pTarget, *pwError);
+        m_pCmdSource->OnEvent(19, (DWORD_PTR)pTarget, *pwError);
     return 0;
 }
 

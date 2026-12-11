@@ -645,31 +645,31 @@ void CGStorage::ApplySetItemOptLevel2ThisGroup(DWORD_PTR dwArg1, DWORD dwArg2)
 }
 
 // sub_4B9150
-BOOL CGStorage::PushItem(DWORD dwArg1, DWORD dwArg2)
+BOOL CGStorage::PushItem(STORAGE_UPDATE* pUpdate, CGStorage* pSource)
 {
     GSTORAGE_DISPATCH("CGStorage::PushItem", 1954, 0, 0);
-    return pOP->PushItem(this, dwArg1, dwArg2);
+    return pOP->PushItem(this, pUpdate, pSource);
 }
 
 // sub_4B91D0
-CGItem* CGStorage::PopItemByUpdate(int nSlot)
+CGItem* CGStorage::PopItemByUpdate(STORAGE_UPDATE* pUpdate)
 {
     GSTORAGE_DISPATCH("CGStorage::PopItem", 1988, NULL, NULL);
-    return pOP->PopItemByUpdate(this, nSlot);
+    return pOP->PopItemByUpdate(this, pUpdate);
 }
 
 // sub_4B9240
-BOOL CGStorage::AttachLinkedStorageToItem(DWORD dwArg)
+BOOL CGStorage::AttachLinkedStorageToItem(PCData* pData)
 {
     GSTORAGE_DISPATCH("CGStorage::AttachLinkedStorageToItem", 2022, 0, 0);
-    return pOP->AttachLinkedStorageToItem(this, dwArg);
+    return pOP->AttachLinkedStorageToItem(this, pData);
 }
 
 // sub_4B92B0
-BOOL CGStorage::CanPushItem(DWORD dwArg)
+BOOL CGStorage::CanPushItem(CGItem* pItem)
 {
     GSTORAGE_DISPATCH("CGStorage::CanPushItem", 2056, 0, 0);
-    return pOP->CanPushItem(this, dwArg);
+    return pOP->CanPushItem(this, pItem);
 }
 
 // sub_4B9320

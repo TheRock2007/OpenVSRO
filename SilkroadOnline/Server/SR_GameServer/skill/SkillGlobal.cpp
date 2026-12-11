@@ -1101,7 +1101,7 @@ int Kind3_Engage(CGObjChar* pChar, Skill::sSkillActor* pAction, const RefSkill* 
                     ev.dw0C = 0;
                     ev.dw10 = 0;
                     ev.by14 = 0;
-                    pTarget->m_pCmdSource->OnEvent(2, (DWORD)&ev, 0);
+                    pTarget->m_pCmdSource->OnEvent(2, (DWORD_PTR)&ev, 0);
                 }
             }
             // 'msch' 2: the caster keeps the buff, the target's ID in the target block +20.

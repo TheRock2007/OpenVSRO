@@ -33,7 +33,7 @@ namespace
 {
 
 // The actions of the tactics (+E8) as the states call them.
-inline int AI_Act(AI::CTactics* pTactics, int nAction, DWORD dwParam1, DWORD dwParam2)
+inline int AI_Act(AI::CTactics* pTactics, int nAction, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     return (pTactics->*pTactics->m_apfnAction[nAction])(dwParam1, dwParam2);
 }
@@ -62,7 +62,7 @@ CAIState::CAIState(AI::CTactics* pTactics)
     m_dwNextState = AI_STATE_IDLE;
 }
 
-int CAIState::Enter(DWORD dwParam1, DWORD dwParam2)
+int CAIState::Enter(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     m_dwStartTime = g_dwAITick;
     m_dwDuration = 0;
@@ -77,46 +77,46 @@ int CAIState::Update()
     return 0;
 }
 
-int CAIState::OnEvent(int nEvent, DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnEvent(int nEvent, DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     switch (nEvent)
     {
-    case 0:  return OnCSNM00(dwParam1, dwParam2);
-    case 2:  return OnCSNM02(dwParam1, dwParam2);
-    case 4:  return OnCSNM04(dwParam1, dwParam2);
-    case 5:  return OnCSNM05(dwParam1, dwParam2);
-    case 6:  return OnCSNM06(dwParam1, dwParam2);
-    case 8:  return OnCSNM08(dwParam1, dwParam2);
-    case 9:  return OnCSNM09(dwParam1, dwParam2);
-    case 10: return OnCSNM10(dwParam1, dwParam2);
-    case 11: return OnCSNM11(dwParam1, dwParam2);
-    case 12: return OnCSNM12(dwParam1, dwParam2);
-    case 13: return OnCSNM13(dwParam1, dwParam2);
-    case 14: return OnCSNM14(dwParam1, dwParam2);
-    case 15: return OnCSNM15(dwParam1, dwParam2);
-    case 16: return OnCSNM16(dwParam1, dwParam2);
-    case 17: return OnCSNM17(dwParam1, dwParam2);
-    case 18: return OnCSNM18(dwParam1, dwParam2);
-    case 19: return OnCSNM19(dwParam1, dwParam2);
-    case 20: return OnCSNM20(dwParam1, dwParam2);
-    case 21: return OnCSNM21(dwParam1, dwParam2);
-    case 22: return OnCSNM22(dwParam1, dwParam2);
-    case 23: return OnCSNM23(dwParam1, dwParam2);
-    case 24: return OnCSNM24(dwParam1, dwParam2);
-    case 25: return OnCSNM25(dwParam1, dwParam2);
-    case 26: return OnCSNM26(dwParam1, dwParam2);
-    case 27: return OnCSNM27(dwParam1, dwParam2);
-    case 28: return OnCSNM28(dwParam1, dwParam2);
-    case 29: return OnCSNM29(dwParam1, dwParam2);
-    case 30: return OnCSNM30(dwParam1, dwParam2);
-    case 31: return OnCSNM31(dwParam1, dwParam2);
+    case 0:  return OnCSNM00(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 2:  return OnCSNM02(dwParam1, static_cast<DWORD>(dwParam2));
+    case 4:  return OnCSNM04(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 5:  return OnCSNM05(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 6:  return OnCSNM06(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 8:  return OnCSNM08(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 9:  return OnCSNM09(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 10: return OnCSNM10(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 11: return OnCSNM11(dwParam1, static_cast<DWORD>(dwParam2));
+    case 12: return OnCSNM12(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 13: return OnCSNM13(dwParam1, static_cast<DWORD>(dwParam2));
+    case 14: return OnCSNM14(dwParam1, static_cast<DWORD>(dwParam2));
+    case 15: return OnCSNM15(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 16: return OnCSNM16(dwParam1, static_cast<DWORD>(dwParam2));
+    case 17: return OnCSNM17(dwParam1, static_cast<DWORD>(dwParam2));
+    case 18: return OnCSNM18(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 19: return OnCSNM19(dwParam1, static_cast<DWORD>(dwParam2));
+    case 20: return OnCSNM20(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 21: return OnCSNM21(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 22: return OnCSNM22(dwParam1, static_cast<DWORD>(dwParam2));
+    case 23: return OnCSNM23(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 24: return OnCSNM24(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 25: return OnCSNM25(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 26: return OnCSNM26(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 27: return OnCSNM27(dwParam1, static_cast<DWORD>(dwParam2));
+    case 28: return OnCSNM28(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 29: return OnCSNM29(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 30: return OnCSNM30(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
+    case 31: return OnCSNM31(static_cast<DWORD>(dwParam1), static_cast<DWORD>(dwParam2));
     default:
         BSAssertFail();
         return 0;
     }
 }
 
-int CAIState::OnCSNM02(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM02(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     int* pnAttack = (int*)dwParam1;
     int nAggro = pnAttack[2];
@@ -192,7 +192,7 @@ int CAIState::OnCSNM10(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM11(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM11(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     const BYTE* pArg = (const BYTE*)dwParam1;
     if (!pArg)
@@ -234,7 +234,7 @@ int CAIState::OnCSNM12(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM13(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM13(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (dwParam1)
         m_pTactics->CallMonstersAround((CMsgBlock*)dwParam1);
@@ -258,7 +258,7 @@ int CAIState::OnCSNM15(DWORD dwParam1, DWORD dwParam2)
     return 0;
 }
 
-int CAIState::OnCSNM16(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM16(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     m_dwDuration = g_dwAITick - m_dwStartTime + 3000;
     const sAutoCommand* pCmd = (const sAutoCommand*)dwParam1;
@@ -289,7 +289,7 @@ int CAIState::OnCSNM16(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM17(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM17(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     m_dwDuration = g_dwAITick - m_dwStartTime + 3000;
     return 0;
@@ -303,7 +303,7 @@ int CAIState::OnCSNM18(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM19(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM19(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     AI::CTactics* pTactics = m_pTactics;
     if (!pTactics->m_aTarget[0].dwID)
@@ -312,7 +312,7 @@ int CAIState::OnCSNM19(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM22(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM22(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     AI::CTactics* pTactics = m_pTactics;
     const GOBJ_PLACE* pPlace = (const GOBJ_PLACE*)dwParam1;
@@ -349,7 +349,7 @@ int CAIState::OnCSNM26(DWORD dwParam1, DWORD dwParam2)
     return 0;
 }
 
-int CAIState::OnCSNM27(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM27(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     m_pTactics->m_Place16C = *(const GOBJ_PLACE*)dwParam1;
     m_pTactics->ChangeState(AI_STATE_PATROL, 0, 0);
@@ -371,7 +371,7 @@ int CAIState::OnCSNM29(DWORD dwParam1, DWORD dwParam2)
     return 1;
 }
 
-int CAIState::OnCSNM14(DWORD dwParam1, DWORD dwParam2)
+int CAIState::OnCSNM14(DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (!AI_Act(m_pTactics, 1, dwParam1, 0))
     {
@@ -559,7 +559,7 @@ int CAIState::OnAIEvent43(DWORD dwParam1, DWORD dwParam2)
 // ---------------------------------------------------------------------------------------------
 // SPAWN / CAISTATE_CUSTOM_SPAWN_SUMMON_SHYTAN
 
-int CAIState_SPAWN::Enter(DWORD dwParam1, DWORD dwParam2)
+int CAIState_SPAWN::Enter(DWORD_PTR dwParam1, DWORD_PTR dwParam2)
 {
     const RefTacticsRow* pRef = m_pTactics->m_pRef;
     if (!pRef || (pRef->dw90 & 8))

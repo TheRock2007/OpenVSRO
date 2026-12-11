@@ -18,7 +18,7 @@ public:
     // CGPCInventoryOP::vf33 (0x4BB020)
     virtual BOOL CheckEquipsetIntegrity(CGStorage* pStorage);                     // 33
     // CGPCInventoryOP::vf39 (0x4BB580): dwArg is the PCData of the player.
-    virtual BOOL AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg);     // 39
+    virtual BOOL AttachLinkedStorageToItem(CGStorage* pStorage, PCData* pData);     // 39
     // CGPCInventoryOP::vf42 (0x4BB680): dwArg1 the SetID, dwArg2 the OptLevel (BYTE).
     virtual void ApplySetItemOptLevel2ThisGroup(CGStorage* pStorage, DWORD_PTR dwArg1,
                                                 DWORD dwArg2);                  // 42

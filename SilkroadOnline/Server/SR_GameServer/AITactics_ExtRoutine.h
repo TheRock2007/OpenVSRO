@@ -49,4 +49,4 @@ public:
 };
 
 C_ASSERT(sizeof(CLineUpper<float, DWORD>::ENTRY) == 8);
-C_ASSERT(sizeof(CLineUpper<float, DWORD>) == 0x18);
+C_ASSERT(sizeof(CLineUpper<float, DWORD>) == (sizeof(void*) == 8 ? 40 : 0x18));

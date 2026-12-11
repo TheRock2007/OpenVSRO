@@ -967,7 +967,7 @@ BOOL CGCharAutoCommandActor::HandlePickup(sAutoCommand* pCmd, WORD* pwError)
         *pwError = wResult;
         if (wResult != 1 && wResult != 4)
         {
-            m_pOwner->m_pCmdSource->OnEvent(0x10, (DWORD)pCmd, wResult);
+            m_pOwner->m_pCmdSource->OnEvent(0x10, (DWORD_PTR)pCmd, wResult);
             if (m_pOwner->IsPC() == 1)
             {
                 ((CGObjPC*)m_pOwner)->SendError(0xB034, *pwError);
@@ -1041,7 +1041,7 @@ BOOL CGCharAutoCommandActor::HandlePickup(sAutoCommand* pCmd, WORD* pwError)
             m_pOwner->m_pCmdSource->ReleaseCmdMsg(pMsg);
             return FALSE;
         }
-        m_pOwner->m_pCmdSource->OnEvent(0x11, (DWORD)&pCmd, 0);
+        m_pOwner->m_pCmdSource->OnEvent(0x11, (DWORD_PTR)&pCmd, 0);
         pCmd->SetState(AUTO_CMD_STATE_WAIT);
         return TRUE;
     }

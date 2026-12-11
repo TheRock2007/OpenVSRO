@@ -119,13 +119,13 @@ struct _SDunBlock
     std::vector<DWORD>          m_vecLinkedBlock;   // +124 the neighbour blocks (indices)
 };
 
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_dwFlags) == 0x3C);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_Box) == 0x50);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_matInvWorld) == 0xA8);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_pNMO) == 0xF0);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecCircle) == 0xF4);
-C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecLinkedBlock) == 0x124);
-C_ASSERT(sizeof(_SDunBlock) == 0x134);
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_dwFlags) == (sizeof(void*) == 8 ? 72 : 0x3C));
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_Box) == (sizeof(void*) == 8 ? 92 : 0x50));
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_matInvWorld) == (sizeof(void*) == 8 ? 180 : 0xA8));
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_pNMO) == (sizeof(void*) == 8 ? 264 : 0xF0));
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecCircle) == (sizeof(void*) == 8 ? 272 : 0xF4));
+C_ASSERT(FIELD_OFFSET(_SDunBlock, m_vecLinkedBlock) == (sizeof(void*) == 8 ? 344 : 0x124));
+C_ASSERT(sizeof(_SDunBlock) == (sizeof(void*) == 8 ? 368 : 0x134));
 
 // 0xD67F00 (static constructor 0x9AC950)
 extern CMemPool<0x4E564D3030340000ui64, _SDunBlock, 1000, 1> g_poolDunBlock;
@@ -167,7 +167,7 @@ C_ASSERT(sizeof(SNavDofHeader) == 0x2C);
 CJArchiveFm& operator>>(CJArchiveFm& ar, SNavDofHeader& header);
 
 C_ASSERT(FIELD_OFFSET(SNavDungeonGrid, m_mapCell) == 0x10);
-C_ASSERT(sizeof(SNavDungeonGrid) == 0x38);
+C_ASSERT(sizeof(SNavDungeonGrid) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 // ---------------------------------------------------------------------------------------------
 // The dungeon interface (vftable 0xB43554, 15 pure slots)
@@ -318,18 +318,18 @@ public:
 };
 
 #ifdef SRO_CLIENT
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == 0x50);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == 0x60);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == 0x64);
-C_ASSERT(sizeof(CRTNavMeshDungeon) == 0x7C);
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == (sizeof(void*) == 8 ? 120 : 0x50));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == (sizeof(void*) == 8 ? 144 : 0x60));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == (sizeof(void*) == 8 ? 148 : 0x64));
+C_ASSERT(sizeof(CRTNavMeshDungeon) == (sizeof(void*) == 8 ? 176 : 0x7C));
 #else
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_dwCellCount) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecCell) == 0x28);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_mapCell) == 0x38);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == 0x44);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == 0x7C);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == 0x8C);
-C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == 0x90);
-C_ASSERT(sizeof(CRTNavMeshDungeon) == 0xA8);
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_dwCellCount) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecCell) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_mapCell) == (sizeof(void*) == 8 ? 80 : 0x38));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Grid) == (sizeof(void*) == 8 ? 96 : 0x44));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_vecBlock) == (sizeof(void*) == 8 ? 176 : 0x7C));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_wDungeonID) == (sizeof(void*) == 8 ? 200 : 0x8C));
+C_ASSERT(FIELD_OFFSET(CRTNavMeshDungeon, m_Box) == (sizeof(void*) == 8 ? 204 : 0x90));
+C_ASSERT(sizeof(CRTNavMeshDungeon) == (sizeof(void*) == 8 ? 232 : 0xA8));
 #endif

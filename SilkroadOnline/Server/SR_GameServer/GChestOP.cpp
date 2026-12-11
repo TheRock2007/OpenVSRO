@@ -1,6 +1,6 @@
 #include "SR_GameServer/GChestOP.h"
 
-C_ASSERT(FIELD_OFFSET(CGChestOP, m_bInUse) == 0x08);
+C_ASSERT(FIELD_OFFSET(CGChestOP, m_bInUse) == (sizeof(void*) == 8 ? 16 : 0x08));
 
 // The pool initializers are not in this part (name string user sub_4BE350); CGChestOP::vf44
 // (0x4BBF20).
@@ -13,7 +13,7 @@ BOOL CGChestOP::CanStoreThisItem(CGStorage* pStorage, CGItem* pItem)
 }
 
 // CGChestOP::vf39 (0x4BBF50)
-BOOL CGChestOP::AttachLinkedStorageToItem(CGStorage* pStorage, DWORD dwArg)
+BOOL CGChestOP::AttachLinkedStorageToItem(CGStorage* pStorage, PCData* pData)
 {
-    return pStorage->AttachLinkedStorages((PCData*)dwArg, 0);
+    return pStorage->AttachLinkedStorages(pData, 0);
 }
