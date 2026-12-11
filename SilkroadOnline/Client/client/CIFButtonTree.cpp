@@ -70,9 +70,9 @@ void* CIFButtonTree::GetClassMetadataAddress()
 }
 
 // slot 1 (0x650850): the dword at record+0x0C (0xEE978C).
-int CIFButtonTree::GetClassMetadataValue()
+SGWndRuntimeClass* CIFButtonTree::GetClassMetadataValue()
 {
-    return (int)g_CIFButtonTreeRuntimeClass.pParent;
+    return g_CIFButtonTreeRuntimeClass.pParent;
 }
 
 // slot 3 (0x64FBE0)

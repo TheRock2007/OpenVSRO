@@ -198,9 +198,9 @@ void* CIFMentorMatch::GetClassMetadataAddress()
 }
 
 // slot 1 (0x76E6B0): the dword at record+0x0C (0xEEBF30).
-int CIFMentorMatch::GetClassMetadataValue()
+SGWndRuntimeClass* CIFMentorMatch::GetClassMetadataValue()
 {
-    return (int)g_CIFMentorMatchRuntimeClass.pParent;
+    return g_CIFMentorMatchRuntimeClass.pParent;
 }
 
 // slot 3 (0x769360)

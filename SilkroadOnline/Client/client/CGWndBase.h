@@ -30,7 +30,7 @@ public:
     // slot 0 (0xB8FD90): return the CGWndBase runtime-class record (0x0110F630).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xB8FDA0): return the record's +0x0C dword (0x0110F63C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual SGWndRuntimeClass* GetClassMetadataValue();
     // slot 2: nondeleting dtor 0xB912C0; scalar deleting thunk 0xB91D30 is compiler-emitted. The
     // original thunk frees this via MemCacheFree (0xB96130) when its flags bit 0 is set.
     virtual ~CGWndBase();
@@ -208,33 +208,33 @@ private:
     CGWndBase& operator=(const CGWndBase&); // not defined
 };
 
-C_ASSERT(sizeof(CGWndBase) == 0x84);
+C_ASSERT(sizeof(CGWndBase) == (sizeof(void*) == 8 ? 168 : 0x84));
 
 // 0x0110F630: the CGWndBase runtime-class record (defined in CGWndBase.cpp).
 struct SGWndRuntimeClass;
 extern SGWndRuntimeClass g_CGWndBaseRuntimeClass;
-C_ASSERT(offsetof(CGWndBase, m_nListLockRead)     == 0x20);
-C_ASSERT(offsetof(CGWndBase, m_nListLockWrite)    == 0x24);
-C_ASSERT(offsetof(CGWndBase, m_byReorderKind)     == 0x28);
-C_ASSERT(offsetof(CGWndBase, m_byReorderRank)     == 0x29);
-C_ASSERT(offsetof(CGWndBase, m_hgWnd)             == 0x2C);
-C_ASSERT(offsetof(CGWndBase, m_pParent)           == 0x30);
-C_ASSERT(offsetof(CGWndBase, m_nControlId)        == 0x34);
-C_ASSERT(offsetof(CGWndBase, m_nActive)           == 0x38);
-C_ASSERT(offsetof(CGWndBase, m_byTopLevel)        == 0x3C);
-C_ASSERT(offsetof(CGWndBase, m_nPosX)             == 0x40);
-C_ASSERT(offsetof(CGWndBase, m_nPosY)             == 0x44);
-C_ASSERT(offsetof(CGWndBase, m_nExtentX)          == 0x48);
-C_ASSERT(offsetof(CGWndBase, m_nExtentY)          == 0x4C);
-C_ASSERT(offsetof(CGWndBase, m_hitAdjust)         == 0x50);
-C_ASSERT(offsetof(CGWndBase, m_bCanFocus)         == 0x60);
-C_ASSERT(offsetof(CGWndBase, m_bVisible)          == 0x61);
-C_ASSERT(offsetof(CGWndBase, m_bEnabled)          == 0x62);
-C_ASSERT(offsetof(CGWndBase, m_byPhaseGate)       == 0x63);
-C_ASSERT(offsetof(CGWndBase, m_by64)              == 0x64);
-C_ASSERT(offsetof(CGWndBase, m_dwCreateParam)     == 0x68);
-C_ASSERT(offsetof(CGWndBase, m_pTopLevelWindows)  == 0x6C);
-C_ASSERT(offsetof(CGWndBase, m_wAnchorMode)       == 0x70);
-C_ASSERT(offsetof(CGWndBase, m_nAnchorOffsetX)    == 0x72);
-C_ASSERT(offsetof(CGWndBase, m_nAnchorOffsetY)    == 0x74);
-C_ASSERT(offsetof(CGWndBase, m_children)          == 0x78);
+C_ASSERT(offsetof(CGWndBase, m_nListLockRead) == (sizeof(void*) == 8 ? 56 : 0x20));
+C_ASSERT(offsetof(CGWndBase, m_nListLockWrite) == (sizeof(void*) == 8 ? 60 : 0x24));
+C_ASSERT(offsetof(CGWndBase, m_byReorderKind) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(offsetof(CGWndBase, m_byReorderRank) == (sizeof(void*) == 8 ? 65 : 0x29));
+C_ASSERT(offsetof(CGWndBase, m_hgWnd) == (sizeof(void*) == 8 ? 68 : 0x2C));
+C_ASSERT(offsetof(CGWndBase, m_pParent) == (sizeof(void*) == 8 ? 72 : 0x30));
+C_ASSERT(offsetof(CGWndBase, m_nControlId) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(offsetof(CGWndBase, m_nActive) == (sizeof(void*) == 8 ? 84 : 0x38));
+C_ASSERT(offsetof(CGWndBase, m_byTopLevel) == (sizeof(void*) == 8 ? 88 : 0x3C));
+C_ASSERT(offsetof(CGWndBase, m_nPosX) == (sizeof(void*) == 8 ? 92 : 0x40));
+C_ASSERT(offsetof(CGWndBase, m_nPosY) == (sizeof(void*) == 8 ? 96 : 0x44));
+C_ASSERT(offsetof(CGWndBase, m_nExtentX) == (sizeof(void*) == 8 ? 100 : 0x48));
+C_ASSERT(offsetof(CGWndBase, m_nExtentY) == (sizeof(void*) == 8 ? 104 : 0x4C));
+C_ASSERT(offsetof(CGWndBase, m_hitAdjust) == (sizeof(void*) == 8 ? 108 : 0x50));
+C_ASSERT(offsetof(CGWndBase, m_bCanFocus) == (sizeof(void*) == 8 ? 124 : 0x60));
+C_ASSERT(offsetof(CGWndBase, m_bVisible) == (sizeof(void*) == 8 ? 125 : 0x61));
+C_ASSERT(offsetof(CGWndBase, m_bEnabled) == (sizeof(void*) == 8 ? 126 : 0x62));
+C_ASSERT(offsetof(CGWndBase, m_byPhaseGate) == (sizeof(void*) == 8 ? 127 : 0x63));
+C_ASSERT(offsetof(CGWndBase, m_by64) == (sizeof(void*) == 8 ? 128 : 0x64));
+C_ASSERT(offsetof(CGWndBase, m_dwCreateParam) == (sizeof(void*) == 8 ? 132 : 0x68));
+C_ASSERT(offsetof(CGWndBase, m_pTopLevelWindows) == (sizeof(void*) == 8 ? 136 : 0x6C));
+C_ASSERT(offsetof(CGWndBase, m_wAnchorMode) == (sizeof(void*) == 8 ? 144 : 0x70));
+C_ASSERT(offsetof(CGWndBase, m_nAnchorOffsetX) == (sizeof(void*) == 8 ? 146 : 0x72));
+C_ASSERT(offsetof(CGWndBase, m_nAnchorOffsetY) == (sizeof(void*) == 8 ? 148 : 0x74));
+C_ASSERT(offsetof(CGWndBase, m_children) == (sizeof(void*) == 8 ? 152 : 0x78));

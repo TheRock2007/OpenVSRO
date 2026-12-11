@@ -156,9 +156,9 @@ void* CIFSupporterChatWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x563660): the dword at record+0x0C (0xEE7AEC).
-int CIFSupporterChatWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CIFSupporterChatWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFSupporterChatWndRuntimeClass.pParent;
+    return g_CIFSupporterChatWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x562E10)

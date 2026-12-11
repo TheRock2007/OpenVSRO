@@ -61,9 +61,9 @@ void* CICNPC::GetClassMetadataAddress()
 }
 
 // 0x9D4490 (slot 1)
-int CICNPC::GetClassMetadataValue()
+SGWndRuntimeClass* CICNPC::GetClassMetadataValue()
 {
-    return (int)g_CICNPCRuntimeClass.pParent;
+    return g_CICNPCRuntimeClass.pParent;
 }
 
 // 0x9D4480 (slot 19)

@@ -49,9 +49,9 @@ void* CIFCommunity::GetClassMetadataAddress()
 }
 
 // slot 1 (0x707B10): the dword at record+0x0C.
-int CIFCommunity::GetClassMetadataValue()
+SGWndRuntimeClass* CIFCommunity::GetClassMetadataValue()
 {
-    return (int)g_CIFCommunityRuntimeClass.pParent;
+    return g_CIFCommunityRuntimeClass.pParent;
 }
 
 // slot 3 (0x707A90)

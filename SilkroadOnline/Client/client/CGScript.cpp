@@ -240,9 +240,9 @@ void* CGScript::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5290C0): the record's +0x0C dword (0xEE7688).
-int CGScript::GetClassMetadataValue()
+SGWndRuntimeClass* CGScript::GetClassMetadataValue()
 {
-    return (int)g_CGScriptRuntimeClass.pParent;
+    return g_CGScriptRuntimeClass.pParent;
 }
 
 // slot 3 (0x503CC0)

@@ -130,9 +130,9 @@ void* CIFGNGWCRank::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55A610): the dword at record+0x0C (0xEE78E0).
-int CIFGNGWCRank::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGNGWCRank::GetClassMetadataValue()
 {
-    return (int)g_CIFGNGWCRankRuntimeClass.pParent;
+    return g_CIFGNGWCRankRuntimeClass.pParent;
 }
 
 // slot 3 (0x55A0C0)

@@ -52,9 +52,9 @@ void* CIFChatBubbleWindow::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7765E0): the dword at record+0x0C.
-int CIFChatBubbleWindow::GetClassMetadataValue()
+SGWndRuntimeClass* CIFChatBubbleWindow::GetClassMetadataValue()
 {
-    return (int)g_CIFChatBubbleWindowRuntimeClass.pParent;
+    return g_CIFChatBubbleWindowRuntimeClass.pParent;
 }
 
 // slot 10 (0x776740)

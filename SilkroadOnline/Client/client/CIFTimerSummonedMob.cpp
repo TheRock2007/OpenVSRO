@@ -64,9 +64,9 @@ void* CIFTimerSummonedMob::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7BC5D0): the dword at record+0x0C.
-int CIFTimerSummonedMob::GetClassMetadataValue()
+SGWndRuntimeClass* CIFTimerSummonedMob::GetClassMetadataValue()
 {
-    return (int)g_CIFTimerSummonedMobRuntimeClass.pParent;
+    return g_CIFTimerSummonedMobRuntimeClass.pParent;
 }
 
 // slot 5 (0x7BC670)

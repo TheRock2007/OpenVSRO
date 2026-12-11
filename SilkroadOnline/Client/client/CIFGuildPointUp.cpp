@@ -73,9 +73,9 @@ void* CIFGuildPointUp::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70BD50): the dword at record+0x0C.
-int CIFGuildPointUp::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGuildPointUp::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildPointUpRuntimeClass.pParent;
+    return g_CIFGuildPointUpRuntimeClass.pParent;
 }
 
 // slot 3 (0x70BC70)

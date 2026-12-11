@@ -74,9 +74,9 @@ void* CNIFMiniConfirm::GetClassMetadataAddress()
 }
 
 // slot 1 (0x591FC0): the dword at record+0x0C (0xEE8554).
-int CNIFMiniConfirm::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFMiniConfirm::GetClassMetadataValue()
 {
-    return (int)g_CNIFMiniConfirmRuntimeClass.pParent;
+    return g_CNIFMiniConfirmRuntimeClass.pParent;
 }
 
 // slot 3 (0x5916D0)

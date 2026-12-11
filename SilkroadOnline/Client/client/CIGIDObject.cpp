@@ -137,9 +137,9 @@ void* CIGIDObject::GetClassMetadataAddress()
 }
 
 // 0x9C2450 (slot 1)
-int CIGIDObject::GetClassMetadataValue()
+SGWndRuntimeClass* CIGIDObject::GetClassMetadataValue()
 {
-    return (int)g_CIGIDObjectRuntimeClass.pParent;
+    return g_CIGIDObjectRuntimeClass.pParent;
 }
 
 // 0x535520 (slot 33)

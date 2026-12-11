@@ -64,9 +64,9 @@ void* CNIFGauge::GetClassMetadataAddress()
 }
 
 // slot 1 (0x498570): the dword at record+0x0C (0x115E28C).
-int CNIFGauge::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFGauge::GetClassMetadataValue()
 {
-    return (int)g_CNIFGaugeRuntimeClass.pParent;
+    return g_CNIFGaugeRuntimeClass.pParent;
 }
 
 // slot 10 (0x498840)

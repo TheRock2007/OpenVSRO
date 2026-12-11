@@ -57,9 +57,9 @@ void* CIFDragableArea::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6A1AF0): the dword at record+0x0C (0xEEA6C8).
-int CIFDragableArea::GetClassMetadataValue()
+SGWndRuntimeClass* CIFDragableArea::GetClassMetadataValue()
 {
-    return (int)g_CIFDragableAreaRuntimeClass.pParent;
+    return g_CIFDragableAreaRuntimeClass.pParent;
 }
 
 // slot 10 (0x6A1940)

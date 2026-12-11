@@ -90,9 +90,9 @@ void* CIFFortressWarApplyWndSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7639E0): the dword at record+0x0C (0xEEBE2C).
-int CIFFortressWarApplyWndSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFFortressWarApplyWndSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFFortressWarApplyWndSlotRuntimeClass.pParent;
+    return g_CIFFortressWarApplyWndSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x762F90)

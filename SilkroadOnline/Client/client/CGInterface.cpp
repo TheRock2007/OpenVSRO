@@ -566,9 +566,9 @@ void* CGInterface::GetClassMetadataAddress()
 }
 
 // slot 1 (0x78C900): the dword at record+0x0C (0xEEC020).
-int CGInterface::GetClassMetadataValue()
+SGWndRuntimeClass* CGInterface::GetClassMetadataValue()
 {
-    return (int)g_CGInterfaceRuntimeClass.pParent;
+    return g_CGInterfaceRuntimeClass.pParent;
 }
 
 // slot 3 (0x7778A0)

@@ -79,9 +79,9 @@ void* CNIFAllianceSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x57B5A0): the dword at record+0x0C.
-int CNIFAllianceSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFAllianceSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFAllianceSlotRuntimeClass.pParent;
+    return g_CNIFAllianceSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x57ACC0)

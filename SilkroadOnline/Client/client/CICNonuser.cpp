@@ -53,7 +53,7 @@ void* CICNonuser::GetClassMetadataAddress()
 }
 
 // 0x9D4320 (slot 1)
-int CICNonuser::GetClassMetadataValue()
+SGWndRuntimeClass* CICNonuser::GetClassMetadataValue()
 {
-    return (int)g_CICNonuserRuntimeClass.pParent;
+    return g_CICNonuserRuntimeClass.pParent;
 }

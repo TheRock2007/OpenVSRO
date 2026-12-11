@@ -215,9 +215,9 @@ void* CNIFUnderMenuBar::GetClassMetadataAddress()
 }
 
 // slot 1 (0x60AEC0): the dword at record+0x0C (0xEE92E4).
-int CNIFUnderMenuBar::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFUnderMenuBar::GetClassMetadataValue()
 {
-    return (int)g_CNIFUnderMenuBarRuntimeClass.pParent;
+    return g_CNIFUnderMenuBarRuntimeClass.pParent;
 }
 
 // slot 3 (0x60A590)

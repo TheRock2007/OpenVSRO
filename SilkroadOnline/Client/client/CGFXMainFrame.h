@@ -61,7 +61,7 @@ public:
     // slot 0 (0xBA5BC0): return the CGFXMainFrame runtime-class record (0x0110F9A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xBA5BD0): return the record's +0x0C dword (0x0110F9AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual SGWndRuntimeClass* GetClassMetadataValue();
     // slot 2: real destructor body 0xBA5C10; scalar deleting thunk 0xBA6090 frees through MemCacheFree.
     virtual ~CGFXMainFrame();
 
@@ -212,24 +212,24 @@ extern CControler* g_pControler;
 extern void* g_pFrameBits;
 extern int   g_nFramePitch;
 
-C_ASSERT(sizeof(CGFXMainFrame) == 0x490);
-C_ASSERT(offsetof(CGFXMainFrame, m_pProcess)             == 0x024);
-C_ASSERT(offsetof(CGFXMainFrame, m_pNextProcess)         == 0x028);
-C_ASSERT(offsetof(CGFXMainFrame, m_pPrevProcessClass)    == 0x02C);
-C_ASSERT(offsetof(CGFXMainFrame, m_blDrawing)            == 0x030);
-C_ASSERT(offsetof(CGFXMainFrame, m_hWnd)                 == 0x034);
-C_ASSERT(offsetof(CGFXMainFrame, m_hInstance)            == 0x038);
-C_ASSERT(offsetof(CGFXMainFrame, m_hGfxDll)              == 0x03C);
-C_ASSERT(offsetof(CGFXMainFrame, m_bHardwareRender)      == 0x040);
-C_ASSERT(offsetof(CGFXMainFrame, m_bAllowProcessSwitch)  == 0x041);
-C_ASSERT(offsetof(CGFXMainFrame, m_dwFrameUpdateRequest) == 0x044);
-C_ASSERT(offsetof(CGFXMainFrame, m_bInFrameUpdate)       == 0x048);
-C_ASSERT(offsetof(CGFXMainFrame, m_bFrameUpdateAlways)   == 0x049);
-C_ASSERT(offsetof(CGFXMainFrame, m_bShowDebugInfo)       == 0x04A);
-C_ASSERT(offsetof(CGFXMainFrame, m_fontResources)        == 0x04C);
-C_ASSERT(offsetof(CGFXMainFrame, m_fonts)                == 0x05C);
-C_ASSERT(offsetof(CGFXMainFrame, m_FrameTimer)           == 0x06C);
-C_ASSERT(offsetof(CGFXMainFrame, m_RenderTimer)          == 0x0D0);
-C_ASSERT(offsetof(CGFXMainFrame, m_szProgramDir)         == 0x134);
-C_ASSERT(offsetof(CGFXMainFrame, m_szExeName)            == 0x238);
-C_ASSERT(offsetof(CGFXMainFrame, m_Camera)               == 0x33C);
+C_ASSERT(sizeof(CGFXMainFrame) == (sizeof(void*) == 8 ? 1272 : 0x490));
+C_ASSERT(offsetof(CGFXMainFrame, m_pProcess) == (sizeof(void*) == 8 ? 64 : 0x024));
+C_ASSERT(offsetof(CGFXMainFrame, m_pNextProcess) == (sizeof(void*) == 8 ? 72 : 0x028));
+C_ASSERT(offsetof(CGFXMainFrame, m_pPrevProcessClass) == (sizeof(void*) == 8 ? 80 : 0x02C));
+C_ASSERT(offsetof(CGFXMainFrame, m_blDrawing) == (sizeof(void*) == 8 ? 88 : 0x030));
+C_ASSERT(offsetof(CGFXMainFrame, m_hWnd) == (sizeof(void*) == 8 ? 96 : 0x034));
+C_ASSERT(offsetof(CGFXMainFrame, m_hInstance) == (sizeof(void*) == 8 ? 104 : 0x038));
+C_ASSERT(offsetof(CGFXMainFrame, m_hGfxDll) == (sizeof(void*) == 8 ? 112 : 0x03C));
+C_ASSERT(offsetof(CGFXMainFrame, m_bHardwareRender) == (sizeof(void*) == 8 ? 120 : 0x040));
+C_ASSERT(offsetof(CGFXMainFrame, m_bAllowProcessSwitch) == (sizeof(void*) == 8 ? 121 : 0x041));
+C_ASSERT(offsetof(CGFXMainFrame, m_dwFrameUpdateRequest) == (sizeof(void*) == 8 ? 124 : 0x044));
+C_ASSERT(offsetof(CGFXMainFrame, m_bInFrameUpdate) == (sizeof(void*) == 8 ? 128 : 0x048));
+C_ASSERT(offsetof(CGFXMainFrame, m_bFrameUpdateAlways) == (sizeof(void*) == 8 ? 129 : 0x049));
+C_ASSERT(offsetof(CGFXMainFrame, m_bShowDebugInfo) == (sizeof(void*) == 8 ? 130 : 0x04A));
+C_ASSERT(offsetof(CGFXMainFrame, m_fontResources) == (sizeof(void*) == 8 ? 136 : 0x04C));
+C_ASSERT(offsetof(CGFXMainFrame, m_fonts) == (sizeof(void*) == 8 ? 160 : 0x05C));
+C_ASSERT(offsetof(CGFXMainFrame, m_FrameTimer) == (sizeof(void*) == 8 ? 184 : 0x06C));
+C_ASSERT(offsetof(CGFXMainFrame, m_RenderTimer) == (sizeof(void*) == 8 ? 296 : 0x0D0));
+C_ASSERT(offsetof(CGFXMainFrame, m_szProgramDir) == (sizeof(void*) == 8 ? 408 : 0x134));
+C_ASSERT(offsetof(CGFXMainFrame, m_szExeName) == (sizeof(void*) == 8 ? 668 : 0x238));
+C_ASSERT(offsetof(CGFXMainFrame, m_Camera) == (sizeof(void*) == 8 ? 928 : 0x33C));

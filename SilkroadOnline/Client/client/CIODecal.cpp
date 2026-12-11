@@ -76,9 +76,9 @@ void* CIODecal::GetClassMetadataAddress()
 }
 
 // 0xA63220 (slot 1)
-int CIODecal::GetClassMetadataValue()
+SGWndRuntimeClass* CIODecal::GetClassMetadataValue()
 {
-    return (int)g_CIODecalRuntimeClass.pParent;
+    return g_CIODecalRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

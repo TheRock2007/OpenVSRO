@@ -133,9 +133,9 @@ void* CIFPrevJobInfo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x74D840): the dword at record+0x0C (0xEEBAA0).
-int CIFPrevJobInfo::GetClassMetadataValue()
+SGWndRuntimeClass* CIFPrevJobInfo::GetClassMetadataValue()
 {
-    return (int)g_CIFPrevJobInfoRuntimeClass.pParent;
+    return g_CIFPrevJobInfoRuntimeClass.pParent;
 }
 
 // slot 3 (0x74D7A0)

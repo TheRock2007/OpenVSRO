@@ -54,9 +54,9 @@ void* CIFFade::GetClassMetadataAddress()
 }
 
 // slot 1 (0x80C730): the dword at record+0x0C.
-int CIFFade::GetClassMetadataValue()
+SGWndRuntimeClass* CIFFade::GetClassMetadataValue()
 {
-    return (int)g_CIFFadeRuntimeClass.pParent;
+    return g_CIFFadeRuntimeClass.pParent;
 }
 
 // slot 10 (0x80C710)

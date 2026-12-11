@@ -70,9 +70,9 @@ void* CControler::GetClassMetadataAddress()
 }
 
 // slot 1 (0xBA68E0): the dword at record+0x0C (0x0110FA5C).
-int CControler::GetClassMetadataValue()
+SGWndRuntimeClass* CControler::GetClassMetadataValue()
 {
-    return (int)g_CControlerRuntimeClass.pParent;
+    return g_CControlerRuntimeClass.pParent;
 }
 
 // 0xBA61E0

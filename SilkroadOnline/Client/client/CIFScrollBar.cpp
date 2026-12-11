@@ -66,9 +66,9 @@ void* CIFScrollBar::GetClassMetadataAddress()
 }
 
 // slot 1 (0x659320): the dword at record+0x0C (0xEE9934).
-int CIFScrollBar::GetClassMetadataValue()
+SGWndRuntimeClass* CIFScrollBar::GetClassMetadataValue()
 {
-    return (int)g_CIFScrollBarRuntimeClass.pParent;
+    return g_CIFScrollBarRuntimeClass.pParent;
 }
 
 // slot 10 (0x658FA0)

@@ -45,7 +45,7 @@ void* CIFStatRemovalBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7079D0): the dword at record+0x0C.
-int CIFStatRemovalBox::GetClassMetadataValue()
+SGWndRuntimeClass* CIFStatRemovalBox::GetClassMetadataValue()
 {
-    return (int)g_CIFStatRemovalBoxRuntimeClass.pParent;
+    return g_CIFStatRemovalBoxRuntimeClass.pParent;
 }

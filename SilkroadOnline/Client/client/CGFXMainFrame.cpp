@@ -149,9 +149,9 @@ void* CGFXMainFrame::GetClassMetadataAddress()
 }
 
 // slot 1 (0xBA5BD0): the dword at record+0x0C (0x0110F9AC).
-int CGFXMainFrame::GetClassMetadataValue()
+SGWndRuntimeClass* CGFXMainFrame::GetClassMetadataValue()
 {
-    return (int)g_CGFXMainFrameRuntimeClass.pParent;
+    return g_CGFXMainFrameRuntimeClass.pParent;
 }
 
 // slot 7 (0xBA4F00)

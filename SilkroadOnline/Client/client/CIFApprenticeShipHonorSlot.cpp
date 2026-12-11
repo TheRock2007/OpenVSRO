@@ -60,9 +60,9 @@ void* CIFApprenticeShipHonorSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x807FF0): the dword at record+0x0C (0xEEC994).
-int CIFApprenticeShipHonorSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFApprenticeShipHonorSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFApprenticeShipHonorSlotRuntimeClass.pParent;
+    return g_CIFApprenticeShipHonorSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x808090)

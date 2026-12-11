@@ -58,9 +58,9 @@ void* CIFNormalTile::GetClassMetadataAddress()
 }
 
 // slot 1 (0x8173A0): the dword at record+0x0C (0xEECB80).
-int CIFNormalTile::GetClassMetadataValue()
+SGWndRuntimeClass* CIFNormalTile::GetClassMetadataValue()
 {
-    return (int)g_CIFNormalTileRuntimeClass.pParent;
+    return g_CIFNormalTileRuntimeClass.pParent;
 }
 
 // slot 10 (0x817380)

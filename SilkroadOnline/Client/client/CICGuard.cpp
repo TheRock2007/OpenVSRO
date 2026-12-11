@@ -85,9 +85,9 @@ void* CICGuard::GetClassMetadataAddress()
 }
 
 // 0x9C6F90 (slot 1)
-int CICGuard::GetClassMetadataValue()
+SGWndRuntimeClass* CICGuard::GetClassMetadataValue()
 {
-    return (int)g_CICGuardRuntimeClass.pParent;
+    return g_CICGuardRuntimeClass.pParent;
 }
 
 // 0x9C6EB0

@@ -56,9 +56,9 @@ void* CIFTradeInfoWndQuotationSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x567640): the dword at record+0x0C (0xEE7BB4).
-int CIFTradeInfoWndQuotationSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFTradeInfoWndQuotationSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFTradeInfoWndQuotationSlotRuntimeClass.pParent;
+    return g_CIFTradeInfoWndQuotationSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x568BE0)

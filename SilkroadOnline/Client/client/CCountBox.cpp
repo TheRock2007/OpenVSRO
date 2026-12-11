@@ -103,9 +103,9 @@ void* CCountBox::GetClassMetadataAddress()
 }
 
 // 0x4F4D80 (slot 1)
-int CCountBox::GetClassMetadataValue()
+SGWndRuntimeClass* CCountBox::GetClassMetadataValue()
 {
-    return (int)g_CCountBoxRuntimeClass.pParent;
+    return g_CCountBoxRuntimeClass.pParent;
 }
 
 // 0x4F4690 (slot 3)

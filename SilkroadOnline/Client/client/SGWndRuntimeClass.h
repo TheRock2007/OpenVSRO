@@ -67,10 +67,10 @@ private:
 };
 
 C_ASSERT(offsetof(SGWndRuntimeClass, pszName)          == 0x00);
-C_ASSERT(offsetof(SGWndRuntimeClass, pszName2)         == 0x04);
-C_ASSERT(offsetof(SGWndRuntimeClass, nObjectSize)      == 0x08);
-C_ASSERT(offsetof(SGWndRuntimeClass, pParent)          == 0x0C);
-C_ASSERT(offsetof(SGWndRuntimeClass, nTypeId)          == 0x14);
-C_ASSERT(offsetof(SGWndRuntimeClass, pfnCreateObject)  == 0x18);
-C_ASSERT(offsetof(SGWndRuntimeClass, pfnDestroyObject) == 0x1C);
-C_ASSERT(sizeof(SGWndRuntimeClass) == 0x20);
+C_ASSERT(offsetof(SGWndRuntimeClass, pszName2) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(SGWndRuntimeClass, nObjectSize) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(offsetof(SGWndRuntimeClass, pParent) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(offsetof(SGWndRuntimeClass, nTypeId) == (sizeof(void*) == 8 ? 36 : 0x14));
+C_ASSERT(offsetof(SGWndRuntimeClass, pfnCreateObject) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(offsetof(SGWndRuntimeClass, pfnDestroyObject) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(sizeof(SGWndRuntimeClass) == (sizeof(void*) == 8 ? 56 : 0x20));

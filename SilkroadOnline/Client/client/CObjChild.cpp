@@ -84,9 +84,9 @@ void* CObjChild::GetClassMetadataAddress()
 }
 
 // 0x5D2920 (slot 1)
-int CObjChild::GetClassMetadataValue()
+SGWndRuntimeClass* CObjChild::GetClassMetadataValue()
 {
-    return (int)g_CObjChildRuntimeClass.pParent;
+    return g_CObjChildRuntimeClass.pParent;
 }
 
 // 0xB924F0 (slot 3)

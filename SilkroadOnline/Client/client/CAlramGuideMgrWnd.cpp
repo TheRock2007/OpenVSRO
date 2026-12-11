@@ -62,9 +62,9 @@ void* CAlramGuideMgrWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x65BFF0): the dword at record+0x0C.
-int CAlramGuideMgrWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CAlramGuideMgrWnd::GetClassMetadataValue()
 {
-    return (int)g_CAlramGuideMgrWndRuntimeClass.pParent;
+    return g_CAlramGuideMgrWndRuntimeClass.pParent;
 }
 
 // slot 10 (0x65BB80)

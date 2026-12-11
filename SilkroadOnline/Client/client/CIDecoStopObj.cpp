@@ -128,9 +128,9 @@ void* CIDecoStopObj::GetClassMetadataAddress()
 }
 
 // 0xA554D0 (slot 1)
-int CIDecoStopObj::GetClassMetadataValue()
+SGWndRuntimeClass* CIDecoStopObj::GetClassMetadataValue()
 {
-    return (int)g_CIDecoStopObjRuntimeClass.pParent;
+    return g_CIDecoStopObjRuntimeClass.pParent;
 }
 
 // 0xA553F0 (slot 10)

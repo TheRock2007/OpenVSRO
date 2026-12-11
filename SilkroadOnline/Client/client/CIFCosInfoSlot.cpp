@@ -87,9 +87,9 @@ void* CIFCosInfoSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7A5E50): the dword at record+0x0C (0xEEC0B4).
-int CIFCosInfoSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFCosInfoSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFCosInfoSlotRuntimeClass.pParent;
+    return g_CIFCosInfoSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x7A66E0)

@@ -212,9 +212,9 @@ void* CIFMagicStateBoard::GetClassMetadataAddress()
 }
 
 // slot 1 (0x806340): the dword at record+0x0C (0xEEC934).
-int CIFMagicStateBoard::GetClassMetadataValue()
+SGWndRuntimeClass* CIFMagicStateBoard::GetClassMetadataValue()
 {
-    return (int)g_CIFMagicStateBoardRuntimeClass.pParent;
+    return g_CIFMagicStateBoardRuntimeClass.pParent;
 }
 
 // slot 5 (0x8050A0)

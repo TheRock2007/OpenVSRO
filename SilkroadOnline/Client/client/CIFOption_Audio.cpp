@@ -84,9 +84,9 @@ void* CIFOption_Audio::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6EF770): the dword at record+0x0C (0xEEB064).
-int CIFOption_Audio::GetClassMetadataValue()
+SGWndRuntimeClass* CIFOption_Audio::GetClassMetadataValue()
 {
-    return (int)g_CIFOption_AudioRuntimeClass.pParent;
+    return g_CIFOption_AudioRuntimeClass.pParent;
 }
 
 // slot 3 (0x6EF1E0)

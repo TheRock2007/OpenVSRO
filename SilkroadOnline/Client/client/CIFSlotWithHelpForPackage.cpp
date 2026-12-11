@@ -146,9 +146,9 @@ void* CIFSlotWithHelpForPackage::GetClassMetadataAddress()
 }
 
 // slot 1 (0x68C190): the dword at record+0x0C (0xEEA524).
-int CIFSlotWithHelpForPackage::GetClassMetadataValue()
+SGWndRuntimeClass* CIFSlotWithHelpForPackage::GetClassMetadataValue()
 {
-    return (int)g_CIFSlotWithHelpForPackageRuntimeClass.pParent;
+    return g_CIFSlotWithHelpForPackageRuntimeClass.pParent;
 }
 
 // slot 5 (0x687FF0)

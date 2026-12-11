@@ -123,9 +123,9 @@ void* CIFAutoPotion::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7417E0): the dword at record+0x0C (0xEEB978).
-int CIFAutoPotion::GetClassMetadataValue()
+SGWndRuntimeClass* CIFAutoPotion::GetClassMetadataValue()
 {
-    return (int)g_CIFAutoPotionRuntimeClass.pParent;
+    return g_CIFAutoPotionRuntimeClass.pParent;
 }
 
 // slot 3 (0x741310)

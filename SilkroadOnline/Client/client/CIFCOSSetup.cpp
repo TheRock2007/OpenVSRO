@@ -93,9 +93,9 @@ void* CIFCOSSetup::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7A8620): the dword at record+0x0C.
-int CIFCOSSetup::GetClassMetadataValue()
+SGWndRuntimeClass* CIFCOSSetup::GetClassMetadataValue()
 {
-    return (int)g_CIFCOSSetupRuntimeClass.pParent;
+    return g_CIFCOSSetupRuntimeClass.pParent;
 }
 
 // slot 3 (0x7A8220)

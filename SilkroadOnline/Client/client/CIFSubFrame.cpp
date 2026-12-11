@@ -50,9 +50,9 @@ void* CIFSubFrame::GetClassMetadataAddress()
 }
 
 // slot 1 (0x81A660): the dword at record+0x0C (0xEECBC0).
-int CIFSubFrame::GetClassMetadataValue()
+SGWndRuntimeClass* CIFSubFrame::GetClassMetadataValue()
 {
-    return (int)g_CIFSubFrameRuntimeClass.pParent;
+    return g_CIFSubFrameRuntimeClass.pParent;
 }
 
 // slot 10 (0x81A530)

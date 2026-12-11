@@ -115,9 +115,9 @@ void* CIFGuildPositionGrant::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70C200): the dword at record+0x0C (0xEEB3B4).
-int CIFGuildPositionGrant::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGuildPositionGrant::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildPositionGrantRuntimeClass.pParent;
+    return g_CIFGuildPositionGrantRuntimeClass.pParent;
 }
 
 // slot 3 (0x70C000)

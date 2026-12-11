@@ -63,9 +63,9 @@ void* CIFGuildMasterLeaveSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70AD80): the dword at record+0x0C (0xEEB334).
-int CIFGuildMasterLeaveSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGuildMasterLeaveSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildMasterLeaveSlotRuntimeClass.pParent;
+    return g_CIFGuildMasterLeaveSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x70ACC0)

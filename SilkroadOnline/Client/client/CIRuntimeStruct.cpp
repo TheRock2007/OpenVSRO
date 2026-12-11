@@ -52,9 +52,9 @@ void* CIRuntimeStruct::GetClassMetadataAddress()
 }
 
 // 0x56DEB0 (slot 1)
-int CIRuntimeStruct::GetClassMetadataValue()
+SGWndRuntimeClass* CIRuntimeStruct::GetClassMetadataValue()
 {
-    return (int)g_CIRuntimeStructRuntimeClass.pParent;
+    return g_CIRuntimeStructRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

@@ -250,9 +250,9 @@ void* CICPlayer::GetClassMetadataAddress()
 }
 
 // 0x9DA6C0
-int CICPlayer::GetClassMetadataValue()
+SGWndRuntimeClass* CICPlayer::GetClassMetadataValue()
 {
-    return (int)g_CICPlayerRuntimeClass.pParent;
+    return g_CICPlayerRuntimeClass.pParent;
 }
 
 // 0x9D8450 (slot 8)

@@ -78,9 +78,9 @@ void* CIFQuestInfo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x730600): the dword at record+0x0C (0xEEB854).
-int CIFQuestInfo::GetClassMetadataValue()
+SGWndRuntimeClass* CIFQuestInfo::GetClassMetadataValue()
 {
-    return (int)g_CIFQuestInfoRuntimeClass.pParent;
+    return g_CIFQuestInfoRuntimeClass.pParent;
 }
 
 // slot 12 (0x72FF00)

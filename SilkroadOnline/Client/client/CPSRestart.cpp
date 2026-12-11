@@ -66,9 +66,9 @@ void* CPSRestart::GetClassMetadataAddress()
 }
 
 // slot 1 (0x864540): the dword at record+0x0C (0x00EED9A0).
-int CPSRestart::GetClassMetadataValue()
+SGWndRuntimeClass* CPSRestart::GetClassMetadataValue()
 {
-    return (int)g_CPSRestartRuntimeClass.pParent;
+    return g_CPSRestartRuntimeClass.pParent;
 }
 
 // slot 6 (0x8645E0)

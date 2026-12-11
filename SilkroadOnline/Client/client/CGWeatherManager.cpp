@@ -181,9 +181,9 @@ void* CGWeatherManager::GetClassMetadataAddress()
 }
 
 // 0xA427B0 (slot 1)
-int CGWeatherManager::GetClassMetadataValue()
+SGWndRuntimeClass* CGWeatherManager::GetClassMetadataValue()
 {
-    return (int)g_CGWeatherManagerRuntimeClass.pParent;
+    return g_CGWeatherManagerRuntimeClass.pParent;
 }
 
 // 0xA42D20

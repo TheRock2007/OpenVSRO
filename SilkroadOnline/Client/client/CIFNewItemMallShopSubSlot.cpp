@@ -77,9 +77,9 @@ void* CIFNewItemMallShopSubSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7E61C0): the dword at record+0x0C (0xEEC6D4).
-int CIFNewItemMallShopSubSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFNewItemMallShopSubSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFNewItemMallShopSubSlotRuntimeClass.pParent;
+    return g_CIFNewItemMallShopSubSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x7E62D0)

@@ -28,7 +28,7 @@ public:
     // 0x5D2910 (slot 0): return the fixed metadata address 0x0110F818. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x5D2920 (slot 1): return the global metadata dword at 0x0110F824. No object access.
-    virtual int GetClassMetadataValue();
+    virtual SGWndRuntimeClass* GetClassMetadataValue();
     // 0xB92B80 nondeleting dtor; 0x5D2930 scalar deleting thunk (slot 2). Empties the timer table and
     // unlinks the object from the timer-owner list when the table was non-empty; the thunk frees this
     // via MemCacheFree (0xB96130) when its flags bit 0 is set and returns the original this.
@@ -111,7 +111,7 @@ public:
     // the timer-owner link m_timerNode verbatim and assigns the timer list.
 };
 
-C_ASSERT(sizeof(CObjChild) == 0x20);
+C_ASSERT(sizeof(CObjChild) == (sizeof(void*) == 8 ? 56 : 0x20));
 
 // 0xB92500 (cdecl): the first entry of pEntries for (nCode, nCommand) whose id range holds nId; NULL
 // when the table (ended by nSig 0) has none.
@@ -128,5 +128,5 @@ extern SGWndRuntimeClass g_CObjChildRuntimeClass;
 
 // 0x00E08E2C: the root message map, the base map of every CObjChild-family map (CObjChild.cpp).
 extern SMsgMap g_CObjChildMessageMap;
-C_ASSERT(offsetof(CObjChild, m_timerNode) == 0x04);
-C_ASSERT(offsetof(CObjChild, m_timers)    == 0x14);
+C_ASSERT(offsetof(CObjChild, m_timerNode) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(offsetof(CObjChild, m_timers) == (sizeof(void*) == 8 ? 40 : 0x14));

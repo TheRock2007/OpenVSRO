@@ -72,9 +72,9 @@ void* CNIFTileWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x474760): the dword at record+0x0C (0x115DF54).
-int CNIFTileWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFTileWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFTileWndRuntimeClass.pParent;
+    return g_CNIFTileWndRuntimeClass.pParent;
 }
 
 // slot 10 (0x474960)

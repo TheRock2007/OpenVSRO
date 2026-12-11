@@ -62,9 +62,9 @@ void* CICRide::GetClassMetadataAddress()
 }
 
 // 0x9DAB30 (slot 1)
-int CICRide::GetClassMetadataValue()
+SGWndRuntimeClass* CICRide::GetClassMetadataValue()
 {
-    return (int)g_CICRideRuntimeClass.pParent;
+    return g_CICRideRuntimeClass.pParent;
 }
 
 // 0x9DABD0 (slot 9)

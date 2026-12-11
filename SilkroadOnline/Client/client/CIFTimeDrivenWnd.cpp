@@ -75,9 +75,9 @@ void* CIFTimeDrivenWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x4F7860): the dword at record+0x0C (0xEE75B0).
-int CIFTimeDrivenWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CIFTimeDrivenWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFTimeDrivenWndRuntimeClass.pParent;
+    return g_CIFTimeDrivenWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x4F6EB0)

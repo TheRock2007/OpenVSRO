@@ -93,9 +93,9 @@ void* CIFGuildLevelUp::GetClassMetadataAddress()
 }
 
 // slot 1 (0x707D00): the dword at record+0x0C (0xEEB2B4).
-int CIFGuildLevelUp::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGuildLevelUp::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildLevelUpRuntimeClass.pParent;
+    return g_CIFGuildLevelUpRuntimeClass.pParent;
 }
 
 // slot 3 (0x707BD0)

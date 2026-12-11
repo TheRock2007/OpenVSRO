@@ -127,9 +127,9 @@ void* CIFStorageRoom::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6CC6B0): the dword at record+0x0C (0xEEAD7C).
-int CIFStorageRoom::GetClassMetadataValue()
+SGWndRuntimeClass* CIFStorageRoom::GetClassMetadataValue()
 {
-    return (int)g_CIFStorageRoomRuntimeClass.pParent;
+    return g_CIFStorageRoomRuntimeClass.pParent;
 }
 
 // slot 3 (0x6CC000)

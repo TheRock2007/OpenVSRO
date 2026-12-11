@@ -67,9 +67,9 @@ void* CIFEventGuide::GetClassMetadataAddress()
 }
 
 // slot 1 (0x765160): the dword at record+0x0C (0xEEBE6C).
-int CIFEventGuide::GetClassMetadataValue()
+SGWndRuntimeClass* CIFEventGuide::GetClassMetadataValue()
 {
-    return (int)g_CIFEventGuideRuntimeClass.pParent;
+    return g_CIFEventGuideRuntimeClass.pParent;
 }
 
 // slot 10 (0x765200)

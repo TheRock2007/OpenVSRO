@@ -182,9 +182,9 @@ void* CIFCOSCommand::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7A2CE0): the dword at record+0x0C (0xEEC074).
-int CIFCOSCommand::GetClassMetadataValue()
+SGWndRuntimeClass* CIFCOSCommand::GetClassMetadataValue()
 {
-    return (int)g_CIFCOSCommandRuntimeClass.pParent;
+    return g_CIFCOSCommandRuntimeClass.pParent;
 }
 
 // slot 3 (0x7A0110)

@@ -70,9 +70,9 @@ void* CNIFGuildGrantPowSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5AA220): the dword at record+0x0C (0xEE86BC).
-int CNIFGuildGrantPowSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFGuildGrantPowSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFGuildGrantPowSlotRuntimeClass.pParent;
+    return g_CNIFGuildGrantPowSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A9B50)

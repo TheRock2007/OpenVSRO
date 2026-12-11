@@ -68,9 +68,9 @@ void* CIOBillboard::GetClassMetadataAddress()
 }
 
 // 0xA62580 (slot 1)
-int CIOBillboard::GetClassMetadataValue()
+SGWndRuntimeClass* CIOBillboard::GetClassMetadataValue()
 {
-    return (int)g_CIOBillboardRuntimeClass.pParent;
+    return g_CIOBillboardRuntimeClass.pParent;
 }
 
 // 0xA626F0

@@ -92,9 +92,9 @@ void* CITeleportGate::GetClassMetadataAddress()
 }
 
 // 0x9EA6A0 (slot 1)
-int CITeleportGate::GetClassMetadataValue()
+SGWndRuntimeClass* CITeleportGate::GetClassMetadataValue()
 {
-    return (int)g_CITeleportGateRuntimeClass.pParent;
+    return g_CITeleportGateRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

@@ -87,9 +87,9 @@ void* CWSnow2::GetClassMetadataAddress()
 }
 
 // 0xA45E10 (slot 1)
-int CWSnow2::GetClassMetadataValue()
+SGWndRuntimeClass* CWSnow2::GetClassMetadataValue()
 {
-    return (int)g_CWSnow2RuntimeClass.pParent;
+    return g_CWSnow2RuntimeClass.pParent;
 }
 
 // 0xA45B40 (slot 7)

@@ -92,9 +92,9 @@ void* CNIFQuest::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6E4750): the dword at record+0x0C (0xEEAE80).
-int CNIFQuest::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFQuest::GetClassMetadataValue()
 {
-    return (int)g_CNIFQuestRuntimeClass.pParent;
+    return g_CNIFQuestRuntimeClass.pParent;
 }
 
 // slot 3 (0x6DBDE0)

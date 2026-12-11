@@ -66,9 +66,9 @@ void* CIFOption_Quit::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6F2B00): the dword at record+0x0C (0xEEB0E4).
-int CIFOption_Quit::GetClassMetadataValue()
+SGWndRuntimeClass* CIFOption_Quit::GetClassMetadataValue()
 {
-    return (int)g_CIFOption_QuitRuntimeClass.pParent;
+    return g_CIFOption_QuitRuntimeClass.pParent;
 }
 
 // slot 3 (0x6F2A00)

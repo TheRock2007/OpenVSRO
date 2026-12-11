@@ -75,9 +75,9 @@ void* CIFBlocking::GetClassMetadataAddress()
 }
 
 // slot 1 (0x71CB30): the dword at record+0x0C.
-int CIFBlocking::GetClassMetadataValue()
+SGWndRuntimeClass* CIFBlocking::GetClassMetadataValue()
 {
-    return (int)g_CIFBlockingRuntimeClass.pParent;
+    return g_CIFBlockingRuntimeClass.pParent;
 }
 
 // slot 3 (0x71C9A0)

@@ -69,9 +69,9 @@ void* CGWorld::GetClassMetadataAddress()
 }
 
 // slot 1 (0xAA1720): the dword at record+0x0C (0x0110AFCC).
-int CGWorld::GetClassMetadataValue()
+SGWndRuntimeClass* CGWorld::GetClassMetadataValue()
 {
-    return (int)g_CGWorldRuntimeClass.pParent;
+    return g_CGWorldRuntimeClass.pParent;
 }
 
 // slot 7 (0xAA1020)

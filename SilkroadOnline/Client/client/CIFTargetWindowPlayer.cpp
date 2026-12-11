@@ -49,9 +49,9 @@ void* CIFTargetWindowPlayer::GetClassMetadataAddress()
 }
 
 // slot 1 (0x69B030): the dword at record+0x0C (0xEEA5E8).
-int CIFTargetWindowPlayer::GetClassMetadataValue()
+SGWndRuntimeClass* CIFTargetWindowPlayer::GetClassMetadataValue()
 {
-    return (int)g_CIFTargetWindowPlayerRuntimeClass.pParent;
+    return g_CIFTargetWindowPlayerRuntimeClass.pParent;
 }
 
 // slot 10 (0x69B180)

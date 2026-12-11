@@ -93,9 +93,9 @@ void* CEquipStateImg::GetClassMetadataAddress()
 }
 
 // 0x65CA00 (slot 1)
-int CEquipStateImg::GetClassMetadataValue()
+SGWndRuntimeClass* CEquipStateImg::GetClassMetadataValue()
 {
-    return (int)g_CEquipStateImgRuntimeClass.pParent;
+    return g_CEquipStateImgRuntimeClass.pParent;
 }
 
 // 0x65CEB0 (slot 10)

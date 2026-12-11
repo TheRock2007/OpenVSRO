@@ -70,9 +70,9 @@ void* CIFCameraDataMainWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x535B00): the dword at record+0x0C (0xEE7804).
-int CIFCameraDataMainWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CIFCameraDataMainWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFCameraDataMainWndRuntimeClass.pParent;
+    return g_CIFCameraDataMainWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x535A00)

@@ -332,9 +332,9 @@ void* CGame::GetClassMetadataAddress()
 }
 
 // slot 1 (0x848F10): the dword at record+0x0C (0x00EED7EC).
-int CGame::GetClassMetadataValue()
+SGWndRuntimeClass* CGame::GetClassMetadataValue()
 {
-    return (int)g_CGameRuntimeClass.pParent;
+    return g_CGameRuntimeClass.pParent;
 }
 
 // slot 5 (0x836760)

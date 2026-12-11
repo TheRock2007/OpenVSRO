@@ -90,9 +90,9 @@ void* CIFPetMiniInfo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7B4350): the dword at record+0x0C (0xEEC234).
-int CIFPetMiniInfo::GetClassMetadataValue()
+SGWndRuntimeClass* CIFPetMiniInfo::GetClassMetadataValue()
 {
-    return (int)g_CIFPetMiniInfoRuntimeClass.pParent;
+    return g_CIFPetMiniInfoRuntimeClass.pParent;
 }
 
 // slot 10 (0x7B4490)

@@ -62,9 +62,9 @@ void* CNIFCollectionMsgBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x589090): the dword at record+0x0C (0xEE81BC).
-int CNIFCollectionMsgBox::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFCollectionMsgBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFCollectionMsgBoxRuntimeClass.pParent;
+    return g_CNIFCollectionMsgBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x588F70)

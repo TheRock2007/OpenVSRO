@@ -72,9 +72,9 @@ void* CIFConfirmbox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x62CB40): the dword at record+0x0C (0xEE9418).
-int CIFConfirmbox::GetClassMetadataValue()
+SGWndRuntimeClass* CIFConfirmbox::GetClassMetadataValue()
 {
-    return (int)g_CIFConfirmboxRuntimeClass.pParent;
+    return g_CIFConfirmboxRuntimeClass.pParent;
 }
 
 // slot 3 (0x62CA40)

@@ -76,9 +76,9 @@ void* CIFDelayGaugeBoard::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7B0BB0): the dword at record+0x0C (0xEEC1B4).
-int CIFDelayGaugeBoard::GetClassMetadataValue()
+SGWndRuntimeClass* CIFDelayGaugeBoard::GetClassMetadataValue()
 {
-    return (int)g_CIFDelayGaugeBoardRuntimeClass.pParent;
+    return g_CIFDelayGaugeBoardRuntimeClass.pParent;
 }
 
 // slot 10 (0x7B0760)

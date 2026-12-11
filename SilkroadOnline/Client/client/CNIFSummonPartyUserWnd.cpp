@@ -69,9 +69,9 @@ void* CNIFSummonPartyUserWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6086D0): the dword at record+0x0C (0xEE92A4).
-int CNIFSummonPartyUserWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFSummonPartyUserWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFSummonPartyUserWndRuntimeClass.pParent;
+    return g_CNIFSummonPartyUserWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x607650)

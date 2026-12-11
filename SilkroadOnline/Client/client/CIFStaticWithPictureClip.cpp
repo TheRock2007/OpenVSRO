@@ -57,9 +57,9 @@ void* CIFStaticWithPictureClip::GetClassMetadataAddress()
 }
 
 // slot 1 (0x64DD60): the dword at record+0x0C.
-int CIFStaticWithPictureClip::GetClassMetadataValue()
+SGWndRuntimeClass* CIFStaticWithPictureClip::GetClassMetadataValue()
 {
-    return (int)g_CIFStaticWithPictureClipRuntimeClass.pParent;
+    return g_CIFStaticWithPictureClipRuntimeClass.pParent;
 }
 
 // slot 10 (0x64DC80)

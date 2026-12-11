@@ -72,9 +72,9 @@ void* CIFFortressBusiness::GetClassMetadataAddress()
 }
 
 // slot 1 (0x755480): the dword at record+0x0C (0xEEBB04).
-int CIFFortressBusiness::GetClassMetadataValue()
+SGWndRuntimeClass* CIFFortressBusiness::GetClassMetadataValue()
 {
-    return (int)g_CIFFortressBusinessRuntimeClass.pParent;
+    return g_CIFFortressBusinessRuntimeClass.pParent;
 }
 
 // slot 3 (0x754CF0)

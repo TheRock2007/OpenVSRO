@@ -66,9 +66,9 @@ void* CPSLogo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x860A40): the dword at record+0x0C (0x00EED940).
-int CPSLogo::GetClassMetadataValue()
+SGWndRuntimeClass* CPSLogo::GetClassMetadataValue()
 {
-    return (int)g_CPSLogoRuntimeClass.pParent;
+    return g_CPSLogoRuntimeClass.pParent;
 }
 
 // slot 10 (0x860B80)

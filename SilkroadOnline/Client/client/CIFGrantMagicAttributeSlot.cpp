@@ -57,9 +57,9 @@ void* CIFGrantMagicAttributeSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x808970): the dword at record+0x0C (0xEEC9D4).
-int CIFGrantMagicAttributeSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGrantMagicAttributeSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFGrantMagicAttributeSlotRuntimeClass.pParent;
+    return g_CIFGrantMagicAttributeSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x808B70)

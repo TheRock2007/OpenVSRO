@@ -64,9 +64,9 @@ void* CIFPractice::GetClassMetadataAddress()
 }
 
 // slot 1 (0x705E30): the dword at record+0x0C (0xEEB1E8).
-int CIFPractice::GetClassMetadataValue()
+SGWndRuntimeClass* CIFPractice::GetClassMetadataValue()
 {
-    return (int)g_CIFPracticeRuntimeClass.pParent;
+    return g_CIFPracticeRuntimeClass.pParent;
 }
 
 // slot 10 (0x705EB0)

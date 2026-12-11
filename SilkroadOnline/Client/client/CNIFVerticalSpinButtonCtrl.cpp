@@ -88,9 +88,9 @@ void* CNIFVerticalSpinButtonCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x60EF20): the dword at record+0x0C (0xEE9324).
-int CNIFVerticalSpinButtonCtrl::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFVerticalSpinButtonCtrl::GetClassMetadataValue()
 {
-    return (int)g_CNIFVerticalSpinButtonCtrlRuntimeClass.pParent;
+    return g_CNIFVerticalSpinButtonCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x60ED30)

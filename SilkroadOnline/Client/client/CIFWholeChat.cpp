@@ -90,9 +90,9 @@ void* CIFWholeChat::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7EF4B0): the dword at record+0x0C (0xEEC7B4).
-int CIFWholeChat::GetClassMetadataValue()
+SGWndRuntimeClass* CIFWholeChat::GetClassMetadataValue()
 {
-    return (int)g_CIFWholeChatRuntimeClass.pParent;
+    return g_CIFWholeChatRuntimeClass.pParent;
 }
 
 // slot 3 (0x7EF2A0)

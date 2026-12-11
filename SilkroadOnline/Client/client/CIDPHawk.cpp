@@ -111,9 +111,9 @@ void* CIDPHawk::GetClassMetadataAddress()
 }
 
 // 0xA56FF0 (slot 1)
-int CIDPHawk::GetClassMetadataValue()
+SGWndRuntimeClass* CIDPHawk::GetClassMetadataValue()
 {
-    return (int)g_CIDPHawkRuntimeClass.pParent;
+    return g_CIDPHawkRuntimeClass.pParent;
 }
 
 // 0xA56B00 (slot 7)

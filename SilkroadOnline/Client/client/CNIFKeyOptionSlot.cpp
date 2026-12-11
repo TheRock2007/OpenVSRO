@@ -115,9 +115,9 @@ void* CNIFKeyOptionSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6ED920): the dword at record+0x0C (0xEEB024).
-int CNIFKeyOptionSlot::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFKeyOptionSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFKeyOptionSlotRuntimeClass.pParent;
+    return g_CNIFKeyOptionSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x6ED750)

@@ -60,9 +60,9 @@ void* CNIFMiniQuestWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5C64A0): the dword at record+0x0C (0xEE889C).
-int CNIFMiniQuestWnd::GetClassMetadataValue()
+SGWndRuntimeClass* CNIFMiniQuestWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFMiniQuestWndRuntimeClass.pParent;
+    return g_CNIFMiniQuestWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x5C4EE0)

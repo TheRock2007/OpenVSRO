@@ -73,9 +73,9 @@ void* CIFTreeCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6521E0): the dword at record+0x0C (0xEE97AC).
-int CIFTreeCtrl::GetClassMetadataValue()
+SGWndRuntimeClass* CIFTreeCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFTreeCtrlRuntimeClass.pParent;
+    return g_CIFTreeCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x64FBD0)

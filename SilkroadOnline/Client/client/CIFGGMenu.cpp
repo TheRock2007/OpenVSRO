@@ -167,9 +167,9 @@ void* CIFGGMenu::GetClassMetadataAddress()
 }
 
 // slot 1 (0x768B20): the dword at record+0x0C (0xEEBEEC).
-int CIFGGMenu::GetClassMetadataValue()
+SGWndRuntimeClass* CIFGGMenu::GetClassMetadataValue()
 {
-    return (int)g_CIFGGMenuRuntimeClass.pParent;
+    return g_CIFGGMenuRuntimeClass.pParent;
 }
 
 // slot 3 (0x7660F0)

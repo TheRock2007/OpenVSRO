@@ -149,9 +149,9 @@ void* CICCos::GetClassMetadataAddress()
 }
 
 // 0x9C5E70 (slot 1)
-int CICCos::GetClassMetadataValue()
+SGWndRuntimeClass* CICCos::GetClassMetadataValue()
 {
-    return (int)g_CICCosRuntimeClass.pParent;
+    return g_CICCosRuntimeClass.pParent;
 }
 
 // --- queries -----------------------------------------------------------------------------------------

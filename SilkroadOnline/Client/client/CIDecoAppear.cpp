@@ -55,9 +55,9 @@ void* CIDecoAppear::GetClassMetadataAddress()
 }
 
 // 0xA48A40 (slot 1)
-int CIDecoAppear::GetClassMetadataValue()
+SGWndRuntimeClass* CIDecoAppear::GetClassMetadataValue()
 {
-    return (int)g_CIDecoAppearRuntimeClass.pParent;
+    return g_CIDecoAppearRuntimeClass.pParent;
 }
 
 // 0xA48A20

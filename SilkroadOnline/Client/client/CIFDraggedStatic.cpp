@@ -48,9 +48,9 @@ void* CIFDraggedStatic::GetClassMetadataAddress()
 }
 
 // slot 1 (0x634A90): the dword at record+0x0C (0xEE9524).
-int CIFDraggedStatic::GetClassMetadataValue()
+SGWndRuntimeClass* CIFDraggedStatic::GetClassMetadataValue()
 {
-    return (int)g_CIFDraggedStaticRuntimeClass.pParent;
+    return g_CIFDraggedStaticRuntimeClass.pParent;
 }
 
 // slot 17 (0x634A20)
