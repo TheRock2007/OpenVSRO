@@ -128,7 +128,7 @@ struct GOBJ_SPAWN_X
     GOBJ_SPAWN_CHECK_FN pfnCheck;   // +18 replaces the kind when set
 };
 
-C_ASSERT(sizeof(GOBJ_SPAWN_X) == 0x1C);
+C_ASSERT(sizeof(GOBJ_SPAWN_X) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
 // The description of a structure to spawn (0x4C bytes): CGObj +0xDC, the teleport of a custom
 // teleport capability (CGObj slot 77).
@@ -173,11 +173,11 @@ private:
     GOBJ_SPAWN_INFO& operator=(const GOBJ_SPAWN_INFO&);
 };
 
-C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, vecPoint) == 0x1C);
+C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, vecPoint) == (sizeof(void*) == 8 ? 32 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, x) == 0x2C);
+C_ASSERT(FIELD_OFFSET(GOBJ_SPAWN_INFO, x) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
-C_ASSERT(sizeof(GOBJ_SPAWN_INFO) == 0x4C);
+C_ASSERT(sizeof(GOBJ_SPAWN_INFO) == (sizeof(void*) == 8 ? 112 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by GS121 (the reference data) and the instance part (0xD6A9A8)
@@ -263,7 +263,7 @@ struct GOBJ_PLACE : public NavPlace
     }
 };
 
-C_ASSERT(sizeof(GOBJ_PLACE) == 0x18);
+C_ASSERT(sizeof(GOBJ_PLACE) == (sizeof(void*) == 8 ? 32 : 0x18));
 
 // ---------------------------------------------------------------------------------------------
 // The links of event handlers to their handler tables (0xC bytes, a std::multimap keyed by the
@@ -522,7 +522,7 @@ public:
     virtual int IsRegisteredCollectionBook_Item2(DWORD dwArg1); // 210 second of the log name
 };
 
-C_ASSERT(sizeof(IGObj) == 4);
+C_ASSERT(sizeof(IGObj) == sizeof(void*));
 
 // ---------------------------------------------------------------------------------------------
 // CGObj (vftable 0xAE7C44, 300 slots; CBase at +4 with vftable 0xAE80F8): the base of the
@@ -822,23 +822,23 @@ public:
     bool IsObjKind(BYTE byMask);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_dwGameID) == 0x08);
+C_ASSERT(FIELD_OFFSET(CGObj, m_dwGameID) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_pRecord) == 0x34);
+C_ASSERT(FIELD_OFFSET(CGObj, m_pRecord) == (sizeof(void*) == 8 ? 64 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_EventHandlers) == 0x40);
+C_ASSERT(FIELD_OFFSET(CGObj, m_EventHandlers) == (sizeof(void*) == 8 ? 80 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_WorldContext) == 0x74);
+C_ASSERT(FIELD_OFFSET(CGObj, m_WorldContext) == (sizeof(void*) == 8 ? 152 : 0x74));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_SpawnInfo) == 0xDC);
+C_ASSERT(FIELD_OFFSET(CGObj, m_SpawnInfo) == (sizeof(void*) == 8 ? 320 : 0xDC));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_pRegion) == 0x128);
+C_ASSERT(FIELD_OFFSET(CGObj, m_pRegion) == (sizeof(void*) == 8 ? 432 : 0x128));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_setInteraction) == 0x130);
+C_ASSERT(FIELD_OFFSET(CGObj, m_setInteraction) == (sizeof(void*) == 8 ? 448 : 0x130));
 
-C_ASSERT(FIELD_OFFSET(CGObj, m_pEventHandlerList) == 0x144);
+C_ASSERT(FIELD_OFFSET(CGObj, m_pEventHandlerList) == (sizeof(void*) == 8 ? 472 : 0x144));
 
-C_ASSERT(sizeof(CGObj) == 0x14C);
+C_ASSERT(sizeof(CGObj) == (sizeof(void*) == 8 ? 488 : 0x14C));
 
 // The game objects of later parts are CGObj at offset 0 (single primary base), so the calls of
 // the earlier parts dispatch through this cast until their classes are declared.
@@ -1001,7 +1001,7 @@ public:
     stdext::hash_set<DWORD>     m_setID;        // +04 the IDs in use
 };
 
-C_ASSERT(sizeof(CGObjIDAllocator) == 0x2C);
+C_ASSERT(sizeof(CGObjIDAllocator) == (sizeof(void*) == 8 ? 72 : 0x2C));
 
 class CGObjFactory;
 class CDBRecord;
@@ -1066,4 +1066,4 @@ public:
     int* FindCounter(CGObj* pObj);                          // rewrite helper
 };
 
-C_ASSERT(sizeof(CGObjFactory) == 0x44);
+C_ASSERT(sizeof(CGObjFactory) == (sizeof(void*) == 8 ? 104 : 0x44));

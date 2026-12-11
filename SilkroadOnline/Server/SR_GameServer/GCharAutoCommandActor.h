@@ -86,13 +86,13 @@ public:
     static void Delete(sAutoCommand** ppCmd);               // 0x4AC920
 };
 
-C_ASSERT(FIELD_OFFSET(sAutoCommand, m_pSkill) == 0x08);
+C_ASSERT(FIELD_OFFSET(sAutoCommand, m_pSkill) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(sAutoCommand, m_nState) == 0x1C);
+C_ASSERT(FIELD_OFFSET(sAutoCommand, m_nState) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(sAutoCommand, m_pTarget) == 0x30);
+C_ASSERT(FIELD_OFFSET(sAutoCommand, m_pTarget) == (sizeof(void*) == 8 ? 72 : 0x30));
 
-C_ASSERT(sizeof(sAutoCommand) == 0x34);
+C_ASSERT(sizeof(sAutoCommand) == (sizeof(void*) == 8 ? 80 : 0x34));
 
 // The pool of the commands (0xCCF0B0; dynamic initializer sub_4AF630, exit destructor
 // sub_4AF6F0): no init function, 500 per block, no name ("Unknown").
@@ -184,13 +184,13 @@ public:
     float GetDistanceTo(CGObj* pTarget);
 };
 
-C_ASSERT(sizeof(CGCharAutoCommandActor::PFN_HANDLER) == 4);
+C_ASSERT(sizeof(CGCharAutoCommandActor::PFN_HANDLER) == sizeof(void*));
 
-C_ASSERT(FIELD_OFFSET(CGCharAutoCommandActor, m_pOwner) == 0x10);
+C_ASSERT(FIELD_OFFSET(CGCharAutoCommandActor, m_pOwner) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CGCharAutoCommandActor, m_apfnHandler) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CGCharAutoCommandActor, m_apfnHandler) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
-C_ASSERT(sizeof(CGCharAutoCommandActor) == 0x34);
+C_ASSERT(sizeof(CGCharAutoCommandActor) == (sizeof(void*) == 8 ? 88 : 0x34));
 
 // ---------------------------------------------------------------------------------------------
 // Helpers of this part used by the others
@@ -261,10 +261,10 @@ public:
     DWORD       m_dwChaserID;       // +18 the game ID of the character that follows this one
 };
 
-C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_pOwner) == 0x04);
+C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_pOwner) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_wMinRange) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_wMinRange) == (sizeof(void*) == 8 ? 20 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_dwChaserID) == 0x18);
+C_ASSERT(FIELD_OFFSET(CGCharAutoNavigator, m_dwChaserID) == (sizeof(void*) == 8 ? 32 : 0x18));
 
-C_ASSERT(sizeof(CGCharAutoNavigator) == 0x1C);
+C_ASSERT(sizeof(CGCharAutoNavigator) == (sizeof(void*) == 8 ? 40 : 0x1C));

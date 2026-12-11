@@ -7867,9 +7867,8 @@ int CGObjPC::vf421(DWORD dwArg1, DWORD dwArg2)
 }
 
 // CGObjPC::vf373 (0x4E9440): the job (asserted) gets the player (slot 11), then the result.
-void CGObjPC::OnAsyncQueryResult(DWORD dwArg1, DWORD dwArg2)
+void CGObjPC::OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2)
 {
-    AQ_Base* pJob = (AQ_Base*)dwArg1;
     if (!pJob)
         BSAssertFail();
     pJob->SetPlayer(this);

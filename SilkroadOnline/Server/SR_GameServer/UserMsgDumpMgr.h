@@ -42,8 +42,8 @@ public:
     void LogPacket(DWORD dwJID, CMsg* pMsg);                                // 0x527D40
 };
 
-C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_mapDumpUser) == 0x04);
-C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_map10) == 0x10);
-C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_mapMsgCount) == 0x1C);
-C_ASSERT(sizeof(CUserMsgDumpMgr) == 0x28);
+C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_mapDumpUser) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_map10) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CUserMsgDumpMgr, m_mapMsgCount) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(sizeof(CUserMsgDumpMgr) == (sizeof(void*) == 8 ? 56 : 0x28));
 

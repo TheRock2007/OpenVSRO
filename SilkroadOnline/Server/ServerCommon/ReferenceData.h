@@ -2128,7 +2128,7 @@ public:
     DWORD   m_dw04;     // +04
 };
 
-C_ASSERT(sizeof(CGlobalDB) == 8);
+C_ASSERT(sizeof(CGlobalDB) == (sizeof(void*) == 8 ? 16 : 8));
 
 extern CGlobalDB  g_GlobalDB;       // 0xD16C4C
 #define g_pGlobalDB (CSingletonT<CGlobalDB>::ms_pInstance)

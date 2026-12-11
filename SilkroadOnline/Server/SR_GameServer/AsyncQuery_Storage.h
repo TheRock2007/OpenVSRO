@@ -127,23 +127,23 @@ public:
     DWORD           m_dw1D4;            // +1D4 cleared only
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_Update) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_Update) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_listQuery) == 0x160);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_listQuery) == (sizeof(void*) == 8 ? 408 : 0x160));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_listOption) == 0x178);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_listOption) == (sizeof(void*) == 8 ? 440 : 0x178));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_dwJID) == 0x190);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_dwJID) == (sizeof(void*) == 8 ? 472 : 0x190));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_nResult) == 0x198);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_nResult) == (sizeof(void*) == 8 ? 480 : 0x198));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_nSerial) == 0x1A8);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_nSerial) == (sizeof(void*) == 8 ? 496 : 0x1A8));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_str1B4) == 0x1B4);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_str1B4) == (sizeof(void*) == 8 ? 512 : 0x1B4));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_pItem) == 0x1D0);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdater, m_pItem) == (sizeof(void*) == 8 ? 544 : 0x1D0));
 
-C_ASSERT(sizeof(AQ_StorageUpdater) == 0x1D8);
+C_ASSERT(sizeof(AQ_StorageUpdater) == (sizeof(void*) == 8 ? 560 : 0x1D8));
 
 AQ_JOB_POOL_DECL(AQ_StorageUpdater);
 
@@ -225,13 +225,13 @@ public:
     StringList      m_listQuery;    // +168
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_Update) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_Update) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_dwJID) == 0x160);
+C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_dwJID) == (sizeof(void*) == 8 ? 408 : 0x160));
 
-C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_listQuery) == 0x168);
+C_ASSERT(FIELD_OFFSET(AQ_SlotUpdater, m_listQuery) == (sizeof(void*) == 8 ? 416 : 0x168));
 
-C_ASSERT(sizeof(AQ_SlotUpdater) == 0x178);
+C_ASSERT(sizeof(AQ_SlotUpdater) == (sizeof(void*) == 8 ? 432 : 0x178));
 
 AQ_JOB_POOL_DECL(AQ_SlotUpdater);
 
@@ -272,13 +272,13 @@ public:
     int         m_nKind;            // +4C 0 inventory, 3 the record +0x21D8
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_dwJID) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_dwJID) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_strQuery) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_strQuery) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_nKind) == 0x4C);
+C_ASSERT(FIELD_OFFSET(AQ_StorageExpander, m_nKind) == (sizeof(void*) == 8 ? 96 : 0x4C));
 
-C_ASSERT(sizeof(AQ_StorageExpander) == 0x50);
+C_ASSERT(sizeof(AQ_StorageExpander) == (sizeof(void*) == 8 ? 104 : 0x50));
 
 AQ_JOB_POOL_DECL(AQ_StorageExpander);
 
@@ -363,23 +363,23 @@ public:
     STORAGE_UPDATE  m_Update;       // +0B8
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_vecItems) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_vecItems) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_vecRows) == 0x58);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_vecRows) == (sizeof(void*) == 8 ? 128 : 0x58));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_n68) == 0x68);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_n68) == (sizeof(void*) == 8 ? 152 : 0x68));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_strQuery) == 0x70);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_strQuery) == (sizeof(void*) == 8 ? 160 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_dwOwnerID) == 0x8C);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_dwOwnerID) == (sizeof(void*) == 8 ? 192 : 0x8C));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_strRentQuery) == 0x90);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_strRentQuery) == (sizeof(void*) == 8 ? 200 : 0x90));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_dwJID) == 0xAC);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_dwJID) == (sizeof(void*) == 8 ? 232 : 0xAC));
 
-C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_Update) == 0xB8);
+C_ASSERT(FIELD_OFFSET(AQ_StorageUpdaterForPacakageItem, m_Update) == (sizeof(void*) == 8 ? 248 : 0xB8));
 
-C_ASSERT(sizeof(AQ_StorageUpdaterForPacakageItem) == 0x1F0);
+C_ASSERT(sizeof(AQ_StorageUpdaterForPacakageItem) == (sizeof(void*) == 8 ? 600 : 0x1F0));
 
 AQ_JOB_POOL_DECL(AQ_StorageUpdaterForPacakageItem);
 

@@ -154,10 +154,10 @@ private:
     static void ParseFeeRates(const char* pszValue, int* pnRate);
 };
 
-C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_mapContext) == 0x04);
+C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_mapContext) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_anSetFeeRate) == 0x10);
+C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_anSetFeeRate) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_anSellFeeRate) == 0x20);
+C_ASSERT(FIELD_OFFSET(COpenMarketMgr, m_anSellFeeRate) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(sizeof(COpenMarketMgr) == 0x30);
+C_ASSERT(sizeof(COpenMarketMgr) == (sizeof(void*) == 8 ? 56 : 0x30));

@@ -56,7 +56,7 @@ public:
     std::string     m_strBaseURL;   // +04
 };
 
-C_ASSERT(sizeof(CCgiCallForMuiltiFarmMgr) == 0x20);
+C_ASSERT(sizeof(CCgiCallForMuiltiFarmMgr) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // 0xD6AA04 (also declared in SR_GameServer\GameServerExtern.h).
 #define g_pCgiCallForMuiltiFarmMgr (CSingletonT<CCgiCallForMuiltiFarmMgr>::ms_pInstance)

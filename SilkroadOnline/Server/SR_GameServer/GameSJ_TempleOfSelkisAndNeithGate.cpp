@@ -1,3 +1,4 @@
+#include "ServerCommon/ScheduleMessage.h"
 #include "SR_GameServer/GameSJ_TempleOfSelkisAndNeithGate.h"
 
 #include "ServerCommon/ReferenceData.h"            // CReferenceData
@@ -886,25 +887,10 @@ BOOL CGame_ScheduleExecutor::UpdateScheduleJob(NewSchedule::sScheduleInfo& info,
 int CGame_ScheduleExecutor::OnMsg34FE(CMsg* pMsg)
 {
     NewSchedule::sScheduleInfo info;
-    // The binary zeroes the whole info after the string constructors (VC8 strings survive it:
-    // size and capacity 0, the inline buffer).
-    memset(&info, 0, sizeof(info));
-    if (pMsg)
+    if (!ReadScheduleNotification(pMsg, info))
     {
-        pMsg->Read(info.dwGroupID);
-        pMsg->Read(info.dwScheduleID);
-        pMsg->Read(info.dwBegin);
-        pMsg->Read(info.dwEnd);
-        pMsg->Read(info.bBegin);
-        *pMsg >> info.strDefine;
-    }
-    else
-    {
-        // BUG(GS-3410): without a packet the info is read raw (0x4C bytes) through
-        // CMassiveMsg::Read (sub_956160) on a NULL object, which crashes. The only caller
-        // passes the packet.
-        ServerFramework::CMassiveMsg* pNoMsg = NULL;
-        pNoMsg->Read(&info, sizeof(info));
+        BSAssertFail();
+        return 0;
     }
     switch (info.bBegin)
     {

@@ -139,3 +139,36 @@ Shard reference/instance records and local navigation contexts now retain native
 Native x86/x64 tests verify unchanged 47/53-byte party messages and the 18-byte world-position
 message, native skill parameter pointers, and member callbacks with multiple inheritance.
 SR_ShardManager links as AMD64; its database/gameplay runtime remains untested.
+
+## GameServer migration checkpoint
+
+Reviewed GameServer in-memory declarations now check both native AMD64 and inherited x86
+layouts for AI, world/layer objects, characters, inventories, lobby entries, quests, shops,
+social managers and asynchronous database jobs. Network/file fields keep their original widths.
+Assertions remain enabled; these changes do not establish complete GameServer runtime support.
+
+Async-query results now pass an AQ_Base pointer through character/player/pet virtual methods
+and every query completion caller. Player record lookup and nearest-teleport selection use
+named fields rather than x86 byte offsets. Quest persistence uses sQuestManagerData directly;
+the obsolete fixed-offset PC_QUEST_DATA_HEAD overlay has been removed.
+
+Map spots use stable 32-bit protocol tokens instead of truncated pooled addresses. Tokens are
+invalidated on both release paths and are not reused when a pooled address is recycled.
+`./build.ps1 -Target spot_tests` compiles the real spot, message and synchronization code.
+It passes on x86 and AMD64 for 1,200 allocation/release cycles, stable live identifiers,
+distinct recycled identifiers, and matching 20/24-byte stream/message encodings.
+
+The GameServer schedule notification reader no longer clears live std::string objects with
+memset or reads through a NULL massive-message pointer. It uses a shared field-based reader;
+native tests verify all three operation values, a 222-byte notification with a 200-byte name,
+valid string reuse and rejection of a missing message.
+
+The updated GameServer and quest sources rebuild and link successfully on x86 (PE 0x014C).
+The final x86 run also passes native contract and spot serialization tests. The existing
+seven AMD64 server programs, SMC/plugins, GFX and both allocation-pool variants were rebuilt
+or reverified successfully alongside these changes; their native tests pass.
+
+SR_GameServer.exe, sro_client.exe and Silkroad.exe still do not have successful AMD64 builds.
+Remaining GameServer class declarations, raw offsets and local pointer conversions continue
+to fail native compilation. The complete target must continue returning failure until all
+required AMD64 outputs are produced and verified.

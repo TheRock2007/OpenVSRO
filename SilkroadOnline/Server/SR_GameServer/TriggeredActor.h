@@ -43,7 +43,7 @@ struct TriggeredActorCommand
     std::string     m_str1C;        // +1C the actor name
 };
 
-C_ASSERT(sizeof(TriggeredActorCommand) == 0x38);
+C_ASSERT(sizeof(TriggeredActorCommand) == (sizeof(void*) == 8 ? 64 : 0x38));
 
 // The entries of the vector +0x4C of an actor (0x1C bytes, deleted with a non-virtual
 // destructor by ~CTriggeredActor, sub_640990: the maps +0x10 and +0x04): the parameters of a
@@ -88,9 +88,9 @@ struct TriggeredActorStep
     ValueMap            m_mapValue;         // +10 the typed values (sub_641310 destroys it)
 };
 
-C_ASSERT(FIELD_OFFSET(TriggeredActorStep, m_mapValue) == 0x10);
+C_ASSERT(FIELD_OFFSET(TriggeredActorStep, m_mapValue) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(sizeof(TriggeredActorStep) == 0x1C);
+C_ASSERT(sizeof(TriggeredActorStep) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // CTriggeredActor (vftable 0xB04650, 7 slots; slots 4 and 5 pure; 0xA0 bytes).
 class CTriggeredActor
@@ -232,27 +232,27 @@ public:
     CEventHandlerLinks  m_Links;            // +0C the event handlers the data registered
 };
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor::CTriggerDataPrototype, m_Links) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor::CTriggerDataPrototype, m_Links) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
-C_ASSERT(sizeof(CTriggeredActor::CTriggerDataPrototype) == 0x18);
+C_ASSERT(sizeof(CTriggeredActor::CTriggerDataPrototype) == (sizeof(void*) == 8 ? 40 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_strType) == 0x08);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_strType) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_strName) == 0x24);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_strName) == (sizeof(void*) == 8 ? 48 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_dw40) == 0x40);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_dw40) == (sizeof(void*) == 8 ? 80 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_vec4C) == 0x4C);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_vec4C) == (sizeof(void*) == 8 ? 96 : 0x4C));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_queueData) == 0x5C);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_queueData) == (sizeof(void*) == 8 ? 120 : 0x5C));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_queue) == 0x70);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_queue) == (sizeof(void*) == 8 ? 160 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_mapCondition) == 0x84);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_mapCondition) == (sizeof(void*) == 8 ? 200 : 0x84));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_dw94) == 0x94);
+C_ASSERT(FIELD_OFFSET(CTriggeredActor, m_dw94) == (sizeof(void*) == 8 ? 220 : 0x94));
 
-C_ASSERT(sizeof(CTriggeredActor) == 0xA0);
+C_ASSERT(sizeof(CTriggeredActor) == (sizeof(void*) == 8 ? 232 : 0xA0));
 
 // The three actor types the manager registers (operator new 0xB0 / 0xA0 / 0xA0). Their
 // constructors: the base (sub_640A40), then the vftable. Slot 4 (Clone): a new actor of the
@@ -338,11 +338,11 @@ public:
     DWORD                   m_dwAC;         // +AC not initialised
 };
 
-C_ASSERT(FIELD_OFFSET(CTriggeredWaveSpawner::CTriggerData, m_dwCount) == 0x30);
+C_ASSERT(FIELD_OFFSET(CTriggeredWaveSpawner::CTriggerData, m_dwCount) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(sizeof(CTriggeredWaveSpawner::CTriggerData) == 0x58);
+C_ASSERT(sizeof(CTriggeredWaveSpawner::CTriggerData) == (sizeof(void*) == 8 ? 112 : 0x58));
 
-C_ASSERT(sizeof(CTriggeredWaveSpawner) == 0xB0);
+C_ASSERT(sizeof(CTriggeredWaveSpawner) == (sizeof(void*) == 8 ? 256 : 0xB0));
 
 // WaveSpawnerEventHandler::OnDead (vftable 0xB0470C, 2 slots, 0x28 bytes): the OnDead handler of
 // a spawned monster (CTriggeredWaveSpawner::SpawnWave).
@@ -362,7 +362,7 @@ public:
     CTriggeredWaveSpawner*  m_pSpawner;     // +24
 };
 
-C_ASSERT(sizeof(OnDead) == 0x28);
+C_ASSERT(sizeof(OnDead) == (sizeof(void*) == 8 ? 64 : 0x28));
 
 }  // namespace WaveSpawnerEventHandler
 
@@ -382,7 +382,7 @@ public:
     virtual int Handle(CGameEventArg* pArg);                    // 1
 };
 
-C_ASSERT(sizeof(OnDead_Monster_Key) == 0x24);
+C_ASSERT(sizeof(OnDead_Monster_Key) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 // FLAG_WORLD_EVENT_HANDLERS::OnDead_Monster (vftable 0xB049F4, 0x24 bytes; built inline by
 // CFlagWorldManager::SpawnEventMonsters: the base and the vftable): the death of an event
@@ -395,7 +395,7 @@ public:
     virtual int Handle(CGameEventArg* pArg);                    // 1
 };
 
-C_ASSERT(sizeof(OnDead_Monster) == 0x24);
+C_ASSERT(sizeof(OnDead_Monster) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 }  // namespace FLAG_WORLD_EVENT_HANDLERS
 
@@ -461,11 +461,11 @@ public:
                                    float tx, float ty, float tz);   // 0x6435F0
 };
 
-C_ASSERT(FIELD_OFFSET(CTriggeredPortalSpawner::CTriggerData, m_dwTargetWorldLayer) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CTriggeredPortalSpawner::CTriggerData, m_dwTargetWorldLayer) == (sizeof(void*) == 8 ? 76 : 0x3C));
 
-C_ASSERT(sizeof(CTriggeredPortalSpawner::CTriggerData) == 0x5C);
+C_ASSERT(sizeof(CTriggeredPortalSpawner::CTriggerData) == (sizeof(void*) == 8 ? 112 : 0x5C));
 
-C_ASSERT(sizeof(CTriggeredPortalSpawner) == 0xA0);
+C_ASSERT(sizeof(CTriggeredPortalSpawner) == (sizeof(void*) == 8 ? 232 : 0xA0));
 
 // CTriggeredMsgSender (vftable 0xB045C0, 0xA0 bytes): sends a message to the shard manager or
 // to a player.
@@ -521,11 +521,11 @@ public:
     int AddMsgData(TriggeredActorStep* pStep);                  // 0x6428C0
 };
 
-C_ASSERT(FIELD_OFFSET(CTriggeredMsgSender::CTriggerData, m_pMsg) == 0x54);
+C_ASSERT(FIELD_OFFSET(CTriggeredMsgSender::CTriggerData, m_pMsg) == (sizeof(void*) == 8 ? 112 : 0x54));
 
-C_ASSERT(sizeof(CTriggeredMsgSender::CTriggerData) == 0x5C);
+C_ASSERT(sizeof(CTriggeredMsgSender::CTriggerData) == (sizeof(void*) == 8 ? 128 : 0x5C));
 
-C_ASSERT(sizeof(CTriggeredMsgSender) == 0xA0);
+C_ASSERT(sizeof(CTriggeredMsgSender) == (sizeof(void*) == 8 ? 232 : 0xA0));
 
 // sub_63EC40 (__cdecl, the name by value): the djb2 hash of the name (h = h * 33 + c, start
 // 5381, signed chars, 64 bits): the key of the actor maps.
@@ -581,11 +581,11 @@ public:
     void PushInitialize(const char* const* ppszActor, int nCount);
 };
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActorMgr, m_mapActor) == 0x14);
+C_ASSERT(FIELD_OFFSET(CTriggeredActorMgr, m_mapActor) == (sizeof(void*) == 8 ? 40 : 0x14));
 
-C_ASSERT(FIELD_OFFSET(CTriggeredActorMgr, m_mapPrototype) == 0x20);
+C_ASSERT(FIELD_OFFSET(CTriggeredActorMgr, m_mapPrototype) == (sizeof(void*) == 8 ? 56 : 0x20));
 
-C_ASSERT(sizeof(CTriggeredActorMgr) == 0x2C);
+C_ASSERT(sizeof(CTriggeredActorMgr) == (sizeof(void*) == 8 ? 72 : 0x2C));
 
 // sub_641F40: TriggeredActorStep::FindParam.
 
@@ -706,17 +706,17 @@ public:
     DWORD                   m_dwC4;         // +C4
 };
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_listMember) == 0x10);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_listMember) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_mapTeam) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_mapTeam) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_wWorldID) == 0x34);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_wWorldID) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_aSpot) == 0x44);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_aSpot) == (sizeof(void*) == 8 ? 104 : 0x44));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_dwHolderJID) == 0x90);
+C_ASSERT(FIELD_OFFSET(CFlagWorldMatch, m_dwHolderJID) == (sizeof(void*) == 8 ? 180 : 0x90));
 
-C_ASSERT(sizeof(CFlagWorldMatch) == 0xC8);
+C_ASSERT(sizeof(CFlagWorldMatch) == (sizeof(void*) == 8 ? 240 : 0xC8));
 
 // ---------------------------------------------------------------------------------------------
 // CFlagWorldManager (the static object 0xD15948, no vftable; ctor sub_644AF0 asserts that
@@ -979,15 +979,15 @@ public:
 
 C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_mapMatch) == 0x08);
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_wRegionID) == 0x30);
+C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_wRegionID) == (sizeof(void*) == 8 ? 72 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_listParticipant) == 0x34);
+C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_listParticipant) == (sizeof(void*) == 8 ? 80 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_vecGatePos) == 0x40);
+C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_vecGatePos) == (sizeof(void*) == 8 ? 96 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_pFlagSkill1) == 0x58);
+C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_pFlagSkill1) == (sizeof(void*) == 8 ? 128 : 0x58));
 
-C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_dt60) == 0x60);
+C_ASSERT(FIELD_OFFSET(CFlagWorldManager, m_dt60) == (sizeof(void*) == 8 ? 144 : 0x60));
 
-C_ASSERT(sizeof(CFlagWorldManager) == 0x88);
+C_ASSERT(sizeof(CFlagWorldManager) == (sizeof(void*) == 8 ? 184 : 0x88));
 

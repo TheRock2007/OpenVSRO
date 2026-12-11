@@ -236,24 +236,24 @@ void CharDataVector_Release(std::vector<CharData>* pVector)
 // sub_431590
 const BYTE* CReferenceData::FindNearestStruct(const WORD* pRegion)
 {
-    RefByIDMap& map = reinterpret_cast<RefByIDMap&>(m_mapTeleport);
+    RefTeleportMap& map = m_mapTeleport;
     float fBest = REGION_FAR_DISTANCE;
     const BYTE* pBest = NULL;
     unsigned int nCount = map.size();
-    RefByIDMap::iterator it = map.begin();
+    RefTeleportMap::iterator it = map.begin();
     for (unsigned int i = 0; i < nCount; ++i, ++it)
     {
-        const BYTE* pEntry = it->second;
-        const WORD* pEntryRegion = *(const WORD* const*)(pEntry + 0x20);
-        if (!pEntryRegion || !*pEntryRegion)
+        const RefTeleportRow* pEntry = it->second;
+        const RefRegionRow* pEntryRegion = pEntry->pGenRegion;
+        if (!pEntryRegion || !pEntryRegion->wRegionID)
             continue;
-        const BYTE* pRefObj = *(const BYTE* const*)(pEntry + 0x30);
+        const RefObjCommon* pRefObj = pEntry->pAssocRefObj;
         if (!pRefObj)
             continue;
-        WORD wTypeID = *(const WORD*)(pRefObj + 0x80);
+        WORD wTypeID = pRefObj->TypeID;
         if ((wTypeID & 2) != 0 || (wTypeID & 0x1C) != 0x10)
             continue;
-        WORD wEntryRegion = *pEntryRegion;
+        WORD wEntryRegion = pEntryRegion->wRegionID;
         float afOffset[2];
         RegionID::GetIndexOffset(pRegion, &wEntryRegion, afOffset);
         float fSquare = (float)((double)afOffset[0] * afOffset[0] +
@@ -262,7 +262,7 @@ const BYTE* CReferenceData::FindNearestStruct(const WORD* pRegion)
         if (!pBest || fBest > fDistance)
         {
             fBest = fDistance;
-            pBest = pEntry;
+            pBest = reinterpret_cast<const BYTE*>(pEntry);
         }
     }
     return pBest;

@@ -49,7 +49,7 @@ bool AQ_QuestDataManager::OnComplete()
 {
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar && GObj_Cast(pChar)->IsPC())
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, TRUE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -57,6 +57,6 @@ bool AQ_QuestDataManager::OnFail()
 {
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar && GObj_Cast(pChar)->IsPC())
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, FALSE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, FALSE);
     return true;
 }

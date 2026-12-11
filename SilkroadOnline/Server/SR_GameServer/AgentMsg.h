@@ -72,4 +72,4 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(CAgentMsg, m_avecClient) == 0x2000);
-C_ASSERT(FIELD_OFFSET(CAgentMsg, m_nUsedSessions) == 0xA000);
+C_ASSERT(FIELD_OFFSET(CAgentMsg, m_nUsedSessions) == (sizeof(void*) == 8 ? 57344 : 0xA000));

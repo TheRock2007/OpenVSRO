@@ -81,7 +81,7 @@ public:
     BOOL                m_bMoving;          // +0C 1 while moving (CGObjMobile slot 304)
 };
 
-C_ASSERT(sizeof(CGObjMover) == 0x10);
+C_ASSERT(sizeof(CGObjMover) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // CGObjMoverByCmd (vftable 0xAE8764, 0x10 bytes): move type 0, a direction given by the client.
@@ -113,7 +113,7 @@ public:
     virtual void Turn(float fElapsed);                                      // 10
 };
 
-C_ASSERT(sizeof(CGObjMoverByCmd) == 0x10);
+C_ASSERT(sizeof(CGObjMoverByCmd) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 class CByteStream;
 
@@ -196,15 +196,15 @@ public:
     float               m_fSpeed;           // +174 the current speed
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjMobile, m_apMover) == 0x14C);
+C_ASSERT(FIELD_OFFSET(CGObjMobile, m_apMover) == (sizeof(void*) == 8 ? 488 : 0x14C));
 
-C_ASSERT(FIELD_OFFSET(CGObjMobile, m_Move) == 0x154);
+C_ASSERT(FIELD_OFFSET(CGObjMobile, m_Move) == (sizeof(void*) == 8 ? 504 : 0x154));
 
-C_ASSERT(FIELD_OFFSET(CGObjMobile, m_fWalkSpeed) == 0x16C);
+C_ASSERT(FIELD_OFFSET(CGObjMobile, m_fWalkSpeed) == (sizeof(void*) == 8 ? 528 : 0x16C));
 
-C_ASSERT(FIELD_OFFSET(CGObjMobile, m_fSpeed) == 0x174);
+C_ASSERT(FIELD_OFFSET(CGObjMobile, m_fSpeed) == (sizeof(void*) == 8 ? 536 : 0x174));
 
-C_ASSERT(sizeof(CGObjMobile) == 0x178);
+C_ASSERT(sizeof(CGObjMobile) == (sizeof(void*) == 8 ? 544 : 0x178));
 
 // ---------------------------------------------------------------------------------------------
 // The move in messages and streams

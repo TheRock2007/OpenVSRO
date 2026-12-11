@@ -94,7 +94,7 @@ public:
     static BOOL BuildPetDeleteQuery(CTimedJob* pJob, std::string* pstrQuery); // 0x65FDC0
 };
 
-C_ASSERT(sizeof(CTimedJob) == 0x14);
+C_ASSERT(sizeof(CTimedJob) == (sizeof(void*) == 8 ? 40 : 0x14));
 
 // The record of a timed job (+8). R4b2: formerly TimedJob_GetRecord (AsyncQuery_TimedJob.h).
 inline ITimedJobCommonData* CTimedJob::GetRecord()

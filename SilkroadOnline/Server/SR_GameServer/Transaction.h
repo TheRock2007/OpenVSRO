@@ -106,15 +106,15 @@ public:
     float                   m_fElapsed;     // +20
 };
 
-C_ASSERT(FIELD_OFFSET(transaction, m_Link) == 0x04);
+C_ASSERT(FIELD_OFFSET(transaction, m_Link) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(transaction, m_wOpcode) == 0x14);
+C_ASSERT(FIELD_OFFSET(transaction, m_wOpcode) == (sizeof(void*) == 8 ? 40 : 0x14));
 
-C_ASSERT(FIELD_OFFSET(transaction, m_dwOwnerID) == 0x18);
+C_ASSERT(FIELD_OFFSET(transaction, m_dwOwnerID) == (sizeof(void*) == 8 ? 44 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(transaction, m_fElapsed) == 0x20);
+C_ASSERT(FIELD_OFFSET(transaction, m_fElapsed) == (sizeof(void*) == 8 ? 52 : 0x20));
 
-C_ASSERT(sizeof(transaction) == 0x24);
+C_ASSERT(sizeof(transaction) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 // ---------------------------------------------------------------------------------------------
 // trs_wait_response (vftable 0xAE650C, 0x54 bytes): the question to the target player (0x3080)
@@ -164,17 +164,17 @@ public:
                      DWORD dwRequestValue, DWORD dwParam2, DWORD dwParam3, DWORD dwParam4);
 };
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwSubjectID) == 0x24);
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwSubjectID) == (sizeof(void*) == 8 ? 56 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_byQueryType) == 0x28);
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_byQueryType) == (sizeof(void*) == 8 ? 60 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwTarget) == 0x30);
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwTarget) == (sizeof(void*) == 8 ? 68 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwParam4) == 0x40);
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwParam4) == (sizeof(void*) == 8 ? 84 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_GuildJob) == 0x48);
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_GuildJob) == (sizeof(void*) == 8 ? 92 : 0x48));
 
-C_ASSERT(sizeof(trs_wait_response) == 0x54);
+C_ASSERT(sizeof(trs_wait_response) == (sizeof(void*) == 8 ? 104 : 0x54));
 
 // The failure answers of the guild and training camp jobs (the helpers of their managers'
 // failure handlers sub_5CC8D0 / sub_5E0FA0, job in a register): the requester (+2C, a JID) gets
@@ -232,13 +232,13 @@ public:
     std::string             m_strText;  // +10F8
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Entry) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Entry) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Msg) == 0x7C);
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Msg) == (sizeof(void*) == 8 ? 152 : 0x7C));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_strText) == 0x10F8);
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_strText) == (sizeof(void*) == 8 ? 4432 : 0x10F8));
 
-C_ASSERT(sizeof(trs_sm_partyjob) == 0x1114);
+C_ASSERT(sizeof(trs_sm_partyjob) == (sizeof(void*) == 8 ? 4464 : 0x1114));
 
 // trs_sm_trainingcampjob (vftable 0xAE655C, 0x1114 bytes): 0x7C80 / answer 0xBC80. Query types
 // 0 .. 4, 7, 16 .. 19.
@@ -264,11 +264,11 @@ public:
     std::string             m_strText;  // +10F8
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_RegInfo) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_RegInfo) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_Msg) == 0x7C);
+C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_Msg) == (sizeof(void*) == 8 ? 152 : 0x7C));
 
-C_ASSERT(sizeof(trs_sm_trainingcampjob) == 0x1114);
+C_ASSERT(sizeof(trs_sm_trainingcampjob) == (sizeof(void*) == 8 ? 4464 : 0x1114));
 
 // trs_sm_guildjob (vftable 0xAE6584, 0x198 bytes): 0x78F7 / answer 0xB8F7. Query types 0 .. 3,
 // 9 .. 11, 16, 17, 19 .. 21, 30, 33, 36 .. 44, 46, 50.
@@ -295,15 +295,15 @@ public:
     sGuildJobData   m_WarData;          // +18C query type 50
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strName) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strName) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strText) == 0x70);
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strText) == (sizeof(void*) == 8 ? 136 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_abData) == 0x8C);
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_abData) == (sizeof(void*) == 8 ? 168 : 0x8C));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_WarData) == 0x18C);
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_WarData) == (sizeof(void*) == 8 ? 424 : 0x18C));
 
-C_ASSERT(sizeof(trs_sm_guildjob) == 0x198);
+C_ASSERT(sizeof(trs_sm_guildjob) == (sizeof(void*) == 8 ? 440 : 0x198));
 
 // trs_sm_messengerjob (vftable 0xAE65AC, 0x9C bytes): 0x7B06 / answer 0xBB06. Query types 2, 3,
 // 7.
@@ -330,13 +330,13 @@ public:
     std::vector<std::string>    m_vecName;      // +8C the names of query type 7
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strTo) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strTo) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strText) == 0x70);
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strText) == (sizeof(void*) == 8 ? 136 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_vecName) == 0x8C);
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_vecName) == (sizeof(void*) == 8 ? 168 : 0x8C));
 
-C_ASSERT(sizeof(trs_sm_messengerjob) == 0x9C);
+C_ASSERT(sizeof(trs_sm_messengerjob) == (sizeof(void*) == 8 ? 192 : 0x9C));
 
 // trs_sm_gameworldjob (vftable 0xAE65D4, 0x80 bytes): 0x7C14 / answer 0xBC14. Query type 1.
 struct trs_sm_gameworldjob : public trs_wait_response
@@ -359,9 +359,9 @@ public:
     sGameWorldCreateParam   m_Param;    // +54 a copy of the parameters (+38) at the request
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_gameworldjob, m_Param) == 0x54);
+C_ASSERT(FIELD_OFFSET(trs_sm_gameworldjob, m_Param) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(sizeof(trs_sm_gameworldjob) == 0x80);
+C_ASSERT(sizeof(trs_sm_gameworldjob) == (sizeof(void*) == 8 ? 160 : 0x80));
 
 // sub_46F530 (__stdcall): a new 0x7C00 packet with the DWORD and the WORD (not sent).
 CMsg* Transaction_NewMsg7C00(DWORD dwID, WORD wValue);
@@ -536,7 +536,7 @@ private:
                                BYTE byOperation, CGItem* pTo);
 };
 
-C_ASSERT(sizeof(CLogBuilder) == 4);
+C_ASSERT(sizeof(CLogBuilder) == (sizeof(void*) == 8 ? 8 : 4));
 
 #define g_pLogBuilder (CSingletonT<CLogBuilder>::ms_pInstance)
 

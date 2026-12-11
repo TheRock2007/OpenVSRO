@@ -40,11 +40,11 @@ struct DISPLAY_DRAWER
     PFN_DRAW    pfnDraw;            // +48 function, +4C this adjustment (0)
 };
 
-C_ASSERT(sizeof(DISPLAY_DRAWER::PFN_DRAW) == 8);
+C_ASSERT(sizeof(DISPLAY_DRAWER::PFN_DRAW) == (sizeof(void*) == 8 ? 16 : 8));
 
 C_ASSERT(FIELD_OFFSET(DISPLAY_DRAWER, pfnDraw) == 0x48);
 
-C_ASSERT(sizeof(DISPLAY_DRAWER) == 0x50);
+C_ASSERT(sizeof(DISPLAY_DRAWER) == (sizeof(void*) == 8 ? 88 : 0x50));
 
 // A command of the command line (the value of the map +19C; nothing in the server adds one).
 struct DISPLAY_COMMAND
@@ -56,7 +56,7 @@ struct DISPLAY_COMMAND
     PFN_COMMAND pfnCommand;         // +08 called with the words after the command (+0C adjustment)
 };
 
-C_ASSERT(sizeof(DISPLAY_COMMAND) == 0x10);
+C_ASSERT(sizeof(DISPLAY_COMMAND) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // CDisplayWindow (vftable 0xAFA5A4, 4 slots, 0x9D8 bytes; made by CGameServer::vf02).
 class CDisplayWindow : public ServerFramework::CServerChildWindowBase,
@@ -180,37 +180,37 @@ public:
     char                            m_szText2[1024];    // +5D7
 };
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_hMemDC) == 0x8C);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_hMemDC) == (sizeof(void*) == 8 ? 216 : 0x8C));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_cs) == 0xA0);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_cs) == (sizeof(void*) == 8 ? 248 : 0xA0));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_dwDrawInterval) == 0xDC);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_dwDrawInterval) == (sizeof(void*) == 8 ? 336 : 0xDC));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_CommandLine) == 0xF4);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_CommandLine) == (sizeof(void*) == 8 ? 360 : 0xF4));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_nZoomStep) == 0x164);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_nZoomStep) == (sizeof(void*) == 8 ? 544 : 0x164));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_rcWorld) == 0x16C);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_rcWorld) == (sizeof(void*) == 8 ? 552 : 0x16C));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_fScrollX) == 0x188);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_fScrollX) == (sizeof(void*) == 8 ? 580 : 0x188));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listCommand) == 0x190);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listCommand) == (sizeof(void*) == 8 ? 592 : 0x190));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_mapCommand) == 0x19C);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_mapCommand) == (sizeof(void*) == 8 ? 608 : 0x19C));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listEffect) == 0x1A8);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listEffect) == (sizeof(void*) == 8 ? 624 : 0x1A8));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listDrawer) == 0x1B4);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_listDrawer) == (sizeof(void*) == 8 ? 640 : 0x1B4));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_mapDrawer) == 0x1C0);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_mapDrawer) == (sizeof(void*) == 8 ? 656 : 0x1C0));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_abCharDrawOption) == 0x1CC);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_abCharDrawOption) == (sizeof(void*) == 8 ? 672 : 0x1CC));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_szText) == 0x1D7);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_szText) == (sizeof(void*) == 8 ? 683 : 0x1D7));
 
-C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_szText2) == 0x5D7);
+C_ASSERT(FIELD_OFFSET(CDisplayWindow, m_szText2) == (sizeof(void*) == 8 ? 1707 : 0x5D7));
 
-C_ASSERT(sizeof(CDisplayWindow) == 0x9D8);
+C_ASSERT(sizeof(CDisplayWindow) == (sizeof(void*) == 8 ? 2736 : 0x9D8));
 
 // DisplayEffect.cpp: sDisplayEffect, a text that rises from a place of the game world on the
 // display window (CDisplayWindow, DisplayWindow.h) until it is one second of rise old.
@@ -252,13 +252,13 @@ struct sDisplayEffect
     static void Delete(sDisplayEffect** ppEffect);          // 0x564150
 };
 
-C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_strText) == 0x08);
+C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_strText) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_Place) == 0x24);
+C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_Place) == (sizeof(void*) == 8 ? 48 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_fRise) == 0x3C);
+C_ASSERT(FIELD_OFFSET(sDisplayEffect, m_fRise) == (sizeof(void*) == 8 ? 80 : 0x3C));
 
-C_ASSERT(sizeof(sDisplayEffect) == 0x40);
+C_ASSERT(sizeof(sDisplayEffect) == (sizeof(void*) == 8 ? 88 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<sDisplayEffect>, m_strName) == 0x40);
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<sDisplayEffect>, m_strName) == (sizeof(void*) == 8 ? 112 : 0x40));
 

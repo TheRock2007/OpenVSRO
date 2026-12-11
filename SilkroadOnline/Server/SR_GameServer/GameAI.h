@@ -49,7 +49,7 @@ struct AI_TACTICS_GROUP
     RefTacticsRow* Pick(BYTE bWithoutFlag) const;
 };
 
-C_ASSERT(sizeof(AI_TACTICS_GROUP) == 0x20);
+C_ASSERT(sizeof(AI_TACTICS_GROUP) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 class CGameAI : public CSingletonT<CGameAI>
 {
@@ -167,29 +167,29 @@ public:
     AI::CAIMsg* AllocAIMsg(WORD wType);                     // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_TacticsPool) == 0x04);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_TacticsPool) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_Scheduler) == 0x28);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_Scheduler) == (sizeof(void*) == 8 ? 64 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_pSquadManager) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_pSquadManager) == (sizeof(void*) == 8 ? 96 : 0x3C));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_MsgPool) == 0x40);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_MsgPool) == (sizeof(void*) == 8 ? 104 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_AIMsgFactory) == 0x9C);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_AIMsgFactory) == (sizeof(void*) == 8 ? 248 : 0x9C));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapWorldHive) == 0x118);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_mapWorldHive) == (sizeof(void*) == 8 ? 440 : 0x118));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTactics) == 0x124);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTactics) == (sizeof(void*) == 8 ? 456 : 0x124));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_vecDeleteTactics) == 0x130);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_vecDeleteTactics) == (sizeof(void*) == 8 ? 472 : 0x130));
 
-C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTacticsGroup) == 0x140);
+C_ASSERT(FIELD_OFFSET(CGameAI, m_mapTacticsGroup) == (sizeof(void*) == 8 ? 496 : 0x140));
 
-C_ASSERT(sizeof(CGameAI) == 0x16C);
+C_ASSERT(sizeof(CGameAI) == (sizeof(void*) == 8 ? 568 : 0x16C));
 
-C_ASSERT(sizeof(AI::CInstancePool<AI::CTactics>) == 0x24);
+C_ASSERT(sizeof(AI::CInstancePool<AI::CTactics>) == (sizeof(void*) == 8 ? 56 : 0x24));
 
-C_ASSERT(sizeof(AI::CRefClassFactory<AI::CAIMsg>) == 0x7C);
+C_ASSERT(sizeof(AI::CRefClassFactory<AI::CAIMsg>) == (sizeof(void*) == 8 ? 192 : 0x7C));
 
 // 0xCE1EC0: the CGameAI object (constructed by sub_54AC20, a static initializer).
 extern CGameAI g_GameAI;
@@ -206,4 +206,4 @@ int AI_GetDirectionSlot(const Vector3* pvOffset);
 
 // The 8-byte member pointer of CGameAI makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CGameAI, float> CGameAIScheduler;
-C_ASSERT(sizeof(CGameAIScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CGameAIScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));

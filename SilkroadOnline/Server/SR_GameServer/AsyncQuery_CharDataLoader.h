@@ -80,19 +80,19 @@ public:
     CDBRecordList   m_listBlocked;      // +13C slot 0x24 (CInstanceBlockedWhispererEntity)
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_nTarget) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_nTarget) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwJID) == 0x2C);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwJID) == (sizeof(void*) == 8 ? 60 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwShardID) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_dwShardID) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_Data) == 0x40);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_Data) == (sizeof(void*) == 8 ? 80 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listMemo) == 0x130);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listMemo) == (sizeof(void*) == 8 ? 416 : 0x130));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listBlocked) == 0x13C);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataLoader, m_listBlocked) == (sizeof(void*) == 8 ? 432 : 0x13C));
 
-C_ASSERT(sizeof(AQ_CharDataLoader) == 0x148);
+C_ASSERT(sizeof(AQ_CharDataLoader) == (sizeof(void*) == 8 ? 448 : 0x148));
 
 AQ_JOB_POOL_DECL(AQ_CharDataLoader);
 
@@ -188,13 +188,13 @@ struct TRADE_SIDE
     ItemList        listItem;   // +30
 };
 
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, strName) == 0x04);
+C_ASSERT(FIELD_OFFSET(TRADE_SIDE, strName) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, nGold) == 0x28);
+C_ASSERT(FIELD_OFFSET(TRADE_SIDE, nGold) == (sizeof(void*) == 8 ? 48 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(TRADE_SIDE, listItem) == 0x30);
+C_ASSERT(FIELD_OFFSET(TRADE_SIDE, listItem) == (sizeof(void*) == 8 ? 56 : 0x30));
 
-C_ASSERT(sizeof(TRADE_SIDE) == 0x40);
+C_ASSERT(sizeof(TRADE_SIDE) == (sizeof(void*) == 8 ? 72 : 0x40));
 
 // The kinds of a trade (TRADE_INFO::nContext of an AQ_ItemXChanger).
 enum

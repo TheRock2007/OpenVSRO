@@ -17,6 +17,6 @@ class CMsg;
 
 class CGame;
 
-C_ASSERT(sizeof(stdext::hash_set<DWORD>) == 0x28);
+C_ASSERT(sizeof(stdext::hash_set<DWORD>) == (sizeof(void*) == 8 ? 64 : 0x28));
 
 class CGObjFactory;

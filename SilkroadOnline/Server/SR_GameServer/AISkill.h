@@ -66,7 +66,7 @@ public:
     BYTE                m_ab15[3];          // +15
 };
 
-C_ASSERT(sizeof(CAIExecConditioner) == 0x18);
+C_ASSERT(sizeof(CAIExecConditioner) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // sub_5610B0 (tactics in esi): the HP percent of the owner as a float (0 without an owner).
 float AI_GetOwnerHPPercent(CTactics* pTactics);
@@ -162,10 +162,10 @@ public:
     BYTE            m_ab4D[3];              // +4D
 };
 
-C_ASSERT(sizeof(std::vector<DWORD>) == 0x10);
-C_ASSERT(FIELD_OFFSET(CAISkill, m_vecDeadSkill) == 0x34);
-C_ASSERT(FIELD_OFFSET(CAISkill, m_dw48) == 0x48);
-C_ASSERT(sizeof(CAISkill) == 0x50);
+C_ASSERT(sizeof(std::vector<DWORD>) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CAISkill, m_vecDeadSkill) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(FIELD_OFFSET(CAISkill, m_dw48) == (sizeof(void*) == 8 ? 108 : 0x48));
+C_ASSERT(sizeof(CAISkill) == (sizeof(void*) == 8 ? 120 : 0x50));
 
 // ---------------------------------------------------------------------------------------------
 // AI::CAISkill_Basic (vftable 0xAF9D24, 0x5C bytes): the skill of every tactics.
@@ -215,8 +215,8 @@ public:
     BYTE            m_ab59[3];              // +59
 };
 
-C_ASSERT(sizeof(CAISkill_Basic::PFN_CHECK) == 4);
-C_ASSERT(sizeof(CAISkill_Basic) == 0x5C);
+C_ASSERT(sizeof(CAISkill_Basic::PFN_CHECK) == sizeof(void*));
+C_ASSERT(sizeof(CAISkill_Basic) == (sizeof(void*) == 8 ? 144 : 0x5C));
 
 // ---------------------------------------------------------------------------------------------
 // The summoning uniques (AI::CTactics slot 12, tactics +8C .. ): A (vftable 0xAF9D5C) and B
@@ -245,7 +245,7 @@ public:
     DWORD           m_dwSummonTime;         // +6C
 };
 
-C_ASSERT(sizeof(CAISkill_Unique_Summon_A) == 0x70);
+C_ASSERT(sizeof(CAISkill_Unique_Summon_A) == (sizeof(void*) == 8 ? 176 : 0x70));
 
 class CAISkill_Unique_Summon_B : public CAISkill_Basic
 {
@@ -269,7 +269,7 @@ public:
     DWORD           m_dwSummonTime;         // +6C
 };
 
-C_ASSERT(sizeof(CAISkill_Unique_Summon_B) == 0x70);
+C_ASSERT(sizeof(CAISkill_Unique_Summon_B) == (sizeof(void*) == 8 ? 176 : 0x70));
 
 class CAISkill_Unique_Summon_C : public CAISkill_Basic
 {
@@ -295,6 +295,6 @@ public:
     SkillVector     m_vecSkillY;            // +8C
 };
 
-C_ASSERT(sizeof(CAISkill_Unique_Summon_C) == 0x9C);
+C_ASSERT(sizeof(CAISkill_Unique_Summon_C) == (sizeof(void*) == 8 ? 240 : 0x9C));
 
 } // namespace AI

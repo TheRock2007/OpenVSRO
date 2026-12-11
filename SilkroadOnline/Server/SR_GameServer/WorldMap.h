@@ -79,8 +79,8 @@ public:
     WORD GetWorldID();                                      // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CWorldMap, m_mapRegion) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CWorldMap, m_mapRegion) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CWorldMap, m_mapClimate) == 0x20);
+C_ASSERT(FIELD_OFFSET(CWorldMap, m_mapClimate) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(sizeof(CWorldMap) == 0x2C);
+C_ASSERT(sizeof(CWorldMap) == (sizeof(void*) == 8 ? 56 : 0x2C));

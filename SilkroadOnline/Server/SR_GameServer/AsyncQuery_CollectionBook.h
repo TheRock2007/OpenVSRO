@@ -44,15 +44,15 @@ public:
     DWORD       m_dwSlot;           // +CB8 the position of the item in its theme
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_szQuery) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_szQuery) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_szItemName) == 0xC28);
+C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_szItemName) == (sizeof(void*) == 8 ? 3128 : 0xC28));
 
-C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_dwOwnerID) == 0xCAC);
+C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_dwOwnerID) == (sizeof(void*) == 8 ? 3260 : 0xCAC));
 
-C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_dwSlot) == 0xCB8);
+C_ASSERT(FIELD_OFFSET(AQ_CollectionBook, m_dwSlot) == (sizeof(void*) == 8 ? 3272 : 0xCB8));
 
-C_ASSERT(sizeof(AQ_CollectionBook) == 0xCBC);
+C_ASSERT(sizeof(AQ_CollectionBook) == (sizeof(void*) == 8 ? 3280 : 0xCBC));
 
 AQ_JOB_POOL_DECL(AQ_CollectionBook);
 

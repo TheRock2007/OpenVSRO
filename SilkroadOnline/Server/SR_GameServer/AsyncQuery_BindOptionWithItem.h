@@ -72,16 +72,16 @@ public:
     OptionList  m_listOption;   // +40
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_dwOwnerID) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_dwOwnerID) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_dwJID) == 0x2C);
+C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_dwJID) == (sizeof(void*) == 8 ? 60 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_nKind) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_nKind) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_listQuery) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_listQuery) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_listOption) == 0x40);
+C_ASSERT(FIELD_OFFSET(AQ_BindOptionWithItem, m_listOption) == (sizeof(void*) == 8 ? 88 : 0x40));
 
-C_ASSERT(sizeof(AQ_BindOptionWithItem) == 0x4C);
+C_ASSERT(sizeof(AQ_BindOptionWithItem) == (sizeof(void*) == 8 ? 104 : 0x4C));
 
 AQ_JOB_POOL_DECL(AQ_BindOptionWithItem);

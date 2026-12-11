@@ -124,13 +124,13 @@ public:
     static CChunkAllocatorST<CWicket> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CWicket, m_Key) == 0x08);
+C_ASSERT(FIELD_OFFSET(CWicket, m_Key) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CWicket, m_Param) == 0x10);
+C_ASSERT(FIELD_OFFSET(CWicket, m_Param) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CWicket, m_listJID) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CWicket, m_listJID) == (sizeof(void*) == 8 ? 80 : 0x3C));
 
-C_ASSERT(sizeof(CWicket) == 0x48);
+C_ASSERT(sizeof(CWicket) == (sizeof(void*) == 8 ? 96 : 0x48));
 
 // CBoxOffice (vftable 0xB01220, 0x10 bytes): the wickets of the game world manager by world key
 // (WICKET_WORLD_KEY as a DWORD). Its constructor (sub_602F00) and destructor (vf00 0x602E90)
@@ -179,4 +179,4 @@ public:
     WicketMap   m_mapWicket;        // +04
 };
 
-C_ASSERT(sizeof(CBoxOffice) == 0x10);
+C_ASSERT(sizeof(CBoxOffice) == (sizeof(void*) == 8 ? 24 : 0x10));

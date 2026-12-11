@@ -340,7 +340,7 @@ private:
     WorldMap48          m_map48;                // +0x48 (sub_5F9BC0)
 };
 
-C_ASSERT(sizeof(CGameWorldMgr) == 0x54);
+C_ASSERT(sizeof(CGameWorldMgr) == (sizeof(void*) == 8 ? 128 : 0x54));
 
 // The world slots CGameWorldMgr calls (CGameWorld, GameWorld.h): Update (16), Slot30,
 // SpawnObject (6), Slot05, OnPCLeave (15) and CheckEnter (20).
@@ -369,7 +369,7 @@ public:
     virtual BYTE CheckWorldLayer(const WORD* pwWorldLayer);                         // 47
 };
 
-C_ASSERT(sizeof(CGameWorld_Chins_Floor5) == 0x4C);
+C_ASSERT(sizeof(CGameWorld_Chins_Floor5) == (sizeof(void*) == 8 ? 120 : 0x4C));
 
 class CGameWorld_Chins_Floor6 : public CGameWorld_Chins
 {
@@ -381,4 +381,4 @@ public:
     virtual BYTE CheckWorldLayer(const WORD* pwWorldLayer);                         // 47
 };
 
-C_ASSERT(sizeof(CGameWorld_Chins_Floor6) == 0x4C);
+C_ASSERT(sizeof(CGameWorld_Chins_Floor6) == (sizeof(void*) == 8 ? 120 : 0x4C));

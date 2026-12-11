@@ -357,7 +357,7 @@ void CGObjPC_QuestManager::CollectUpdateQueries(std::list<std::string>* pList)
     {
         std::string strQuery;
         sQuestManagerData* pData = it->second;
-        ((PC_QUEST_DATA_HEAD*)pData)->StoreQuestData();
+        pData->StoreQuestData();
         ((CDBRecord*)pData->m_pRecord)->BuildUpdate(strQuery, 2);
         if (strQuery.size())
             pList->push_back(strQuery);
@@ -852,7 +852,7 @@ BOOL CGObjPC_QuestManager::SaveQuestNow(DWORD dwQuestID)
     sQuestManagerData* pData = (sQuestManagerData*)FindQuestData(dwQuestID);
     if (!pData)
         return FALSE;
-    ((PC_QUEST_DATA_HEAD*)pData)->StoreQuestData();
+    pData->StoreQuestData();
     std::string strQuery;
     int nResult = ((CDBRecord*)pData->m_pRecord)->BuildUpdate(strQuery, 2);
     if (!strQuery.size())

@@ -1,11 +1,14 @@
 #include "SR_GameServer/sSpot.h"
 
 #include "BSNet/Msg.h"
+#include "BSLib/PointerTokenMap.h"
 #include "ServerCommon/ByteStream.h"
 #include "ServerCommon/PoolObject.h"
 
 namespace
 {
+
+CPointerTokenMap<sSpot> g_SpotTokens;
 
 // The position of a spot as the client gets it: three ints in one 12-byte write (sub_57A8F0,
 // stream in esi: one bounds check for the twelve bytes).
@@ -32,19 +35,29 @@ inline SPOT_POSITION Spot_GetPosition(const sSpot* pSpot)
 // sub_5796C0 (vf00)
 void sSpot::Release()
 {
+    if (m_bInUse) g_SpotTokens.Remove(this);
     PoolObject_Release(this, "sSpot");
 }
 
 // sub_579690
 sSpot* sSpot::New()
 {
-    return PoolObject_Alloc<sSpot>();
+    sSpot* pSpot = PoolObject_Alloc<sSpot>();
+    try { g_SpotTokens.Register(pSpot); }
+    catch (...) { PoolObject_FreePtr(pSpot); throw; }
+    return pSpot;
 }
 
 // sub_5796A0
 void sSpot::Delete(sSpot** pp)
 {
+    if (*pp) g_SpotTokens.Remove(*pp);
     PoolObject_FreePtr(*pp);
+}
+
+DWORD sSpot::GetID() const
+{
+    return m_bInUse ? g_SpotTokens.Register(const_cast<sSpot*>(this)) : 0;
 }
 
 // sub_57A7C0

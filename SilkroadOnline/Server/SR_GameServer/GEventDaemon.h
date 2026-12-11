@@ -95,19 +95,19 @@ public:
     CScheduledCallbacker<CGEventDaemon, DWORD> m_Scheduler;   // +17C
 };
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Link) == 0x14C);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Link) == (sizeof(void*) == 8 ? 488 : 0x14C));
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_byLifeState) == 0x15C);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_byLifeState) == (sizeof(void*) == 8 ? 520 : 0x15C));
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_pJob) == 0x160);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_pJob) == (sizeof(void*) == 8 ? 528 : 0x160));
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_vecAction) == 0x164);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_vecAction) == (sizeof(void*) == 8 ? 536 : 0x164));
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_dwTick) == 0x174);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_dwTick) == (sizeof(void*) == 8 ? 560 : 0x174));
 
-C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Scheduler) == 0x17C);
+C_ASSERT(FIELD_OFFSET(CGEventDaemon, m_Scheduler) == (sizeof(void*) == 8 ? 568 : 0x17C));
 
-C_ASSERT(sizeof(CGEventDaemon) == 0x190);
+C_ASSERT(sizeof(CGEventDaemon) == (sizeof(void*) == 8 ? 600 : 0x190));
 
 // ---------------------------------------------------------------------------------------------
 // CEventDaemonMgr (vftable 0xB02894, 1 slot, 0x10 bytes; the object 0xD6A9AC, its getter
@@ -152,8 +152,8 @@ public:
     DaemonMap           m_mapDaemon;        // +04 by job name
 };
 
-C_ASSERT(sizeof(CEventDaemonMgr) == 0x10);
+C_ASSERT(sizeof(CEventDaemonMgr) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // The 8-byte member pointer of CGEventDaemon makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CGEventDaemon, DWORD> CGEventDaemonScheduler;
-C_ASSERT(sizeof(CGEventDaemonScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CGEventDaemonScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));

@@ -1731,12 +1731,12 @@ BOOL CGObjChar::HasInteraction(BYTE byKind)
     return m_setInteractionPerGObj.find(byKind) != m_setInteractionPerGObj.end();
 }
 
-void PC_QUEST_DATA_HEAD::StoreQuestData()
+void sQuestManagerData::StoreQuestData()
 {
-    CInstanceQuest* pRecord = this->pRecord;
-    pRecord->SetColumn(&InstanceQuestData::QuestData1, nQuestData1);
-    pRecord = this->pRecord;
-    pRecord->SetColumn(&InstanceQuestData::QuestData2, nQuestData2);
+    CInstanceQuest* pRecord = this->m_pRecord;
+    pRecord->SetColumn(&InstanceQuestData::QuestData1, m_nQuestData1);
+    pRecord = this->m_pRecord;
+    pRecord->SetColumn(&InstanceQuestData::QuestData2, m_nQuestData2);
 }
 
 PFN_PC_MSG_HANDLER g_apfnPCMsgHandler[0x800];
@@ -5371,14 +5371,14 @@ void CGObjPC::OnEventGuideReq(CMsg* pMsg)
     *pMsg >> nBits;
     CMsg* pAck = AllocMsgForPeer(0xB0EA);
     const BYTE* pQuest = GetSingleton_CQuestManager()->FindQuestByName("QEVENT_GUIDE");
-    PC_QUEST_DATA_HEAD* pData = NULL;
+    sQuestManagerData* pData = NULL;
     if (pQuest)
-        pData = (PC_QUEST_DATA_HEAD*)m_QuestManager.FindQuestData(*(const DWORD*)(pQuest + 4));
+        pData = (sQuestManagerData*)m_QuestManager.FindQuestData(*(const DWORD*)(pQuest + 4));
     BYTE byResult;
     WORD wLen;
     if (pData)
     {
-        pData->nQuestData1 |= nBits;
+        pData->m_nQuestData1 |= nBits;
         pData->StoreQuestData();
         byResult = 1;
         pAck->WriteBytes(&byResult, 1);

@@ -49,8 +49,8 @@ struct sEventHandler
     static CChunkAllocatorST<sEventHandler> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(sEventHandler, m_dwID) == 0x0C);
-C_ASSERT(sizeof(sEventHandler) == 0x14);
+C_ASSERT(FIELD_OFFSET(sEventHandler, m_dwID) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(sEventHandler) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // CEventHandlerList (vftable 0xAFA618, 1 slot): the handlers of one event.
 class CEventHandlerList
@@ -90,8 +90,8 @@ public:
     int RaiseOne(CGObj* pObj, sEventHandler* pTarget, DWORD dwArg2, DWORD dwArg3); // 0x56B0D0
 };
 
-C_ASSERT(FIELD_OFFSET(CEventHandlerList, m_bInUse) == 0x10);
-C_ASSERT(sizeof(CEventHandlerList) == 0x14);
+C_ASSERT(FIELD_OFFSET(CEventHandlerList, m_bInUse) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(CEventHandlerList) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // CGObjEventHandler (vftable 0xAFA620, 2 slots, 0x24 bytes): the event handler lists of a
 // game object.
@@ -149,8 +149,8 @@ public:
     static CChunkAllocatorST<CGObjEventHandler> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_pOwner) == 0x08);
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_setHandler) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_mapList) == 0x18);
-C_ASSERT(sizeof(CGObjEventHandler) == 0x24);
+C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_pOwner) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_setHandler) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CGObjEventHandler, m_mapList) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(sizeof(CGObjEventHandler) == (sizeof(void*) == 8 ? 56 : 0x24));
 

@@ -45,7 +45,7 @@ jobs:
           python project/tests/test_layout.py
       - name: Build servers, SMC, plugins and source DLLs
         shell: powershell
-        run: ./build.ps1 -Architecture x86 -Target @('server_suite','native_tests','gfx_tests','smc_tests','client_allocator_tests','engine_pool_tests','client_engine_pool_tests')
+        run: ./build.ps1 -Architecture x86 -Target @('server_suite','native_tests','gfx_tests','smc_tests','client_allocator_tests','engine_pool_tests','client_engine_pool_tests','spot_tests')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,7 +62,7 @@ jobs:
           python-version: '3.13'
       - name: Test native AMD64 libraries, SMC plugins, PK2 and client allocation
         shell: powershell
-        run: ./build.ps1 -Architecture x64 -Target @('native_tests','framework_resources','smc_tests','gfx_tests','client_allocator_tests','engine_pool_tests','client_engine_pool_tests')
+        run: ./build.ps1 -Architecture x64 -Target @('native_tests','framework_resources','smc_tests','gfx_tests','client_allocator_tests','engine_pool_tests','client_engine_pool_tests','spot_tests')
       - uses: actions/upload-artifact@v4
         if: always()
         with:

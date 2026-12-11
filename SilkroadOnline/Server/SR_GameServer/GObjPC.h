@@ -185,7 +185,7 @@ struct PC_TRIJOB_BLOCK
     CInstanceCharTrijobSafeTrade*   m_pSafeTrade;   // +08
 };
 
-C_ASSERT(sizeof(PC_TRIJOB_BLOCK) == 0x0C);
+C_ASSERT(sizeof(PC_TRIJOB_BLOCK) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
 // The collection book of the player (+0x22C0, 0x10 bytes; members in CollectionBook.cpp): the
 // owner and the player's themes (sThemeData, CollectionBook.h) by theme ID. Missing reference
@@ -248,7 +248,7 @@ struct PC_BLOCK_22C0
     CollectionBookThemeMap  m_mapTheme;         // +04
 };
 
-C_ASSERT(sizeof(PC_BLOCK_22C0) == 0x10);
+C_ASSERT(sizeof(PC_BLOCK_22C0) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // The blocks of CGObjPC defined here (GObjPC.cpp)
@@ -301,11 +301,11 @@ struct PC_MAKESTUFF_STATE
 
 C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, vecOwned) == 0x12);
 
-C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, vec22) == 0x22);
+C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, vec22) == (sizeof(void*) == 8 ? 42 : 0x22));
 
-C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, aEntry) == 0x32);
+C_ASSERT(FIELD_OFFSET(PC_MAKESTUFF_STATE, aEntry) == (sizeof(void*) == 8 ? 66 : 0x32));
 
-C_ASSERT(sizeof(PC_MAKESTUFF_STATE) == 0x6E);
+C_ASSERT(sizeof(PC_MAKESTUFF_STATE) == (sizeof(void*) == 8 ? 126 : 0x6E));
 
 // The chat limiter of a player (+0x1FA0; slot 398 refuses a chat while +04 is not reached,
 // then asks Check): four messages within 4 s or six within 10 s block the chat for 10 s.
@@ -342,7 +342,7 @@ struct PC_TRANSFORM
     void Write(CByteStream* pStream) const;
 };
 
-C_ASSERT(sizeof(PC_TRANSFORM) == 0x34);
+C_ASSERT(sizeof(PC_TRANSFORM) == (sizeof(void*) == 8 ? 56 : 0x34));
 
 // The value types of the containers of CGObjPC whose elements are not known yet.
 struct PC_MAP2030_VALUE
@@ -573,7 +573,7 @@ public:
     virtual void ReleaseRelations();                        // 370 0x4EBD90
     virtual int HasAmmo();                                  // 371 0x4EC510
     virtual int vf372();                                    // 372 0x4EC5A0
-    virtual void OnAsyncQueryResult(DWORD dwArg1, DWORD dwArg2); // 373 0x4E9440
+    virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2); // 373 0x4E9440
     virtual CTimedJobManager* vf374();                      // 374 0x4DDD50 GObjPC.cpp
     virtual int vf375(DWORD dwArg1);                        // 375 0x4DDBA0 GObjPC.cpp
     virtual int DispatchMsg(CMsg* pMsg);                    // 376 0x50EEE0
@@ -1735,79 +1735,79 @@ public:
     CTimedJob* FindEnterWorldGroupJob(DWORD dwJobID);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_bTalking) == 0x1CA0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_bTalking) == (sizeof(void*) == 8 ? 10488 : 0x1CA0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_nChestGold) == 0x1CA8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_nChestGold) == (sizeof(void*) == 8 ? 10496 : 0x1CA8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_pParty) == 0x1CB8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_pParty) == (sizeof(void*) == 8 ? 10512 : 0x1CB8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_fExpRate) == 0x1CD8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_fExpRate) == (sizeof(void*) == 8 ? 10568 : 0x1CD8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_COSManager) == 0x1CE8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_COSManager) == (sizeof(void*) == 8 ? 10584 : 0x1CE8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_PotionRecovery) == 0x1D58);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_PotionRecovery) == (sizeof(void*) == 8 ? 10768 : 0x1D58));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Chest) == 0x1D74);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Chest) == (sizeof(void*) == 8 ? 10808 : 0x1D74));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_QuestManager) == 0x1D98);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_QuestManager) == (sizeof(void*) == 8 ? 10864 : 0x1D98));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_SpotManager) == 0x1DE8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_SpotManager) == (sizeof(void*) == 8 ? 10976 : 0x1DE8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_TimedJobMgr) == 0x1DFC);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_TimedJobMgr) == (sizeof(void*) == 8 ? 11008 : 0x1DFC));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StaticAvatar) == 0x1F20);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_StaticAvatar) == (sizeof(void*) == 8 ? 11448 : 0x1F20));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StateBlock) == 0x1F28);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_StateBlock) == (sizeof(void*) == 8 ? 11464 : 0x1F28));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block1F40) == 0x1F40);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block1F40) == (sizeof(void*) == 8 ? 11488 : 0x1F40));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_ChatLimiter) == 0x1FA0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_ChatLimiter) == (sizeof(void*) == 8 ? 11624 : 0x1FA0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Trijob) == 0x1FB4);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Trijob) == (sizeof(void*) == 8 ? 11648 : 0x1FB4));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_WhisperMgr) == 0x1FC0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_WhisperMgr) == (sizeof(void*) == 8 ? 11672 : 0x1FC0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_GuildChest) == 0x1FD8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_GuildChest) == (sizeof(void*) == 8 ? 11712 : 0x1FD8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_nGuildChestGold) == 0x2000);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_nGuildChestGold) == (sizeof(void*) == 8 ? 11776 : 0x2000));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_BuyBackList) == 0x2008);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_BuyBackList) == (sizeof(void*) == 8 ? 11784 : 0x2008));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_map2030) == 0x2030);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_map2030) == (sizeof(void*) == 8 ? 11832 : 0x2030));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_StorageUpdate) == 0x2040);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_StorageUpdate) == (sizeof(void*) == 8 ? 11856 : 0x2040));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_dw2178) == 0x2178);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_dw2178) == (sizeof(void*) == 8 ? 12208 : 0x2178));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_lst2194) == 0x2194);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_lst2194) == (sizeof(void*) == 8 ? 12240 : 0x2194));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Transform) == 0x21A0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Transform) == (sizeof(void*) == 8 ? 12256 : 0x21A0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_pRecord21D8) == 0x21D8);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_pRecord21D8) == (sizeof(void*) == 8 ? 12320 : 0x21D8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_OpenMarketAgent) == 0x21DC);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_OpenMarketAgent) == (sizeof(void*) == 8 ? 12328 : 0x21DC));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_byFreeBattleTeam) == 0x21EC);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_byFreeBattleTeam) == (sizeof(void*) == 8 ? 12352 : 0x21EC));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec21F0) == 0x21F0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec21F0) == (sizeof(void*) == 8 ? 12360 : 0x21F0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec2200) == 0x2200);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec2200) == (sizeof(void*) == 8 ? 12384 : 0x2200));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_MakeStuff) == 0x2210);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_MakeStuff) == (sizeof(void*) == 8 ? 12408 : 0x2210));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_fDropRate) == 0x2280);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_fDropRate) == (sizeof(void*) == 8 ? 12536 : 0x2280));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Place2284) == 0x2284);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Place2284) == (sizeof(void*) == 8 ? 12544 : 0x2284));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_mapToken) == 0x22A4);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_mapToken) == (sizeof(void*) == 8 ? 12584 : 0x22A4));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vecAlchemyMeritOp) == 0x22B0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vecAlchemyMeritOp) == (sizeof(void*) == 8 ? 12600 : 0x22B0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block22C0) == 0x22C0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block22C0) == (sizeof(void*) == 8 ? 12624 : 0x22C0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_ClientConfig) == 0x22D0);
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_ClientConfig) == (sizeof(void*) == 8 ? 12648 : 0x22D0));
 
-C_ASSERT(sizeof(CGObjPC) == 0x2308);
+C_ASSERT(sizeof(CGObjPC) == (sizeof(void*) == 8 ? 12736 : 0x2308));
 
 // sub_4DE260 (the factory's TypeID 1-1): GObjPool_NewPC (GObjFactory.h), GObjPC.cpp.
 
@@ -1875,7 +1875,7 @@ public:
     DWORD   m_dwGroup;      // +04 the index in the vector
 };
 
-C_ASSERT(sizeof(AlchemyMeritOp) == 8);
+C_ASSERT(sizeof(AlchemyMeritOp) == (sizeof(void*) == 8 ? 16 : 8));
 
 // RarityGroupOp (vftable 0xAF60CC): group 0.
 class RarityGroupOp : public AlchemyMeritOp
@@ -2201,9 +2201,9 @@ struct GAMEWORLD_CREATE_REQUEST
     sGameWorldCreateParam   Param;          // +04
 };
 
-C_ASSERT(FIELD_OFFSET(GAMEWORLD_CREATE_REQUEST, Param) == 0x04);
+C_ASSERT(FIELD_OFFSET(GAMEWORLD_CREATE_REQUEST, Param) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(sizeof(GAMEWORLD_CREATE_REQUEST) == 0x30);
+C_ASSERT(sizeof(GAMEWORLD_CREATE_REQUEST) == (sizeof(void*) == 8 ? 64 : 0x30));
 
 // sub_4F8820 (TypeID in eax; sub_4F2B50): TypeID 4-1-1-1.
 BOOL TypeID_Is4_1_1_1(const WORD* pwTypeID);

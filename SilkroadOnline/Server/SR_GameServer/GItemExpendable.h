@@ -469,4 +469,4 @@ public:
     CGObjChar*      m_pOwner;           // +18
 };
 
-C_ASSERT(sizeof(CPotionRecovery) == 0x1C);
+C_ASSERT(sizeof(CPotionRecovery) == (sizeof(void*) == 8 ? 40 : 0x1C));

@@ -175,7 +175,7 @@ bool AQ_BindOptionWithItem::OnComplete()
 {
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar)
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, TRUE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -183,7 +183,7 @@ bool AQ_BindOptionWithItem::OnFail()
 {
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar)
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, FALSE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 

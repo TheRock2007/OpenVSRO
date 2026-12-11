@@ -84,9 +84,9 @@ struct AI_HIVE_SLOT
 
 C_ASSERT(FIELD_OFFSET(AI_HIVE_SLOT, vecNest) == 0x18);
 
-C_ASSERT(FIELD_OFFSET(AI_HIVE_SLOT, pSpawnNest) == 0x3C);
+C_ASSERT(FIELD_OFFSET(AI_HIVE_SLOT, pSpawnNest) == (sizeof(void*) == 8 ? 72 : 0x3C));
 
-C_ASSERT(sizeof(AI_HIVE_SLOT) == 0x40);
+C_ASSERT(sizeof(AI_HIVE_SLOT) == (sizeof(void*) == 8 ? 80 : 0x40));
 
 // ---------------------------------------------------------------------------------------------
 // AI::CAIHive (vftable 0xAF9B80, 0x38 bytes)
@@ -168,14 +168,14 @@ public:
     DWORD                   m_dwIndex;              // +34 the slot of the world instances
 };
 
-C_ASSERT(sizeof(CAIHive::PFN_STEP) == 4);
+C_ASSERT(sizeof(CAIHive::PFN_STEP) == sizeof(void*));
 
-C_ASSERT(FIELD_OFFSET(CAIHive, m_mapNest) == 0x10);
+C_ASSERT(FIELD_OFFSET(CAIHive, m_mapNest) == (sizeof(void*) == 8 ? 32 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CAIHive, m_vecNest) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CAIHive, m_vecNest) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CAIHive, m_dwIndex) == 0x34);
+C_ASSERT(FIELD_OFFSET(CAIHive, m_dwIndex) == (sizeof(void*) == 8 ? 80 : 0x34));
 
-C_ASSERT(sizeof(CAIHive) == 0x38);
+C_ASSERT(sizeof(CAIHive) == (sizeof(void*) == 8 ? 88 : 0x38));
 
 }  // namespace AI

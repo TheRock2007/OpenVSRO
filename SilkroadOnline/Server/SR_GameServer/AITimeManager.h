@@ -56,4 +56,4 @@ public:
     AI_TIMER*               m_pCurrent;     // +28
 };
 
-C_ASSERT(sizeof(CAITimeManager) == 0x2C);
+C_ASSERT(sizeof(CAITimeManager) == (sizeof(void*) == 8 ? 72 : 0x2C));

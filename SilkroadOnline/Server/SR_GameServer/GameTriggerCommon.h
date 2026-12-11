@@ -42,11 +42,11 @@ public:
     };
 };
 
-C_ASSERT(FIELD_OFFSET(CGameTriggerCommon, m_str20) == 0x20);
+C_ASSERT(FIELD_OFFSET(CGameTriggerCommon, m_str20) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(FIELD_OFFSET(CGameTriggerCommon, m_dw3C) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CGameTriggerCommon, m_dw3C) == (sizeof(void*) == 8 ? 72 : 0x3C));
 
-C_ASSERT(sizeof(CGameTriggerCommon) == 0x40);
+C_ASSERT(sizeof(CGameTriggerCommon) == (sizeof(void*) == 8 ? 80 : 0x40));
 
 struct RefTriggerConditionParam;
 struct RefTriggerActionParam;
@@ -81,11 +81,11 @@ struct CGameTriggerParam
     std::string     m_strType;      // +38
 };
 
-C_ASSERT(FIELD_OFFSET(CGameTriggerParam, m_strValue) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CGameTriggerParam, m_strValue) == (sizeof(void*) == 8 ? 32 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CGameTriggerParam, m_strType) == 0x38);
+C_ASSERT(FIELD_OFFSET(CGameTriggerParam, m_strType) == (sizeof(void*) == 8 ? 64 : 0x38));
 
-C_ASSERT(sizeof(CGameTriggerParam) == 0x54);
+C_ASSERT(sizeof(CGameTriggerParam) == (sizeof(void*) == 8 ? 96 : 0x54));
 
 class CGameTriggerEvent;
 

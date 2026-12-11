@@ -26,6 +26,7 @@
 #include "ServerCommon/RefSkill.h"
 #include "ServerCommon/GameWorldCommon.h"
 #include "BSNet/ScheduledCallbacker.h"
+#include "ServerCommon/ScheduleMessage.h"
 
 // Test-only assertion sink. Production code still links BSDebug.cpp.
 BOOL g_bBSDebugAsserted = FALSE;
@@ -244,6 +245,25 @@ int main()
                 "schedule reset preserves valid string objects");
         info.strName = "reused";
         Require(info.strName == "reused", "schedule strings reusable after reset");
+        for (DWORD mode = 0; mode != 3; ++mode)
+        {
+            CMsg message;
+            message.Reset();
+            const DWORD group = 17, schedule = 23, begin = 1234, end = 5678;
+            const BOOL operation = BOOL(mode);
+            const std::string name(200, char('a' + mode));
+            message.Write(group).Write(schedule).Write(begin).Write(end).Write(operation);
+            message << name;
+            Require(message.GetPayloadSize() == 222, "schedule notification uses fixed-width wire fields");
+            Require(ReadScheduleNotification(&message, info) != FALSE,
+                    "production schedule notification reader succeeds");
+            Require(info.dwGroupID == group && info.dwScheduleID == schedule
+                    && info.dwBegin == begin && info.dwEnd == end && info.bBegin == operation
+                    && info.strDefine == name && info.strName == "reused",
+                    "schedule reader preserves scalar fields and valid string ownership");
+        }
+        Require(ReadScheduleNotification(NULL, info) == FALSE,
+                "missing schedule notification is rejected before dereference");
     }
     {
         CDBArgStack args(16);

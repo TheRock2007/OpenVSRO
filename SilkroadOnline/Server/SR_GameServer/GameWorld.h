@@ -275,17 +275,17 @@ public:
     std::map<DWORD, CRegion*>* GetRegionMap();              // rewrite helper (RegionMap*)
 };
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecLayer) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecLayer) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_listLayer) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_listLayer) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecStartPos) == 0x28);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_vecStartPos) == (sizeof(void*) == 8 ? 64 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_mapVariable) == 0x40);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_mapVariable) == (sizeof(void*) == 8 ? 104 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CGameWorld, m_pController) == 0x38);
+C_ASSERT(FIELD_OFFSET(CGameWorld, m_pController) == (sizeof(void*) == 8 ? 88 : 0x38));
 
-C_ASSERT(sizeof(CGameWorld) == 0x4C);
+C_ASSERT(sizeof(CGameWorld) == (sizeof(void*) == 8 ? 120 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // CGameWorld_Default (vftable 0xAFFE54, 55 slots; ctor 0x5F0A20: the base and the vftable;
@@ -302,7 +302,7 @@ public:
     virtual void Update() {}                                                        // 16
 };
 
-C_ASSERT(sizeof(CGameWorld_Default) == 0x4C);
+C_ASSERT(sizeof(CGameWorld_Default) == (sizeof(void*) == 8 ? 120 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // The handlers the battle arena world adds (0x24 bytes each: the CEVENTHandler base and the
@@ -314,7 +314,7 @@ C_ASSERT(sizeof(CGameWorld_Default) == 0x4C);
     public:                                                                                 \
         virtual int Handle(CGameEventArg* pArg);                                            \
     };                                                                                      \
-    C_ASSERT(sizeof(Name) == 0x24);
+    C_ASSERT(sizeof(Name) == (sizeof(void*) == 8 ? 56 : 0x24));
 
 namespace BATTLE_ARENA_EVENT_HANDLERS
 {
@@ -356,7 +356,7 @@ public:
     virtual int Slot10(const WORD* pwWorldID, WORD wKind, DWORD dwArg1, DWORD dwArg2);      // 10
 };
 
-C_ASSERT(sizeof(CGameWorld_Chins) == 0x4C);
+C_ASSERT(sizeof(CGameWorld_Chins) == (sizeof(void*) == 8 ? 120 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // CGameWorld_BattleArena (vftable 0xAFF6F4, 55 slots; ctor 0x5EE4A0 = the base and the vftable,
@@ -392,7 +392,7 @@ public:
     virtual BOOL Slot30() { return 1; }                                             // 30
 };
 
-C_ASSERT(sizeof(CGameWorld_BattleArena) == 0x4C);
+C_ASSERT(sizeof(CGameWorld_BattleArena) == (sizeof(void*) == 8 ? 120 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // The handlers the flag world adds (0x24 bytes each: the CEVENTHandler base and the vftable,
@@ -454,4 +454,4 @@ public:
     DWORD               m_dw50;             // +50
 };
 
-C_ASSERT(sizeof(CGameWorld_Flag) == 0x54);
+C_ASSERT(sizeof(CGameWorld_Flag) == (sizeof(void*) == 8 ? 128 : 0x54));

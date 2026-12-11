@@ -129,13 +129,13 @@ public:
     std::set<DWORD>     m_setTarget;                // +184 game IDs with the buff (MODE_BUFF)
 };
 
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_Link) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwSkillID) == 0x15C);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_byLifeState) == 0x170);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwCasterID) == 0x178);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_pAction) == 0x180);
-C_ASSERT(FIELD_OFFSET(CGSkillObject, m_setTarget) == 0x184);
-C_ASSERT(sizeof(CGSkillObject) == 0x190);
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_Link) == (sizeof(void*) == 8 ? 488 : 0x14C));
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwSkillID) == (sizeof(void*) == 8 ? 520 : 0x15C));
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_byLifeState) == (sizeof(void*) == 8 ? 548 : 0x170));
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_dwCasterID) == (sizeof(void*) == 8 ? 556 : 0x178));
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_pAction) == (sizeof(void*) == 8 ? 568 : 0x180));
+C_ASSERT(FIELD_OFFSET(CGSkillObject, m_setTarget) == (sizeof(void*) == 8 ? 576 : 0x184));
+C_ASSERT(sizeof(CGSkillObject) == (sizeof(void*) == 8 ? 592 : 0x190));
 
 // The pool of the skill objects (0xCCEE70; dynamic initializer 0xACB640 -> sub_48DEB0, exit
 // destructor sub_48DF80): no init function, 500 per block, "CGSkillObject". The pointer to

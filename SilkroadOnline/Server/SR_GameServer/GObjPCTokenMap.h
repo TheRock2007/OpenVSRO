@@ -69,13 +69,13 @@ public:
     static CChunkAllocatorST<COSData> s_Pool;                               // 0xCD3A98
 };
 
-C_ASSERT(FIELD_OFFSET(COSData, m_bInUse) == 0x04);
+C_ASSERT(FIELD_OFFSET(COSData, m_bInUse) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(COSData, m_dwItemID) == 0x08);
+C_ASSERT(FIELD_OFFSET(COSData, m_dwItemID) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(COSData, m_pCOS) == 0x0C);
+C_ASSERT(FIELD_OFFSET(COSData, m_pCOS) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(sizeof(COSData) == 0x10);
+C_ASSERT(sizeof(COSData) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 class CMsg;
 

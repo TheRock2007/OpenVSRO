@@ -140,11 +140,11 @@ struct sAbnormalStatus
     void SetIndex(BYTE byIndex);  // 0x5AA450
 };
 
-C_ASSERT(FIELD_OFFSET(sAbnormalStatus, byIndex) == 0x05);
+C_ASSERT(FIELD_OFFSET(sAbnormalStatus, byIndex) == (sizeof(void*) == 8 ? 9 : 0x05));
 
-C_ASSERT(FIELD_OFFSET(sAbnormalStatus, dwCasterID) == 0x4C);
+C_ASSERT(FIELD_OFFSET(sAbnormalStatus, dwCasterID) == (sizeof(void*) == 8 ? 80 : 0x4C));
 
-C_ASSERT(sizeof(sAbnormalStatus) == 0x60);
+C_ASSERT(sizeof(sAbnormalStatus) == (sizeof(void*) == 8 ? 104 : 0x60));
 
 }  // namespace Skill
 
@@ -173,11 +173,11 @@ struct sGCharAbnormalStatus : public Skill::sAbnormalStatus
     BYTE            pad6D[3];       // +6D
 };
 
-C_ASSERT(FIELD_OFFSET(sGCharAbnormalStatus, byActive) == 0x60);
+C_ASSERT(FIELD_OFFSET(sGCharAbnormalStatus, byActive) == (sizeof(void*) == 8 ? 104 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(sGCharAbnormalStatus, byCasterLost) == 0x6C);
+C_ASSERT(FIELD_OFFSET(sGCharAbnormalStatus, byCasterLost) == (sizeof(void*) == 8 ? 116 : 0x6C));
 
-C_ASSERT(sizeof(sGCharAbnormalStatus) == 0x70);
+C_ASSERT(sizeof(sGCharAbnormalStatus) == (sizeof(void*) == 8 ? 120 : 0x70));
 
 class CGObjPC;
 
@@ -248,22 +248,7 @@ class CGObjChar;
 
 class CInstanceQuest;
 
-#pragma pack(push, 1)
-// The head of a quest entry as sub_50CDE0 reads it (the owner parts own the rest): the record
-// and the two quest data values.
-struct PC_QUEST_DATA_HEAD
-{
-    BYTE            ab00[0x0D];     // +00
-    CInstanceQuest* pRecord;        // +0D
-    __int64         nQuestData1;    // +11
-    __int64         nQuestData2;    // +19
-    // sub_50CDE0 (sub_516870, sub_56FDF0, sub_571600): QuestData1 / QuestData2 into
-    // the _CHARQUEST record (dirty group 2; asserted when the table may not be updated).
-    void StoreQuestData();
-};
-#pragma pack(pop)
-
-C_ASSERT(sizeof(PC_QUEST_DATA_HEAD) == 0x21);
+struct sQuestManagerData;
 
 // ---------------------------------------------------------------------------------------------
 // GObjPC_NPCTalk.cpp (part 41); CGObjPC::TerminateMenuReq (sub_5107C0) is declared in

@@ -142,13 +142,13 @@ public:
     static BYTE SendFriendRequest(CGObjPC* pPC, const char* pszName); // 0x5D7CC0
 };
 
-C_ASSERT(FIELD_OFFSET(CMessenger, m_pPC) == 0x08);
+C_ASSERT(FIELD_OFFSET(CMessenger, m_pPC) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CMessenger, m_mapFriend) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CMessenger, m_mapFriend) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CMessenger, m_vecMemo) == 0x18);
+C_ASSERT(FIELD_OFFSET(CMessenger, m_vecMemo) == (sizeof(void*) == 8 ? 40 : 0x18));
 
-C_ASSERT(sizeof(CMessenger) == 0x28);
+C_ASSERT(sizeof(CMessenger) == (sizeof(void*) == 8 ? 64 : 0x28));
 
 // ---------------------------------------------------------------------------------------------
 // CMessengerMgr (vftable 0xAFED70, 0x10 bytes; the object 0xD6A998, GetSingleton_CMessengerMgr;
@@ -246,9 +246,9 @@ public:
     MessengerMap    m_mapMessenger;     // +0x04
 };
 
-C_ASSERT(FIELD_OFFSET(CMessengerMgr, m_mapMessenger) == 0x04);
+C_ASSERT(FIELD_OFFSET(CMessengerMgr, m_mapMessenger) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(sizeof(CMessengerMgr) == 0x10);
+C_ASSERT(sizeof(CMessengerMgr) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // 0xCF707C: the static object (dynamic initializer sub_5D72C0).
 extern CMessengerMgr g_MessengerMgr;

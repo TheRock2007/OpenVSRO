@@ -284,7 +284,7 @@ private:
     DWORD                   m_dw3C;         // +3C 1
 };
 
-C_ASSERT(sizeof(CSiegeFortressMgr) == 0x40);
+C_ASSERT(sizeof(CSiegeFortressMgr) == (sizeof(void*) == 8 ? 96 : 0x40));
 
 // The job table of GObjPC_Siege.cpp.
 typedef int (CSiegeFortressMgr::*SIEGE_NPC_JOB)(CGObjPC* pPC, CMsg* pMsg, CGObjChar* pNPC);

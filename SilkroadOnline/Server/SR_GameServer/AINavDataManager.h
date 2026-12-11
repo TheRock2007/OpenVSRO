@@ -50,9 +50,9 @@ public:
     RefDungeonMap   m_mapDungeon;       // +04
 };
 
-C_ASSERT(FIELD_OFFSET(CAINavDataManager, m_mapDungeon) == 0x04);
+C_ASSERT(FIELD_OFFSET(CAINavDataManager, m_mapDungeon) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(sizeof(CAINavDataManager) == 0x10);
+C_ASSERT(sizeof(CAINavDataManager) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 extern CAINavDataManager g_AINavDataManager;        // 0xCE21E0
 

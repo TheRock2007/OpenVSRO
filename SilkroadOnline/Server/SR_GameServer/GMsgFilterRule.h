@@ -41,8 +41,8 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(CGMsgFilterRule, m_vecOpcodes) == 0x08);
-C_ASSERT(FIELD_OFFSET(CGMsgFilterRule, m_pfnCheck) == 0x18);
-C_ASSERT(sizeof(CGMsgFilterRule) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CGMsgFilterRule, m_pfnCheck) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(sizeof(CGMsgFilterRule) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // The rules of one state of a character, by its value (NULL: everything passes).
 class CGMsgFilterEntry
@@ -64,8 +64,8 @@ public:
     std::vector<CGMsgFilterRule*>   m_vecRules; // +0C
 };
 
-C_ASSERT(FIELD_OFFSET(CGMsgFilterEntry, m_vecRules) == 0x0C);
-C_ASSERT(sizeof(CGMsgFilterEntry) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CGMsgFilterEntry, m_vecRules) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(CGMsgFilterEntry) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // The packets a character may send in its states (the static object 0xCC3FE0, created by its
 // dynamic initializer sub_427C60). The entries are kinds of states; Filter (sub_4296A0) checks
@@ -92,7 +92,7 @@ public:
     CGMsgFilterEntry    m_aEntry[ENTRY_COUNT];  // +04
 };
 
-C_ASSERT(sizeof(CGMsgFilter) == 0x1E0);
+C_ASSERT(sizeof(CGMsgFilter) == (sizeof(void*) == 8 ? 688 : 0x1E0));
 
 // The static filter object (0xCC3FE0).
 extern CGMsgFilter g_GMsgFilter;

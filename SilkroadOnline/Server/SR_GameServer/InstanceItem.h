@@ -96,21 +96,21 @@ struct STORAGE_UPDATE
 
 C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_vecSub) == 0x18);
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_pPC) == 0x28);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_pPC) == (sizeof(void*) == 8 ? 48 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_nValue) == 0x50);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_nValue) == (sizeof(void*) == 8 ? 96 : 0x50));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_vec64) == 0x64);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_vec64) == (sizeof(void*) == 8 ? 120 : 0x64));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_vec74) == 0x74);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_vec74) == (sizeof(void*) == 8 ? 144 : 0x74));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_List) == 0x88);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_List) == (sizeof(void*) == 8 ? 168 : 0x88));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_dwGuildID) == 0x110);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_dwGuildID) == (sizeof(void*) == 8 ? 304 : 0x110));
 
-C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_str11C) == 0x11C);
+C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_str11C) == (sizeof(void*) == 8 ? 320 : 0x11C));
 
-C_ASSERT(sizeof(STORAGE_UPDATE) == 0x138);
+C_ASSERT(sizeof(STORAGE_UPDATE) == (sizeof(void*) == 8 ? 352 : 0x138));
 
 class CMsg;
 
@@ -152,7 +152,7 @@ public:
     ItemVector  m_vecItems;     // +00
 };
 
-C_ASSERT(sizeof(CBuyBackList) == 0x10);
+C_ASSERT(sizeof(CBuyBackList) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by the item part (0x846280 is not in GS7)
@@ -257,6 +257,6 @@ public:
     void*   m_pSource;      // +14 the packet / buffer object
 };
 
-C_ASSERT(FIELD_OFFSET(CMsgStream, m_pSource) == 0x14);
+C_ASSERT(FIELD_OFFSET(CMsgStream, m_pSource) == (sizeof(void*) == 8 ? 24 : 0x14));
 
-C_ASSERT(sizeof(CMsgStream) == 0x18);
+C_ASSERT(sizeof(CMsgStream) == (sizeof(void*) == 8 ? 32 : 0x18));

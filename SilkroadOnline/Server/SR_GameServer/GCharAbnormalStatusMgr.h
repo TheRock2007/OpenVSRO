@@ -139,15 +139,15 @@ public:
     BYTE                    m_padE8D[3];            // +E8D
 };
 
-C_ASSERT(sizeof(CGCharAbnormalStatusMgr::PFN_HANDLER) == 4);
+C_ASSERT(sizeof(CGCharAbnormalStatusMgr::PFN_HANDLER) == sizeof(void*));
 
-C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_aStatus) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_aStatus) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_apfnHandler) == 0xE0C);
+C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_apfnHandler) == (sizeof(void*) == 8 ? 3856 : 0xE0C));
 
-C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_byClearPending) == 0xE8C);
+C_ASSERT(FIELD_OFFSET(CGCharAbnormalStatusMgr, m_byClearPending) == (sizeof(void*) == 8 ? 4112 : 0xE8C));
 
-C_ASSERT(sizeof(CGCharAbnormalStatusMgr) == 0xE90);
+C_ASSERT(sizeof(CGCharAbnormalStatusMgr) == (sizeof(void*) == 8 ? 4120 : 0xE90));
 
 // ---------------------------------------------------------------------------------------------
 // The parameter block of a character (+0x1EC, CParamKeeper): sub_4B3510 ParamKeeper_SetEntry
@@ -202,6 +202,6 @@ struct PC_STATIC_AVATAR
     CInstanceStaticAvatar*  pRecord;    // +4
 };
 
-C_ASSERT(sizeof(PC_STATIC_AVATAR) == 8);
+C_ASSERT(sizeof(PC_STATIC_AVATAR) == (sizeof(void*) == 8 ? 16 : 8));
 
 // The holder in the player (+0x1F20): CGObjPC::m_StaticAvatar (GObjPC.h).

@@ -32,9 +32,9 @@ public:
     std::map<DWORD, int>    m_mapBias;      // +04 key -> bias (sub_5A2180 inserts)
 };
 
-C_ASSERT(FIELD_OFFSET(CZoeZoeRnd, m_mapBias) == 0x04);
+C_ASSERT(FIELD_OFFSET(CZoeZoeRnd, m_mapBias) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(sizeof(CZoeZoeRnd) == 0x10);
+C_ASSERT(sizeof(CZoeZoeRnd) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 class CByteStream;
 
@@ -110,7 +110,7 @@ struct sSkillRecoveryStatus
 };
 }
 
-C_ASSERT(FIELD_OFFSET(Skill::sSkillRecoveryStatus, mapValue) == 0x08);
+C_ASSERT(FIELD_OFFSET(Skill::sSkillRecoveryStatus, mapValue) == (sizeof(void*) == 8 ? 16 : 0x08));
 
 // The pool of the entries (0xCE2A58, "sSkillRecoveryStatus"; defined in sTargetHitResult.cpp with
 // the other skill pools).
@@ -138,7 +138,7 @@ struct SKILL_STATUS_RESIST
     void Update(DWORD dwActionID, DWORD dwLevel, DWORD dwValue, BOOL bRemove);
 };
 
-C_ASSERT(sizeof(SKILL_STATUS_RESIST) == 0x18);
+C_ASSERT(sizeof(SKILL_STATUS_RESIST) == (sizeof(void*) == 8 ? 32 : 0x18));
 
 // The argument of event 2 of a character's command source (a damage taken; sub_593800 and the
 // link shares): the source, the damage, the threat (+08) and +0C as the threat's second part.
@@ -603,29 +603,29 @@ public:
     Skill::sSkillActor*                       m_pBlockReturnBuff;     // +2FC 'bldr'
 };
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_aStatusResist) == 0x14);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_aStatusResist) == (sizeof(void*) == 8 ? 32 : 0x14));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_aqwOverlap) == 0x1B0);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_aqwOverlap) == (sizeof(void*) == 8 ? 584 : 0x1B0));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_pCasting) == 0x1D8);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_pCasting) == (sizeof(void*) == 8 ? 624 : 0x1D8));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_pStoneBuff) == 0x214);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_pStoneBuff) == (sizeof(void*) == 8 ? 744 : 0x214));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_mapSkill) == 0x228);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_mapSkill) == (sizeof(void*) == 8 ? 784 : 0x228));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_mapParam) == 0x240);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_mapParam) == (sizeof(void*) == 8 ? 816 : 0x240));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listBuff) == 0x268);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listBuff) == (sizeof(void*) == 8 ? 880 : 0x268));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listReturnedHit) == 0x28C);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listReturnedHit) == (sizeof(void*) == 8 ? 928 : 0x28C));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_vecSkillID) == 0x2A8);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_vecSkillID) == (sizeof(void*) == 8 ? 968 : 0x2A8));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listLink) == 0x2C8);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_listLink) == (sizeof(void*) == 8 ? 1016 : 0x2C8));
 
-C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_dwLastSkillID) == 0x2EC);
+C_ASSERT(FIELD_OFFSET(CGCharSkillBlock, m_dwLastSkillID) == (sizeof(void*) == 8 ? 1064 : 0x2EC));
 
-C_ASSERT(sizeof(CGCharSkillBlock) == 0x300);
+C_ASSERT(sizeof(CGCharSkillBlock) == (sizeof(void*) == 8 ? 1096 : 0x300));
 
 // sub_5A2940 (parameter in eax, the map +0x240 in ecx) is stdext::hash_map::erase(key) of
 // m_mapParam: the count of the erased parameters.
@@ -757,8 +757,8 @@ struct sAfterEngageSkillActor
     BOOL Update(CGObjChar* pChar);
 };
 
-C_ASSERT(FIELD_OFFSET(sAfterEngageSkillActor, apParam) == 0x14);
-C_ASSERT(sizeof(sAfterEngageSkillActor) == 0x34);
+C_ASSERT(FIELD_OFFSET(sAfterEngageSkillActor, apParam) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(sizeof(sAfterEngageSkillActor) == (sizeof(void*) == 8 ? 96 : 0x34));
 
 }  // namespace Skill
 

@@ -72,10 +72,10 @@ public:
 
 } // namespace WMGR
 
-C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_setName) == 0x04);
-C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_dw10) == 0x10);
-C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_pOwner) == 0x14);
-C_ASSERT(sizeof(WMGR::CWhisperManager) == 0x18);
+C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_setName) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_dw10) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(WMGR::CWhisperManager, m_pOwner) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(sizeof(WMGR::CWhisperManager) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by the AQ job part (the block list job of sub_44DF60)

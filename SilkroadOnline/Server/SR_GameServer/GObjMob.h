@@ -193,25 +193,25 @@ public:
     std::string GetDaemonName();                            // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_byRarity) == 0x1CD8);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_byRarity) == (sizeof(void*) == 8 ? 10560 : 0x1CD8));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_fRarityScale) == 0x1CDC);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_fRarityScale) == (sizeof(void*) == 8 ? 10564 : 0x1CDC));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_dwLifeTime) == 0x1CE0);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_dwLifeTime) == (sizeof(void*) == 8 ? 10568 : 0x1CE0));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_nQuestTimer) == 0x1CE8);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_nQuestTimer) == (sizeof(void*) == 8 ? 10576 : 0x1CE8));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_bWorldTimer) == 0x1CF4);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_bWorldTimer) == (sizeof(void*) == 8 ? 10588 : 0x1CF4));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_strDaemonName) == 0x1CF8);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_strDaemonName) == (sizeof(void*) == 8 ? 10592 : 0x1CF8));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_bySummonValue) == 0x1D14);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_bySummonValue) == (sizeof(void*) == 8 ? 10624 : 0x1D14));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_pLinkedMob) == 0x1D18);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_pLinkedMob) == (sizeof(void*) == 8 ? 10632 : 0x1D18));
 
-C_ASSERT(FIELD_OFFSET(CGObjMob, m_byLinkType) == 0x1D1C);
+C_ASSERT(FIELD_OFFSET(CGObjMob, m_byLinkType) == (sizeof(void*) == 8 ? 10640 : 0x1D1C));
 
-C_ASSERT(sizeof(CGObjMob) == 0x1D28);
+C_ASSERT(sizeof(CGObjMob) == (sizeof(void*) == 8 ? 10656 : 0x1D28));
 
 // sub_4C2280 (__stdcall): the event daemon of the monster (NULL without a name or a daemon).
 class CGEventDaemon;

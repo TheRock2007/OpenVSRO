@@ -77,7 +77,7 @@ C_ASSERT(FIELD_OFFSET(FMARKET_SLOT, nPrice) == 0x10);
 
 C_ASSERT(FIELD_OFFSET(FMARKET_SLOT, pItem) == 0x18);
 
-C_ASSERT(sizeof(FMARKET_SLOT) == 0x20);
+C_ASSERT(sizeof(FMARKET_SLOT) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // The data of a stall (0x190 bytes, CFleaMarket + 0x10).
 struct FMARKET_INFO
@@ -130,15 +130,15 @@ struct FMARKET_INFO
     ParticipantVector   m_vecParticipant;       // +180 the owner first, then the visitors
 };
 
-C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_strMessage) == 0x01C);
+C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_strMessage) == (sizeof(void*) == 8 ? 32 : 0x01C));
 
-C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_byOpen) == 0x038);
+C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_byOpen) == (sizeof(void*) == 8 ? 64 : 0x038));
 
-C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_aSlot) == 0x040);
+C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_aSlot) == (sizeof(void*) == 8 ? 72 : 0x040));
 
-C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_vecParticipant) == 0x180);
+C_ASSERT(FIELD_OFFSET(FMARKET_INFO, m_vecParticipant) == (sizeof(void*) == 8 ? 472 : 0x180));
 
-C_ASSERT(sizeof(FMARKET_INFO) == 0x190);
+C_ASSERT(sizeof(FMARKET_INFO) == (sizeof(void*) == 8 ? 496 : 0x190));
 
 // A stall (RTTI CFleaMarket, vftable 0xAE68B0, 0x238 bytes).
 class CFleaMarket
@@ -210,13 +210,13 @@ public:
 
 C_ASSERT(FIELD_OFFSET(CFleaMarket, m_dwOwnerID) == 0x008);
 
-C_ASSERT(FIELD_OFFSET(CFleaMarket, m_Info) == 0x010);
+C_ASSERT(FIELD_OFFSET(CFleaMarket, m_Info) == (sizeof(void*) == 8 ? 24 : 0x010));
 
-C_ASSERT(FIELD_OFFSET(CFleaMarket, m_Trade) == 0x1A0);
+C_ASSERT(FIELD_OFFSET(CFleaMarket, m_Trade) == (sizeof(void*) == 8 ? 520 : 0x1A0));
 
-C_ASSERT(FIELD_OFFSET(CFleaMarket, m_dw230) == 0x230);
+C_ASSERT(FIELD_OFFSET(CFleaMarket, m_dw230) == (sizeof(void*) == 8 ? 680 : 0x230));
 
-C_ASSERT(sizeof(CFleaMarket) == 0x238);
+C_ASSERT(sizeof(CFleaMarket) == (sizeof(void*) == 8 ? 688 : 0x238));
 
 // 0xCCECB4: the suffixes of the generated stall titles (" ^_^;", "'s Shop", ...; filled by the
 // manager's constructor).

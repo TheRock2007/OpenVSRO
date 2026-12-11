@@ -44,12 +44,12 @@ public:
     int             m_nKind;        // +D0 1 add, 2 remove
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_dwJID) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_dwJID) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_strQuery) == 0xB4);
+C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_strQuery) == (sizeof(void*) == 8 ? 200 : 0xB4));
 
-C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_nKind) == 0xD0);
+C_ASSERT(FIELD_OFFSET(AQ_WhisperBlockingJob, m_nKind) == (sizeof(void*) == 8 ? 232 : 0xD0));
 
 // BUILD: 0xD8 (was 0xD4): the __int64 at +28 makes the class 8-byte aligned; the ctor (0x44DFA0)
 // writes +28 and +2C, and the last member +D0 is a DWORD. No allocation size in the dumps.
-C_ASSERT(sizeof(AQ_WhisperBlockingJob) == 0xD8);
+C_ASSERT(sizeof(AQ_WhisperBlockingJob) == (sizeof(void*) == 8 ? 240 : 0xD8));

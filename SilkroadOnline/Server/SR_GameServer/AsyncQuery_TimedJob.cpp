@@ -79,7 +79,7 @@ bool AQ_TimedJob::OnComplete()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     else if (m_dwReleaseIfNoPC == 1)
         m_pTimedJob->ReturnToPool();
     return true;
@@ -89,7 +89,7 @@ bool AQ_TimedJob::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     else if (m_dwReleaseIfNoPC == 1)
         m_pTimedJob->ReturnToPool();
     return true;

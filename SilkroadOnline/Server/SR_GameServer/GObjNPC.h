@@ -47,7 +47,7 @@ struct GOBJ_PROXY_CHAT_ARG
     std::string strValue;       // +0C kind 7
 };
 
-C_ASSERT(sizeof(GOBJ_PROXY_CHAT_ARG) == 0x28);
+C_ASSERT(sizeof(GOBJ_PROXY_CHAT_ARG) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 // The block slot 333 fills (0x34 bytes; the reference object at +0, the rest cleared).
 struct GOBJNPC_INFO333
@@ -61,7 +61,7 @@ struct GOBJNPC_INFO333
     DWORD   adw10[9];           // +10 .. +30
 };
 
-C_ASSERT(sizeof(GOBJNPC_INFO333) == 0x34);
+C_ASSERT(sizeof(GOBJNPC_INFO333) == (sizeof(void*) == 8 ? 56 : 0x34));
 
 // ---------------------------------------------------------------------------------------------
 // CGObjNPC (vftable 0xAEE43C, 400 slots; CBase at +4 with vftable 0xAEEA80): runtime class
@@ -158,12 +158,12 @@ public:
     void LoadSiegeRefParams(DWORD dwArg1);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_mapDamage) == 0x1CA0);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_byNPCFlags) == 0x1CAC);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_strName) == 0x1CB0);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_bySpecialKind) == 0x1CCC);
-C_ASSERT(FIELD_OFFSET(CGObjNPC, m_abLifeState) == 0x1CCD);
-C_ASSERT(sizeof(CGObjNPC) == 0x1CD8);
+C_ASSERT(FIELD_OFFSET(CGObjNPC, m_mapDamage) == (sizeof(void*) == 8 ? 10488 : 0x1CA0));
+C_ASSERT(FIELD_OFFSET(CGObjNPC, m_byNPCFlags) == (sizeof(void*) == 8 ? 10504 : 0x1CAC));
+C_ASSERT(FIELD_OFFSET(CGObjNPC, m_strName) == (sizeof(void*) == 8 ? 10512 : 0x1CB0));
+C_ASSERT(FIELD_OFFSET(CGObjNPC, m_bySpecialKind) == (sizeof(void*) == 8 ? 10544 : 0x1CCC));
+C_ASSERT(FIELD_OFFSET(CGObjNPC, m_abLifeState) == (sizeof(void*) == 8 ? 10545 : 0x1CCD));
+C_ASSERT(sizeof(CGObjNPC) == (sizeof(void*) == 8 ? 10560 : 0x1CD8));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by other parts: what GObjNPC.cpp and the siege classes call.

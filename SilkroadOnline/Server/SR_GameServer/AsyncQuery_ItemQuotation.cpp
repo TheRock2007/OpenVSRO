@@ -50,7 +50,7 @@ bool AQ_ItemQuotation::OnComplete()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -58,7 +58,7 @@ bool AQ_ItemQuotation::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 

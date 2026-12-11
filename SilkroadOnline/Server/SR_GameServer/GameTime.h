@@ -159,22 +159,22 @@ public:
     void SetItemSlots(int bAvatar, CDBRecordList* pSlots);  // 0x44A9A0
 };
 
-C_ASSERT(FIELD_OFFSET(CharData, m_pRecord) == 0x04);
+C_ASSERT(FIELD_OFFSET(CharData, m_pRecord) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_vecInventorySlot) == 0x08);
+C_ASSERT(FIELD_OFFSET(CharData, m_vecInventorySlot) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_listItem) == 0x18);
+C_ASSERT(FIELD_OFFSET(CharData, m_listItem) == (sizeof(void*) == 8 ? 40 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_vecAvatarSlot) == 0x24);
+C_ASSERT(FIELD_OFFSET(CharData, m_vecAvatarSlot) == (sizeof(void*) == 8 ? 56 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_listAvatarItem) == 0x34);
+C_ASSERT(FIELD_OFFSET(CharData, m_listAvatarItem) == (sizeof(void*) == 8 ? 80 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_listTimedJob) == 0x40);
+C_ASSERT(FIELD_OFFSET(CharData, m_listTimedJob) == (sizeof(void*) == 8 ? 96 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_dw4C) == 0x4C);
+C_ASSERT(FIELD_OFFSET(CharData, m_dw4C) == (sizeof(void*) == 8 ? 112 : 0x4C));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_listBindingOption) == 0x54);
+C_ASSERT(FIELD_OFFSET(CharData, m_listBindingOption) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(CharData, m_listRentItemInfo) == 0x60);
+C_ASSERT(FIELD_OFFSET(CharData, m_listRentItemInfo) == (sizeof(void*) == 8 ? 136 : 0x60));
 
-C_ASSERT(sizeof(CharData) == 0x6C);
+C_ASSERT(sizeof(CharData) == (sizeof(void*) == 8 ? 152 : 0x6C));

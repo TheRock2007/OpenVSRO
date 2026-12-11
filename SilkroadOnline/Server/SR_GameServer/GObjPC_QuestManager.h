@@ -25,9 +25,9 @@ struct sQuestContents;
 
 // The containers of the packed records, instantiated here with the default packing (a class
 // template is laid out with the packing in effect where it is first instantiated).
-C_ASSERT(sizeof(std::map<BYTE, sQuestContents*>) == 0x0C);
-C_ASSERT(sizeof(std::vector<DWORD>) == 0x10);
-C_ASSERT(sizeof(std::string) == 0x1C);
+C_ASSERT(sizeof(std::map<BYTE, sQuestContents*>) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(std::vector<DWORD>) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(std::string) == (sizeof(void*) == 8 ? 32 : 0x1C));
 
 #pragma pack(push, 1)
 
@@ -61,13 +61,12 @@ struct sQuestContents
     static void Delete(sQuestContents** pp); // 0x56F1E0
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_strText) == 0x05);
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_dwState) == 0x21);
-C_ASSERT(FIELD_OFFSET(sQuestContents, m_by32) == 0x32);
-C_ASSERT(sizeof(sQuestContents) == 0x33);
+C_ASSERT(FIELD_OFFSET(sQuestContents, m_strText) == (sizeof(void*) == 8 ? 9 : 0x05));
+C_ASSERT(FIELD_OFFSET(sQuestContents, m_dwState) == (sizeof(void*) == 8 ? 41 : 0x21));
+C_ASSERT(FIELD_OFFSET(sQuestContents, m_by32) == (sizeof(void*) == 8 ? 58 : 0x32));
+C_ASSERT(sizeof(sQuestContents) == (sizeof(void*) == 8 ? 59 : 0x33));
 
-// sQuestManagerData (vftable 1 slot, 0x9D bytes, packed): the head is PC_QUEST_DATA_HEAD
-// (GObjPC_Requests.h).
+// The pooled quest state and its backing database record.
 struct sQuestManagerData
 {
     typedef std::map<BYTE, sQuestContents*> ContentsMap;
@@ -86,6 +85,9 @@ struct sQuestManagerData
     {
         Reset();
     }
+
+    // Store both quest values in dirty group 2 of the backing record.
+    void StoreQuestData();
 
     // The quest ID of the reference row.
     DWORD GetQuestID() const;
@@ -120,12 +122,12 @@ struct sQuestManagerData
     static void Delete(sQuestManagerData** pp); // 0x56F100
 };
 
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_pRecord) == 0x0D);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_nQuestData1) == 0x11);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_mapContents) == 0x7D);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_vecNpcID) == 0x89);
-C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_dwTimeLimit) == 0x99);
-C_ASSERT(sizeof(sQuestManagerData) == 0x9D);
+C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_pRecord) == (sizeof(void*) == 8 ? 25 : 0x0D));
+C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_nQuestData1) == (sizeof(void*) == 8 ? 33 : 0x11));
+C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_mapContents) == (sizeof(void*) == 8 ? 141 : 0x7D));
+C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_vecNpcID) == (sizeof(void*) == 8 ? 157 : 0x89));
+C_ASSERT(FIELD_OFFSET(sQuestManagerData, m_dwTimeLimit) == (sizeof(void*) == 8 ? 181 : 0x99));
+C_ASSERT(sizeof(sQuestManagerData) == (sizeof(void*) == 8 ? 185 : 0x9D));
 
 // sEventData (vftable 1 slot, 0x41 bytes, packed): the volatile data of an event of the player.
 struct sEventData
@@ -147,7 +149,7 @@ struct sEventData
     static void Delete(sEventData** pp);    // 0x56F180
 };
 
-C_ASSERT(sizeof(sEventData) == 0x41);
+C_ASSERT(sizeof(sEventData) == (sizeof(void*) == 8 ? 69 : 0x41));
 
 // sEventResult (vftable 1 slot, 7 bytes, packed): the result info of an event
 // (CGObjPC_QuestManager::SetEventResultInfo / GetEventResultInfo).
@@ -177,8 +179,8 @@ struct sEventResult
     static void Delete(sEventResult** pp);  // 0x56F240
 };
 
-C_ASSERT(FIELD_OFFSET(sEventResult, m_byResult) == 0x06);
-C_ASSERT(sizeof(sEventResult) == 0x07);
+C_ASSERT(FIELD_OFFSET(sEventResult, m_byResult) == (sizeof(void*) == 8 ? 10 : 0x06));
+C_ASSERT(sizeof(sEventResult) == (sizeof(void*) == 8 ? 11 : 0x07));
 
 #pragma pack(pop)
 
@@ -284,12 +286,12 @@ private:
                        int nEvent);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapQuest) == 0x04);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_listQuest) == 0x10);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventData) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_pOwner) == 0x28);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapNpcBlock) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventResult) == 0x38);
-C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapInsDungeon) == 0x44);
-C_ASSERT(sizeof(CGObjPC_QuestManager) == 0x50);
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapQuest) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_listQuest) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventData) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_pOwner) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapNpcBlock) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapEventResult) == (sizeof(void*) == 8 ? 80 : 0x38));
+C_ASSERT(FIELD_OFFSET(CGObjPC_QuestManager, m_mapInsDungeon) == (sizeof(void*) == 8 ? 96 : 0x44));
+C_ASSERT(sizeof(CGObjPC_QuestManager) == (sizeof(void*) == 8 ? 112 : 0x50));
 

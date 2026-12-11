@@ -32,4 +32,4 @@ public:
     void OnPKStateChanged(int nState);
 };
 
-C_ASSERT(sizeof(CTimedJobManagerForPC) == 0x124);
+C_ASSERT(sizeof(CTimedJobManagerForPC) == (sizeof(void*) == 8 ? 440 : 0x124));

@@ -49,7 +49,7 @@ struct GAME_GATE
     GOBJ_SPAWN_INFO     info;       // +1C
 };
 
-C_ASSERT(sizeof(GAME_GATE) == 0x68);
+C_ASSERT(sizeof(GAME_GATE) == (sizeof(void*) == 8 ? 144 : 0x68));
 
 class CMsg;
 
@@ -250,25 +250,25 @@ public:
 
 C_ASSERT(FIELD_OFFSET(CGame, m_bClosing) == 0x0C);
 
-C_ASSERT(FIELD_OFFSET(CGame, m_Map) == 0x4C);
+C_ASSERT(FIELD_OFFSET(CGame, m_Map) == (sizeof(void*) == 8 ? 80 : 0x4C));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_pTownGuard) == 0x114);
+C_ASSERT(FIELD_OFFSET(CGame, m_pTownGuard) == (sizeof(void*) == 8 ? 392 : 0x114));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_NameFilter) == 0x118);
+C_ASSERT(FIELD_OFFSET(CGame, m_NameFilter) == (sizeof(void*) == 8 ? 400 : 0x118));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_Timer) == 0x2200);
+C_ASSERT(FIELD_OFFSET(CGame, m_Timer) == (sizeof(void*) == 8 ? 8952 : 0x2200));
 
 // The 8-byte member pointer of CGame makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CGame, DWORD> CGameScheduler;
-C_ASSERT(sizeof(CGameScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CGameScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_mapItem) == 0x2234);
+C_ASSERT(FIELD_OFFSET(CGame, m_mapItem) == (sizeof(void*) == 8 ? 9032 : 0x2234));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_mapPCByJID) == 0x2290);
+C_ASSERT(FIELD_OFFSET(CGame, m_mapPCByJID) == (sizeof(void*) == 8 ? 9176 : 0x2290));
 
-C_ASSERT(FIELD_OFFSET(CGame, m_mapObject) == 0x22B4);
+C_ASSERT(FIELD_OFFSET(CGame, m_mapObject) == (sizeof(void*) == 8 ? 9224 : 0x22B4));
 
-C_ASSERT(sizeof(CGame) == 0x22E0);
+C_ASSERT(sizeof(CGame) == (sizeof(void*) == 8 ? 9296 : 0x22E0));
 
 // The game server IDs of the shard by their 1-based position (0xCC3FD4, filled by
 // sub_412360 at the start). The shard manager has the same table (SR_ShardManager\MainProcess);

@@ -98,10 +98,10 @@ struct PC_BLOCK_1F40
     DWORD                           m_dwChainDelay;     // +5C
 };
 
-C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_mapItem) == 0x10);
+C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_mapItem) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_mapGroup) == 0x28);
+C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_mapGroup) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_dwCommonTick) == 0x50);
+C_ASSERT(FIELD_OFFSET(PC_BLOCK_1F40, m_dwCommonTick) == (sizeof(void*) == 8 ? 120 : 0x50));
 
-C_ASSERT(sizeof(PC_BLOCK_1F40) == 0x60);
+C_ASSERT(sizeof(PC_BLOCK_1F40) == (sizeof(void*) == 8 ? 136 : 0x60));

@@ -60,16 +60,16 @@ public:
     DWORD           m_dwLastTick;               // +154 GetTickCount of the last step
 };
 
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwRelayID) == 0x08);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_Info) == 0x0C);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_Info.dwClientID) == 0x1C);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_pPC) == 0x138);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_pMsg) == 0x13C);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_byMode) == 0x140);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_nState) == 0x144);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwPartyMatchingID) == 0x14C);
-C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwLastTick) == 0x154);
-C_ASSERT(sizeof(LobbyEntry) == 0x158);
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwRelayID) == (sizeof(void*) == 8 ? 12 : 0x08));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_Info) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_Info.dwClientID) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_pPC) == (sizeof(void*) == 8 ? 320 : 0x138));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_pMsg) == (sizeof(void*) == 8 ? 328 : 0x13C));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_byMode) == (sizeof(void*) == 8 ? 336 : 0x140));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_nState) == (sizeof(void*) == 8 ? 340 : 0x144));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwPartyMatchingID) == (sizeof(void*) == 8 ? 348 : 0x14C));
+C_ASSERT(FIELD_OFFSET(LobbyEntry, m_dwLastTick) == (sizeof(void*) == 8 ? 356 : 0x154));
+C_ASSERT(sizeof(LobbyEntry) == (sizeof(void*) == 8 ? 360 : 0x158));
 
 typedef stdext::hash_map<DWORD, LobbyEntry*> LobbyEntryMap;
 
@@ -137,9 +137,9 @@ public:
     LobbyEntryMap   m_mapEntry;                 // +08
 };
 
-C_ASSERT(FIELD_OFFSET(CLobby, m_dw04) == 0x04);
-C_ASSERT(FIELD_OFFSET(CLobby, m_mapEntry) == 0x08);
-C_ASSERT(sizeof(CLobby) == 0x30);
+C_ASSERT(FIELD_OFFSET(CLobby, m_dw04) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CLobby, m_mapEntry) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(sizeof(CLobby) == (sizeof(void*) == 8 ? 80 : 0x30));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by GS34 / GS36 (CGObjPC)

@@ -41,7 +41,7 @@ public:
     virtual void OnDeath(DWORD dwArg1) {}                   // 311 (nullsub_4)
     virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320 (0x4D4A70)
     virtual void OnTick1s();                                // 364 (0x4D4A30)
-    virtual void OnAsyncQueryResult(DWORD dwArg1, DWORD dwArg2); // 373 (0x4D4AB0)
+    virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2); // 373 (0x4D4AB0)
     // 0x4D4810: the timed job manager of the pet (the CTimedJobManager of OpenMarket.h).
     virtual CTimedJobManager* vf374();                      // 374
     // 0x4D4F60: the pick-up of an item (operation 0x11 of the storage update in the message).

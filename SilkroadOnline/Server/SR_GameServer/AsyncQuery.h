@@ -85,21 +85,21 @@ public:
     std::vector<DWORD>      m_vecNewCOS;    // +180 the IDs _AddNewCOS returned
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_nResult) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_nResult) == (sizeof(void*) == 8 ? 80 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_strName) == 0x40);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_strName) == (sizeof(void*) == 8 ? 88 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_strQuery) == 0x5C);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_strQuery) == (sizeof(void*) == 8 ? 120 : 0x5C));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_listQuery) == 0x78);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_listQuery) == (sizeof(void*) == 8 ? 152 : 0x78));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_nItemSerial) == 0x88);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_nItemSerial) == (sizeof(void*) == 8 ? 176 : 0x88));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_Data) == 0x90);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_Data) == (sizeof(void*) == 8 ? 184 : 0x90));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_COS) == 0x100);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_COS) == (sizeof(void*) == 8 ? 336 : 0x100));
 
-C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_vecNewCOS) == 0x180);
+C_ASSERT(FIELD_OFFSET(AQ_COSManipulator, m_vecNewCOS) == (sizeof(void*) == 8 ? 496 : 0x180));
 
 AQ_JOB_POOL_DECL(AQ_COSManipulator);
 
@@ -147,11 +147,11 @@ public:
     std::string         m_strQuery;     // +60 the update of kinds 1 / 2
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_listHonorRank) == 0x2C);
+C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_listHonorRank) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_str44) == 0x44);
+C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_str44) == (sizeof(void*) == 8 ? 96 : 0x44));
 
-C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_strQuery) == 0x60);
+C_ASSERT(FIELD_OFFSET(AQ_TrainingCampQuery, m_strQuery) == (sizeof(void*) == 8 ? 128 : 0x60));
 
 AQ_JOB_POOL_DECL(AQ_TrainingCampQuery);
 
@@ -191,9 +191,9 @@ public:
     std::string     m_strQuery;     // +40
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_GuildQuery, m_nResult) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_GuildQuery, m_nResult) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_GuildQuery, m_strQuery) == 0x40);
+C_ASSERT(FIELD_OFFSET(AQ_GuildQuery, m_strQuery) == (sizeof(void*) == 8 ? 80 : 0x40));
 
 AQ_JOB_POOL_DECL(AQ_GuildQuery);
 
@@ -234,11 +234,11 @@ public:
     CCharInstanceGameWorldData  m_Record;       // +58
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_strQuery) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_strQuery) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_dwJID) == 0x54);
+C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_dwJID) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_Record) == 0x58);
+C_ASSERT(FIELD_OFFSET(AQ_GameWorld, m_Record) == (sizeof(void*) == 8 ? 112 : 0x58));
 
 AQ_JOB_POOL_DECL(AQ_GameWorld);
 
@@ -276,7 +276,7 @@ public:
     std::string     m_strQuery;     // +28
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_BrutalQuery, m_strQuery) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_BrutalQuery, m_strQuery) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 AQ_JOB_POOL_DECL(AQ_BrutalQuery);
 
@@ -368,8 +368,8 @@ public:
     StringList      m_listQuery;        // +34 (element type from the clear helper 0x6c8ad0)
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSaver, m_nNotifyPC) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSaver, m_nNotifyPC) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_CharDataSaver, m_listQuery) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_CharDataSaver, m_listQuery) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(sizeof(AQ_CharDataSaver) == 0x40);
+C_ASSERT(sizeof(AQ_CharDataSaver) == (sizeof(void*) == 8 ? 88 : 0x40));

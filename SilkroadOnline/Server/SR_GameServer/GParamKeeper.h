@@ -110,19 +110,19 @@ public:
     static CChunkAllocatorST<CParamElementCategory> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bInUse) == 0x04);
+C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bInUse) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_nKind) == 0x08);
+C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_nKind) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_mapElement) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_mapElement) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bDirty) == 0x18);
+C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_bDirty) == (sizeof(void*) == 8 ? 32 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_fValue) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CParamElementCategory, m_fValue) == (sizeof(void*) == 8 ? 36 : 0x1C));
 
-C_ASSERT(sizeof(CParamElementCategory) == 0x20);
+C_ASSERT(sizeof(CParamElementCategory) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CParamElementCategory>, m_strName) == 0x40);
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CParamElementCategory>, m_strName) == (sizeof(void*) == 8 ? 112 : 0x40));
 
 // ---------------------------------------------------------------------------------------------
 // CParam (vftable 0xAECEC0, 0x3C bytes): one parameter. Pooled (s_Pool).
@@ -203,19 +203,19 @@ public:
     static CChunkAllocatorST<CParam> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CParam, m_apCategory) == 0x08);
+C_ASSERT(FIELD_OFFSET(CParam, m_apCategory) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CParam, m_wID) == 0x18);
+C_ASSERT(FIELD_OFFSET(CParam, m_wID) == (sizeof(void*) == 8 ? 48 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CParam, m_bDirty) == 0x1A);
+C_ASSERT(FIELD_OFFSET(CParam, m_bDirty) == (sizeof(void*) == 8 ? 50 : 0x1A));
 
-C_ASSERT(FIELD_OFFSET(CParam, m_fValue) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CParam, m_fValue) == (sizeof(void*) == 8 ? 52 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CParam, m_fNeutral) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CParam, m_fNeutral) == (sizeof(void*) == 8 ? 68 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(CParam, m_mapLink) == 0x30);
+C_ASSERT(FIELD_OFFSET(CParam, m_mapLink) == (sizeof(void*) == 8 ? 72 : 0x30));
 
-C_ASSERT(sizeof(CParam) == 0x3C);
+C_ASSERT(sizeof(CParam) == (sizeof(void*) == 8 ? 88 : 0x3C));
 
 // sub_4B3740: CGObjChar::GetRefParam, declared in GObjExtern.h.
 

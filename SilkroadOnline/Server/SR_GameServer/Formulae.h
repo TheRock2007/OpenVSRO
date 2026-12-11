@@ -160,7 +160,7 @@ public:
     static int GetLevelValue(CReferenceData* pRef, int nLevel);
 };
 
-C_ASSERT(sizeof(CFormulae) == 4);
+C_ASSERT(sizeof(CFormulae) == (sizeof(void*) == 8 ? 8 : 4));
 
 // sub_411110
 inline CFormulae* GetSingleton_CFormulae()

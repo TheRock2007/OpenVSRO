@@ -127,7 +127,7 @@ void AQ_CharDataSaver::Report(BOOL bSucceeded)
     }
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, bSucceeded);
+        pPC->OnAsyncQueryResult(this, bSucceeded);
 }
 
 bool AQ_CharDataSaver::OnComplete()
@@ -997,7 +997,7 @@ bool AQ_COSManipulator::OnComplete()
     }
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar)
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, TRUE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -1010,7 +1010,7 @@ bool AQ_COSManipulator::OnFail()
     }
     CGObjChar* pChar = CGame::FindObjectByID(m_dwOwnerID);
     if (pChar)
-        ((CGObjPC*)pChar)->OnAsyncQueryResult((DWORD)this, FALSE);
+        ((CGObjPC*)pChar)->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 

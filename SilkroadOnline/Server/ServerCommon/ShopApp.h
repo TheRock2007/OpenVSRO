@@ -76,7 +76,7 @@ public:
     std::map<DWORD, CPackageItem*>      m_mapStockPeriod;       // +24
 };
 
-C_ASSERT(sizeof(CShopAppGroup) == 0x30);
+C_ASSERT(sizeof(CShopAppGroup) == (sizeof(void*) == 8 ? 72 : 0x30));
 
 // ---------------------------------------------------------------------------------------------
 // CShopApp (vftable 0xB12C50, 6 slots, 0x10 bytes: CGShop adds no data, operator new(0x10) in
@@ -136,7 +136,7 @@ public:
     ShopGoods*          m_pGoods;       // +0C
 };
 
-C_ASSERT(sizeof(CShopApp) == 0x10);
+C_ASSERT(sizeof(CShopApp) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // CShopDataModel (RTTI CShopDataModel / CSingletonT<CShopDataModel>, vftable 0xB12C6C with the
@@ -166,7 +166,7 @@ public:
     std::map<DWORD, ShopGoods*>     m_mapGoods;     // +04 by _RefShop ID
 };
 
-C_ASSERT(sizeof(CShopDataModel) == 0x10);
+C_ASSERT(sizeof(CShopDataModel) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // 0xD6AA20 (the object 0xD23708).
 #define g_pShopDataModel (CSingletonT<CShopDataModel>::ms_pInstance)

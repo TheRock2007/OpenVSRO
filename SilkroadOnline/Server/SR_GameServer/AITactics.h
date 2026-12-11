@@ -462,31 +462,31 @@ public:
     void GetSquadPlace(int nSlot, GOBJ_PLACE* pPlace, CGObjChar* pTarget);
 };
 
-C_ASSERT(sizeof(CTactics::PFN_ACTION) == 4);
+C_ASSERT(sizeof(CTactics::PFN_ACTION) == sizeof(void*));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_TimeManager) == 0x34);
+C_ASSERT(FIELD_OFFSET(CTactics, m_TimeManager) == (sizeof(void*) == 8 ? 96 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_vecState) == 0x60);
+C_ASSERT(FIELD_OFFSET(CTactics, m_vecState) == (sizeof(void*) == 8 ? 168 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_pCurState) == 0x90);
+C_ASSERT(FIELD_OFFSET(CTactics, m_pCurState) == (sizeof(void*) == 8 ? 240 : 0x90));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_adwSquadData) == 0xBC);
+C_ASSERT(FIELD_OFFSET(CTactics, m_adwSquadData) == (sizeof(void*) == 8 ? 308 : 0xBC));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_aTarget) + sizeof(AI_TARGET) == 0xD0);  // m_aTarget[1]
+C_ASSERT(FIELD_OFFSET(CTactics, m_aTarget) + sizeof(AI_TARGET) == (sizeof(void*) == 8 ? 328 : 0xD0));  // m_aTarget[1]
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_dwE4) == 0xE4);
+C_ASSERT(FIELD_OFFSET(CTactics, m_dwE4) == (sizeof(void*) == 8 ? 348 : 0xE4));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_apfnAction) == 0xE8);
+C_ASSERT(FIELD_OFFSET(CTactics, m_apfnAction) == (sizeof(void*) == 8 ? 352 : 0xE8));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_apfnHandler) == 0x128);
+C_ASSERT(FIELD_OFFSET(CTactics, m_apfnHandler) == (sizeof(void*) == 8 ? 480 : 0x128));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_wPosCheckInterval) == 0x150);
+C_ASSERT(FIELD_OFFSET(CTactics, m_wPosCheckInterval) == (sizeof(void*) == 8 ? 552 : 0x150));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_Place16C) == 0x16C);
+C_ASSERT(FIELD_OFFSET(CTactics, m_Place16C) == (sizeof(void*) == 8 ? 584 : 0x16C));
 
-C_ASSERT(FIELD_OFFSET(CTactics, m_fHomeRadius) == 0x1CC);
+C_ASSERT(FIELD_OFFSET(CTactics, m_fHomeRadius) == (sizeof(void*) == 8 ? 712 : 0x1CC));
 
-C_ASSERT(sizeof(CTactics) == 0x1D0);
+C_ASSERT(sizeof(CTactics) == (sizeof(void*) == 8 ? 720 : 0x1D0));
 
 class CTactics;
 

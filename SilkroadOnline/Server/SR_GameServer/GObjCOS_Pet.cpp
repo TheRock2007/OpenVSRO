@@ -258,10 +258,9 @@ void CGObjCOS_Pet::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
         m_TimedJobMgr.CollectUpdateQueries((TimedJobQueryList*)nArg1);
 }
 
-// dwArg1: the finished job (AQ_Base*), dwArg2: it succeeded.
-void CGObjCOS_Pet::OnAsyncQueryResult(DWORD dwArg1, DWORD dwArg2)
+// The finished job remains a native pointer; dwArg2 indicates success.
+void CGObjCOS_Pet::OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2)
 {
-    AQ_Base* pJob = (AQ_Base*)dwArg1;
     int nType = pJob->m_nType;
     if (dwArg2)
     {

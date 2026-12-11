@@ -107,6 +107,8 @@
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\ReferenceData.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\RefInstanceGenerator.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\RefRecords.h" />
+    <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\RefSkill.h" />
+    <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\ScheduleMessage.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\ShardDB.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\ShardInfo.h" />
     <ClInclude Include="..\SilkroadOnline\Server\ServerCommon\ShopApp.h" />

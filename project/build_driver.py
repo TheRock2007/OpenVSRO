@@ -104,7 +104,7 @@ def build(request, report):
         status = subprocess.call([str(out/'tests/native_smc.exe'), str(arch/'SMC')], cwd=ROOT)
     if 'client_allocator_tests' in targets and not status:
         status = subprocess.call([str(out/'tests/native_client_alloc.exe')], cwd=ROOT)
-    for test_name in ('engine_pool_tests', 'client_engine_pool_tests'):
+    for test_name in ('engine_pool_tests', 'client_engine_pool_tests', 'spot_tests'):
         if test_name in targets and not status:
             status = subprocess.call([str(out/'tests'/(test_name + '.exe'))], cwd=ROOT)
     report['missing_outputs'] = missing

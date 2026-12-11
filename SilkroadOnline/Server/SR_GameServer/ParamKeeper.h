@@ -72,10 +72,10 @@ public:
     BYTE        m_bDirty;                   // +810
 };
 
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_apParam) == 0x004);
+C_ASSERT(FIELD_OFFSET(CParamKeeper, m_apParam) == (sizeof(void*) == 8 ? 8 : 0x004));
 
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_listParam) == 0x804);
+C_ASSERT(FIELD_OFFSET(CParamKeeper, m_listParam) == (sizeof(void*) == 8 ? 4104 : 0x804));
 
-C_ASSERT(FIELD_OFFSET(CParamKeeper, m_bDirty) == 0x810);
+C_ASSERT(FIELD_OFFSET(CParamKeeper, m_bDirty) == (sizeof(void*) == 8 ? 4120 : 0x810));
 
-C_ASSERT(sizeof(CParamKeeper) == 0x814);
+C_ASSERT(sizeof(CParamKeeper) == (sizeof(void*) == 8 ? 4128 : 0x814));

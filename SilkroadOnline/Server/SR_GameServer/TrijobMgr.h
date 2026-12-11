@@ -55,7 +55,7 @@ struct Caravan
     static void UpdateAll();                                // 0x60C610
 };
 
-C_ASSERT(sizeof(Caravan) == 0x14);
+C_ASSERT(sizeof(Caravan) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // 0xD15458: the pool (its dynamic initializer comes with a later chunk).
 extern CChunkAllocatorST<Caravan> g_CaravanPool;

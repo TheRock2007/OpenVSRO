@@ -47,14 +47,14 @@ public:
     STORAGE_UPDATE  m_Update;           // +0D0
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_Trade) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_Trade) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_nResult) == 0xB8);
+C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_nResult) == (sizeof(void*) == 8 ? 216 : 0xB8));
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_anRemainGold) == 0xC0);
+C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_anRemainGold) == (sizeof(void*) == 8 ? 224 : 0xC0));
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_Update) == 0xD0);
+C_ASSERT(FIELD_OFFSET(AQ_ItemXChanger, m_Update) == (sizeof(void*) == 8 ? 240 : 0xD0));
 
-C_ASSERT(sizeof(AQ_ItemXChanger) == 0x208);
+C_ASSERT(sizeof(AQ_ItemXChanger) == (sizeof(void*) == 8 ? 592 : 0x208));
 
 AQ_JOB_POOL_DECL(AQ_ItemXChanger);

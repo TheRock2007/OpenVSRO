@@ -94,17 +94,17 @@ public:
     static CChunkAllocatorST<CVote> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CVote, m_dwID) == 0x08);
+C_ASSERT(FIELD_OFFSET(CVote, m_dwID) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CVote, m_byKind) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CVote, m_byKind) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CVote, m_mapResult) == 0x18);
+C_ASSERT(FIELD_OFFSET(CVote, m_mapResult) == (sizeof(void*) == 8 ? 32 : 0x18));
 
-C_ASSERT(FIELD_OFFSET(CVote, m_vecTally) == 0x24);
+C_ASSERT(FIELD_OFFSET(CVote, m_vecTally) == (sizeof(void*) == 8 ? 48 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(CVote, m_vecCandidate) == 0x34);
+C_ASSERT(FIELD_OFFSET(CVote, m_vecCandidate) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(sizeof(CVote) == 0x44);
+C_ASSERT(sizeof(CVote) == (sizeof(void*) == 8 ? 96 : 0x44));
 
 // ---------------------------------------------------------------------------------------------
 // CVoteManager (vftable 0xAFF434, 1 slot; g_pVoteManager 0xD6A9A0, the static object
@@ -183,4 +183,4 @@ public:
 // 0xD01304: the static object (dynamic initializer sub_5E7CC0).
 extern CVoteManager g_VoteManager;
 
-C_ASSERT(FIELD_OFFSET(CVoteManager, m_mapVote) == 0x04);
+C_ASSERT(FIELD_OFFSET(CVoteManager, m_mapVote) == (sizeof(void*) == 8 ? 8 : 0x04));

@@ -102,7 +102,7 @@ bool AQ_AvatarSpecial::OnComplete()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -110,7 +110,7 @@ bool AQ_AvatarSpecial::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 
@@ -118,7 +118,7 @@ bool AQ_WhisperBlockingJob::OnComplete()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -126,7 +126,7 @@ bool AQ_WhisperBlockingJob::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 

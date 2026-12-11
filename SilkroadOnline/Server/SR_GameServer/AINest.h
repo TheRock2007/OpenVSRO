@@ -79,9 +79,9 @@ public:
                                                 //     the next spawn may be a unique one
 };
 
-C_ASSERT(FIELD_OFFSET(CNest, m_Place) == 0x10);
-C_ASSERT(FIELD_OFFSET(CNest, m_dw30) == 0x30);
-C_ASSERT(sizeof(CNest) == 0x34);
+C_ASSERT(FIELD_OFFSET(CNest, m_Place) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CNest, m_dw30) == (sizeof(void*) == 8 ? 76 : 0x30));
+C_ASSERT(sizeof(CNest) == (sizeof(void*) == 8 ? 80 : 0x34));
 
 // sub_560380 (min in eax, max in ecx, slot in ebx): a random delay of min .. max seconds in ms;
 // the slot's rate (percent) of it is kept apart (+10), the rest is the delay (+04, returned).

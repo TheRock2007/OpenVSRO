@@ -83,8 +83,8 @@ public:
     DWORD GetAIFlags();                                     // rewrite helper
 };
 
-C_ASSERT(sizeof(CQue<CMsg*>) == 0x1C);
-C_ASSERT(sizeof(CCmdSource) == 0x24);
+C_ASSERT(sizeof(CQue<CMsg*>) == (sizeof(void*) == 8 ? 56 : 0x1C));
+C_ASSERT(sizeof(CCmdSource) == (sizeof(void*) == 8 ? 72 : 0x24));
 
 // The login data of a player as the lobby holds it (LobbyEntry + 0x0C .. 0x138, GS8), copied
 // into its command source (0x12C bytes). Only the members the code of this part touches have
@@ -180,8 +180,8 @@ public:
     GAME_USER_INFO  m_Info;                 // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CCmdSrcNet, m_Info) == 0x28);
-C_ASSERT(sizeof(CCmdSrcNet) == 0x154);
+C_ASSERT(FIELD_OFFSET(CCmdSrcNet, m_Info) == (sizeof(void*) == 8 ? 76 : 0x28));
+C_ASSERT(sizeof(CCmdSrcNet) == (sizeof(void*) == 8 ? 376 : 0x154));
 
 class CCmdDispatcher;
 
@@ -214,8 +214,8 @@ public:
     CmdSrcNetMap    m_mapSource;            // +04
 };
 
-C_ASSERT(sizeof(CmdSrcNetMap) == 0x28);
-C_ASSERT(sizeof(CCmdDispatcher) == 0x2C);
+C_ASSERT(sizeof(CmdSrcNetMap) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CCmdDispatcher) == (sizeof(void*) == 8 ? 72 : 0x2C));
 
 // sub_40BAD0
 inline CCmdDispatcher* GetSingleton_CCmdDispatcher()
@@ -253,8 +253,8 @@ struct COpcodeFilter
     static COpcodeFilter* GetKind2();                       // 0x40B260
 };
 
-C_ASSERT(sizeof(COpcodeFilter::PFN_CHECK) == 4);
-C_ASSERT(sizeof(COpcodeFilter) == 0x18);
+C_ASSERT(sizeof(COpcodeFilter::PFN_CHECK) == sizeof(void*));
+C_ASSERT(sizeof(COpcodeFilter) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 typedef stdext::hash_map<BYTE, COpcodeFilter*> OpcodeFilterMap;
 

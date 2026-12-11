@@ -32,7 +32,7 @@ public:
     EntryMap    m_mapEntry;     // +04
 };
 
-C_ASSERT(sizeof(CSilkmall) == 0x10);
+C_ASSERT(sizeof(CSilkmall) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // 0xCC41C0
 extern CSilkmall g_Silkmall;

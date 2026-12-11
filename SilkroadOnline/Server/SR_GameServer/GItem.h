@@ -264,7 +264,7 @@ public:
     // "rewrite helper" where the original has no function of its own.
     // sub_4E3760 (item in eax, owner pushed)
     void ApplyEquipToOwner(CGObj* pOwner);                  // rewrite helper
-    DWORD Field14C();                                       // rewrite helper
+    CGObj* Field14C();                                       // rewrite helper
     // sub_4925B0 (type in al, item in ecx): the binding options of the type
     // (CInstanceItem::FindBindingOptions of the record), NULL without one.
     CInstanceItem::BindingOptionList* FindBindingOptions(BYTE byType); // rewrite helper
@@ -279,20 +279,20 @@ public:
     void SetPickOwner(DWORD dwJID);                         // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CGItem, m_pOwner) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CGItem, m_fPickOwnerTime) == 0x158);
-C_ASSERT(FIELD_OFFSET(CGItem, m_nID64) == 0x160);
-C_ASSERT(FIELD_OFFSET(CGItem, m_strDropper) == 0x170);
-C_ASSERT(FIELD_OFFSET(CGItem, m_byLifeState) == 0x18C);
-C_ASSERT(sizeof(CGItem) == 0x190);
+C_ASSERT(FIELD_OFFSET(CGItem, m_pOwner) == (sizeof(void*) == 8 ? 488 : 0x14C));
+C_ASSERT(FIELD_OFFSET(CGItem, m_fPickOwnerTime) == (sizeof(void*) == 8 ? 504 : 0x158));
+C_ASSERT(FIELD_OFFSET(CGItem, m_nID64) == (sizeof(void*) == 8 ? 512 : 0x160));
+C_ASSERT(FIELD_OFFSET(CGItem, m_strDropper) == (sizeof(void*) == 8 ? 528 : 0x170));
+C_ASSERT(FIELD_OFFSET(CGItem, m_byLifeState) == (sizeof(void*) == 8 ? 560 : 0x18C));
+C_ASSERT(sizeof(CGItem) == (sizeof(void*) == 8 ? 568 : 0x190));
 
 // The inline rewrite helpers of CGItem (R4b2; formerly GItem_* free functions of GameExtern.h /
 // Transaction.h).
 
 // +0x14C of an item: set while the item is still owned (asserted to be 0 on removal).
-inline DWORD CGItem::Field14C()
+inline CGObj* CGItem::Field14C()
 {
-    return (DWORD)m_pOwner;
+    return m_pOwner;
 }
 
 // Item fields: two 64-bit values (+0x160 / +0x168) and a string (+0x170).

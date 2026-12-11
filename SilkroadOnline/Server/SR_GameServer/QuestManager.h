@@ -143,8 +143,8 @@ public:
     const BYTE* FindQuestByName(const char* pszName);       // rewrite helper
 };
 
-C_ASSERT(sizeof(std::map<DWORD, DWORD>) == 0x0C);
-C_ASSERT(sizeof(std::vector<DWORD>) == 0x10);
+C_ASSERT(sizeof(std::map<DWORD, DWORD>) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(sizeof(std::vector<DWORD>) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 }   // namespace Quest
 

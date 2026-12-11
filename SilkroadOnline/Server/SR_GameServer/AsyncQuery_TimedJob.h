@@ -55,17 +55,17 @@ public:
     DWORD           m_dw5C;         // +5C not used
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_nResult) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_nResult) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_dwJID) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_dwJID) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_pTimedJob) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_pTimedJob) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_strQuery) == 0x3C);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_strQuery) == (sizeof(void*) == 8 ? 80 : 0x3C));
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_dwReleaseIfNoPC) == 0x58);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJob, m_dwReleaseIfNoPC) == (sizeof(void*) == 8 ? 112 : 0x58));
 
-C_ASSERT(sizeof(AQ_TimedJob) == 0x60);
+C_ASSERT(sizeof(AQ_TimedJob) == (sizeof(void*) == 8 ? 120 : 0x60));
 
 AQ_JOB_POOL_DECL(AQ_TimedJob);
 
@@ -98,11 +98,11 @@ public:
     BYTE            m_by64;         // +64 cleared by ReleaseId only
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJobForPet, m_dwCOSID) == 0x60);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJobForPet, m_dwCOSID) == (sizeof(void*) == 8 ? 120 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(AQ_TimedJobForPet, m_by64) == 0x64);
+C_ASSERT(FIELD_OFFSET(AQ_TimedJobForPet, m_by64) == (sizeof(void*) == 8 ? 124 : 0x64));
 
-C_ASSERT(sizeof(AQ_TimedJobForPet) == 0x68);
+C_ASSERT(sizeof(AQ_TimedJobForPet) == (sizeof(void*) == 8 ? 128 : 0x68));
 
 AQ_JOB_POOL_DECL_EX(AQ_TimedJobForPet, AQ_TimedJob);
 

@@ -99,7 +99,7 @@ public:
     BYTE                m_bInUse;           // +08
 };
 
-C_ASSERT(sizeof(SiegeFortressSubRecord) == 0x0C);
+C_ASSERT(sizeof(SiegeFortressSubRecord) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
 // SiegeFortressRequest (vftable 0xB042B8; pool sub_627C00 / sub_62AAB0): a guild's request for
 // the fortress war (record CInstanceSiegeFortressRequest).
@@ -424,7 +424,7 @@ protected:
     StoneStateList      m_listStoneState;   // +6C
 };
 
-C_ASSERT(sizeof(CSiegeFortressCommon) == 0x78);
+C_ASSERT(sizeof(CSiegeFortressCommon) == (sizeof(void*) == 8 ? 160 : 0x78));
 
 // ---------------------------------------------------------------------------------------------
 // The dungeon parameters of a fortress (CSiegeFortress +0xBC, 0x44 bytes). The destructor
@@ -444,9 +444,9 @@ struct SiegeFortressDungeon
     BYTE                    m_by41;         // +41 cleared by CloseDungeon on this server
 };
 
-C_ASSERT(FIELD_OFFSET(SiegeFortressDungeon, m_Param) == 0x14);
+C_ASSERT(FIELD_OFFSET(SiegeFortressDungeon, m_Param) == (sizeof(void*) == 8 ? 24 : 0x14));
 
-C_ASSERT(sizeof(SiegeFortressDungeon) == 0x44);
+C_ASSERT(sizeof(SiegeFortressDungeon) == (sizeof(void*) == 8 ? 88 : 0x44));
 
 // ---------------------------------------------------------------------------------------------
 // CSiegeFortress (vftable 0xB04520, 6 slots, 0x100 bytes: operator new in sub_62E680).
@@ -863,13 +863,13 @@ public:  // public for the layout checks below (protected in the port; no effect
     SiegeFortressDungeon    m_Dungeon;      // +BC
 };
 
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_nTaxIncome) == 0x80);
+C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_nTaxIncome) == (sizeof(void*) == 8 ? 168 : 0x80));
 
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_str) == 0xA0);
+C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_str) == (sizeof(void*) == 8 ? 208 : 0xA0));
 
-C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_Dungeon) == 0xBC);
+C_ASSERT(FIELD_OFFSET(CSiegeFortress, m_Dungeon) == (sizeof(void*) == 8 ? 240 : 0xBC));
 
-C_ASSERT(sizeof(CSiegeFortress) == 0x100);
+C_ASSERT(sizeof(CSiegeFortress) == (sizeof(void*) == 8 ? 328 : 0x100));
 
 // ---------------------------------------------------------------------------------------------
 // sSiegeQuestPCStatus (vftable 0xB0453C; CQue_sSiegeQuestPCStatus; pool 0xD15810): the count of

@@ -98,9 +98,9 @@ public:
     DWORD   m_dw24;         // +24 not set by the constructors of this part
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Base, m_nType) == 0x20);
+C_ASSERT(FIELD_OFFSET(AQ_Base, m_nType) == (sizeof(void*) == 8 ? 48 : 0x20));
 
-C_ASSERT(sizeof(AQ_Base) == 0x28);
+C_ASSERT(sizeof(AQ_Base) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // The per-class part of a job, declared in each job class (the originals have no class between
 // a job and its base: the RTTI base list of AQ_AvatarSpecial is AQ_Base, COverlapJob_Local,
@@ -178,7 +178,7 @@ public:
     std::string     m_strDesc;      // +34
 };
 
-C_ASSERT(sizeof(_LogChar) == 0x50);
+C_ASSERT(sizeof(_LogChar) == (sizeof(void*) == 8 ? 96 : 0x50));
 
 // _LogItem (vftable 0xAE12D0, 0x80 bytes), kind 1.
 struct _LogItem : public _LogData
@@ -212,13 +212,13 @@ public:
     DWORD           m_dw78;         // +78 0xFF after Reset
 };
 
-C_ASSERT(FIELD_OFFSET(_LogItem, m_strPos) == 0x28);
+C_ASSERT(FIELD_OFFSET(_LogItem, m_strPos) == (sizeof(void*) == 8 ? 48 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(_LogItem, m_dwOwnerCharID) == 0x60);
+C_ASSERT(FIELD_OFFSET(_LogItem, m_dwOwnerCharID) == (sizeof(void*) == 8 ? 112 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(_LogItem, m_dw78) == 0x78);
+C_ASSERT(FIELD_OFFSET(_LogItem, m_dw78) == (sizeof(void*) == 8 ? 136 : 0x78));
 
-C_ASSERT(sizeof(_LogItem) == 0x80);
+C_ASSERT(sizeof(_LogItem) == (sizeof(void*) == 8 ? 144 : 0x80));
 
 // _LogSiegeFortress (vftable 0xAE12C8, 0x38 bytes), kind 4.
 struct _LogSiegeFortress : public _LogData
@@ -241,7 +241,7 @@ public:
     std::string     m_strDesc;      // +1C
 };
 
-C_ASSERT(sizeof(_LogSiegeFortress) == 0x38);
+C_ASSERT(sizeof(_LogSiegeFortress) == (sizeof(void*) == 8 ? 72 : 0x38));
 
 // _LogServerEvent (vftable 0xAE12D8, 0x2C bytes), kind 5.
 struct _LogServerEvent : public _LogData
@@ -261,7 +261,7 @@ public:
     std::string     m_strDesc;      // +10
 };
 
-C_ASSERT(sizeof(_LogServerEvent) == 0x2C);
+C_ASSERT(sizeof(_LogServerEvent) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
 // _LogSchedule (vftable 0xAE12E0, 0x64 bytes), kind 6.
 struct _LogSchedule : public _LogData
@@ -285,7 +285,7 @@ public:
     std::string     m_strState;     // +48
 };
 
-C_ASSERT(sizeof(_LogSchedule) == 0x64);
+C_ASSERT(sizeof(_LogSchedule) == (sizeof(void*) == 8 ? 128 : 0x64));
 
 // AQ_LogWriter (vftable 0xAE12E8, 0x1C8 bytes): writes one log record to the log database.
 // The constructor leaves the kind of the job at -1.
@@ -328,19 +328,19 @@ public:
     _LogData*           m_pLog;             // +1C0 the record to write
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogChar) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogChar) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogItem) == 0x78);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogItem) == (sizeof(void*) == 8 ? 152 : 0x78));
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogFortress) == 0xF8);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogFortress) == (sizeof(void*) == 8 ? 296 : 0xF8));
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogServerEvent) == 0x130);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogServerEvent) == (sizeof(void*) == 8 ? 368 : 0x130));
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogSchedule) == 0x15C);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_LogSchedule) == (sizeof(void*) == 8 ? 424 : 0x15C));
 
-C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_pLog) == 0x1C0);
+C_ASSERT(FIELD_OFFSET(AQ_LogWriter, m_pLog) == (sizeof(void*) == 8 ? 552 : 0x1C0));
 
-C_ASSERT(sizeof(AQ_LogWriter) == 0x1C8);
+C_ASSERT(sizeof(AQ_LogWriter) == (sizeof(void*) == 8 ? 560 : 0x1C8));
 
 AQ_JOB_POOL_DECL(AQ_LogWriter);
 
@@ -396,15 +396,15 @@ public:
     CGItem*         m_pItem;        // +50
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_byOp) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_byOp) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_dwJID) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_dwJID) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_strQuery) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_strQuery) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_pItem) == 0x50);
+C_ASSERT(FIELD_OFFSET(AQ_AvatarSpecial, m_pItem) == (sizeof(void*) == 8 ? 104 : 0x50));
 
-C_ASSERT(sizeof(AQ_AvatarSpecial) == 0x54);
+C_ASSERT(sizeof(AQ_AvatarSpecial) == (sizeof(void*) == 8 ? 112 : 0x54));
 
 AQ_JOB_POOL_DECL(AQ_AvatarSpecial);
 

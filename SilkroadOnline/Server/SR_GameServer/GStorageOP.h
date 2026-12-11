@@ -159,7 +159,7 @@ protected:
     static void LogIllegal(const char* pszFunc, int nLine);
 };
 
-C_ASSERT(sizeof(CGStorageOP) == 8);
+C_ASSERT(sizeof(CGStorageOP) == (sizeof(void*) == 8 ? 16 : 8));
 
 // ---------------------------------------------------------------------------------------------
 // CGStorage: the calls into the operation object of the storage type (GStorage.cpp lines 792 ..

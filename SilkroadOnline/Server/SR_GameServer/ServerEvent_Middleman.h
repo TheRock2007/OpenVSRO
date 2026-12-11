@@ -40,7 +40,7 @@ public:
     static CChunkAllocatorST<ServerEventData> s_Pool;
 };
 
-C_ASSERT(sizeof(ServerEventData) == 0x14);
+C_ASSERT(sizeof(ServerEventData) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // ---------------------------------------------------------------------------------------------
 // The remaining time of a reward of a server event (vftable 0xB06C04, 0x14 bytes; pool
@@ -61,7 +61,7 @@ public:
     static CChunkAllocatorST<RemainServerEventRewardTime> s_Pool;
 };
 
-C_ASSERT(sizeof(RemainServerEventRewardTime) == 0x14);
+C_ASSERT(sizeof(RemainServerEventRewardTime) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 // ---------------------------------------------------------------------------------------------
 // CServerEvent_Middleman (0x28 bytes)
@@ -213,4 +213,4 @@ public:
     RemainRewardTimeMap     m_mapRemainRewardTime;  // +1C by reward ID
 };
 
-C_ASSERT(sizeof(CServerEvent_Middleman) == 0x28);
+C_ASSERT(sizeof(CServerEvent_Middleman) == (sizeof(void*) == 8 ? 56 : 0x28));

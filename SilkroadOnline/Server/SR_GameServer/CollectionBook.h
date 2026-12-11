@@ -62,10 +62,10 @@ public:
     std::vector<DWORD>  m_vecSlotBits;      // +10 bit n: item slot n + 1 is collected
 };
 
-C_ASSERT(FIELD_OFFSET(sThemeData, m_bInUse) == 0x04);
+C_ASSERT(FIELD_OFFSET(sThemeData, m_bInUse) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(sThemeData, m_dwThemeID) == 0x08);
+C_ASSERT(FIELD_OFFSET(sThemeData, m_dwThemeID) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(sThemeData, m_nItemCount) == 0x0C);
+C_ASSERT(FIELD_OFFSET(sThemeData, m_nItemCount) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(sThemeData, m_vecSlotBits) == 0x10);
+C_ASSERT(FIELD_OFFSET(sThemeData, m_vecSlotBits) == (sizeof(void*) == 8 ? 24 : 0x10));

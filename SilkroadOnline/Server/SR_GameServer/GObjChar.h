@@ -18,6 +18,7 @@
 #include "SR_GameServer/GObjRelationMgr.h"
 #include "BSNet/ScheduledCallbacker.h"
 
+class AQ_Base;
 class CCmdSource;
 class CGItem;
 class IBindingOptionOP;
@@ -99,9 +100,9 @@ struct GOBJ_PARTY_SHARE
 
 C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_INFO, byFlags) == 0x0C);
 C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_INFO, vecMemberJID) == 0x11);
-C_ASSERT(sizeof(GOBJ_PARTY_INFO) == 0x21);
+C_ASSERT(sizeof(GOBJ_PARTY_INFO) == (sizeof(void*) == 8 ? 41 : 0x21));
 C_ASSERT(FIELD_OFFSET(GOBJ_PARTY_SHARE, vecMemberJID) == 0x06);
-C_ASSERT(sizeof(GOBJ_PARTY_SHARE) == 0x16);
+C_ASSERT(sizeof(GOBJ_PARTY_SHARE) == (sizeof(void*) == 8 ? 30 : 0x16));
 
 // ---------------------------------------------------------------------------------------------
 // The parts of a character owned by other dumps (declared here with what this part calls).
@@ -303,7 +304,7 @@ public:
     virtual void ReleaseRelations();                        // 370
     virtual int HasAmmo() { return 1; }                     // 371 (0x5ECFD0)
     virtual int vf372() { return 1; }                       // 372 (0x5ECFD0)
-    virtual void OnAsyncQueryResult(DWORD dwArg1, DWORD dwArg2) {} // 373 (nullsub 0x9371F0)
+    virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2) {} // 373 (nullsub 0x9371F0)
     // 374 (0x559C70): the timed job manager (CGObjPC / CGObjCOS_Pet), NULL here.
     virtual CTimedJobManager* vf374() { return NULL; }
     virtual int vf375(DWORD dwArg1) { return 0; }           // 375 (0x537ED0)
@@ -563,25 +564,25 @@ protected:
     BOOL SendProxyChatArgs(DWORD dwText, DWORD dwArgs);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Link) == 0x178);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_pCmdSource) == 0x188);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Scheduler) == 0x18C);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_RelationMgr) == 0x1A0);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AsyncJobMgr) == 0x1D8);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Param) == 0x1EC);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_nLastHP) == 0xA00);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_wDirty) == 0xA0E);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_LastPlace) == 0xA10);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_SkillBlock) == 0xA30);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AbnormalStatus) == 0xD30);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoCommandActor) == 0x1BC0);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoNavigator) == 0x1BF4);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_Inventory) == 0x1C10);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_byHwanLevel) == 0x1C58);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_apBindingOptionOP) == 0x1C5C);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_setInteractionPerGObj) == 0x1C78);
-C_ASSERT(FIELD_OFFSET(CGObjChar, m_vecModifier) == 0x1C90);
-C_ASSERT(sizeof(CGObjChar) == 0x1CA0);
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_Link) == (sizeof(void*) == 8 ? 544 : 0x178));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_pCmdSource) == (sizeof(void*) == 8 ? 576 : 0x188));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_Scheduler) == (sizeof(void*) == 8 ? 584 : 0x18C));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_RelationMgr) == (sizeof(void*) == 8 ? 616 : 0x1A0));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_AsyncJobMgr) == (sizeof(void*) == 8 ? 704 : 0x1D8));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_Param) == (sizeof(void*) == 8 ? 736 : 0x1EC));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_nLastHP) == (sizeof(void*) == 8 ? 4864 : 0xA00));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_wDirty) == (sizeof(void*) == 8 ? 4878 : 0xA0E));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_LastPlace) == (sizeof(void*) == 8 ? 4880 : 0xA10));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_SkillBlock) == (sizeof(void*) == 8 ? 4920 : 0xA30));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_AbnormalStatus) == (sizeof(void*) == 8 ? 6016 : 0xD30));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoCommandActor) == (sizeof(void*) == 8 ? 10136 : 0x1BC0));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_AutoNavigator) == (sizeof(void*) == 8 ? 10224 : 0x1BF4));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_Inventory) == (sizeof(void*) == 8 ? 10264 : 0x1C10));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_byHwanLevel) == (sizeof(void*) == 8 ? 10376 : 0x1C58));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_apBindingOptionOP) == (sizeof(void*) == 8 ? 10384 : 0x1C5C));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_setInteractionPerGObj) == (sizeof(void*) == 8 ? 10432 : 0x1C78));
+C_ASSERT(FIELD_OFFSET(CGObjChar, m_vecModifier) == (sizeof(void*) == 8 ? 10464 : 0x1C90));
+C_ASSERT(sizeof(CGObjChar) == (sizeof(void*) == 8 ? 10488 : 0x1CA0));
 
 // ---------------------------------------------------------------------------------------------
 // Helpers of the other parts in GObjChar.cpp
@@ -666,4 +667,4 @@ extern CGMagicCubeStorageOP g_MagicCubeStorageOP;       // 0xC66AE8
 
 // The 8-byte member pointer of CGObjChar makes the entries 24 bytes, as in the original.
 typedef CScheduledCallbacker<CGObjChar, float> CGObjCharScheduler;
-C_ASSERT(sizeof(CGObjCharScheduler::SCHEDULE) == 0x18);
+C_ASSERT(sizeof(CGObjCharScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 32 : 0x18));

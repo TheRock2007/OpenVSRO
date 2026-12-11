@@ -155,8 +155,8 @@ public:
     std::vector<CTimedJob*> m_avecJobsByKind[TIMED_JOB_KIND_COUNT];     // +14
 };
 
-C_ASSERT(FIELD_OFFSET(CTimedJobManager, m_setJobs) == 0x08);
+C_ASSERT(FIELD_OFFSET(CTimedJobManager, m_setJobs) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CTimedJobManager, m_avecJobsByKind) == 0x14);
+C_ASSERT(FIELD_OFFSET(CTimedJobManager, m_avecJobsByKind) == (sizeof(void*) == 8 ? 32 : 0x14));
 
-C_ASSERT(sizeof(CTimedJobManager) == 0x124);
+C_ASSERT(sizeof(CTimedJobManager) == (sizeof(void*) == 8 ? 440 : 0x124));

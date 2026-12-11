@@ -55,8 +55,8 @@ public:
     JobMap  m_mapJob;       // +08
 };
 
-C_ASSERT(FIELD_OFFSET(COverlappedJobMgr, m_mapJob) == 0x08);
-C_ASSERT(sizeof(COverlappedJobMgr) == 0x30);
+C_ASSERT(FIELD_OFFSET(COverlappedJobMgr, m_mapJob) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(sizeof(COverlappedJobMgr) == (sizeof(void*) == 8 ? 80 : 0x30));
 
 // 0xD6A950
 #define g_pOverlappedJobMgr (CSingletonT<COverlappedJobMgr>::ms_pInstance)

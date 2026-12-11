@@ -40,7 +40,7 @@ public:
     std::list<AsyncJob*>   m_listJob;      // +08
 };
 
-C_ASSERT(sizeof(CAsyncJobMgr) == 0x14);
+C_ASSERT(sizeof(CAsyncJobMgr) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 // The kinds of AJStateChanger (m_byType). Kinds 7, 8, 9 and 13 assert.
 enum
@@ -102,9 +102,9 @@ struct AJ_POINT_RECORD
     void Get48(Vector3* pPos, WORD* pwRegion, WORD* pwOut) const; // 0x407760
 };
 
-C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, pwRegionID) == 0x20);
-C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, anPos) == 0x26);
-C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, w48) == 0x48);
+C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, pwRegionID) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, anPos) == (sizeof(void*) == 8 ? 50 : 0x26));
+C_ASSERT(FIELD_OFFSET(AJ_POINT_RECORD, w48) == (sizeof(void*) == 8 ? 84 : 0x48));
 
 // AJStateChanger (vftable 0xadf210, 0x1C bytes): after m_fTimer seconds applies the state
 // change m_byType with m_byValue to the owner; AJ_STATE_TELEPORT moves it.
@@ -135,9 +135,9 @@ public:
     static AJStateChanger* New(CGObjChar* pOwner);          // 0x405F10
 };
 
-C_ASSERT(FIELD_OFFSET(AJStateChanger, m_pOwner) == 0x08);
-C_ASSERT(FIELD_OFFSET(AJStateChanger, m_fTimer) == 0x10);
-C_ASSERT(sizeof(AJStateChanger) == 0x1C);
+C_ASSERT(FIELD_OFFSET(AJStateChanger, m_pOwner) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(AJStateChanger, m_fTimer) == (sizeof(void*) == 8 ? 28 : 0x10));
+C_ASSERT(sizeof(AJStateChanger) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
 // The pool of the state changers (static object 0xCC3EA0: dynamic initializer sub_406850, exit
 // destructor sub_406910; CQue_AJStateChanger is its free list).

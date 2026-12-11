@@ -159,15 +159,15 @@ public:
     static int SendToShardManager(CMsg* pMsg);              // 0x430990
 };
 
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_Game) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_Lobby) == 0x423B0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == 0x423E0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_apOverlapTask) == 0x423E4);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == 0x42400);
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == (sizeof(void*) == 8 ? 524604 : 0x400CC));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_Game) == (sizeof(void*) == 8 ? 524608 : 0x400D0));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_Lobby) == (sizeof(void*) == 8 ? 533904 : 0x423B0));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == (sizeof(void*) == 8 ? 533984 : 0x423E0));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_apOverlapTask) == (sizeof(void*) == 8 ? 533992 : 0x423E4));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == (sizeof(void*) == 8 ? 534048 : 0x42400));
 // RTC_CMainProcess (0xADEBEC) gives the object size 0x424A8: m_ShardInfo +42400 + 0xA8 (the
 // game server's sShardInfo has no dwOsTimeChangeState); CGame is 8-byte aligned.
-C_ASSERT(sizeof(CMainProcess) == 0x424A8);
+C_ASSERT(sizeof(CMainProcess) == (sizeof(void*) == 8 ? 534232 : 0x424A8));
 
 // sub_401D30
 inline CMainProcess* GetSingleton_CMainProcess()

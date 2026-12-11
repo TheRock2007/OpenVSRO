@@ -38,7 +38,7 @@ public:
     BOOL UpdateScheduleJob(NewSchedule::sScheduleInfo& info, CMsg* pMsg);       // 0x676E30
 
     // sub_676AA0 (__thiscall on the packet; the shard manager's 0x34FE, the jump sub_41B320):
-    // the info is built, zeroed whole (memset 0x4C over the two strings), then filled from the
+    // the info is initialized with valid strings, then filled from the
     // packet: the DWORDs dwGroupID, dwScheduleID, dwBegin, dwEnd, bBegin (CMsg::Read, which
     // pops them from the end when the message reads backwards) and the string strDefine.
     // bBegin 0 EndScheduleJob, 1 BeginScheduleJob, 2 UpdateScheduleJob of
@@ -54,7 +54,7 @@ public:
     DWORD   m_dw14;         // +14 0xD16208: EnableScheduleJobLogFatal (InitializeGame)
 };
 
-C_ASSERT(sizeof(CGame_ScheduleExecutor) == 0x18);
+C_ASSERT(sizeof(CGame_ScheduleExecutor) == (sizeof(void*) == 8 ? 40 : 0x18));
 
 extern CGame_ScheduleExecutor g_GameScheduleExecutor;
 
@@ -131,7 +131,7 @@ public:
     WORD    m_w72;      // +72
 };
 
-C_ASSERT(sizeof(CGameSJ_ChinsTomb) == 0x74);
+C_ASSERT(sizeof(CGameSJ_ChinsTomb) == (sizeof(void*) == 8 ? 144 : 0x74));
 
 // ---------------------------------------------------------------------------------------------
 // The two temple instances a gate job opens (+0x74 of the Selkis / Anubis jobs; the update
@@ -235,11 +235,11 @@ public:
     WORD    m_awLayer[2];   // +84 their layers
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfSelkisAndNeithGate, m_by70) == 0x70);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfSelkisAndNeithGate, m_by70) == (sizeof(void*) == 8 ? 136 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfSelkisAndNeithGate, m_awWorld) == 0x80);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfSelkisAndNeithGate, m_awWorld) == (sizeof(void*) == 8 ? 152 : 0x80));
 
-C_ASSERT(sizeof(CGameSJ_TempleOfSelkisAndNeithGate) == 0x88);
+C_ASSERT(sizeof(CGameSJ_TempleOfSelkisAndNeithGate) == (sizeof(void*) == 8 ? 160 : 0x88));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_TempleOfAnubisAndIsisGate (vftable 0xB07498, 11 slots, 0x90 bytes; ctor 0x675630,
@@ -306,9 +306,9 @@ public:
     BYTE    m_abGate[2][4];     // +88
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfAnubisAndIsisGate, m_abGate) == 0x88);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfAnubisAndIsisGate, m_abGate) == (sizeof(void*) == 8 ? 160 : 0x88));
 
-C_ASSERT(sizeof(CGameSJ_TempleOfAnubisAndIsisGate) == 0x90);
+C_ASSERT(sizeof(CGameSJ_TempleOfAnubisAndIsisGate) == (sizeof(void*) == 8 ? 168 : 0x90));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_TempleOfHaroerisGate (vftable 0xB074C8, 11 slots, 0x88 bytes; ctor 0x675730, chunk
@@ -400,14 +400,14 @@ public:
     BYTE    ab86[2];            // +86
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_dwGateWorld) == 0x74);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_dwGateWorld) == (sizeof(void*) == 8 ? 140 : 0x74));
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_wWorld) == 0x7A);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_wWorld) == (sizeof(void*) == 8 ? 146 : 0x7A));
 
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_abGate) == 0x7E);
+C_ASSERT(FIELD_OFFSET(CGameSJ_TempleOfHaroerisGate, m_abGate) == (sizeof(void*) == 8 ? 150 : 0x7E));
 
-C_ASSERT(sizeof(CGameSJ_TempleOfHaroerisGate) == 0x88);
+C_ASSERT(sizeof(CGameSJ_TempleOfHaroerisGate) == (sizeof(void*) == 8 ? 160 : 0x88));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_Roc (vftable 0xB07408, 11 slots, 0x74 bytes; ctor 0x675300, chunk 110): the schedule
@@ -453,7 +453,7 @@ public:
     WORD    m_wLayer;       // +70
 };
 
-C_ASSERT(sizeof(CGameSJ_Roc) == 0x74);
+C_ASSERT(sizeof(CGameSJ_Roc) == (sizeof(void*) == 8 ? 144 : 0x74));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_SiegeRequestPeriod (vftable 0xB07378, 11 slots, 0x90 bytes; ctor 0x675000 __stdcall,
@@ -500,9 +500,9 @@ public:
     SYSTEMTIME  m_stPeriodEnd;      // +80
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_SiegeRequestPeriod, m_stPeriodBegin) == 0x70);
+C_ASSERT(FIELD_OFFSET(CGameSJ_SiegeRequestPeriod, m_stPeriodBegin) == (sizeof(void*) == 8 ? 136 : 0x70));
 
-C_ASSERT(sizeof(CGameSJ_SiegeRequestPeriod) == 0x90);
+C_ASSERT(sizeof(CGameSJ_SiegeRequestPeriod) == (sizeof(void*) == 8 ? 168 : 0x90));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_SiegePeriod (vftable 0xB073A8, 11 slots, 0x90 bytes; ctor 0x675100 __stdcall, define
@@ -547,9 +547,9 @@ public:
     SYSTEMTIME  m_stPeriodEnd;      // +80
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_SiegePeriod, m_stPeriodBegin) == 0x70);
+C_ASSERT(FIELD_OFFSET(CGameSJ_SiegePeriod, m_stPeriodBegin) == (sizeof(void*) == 8 ? 136 : 0x70));
 
-C_ASSERT(sizeof(CGameSJ_SiegePeriod) == 0x90);
+C_ASSERT(sizeof(CGameSJ_SiegePeriod) == (sizeof(void*) == 8 ? 168 : 0x90));
 
 // ---------------------------------------------------------------------------------------------
 // CGame_SiegeTaxPeriod (vftable 0xB073D8, 11 slots, 0x70 bytes; ctor 0x675200, chunk 111): the
@@ -585,7 +585,7 @@ public:
     virtual void OnEnd(CDateTime& now);                                         // 7
 };
 
-C_ASSERT(sizeof(CGame_SiegeTaxPeriod) == 0x70);
+C_ASSERT(sizeof(CGame_SiegeTaxPeriod) == (sizeof(void*) == 8 ? 136 : 0x70));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_FlagWorldParticipation (vftable 0xB074F8, 11 slots, 0x78 bytes; ctor 0x675830,
@@ -628,9 +628,9 @@ public:
     DWORD   m_dw74;         // +74 from the start message
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_FlagWorldParticipation, m_dw74) == 0x74);
+C_ASSERT(FIELD_OFFSET(CGameSJ_FlagWorldParticipation, m_dw74) == (sizeof(void*) == 8 ? 140 : 0x74));
 
-C_ASSERT(sizeof(CGameSJ_FlagWorldParticipation) == 0x78);
+C_ASSERT(sizeof(CGameSJ_FlagWorldParticipation) == (sizeof(void*) == 8 ? 144 : 0x78));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_FlagWorld (vftable 0xB07528, 11 slots, 0x74 bytes; ctor 0x675930, chunk 95): the
@@ -671,7 +671,7 @@ public:
     BYTE    m_by70;         // +70 from the messages
 };
 
-C_ASSERT(sizeof(CGameSJ_FlagWorld) == 0x74);
+C_ASSERT(sizeof(CGameSJ_FlagWorld) == (sizeof(void*) == 8 ? 144 : 0x74));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_SpecialGoodsSelling (vftable 0xB07348, 11 slots, 0x9C bytes; ctor 0x674DD0, chunk
@@ -719,8 +719,8 @@ public:
     BOOL        m_bSelling;     // +98
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_SpecialGoodsSelling, m_dtSellBegin) == 0x70);
-C_ASSERT(sizeof(CGameSJ_SpecialGoodsSelling) == 0x9C);
+C_ASSERT(FIELD_OFFSET(CGameSJ_SpecialGoodsSelling, m_dtSellBegin) == (sizeof(void*) == 8 ? 136 : 0x70));
+C_ASSERT(sizeof(CGameSJ_SpecialGoodsSelling) == (sizeof(void*) == 8 ? 184 : 0x9C));
 
 // ---------------------------------------------------------------------------------------------
 // CGameSJ_BattleArenaScheduleParticipation (vftable 0xB07558, 11 slots, 0x7C bytes; ctor
@@ -766,9 +766,9 @@ public:
     BYTE    ab7A[2];        // +7A
 };
 
-C_ASSERT(FIELD_OFFSET(CGameSJ_BattleArenaScheduleParticipation, m_byKind) == 0x71);
-C_ASSERT(FIELD_OFFSET(CGameSJ_BattleArenaScheduleParticipation, m_dwValue) == 0x74);
-C_ASSERT(sizeof(CGameSJ_BattleArenaScheduleParticipation) == 0x7C);
+C_ASSERT(FIELD_OFFSET(CGameSJ_BattleArenaScheduleParticipation, m_byKind) == (sizeof(void*) == 8 ? 137 : 0x71));
+C_ASSERT(FIELD_OFFSET(CGameSJ_BattleArenaScheduleParticipation, m_dwValue) == (sizeof(void*) == 8 ? 140 : 0x74));
+C_ASSERT(sizeof(CGameSJ_BattleArenaScheduleParticipation) == (sizeof(void*) == 8 ? 152 : 0x7C));
 
 // ---------------------------------------------------------------------------------------------
 // The concrete battle arena jobs (chunk 111). Each one adds only its constructor (the base, the
@@ -845,8 +845,8 @@ public:
     BYTE    ab72[2];        // +72
 };
 
-C_ASSERT(FIELD_OFFSET(CGame_BattleArenaSchedule, m_byKind) == 0x71);
-C_ASSERT(sizeof(CGame_BattleArenaSchedule) == 0x74);
+C_ASSERT(FIELD_OFFSET(CGame_BattleArenaSchedule, m_byKind) == (sizeof(void*) == 8 ? 137 : 0x71));
+C_ASSERT(sizeof(CGame_BattleArenaSchedule) == (sizeof(void*) == 8 ? 144 : 0x74));
 
 // CGame_BattleArenaRandom (vftable 0xB075E8, 0x74 bytes; ctor 0x675BE0, slot 2 0x675C70, define
 // SCHEDULE_DEF_BATTLE_ARENA_RANDOM).
@@ -896,4 +896,4 @@ public:
     virtual void OnEnd(CDateTime& now);                                         // 7
 };
 
-C_ASSERT(sizeof(CGmaeSJ_EUBusinessEventUpdate) == 0x70);
+C_ASSERT(sizeof(CGmaeSJ_EUBusinessEventUpdate) == (sizeof(void*) == 8 ? 136 : 0x70));

@@ -71,9 +71,9 @@ struct TRADE_INFO
 
 C_ASSERT(FIELD_OFFSET(TRADE_INFO, aSide) == 0x08);
 
-C_ASSERT(FIELD_OFFSET(TRADE_INFO, nContext) == 0x88);
+C_ASSERT(FIELD_OFFSET(TRADE_INFO, nContext) == (sizeof(void*) == 8 ? 152 : 0x88));
 
-C_ASSERT(sizeof(TRADE_INFO) == 0x90);
+C_ASSERT(sizeof(TRADE_INFO) == (sizeof(void*) == 8 ? 160 : 0x90));
 
 class CGObjChar;
 
@@ -193,11 +193,11 @@ public:
     TradeMap    m_mapTrade;         // +08
 };
 
-C_ASSERT(FIELD_OFFSET(CTradeMgr, m_dwLastTradeID) == 0x04);
+C_ASSERT(FIELD_OFFSET(CTradeMgr, m_dwLastTradeID) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CTradeMgr, m_mapTrade) == 0x08);
+C_ASSERT(FIELD_OFFSET(CTradeMgr, m_mapTrade) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(sizeof(CTradeMgr) == 0x30);
+C_ASSERT(sizeof(CTradeMgr) == (sizeof(void*) == 8 ? 80 : 0x30));
 
 // sub_442370 and the inlined copies: the trade manager, asserted.
 inline CTradeMgr* GetSingleton_CTradeMgr()

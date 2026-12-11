@@ -39,11 +39,11 @@ struct WORLD_LAYER_OBJS
     LayerObjMap     mapObj;         // +10 the other objects in the block
 };
 
-C_ASSERT(FIELD_OFFSET(WORLD_LAYER_OBJS, mapPC) == 0x04);
+C_ASSERT(FIELD_OFFSET(WORLD_LAYER_OBJS, mapPC) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(WORLD_LAYER_OBJS, mapObj) == 0x10);
+C_ASSERT(FIELD_OFFSET(WORLD_LAYER_OBJS, mapObj) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(sizeof(WORLD_LAYER_OBJS) == 0x1C);
+C_ASSERT(sizeof(WORLD_LAYER_OBJS) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // ---------------------------------------------------------------------------------------------
 // CWorldLayerObjContainer (vftable 0xAF7FB0, 0x30 bytes)
@@ -72,11 +72,11 @@ public:
     WORLD_LAYER_OBJS                m_Layer0;       // +14
 };
 
-C_ASSERT(sizeof(std::vector<WORLD_LAYER_OBJS>) == 0x10);
+C_ASSERT(sizeof(std::vector<WORLD_LAYER_OBJS>) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CWorldLayerObjContainer, m_Layer0) == 0x14);
+C_ASSERT(FIELD_OFFSET(CWorldLayerObjContainer, m_Layer0) == (sizeof(void*) == 8 ? 32 : 0x14));
 
-C_ASSERT(sizeof(CWorldLayerObjContainer) == 0x30);
+C_ASSERT(sizeof(CWorldLayerObjContainer) == (sizeof(void*) == 8 ? 72 : 0x30));
 
 class CMsg;
 
@@ -195,11 +195,11 @@ public:
     static void RandomOffset(Vector3* pPos, float fRadius, WORD* pwRegionID, float fMin);
 };
 
-C_ASSERT(sizeof(WorldMapMap) == 0xC);
+C_ASSERT(sizeof(WorldMapMap) == (sizeof(void*) == 8 ? 16 : 0xC));
 
 C_ASSERT(sizeof(RegionMap::iterator) == 8);
 
-C_ASSERT(sizeof(CMap) == 0x28);
+C_ASSERT(sizeof(CMap) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // ---------------------------------------------------------------------------------------------
 // The data 0xCD7DF0 (dynamic initializer sub_5301F0, exit sub_530020): entries by region ID,
@@ -348,13 +348,13 @@ public:
     CWorldLayerObjContainer     m_Layers;       // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CMsgBlock, m_vecLinked) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CMsgBlock, m_vecLinked) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CMsgBlock, m_mapDiff) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CMsgBlock, m_mapDiff) == (sizeof(void*) == 8 ? 48 : 0x1C));
 
-C_ASSERT(FIELD_OFFSET(CMsgBlock, m_Layers) == 0x28);
+C_ASSERT(FIELD_OFFSET(CMsgBlock, m_Layers) == (sizeof(void*) == 8 ? 64 : 0x28));
 
-C_ASSERT(sizeof(CMsgBlock) == 0x58);
+C_ASSERT(sizeof(CMsgBlock) == (sizeof(void*) == 8 ? 136 : 0x58));
 
 // ---------------------------------------------------------------------------------------------
 // CMsgBlockObject (vftable 0xAF7FB8, 0x58 bytes): a cell of the navigation data of an object
@@ -380,4 +380,4 @@ public:
     DWORD CollectObjectRegionBlocks(MsgBlockVector* pOut);
 };
 
-C_ASSERT(sizeof(CMsgBlockObject) == 0x58);
+C_ASSERT(sizeof(CMsgBlockObject) == (sizeof(void*) == 8 ? 136 : 0x58));

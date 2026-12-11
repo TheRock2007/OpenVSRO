@@ -220,27 +220,27 @@ public:
     void SendRentTime(DWORD dwItemID, DWORD dwCOSID);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_Positioner) == 0x04);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_Positioner) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pOwner) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pOwner) == (sizeof(void*) == 8 ? 88 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pRide) == 0x30);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_pRide) == (sizeof(void*) == 8 ? 96 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapLoadedData) == 0x34);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapLoadedData) == (sizeof(void*) == 8 ? 104 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapPetData) == 0x40);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapPetData) == (sizeof(void*) == 8 ? 120 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCart) == 0x4C);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCart) == (sizeof(void*) == 8 ? 136 : 0x4C));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCOS) == 0x58);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapCOS) == (sizeof(void*) == 8 ? 152 : 0x58));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapMonster) == 0x64);
+C_ASSERT(FIELD_OFFSET(CGObjPC_COSManager, m_mapMonster) == (sizeof(void*) == 8 ? 168 : 0x64));
 
-C_ASSERT(sizeof(CGObjPC_COSManager) == 0x70);
+C_ASSERT(sizeof(CGObjPC_COSManager) == (sizeof(void*) == 8 ? 184 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_FreeQue) == 0x0C);
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_FreeQue) == (sizeof(void*) == 8 ? 24 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_nInUse) == 0x38);
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CharData>, m_nInUse) == (sizeof(void*) == 8 ? 100 : 0x38));
 
 // sub_4FB890 (item ID in eax; sub_4FAF60): slot 325 of the summon item (asserted when it is
 // gone or no container item).

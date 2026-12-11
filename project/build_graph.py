@@ -97,6 +97,16 @@ def load_targets():
         executable = builder.out + r'\tests\native_threads.exe'
         builder.link(executable, ['/nologo','/SUBSYSTEM:CONSOLE'], objects + ['kernel32.lib'])
         builder.alias('native_tests', executable)
+        spot_compile = builder.compiler(
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
+             '/DJMX_FRAMEWORK_2011','/DSR_GAMESERVER','/I.','/IJMX_Library',
+             '/IJMX_ServerFramework','/ISilkroadOnline\\Server'],
+            builder.out + r'\obj\spot_tests')
+        spot_test = builder.out + r'\tests\spot_tests.exe'
+        builder.link(spot_test, ['/nologo','/SUBSYSTEM:CONSOLE'], spot_compile([
+            r'project\tests\native_spot.cpp', r'SilkroadOnline\Server\SR_GameServer\sSpot.cpp',
+            r'JMX_Library\BSNet\Msg.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp']) + ['kernel32.lib'])
+        builder.alias('spot_tests', spot_test)
         gfx_objects = compile_test([r'project\tests\native_gfx.cpp'])
         gfx_test = builder.out + r'\tests\native_gfx.exe'
         builder.link(gfx_test, ['/nologo','/SUBSYSTEM:CONSOLE'], gfx_objects + ['kernel32.lib'])

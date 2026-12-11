@@ -49,10 +49,10 @@ private:
     void SendRemoved(sSpot* pSpot);
 };
 
-C_ASSERT(sizeof(std::list<sSpot*>) == 0x0C);
+C_ASSERT(sizeof(std::list<sSpot*>) == (sizeof(void*) == 8 ? 16 : 0x0C));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_SpotManager, m_listSpot) == 0x04);
+C_ASSERT(FIELD_OFFSET(CGObjPC_SpotManager, m_listSpot) == (sizeof(void*) == 8 ? 8 : 0x04));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC_SpotManager, m_pOwner) == 0x10);
+C_ASSERT(FIELD_OFFSET(CGObjPC_SpotManager, m_pOwner) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(sizeof(CGObjPC_SpotManager) == 0x14);
+C_ASSERT(sizeof(CGObjPC_SpotManager) == (sizeof(void*) == 8 ? 32 : 0x14));

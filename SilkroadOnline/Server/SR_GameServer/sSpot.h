@@ -40,11 +40,8 @@ struct sSpot
     DWORD       m_dwQuestID;        // +24 (UnregisterSpotByQuest)
     BYTE        m_by28;             // +28
 
-    // The ID of the spot the client gets: the address of the pooled spot.
-    DWORD GetID() const
-    {
-        return (DWORD)(DWORD_PTR)this;
-    }
+    // Stable 32-bit protocol token; pooled addresses are never sent to clients.
+    DWORD GetID() const;
 
     // sub_57A7C0: ID, kind, +28, region, the position as three ints, the object ID when bit 1 of
     // the kind is set.
@@ -59,14 +56,14 @@ struct sSpot
     static void Delete(sSpot** pp);         // 0x5796A0
 };
 
-C_ASSERT(FIELD_OFFSET(sSpot, m_byKind) == 0x05);
+C_ASSERT(FIELD_OFFSET(sSpot, m_byKind) == (sizeof(void*) == 8 ? 9 : 0x05));
 
-C_ASSERT(FIELD_OFFSET(sSpot, m_Place) == 0x08);
+C_ASSERT(FIELD_OFFSET(sSpot, m_Place) == (sizeof(void*) == 8 ? 16 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(sSpot, m_dwObjID) == 0x20);
+C_ASSERT(FIELD_OFFSET(sSpot, m_dwObjID) == (sizeof(void*) == 8 ? 48 : 0x20));
 
-C_ASSERT(FIELD_OFFSET(sSpot, m_dwQuestID) == 0x24);
+C_ASSERT(FIELD_OFFSET(sSpot, m_dwQuestID) == (sizeof(void*) == 8 ? 52 : 0x24));
 
-C_ASSERT(FIELD_OFFSET(sSpot, m_by28) == 0x28);
+C_ASSERT(FIELD_OFFSET(sSpot, m_by28) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(sizeof(sSpot) == 0x2C);
+C_ASSERT(sizeof(sSpot) == (sizeof(void*) == 8 ? 64 : 0x2C));

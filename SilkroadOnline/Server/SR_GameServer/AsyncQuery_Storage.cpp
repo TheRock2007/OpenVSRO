@@ -1738,7 +1738,7 @@ bool AQ_StorageUpdater::OnComplete()
             }
         }
         if (pPC && GObj_Cast(pPC)->GetJID() == m_dwJID)
-            pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+            pPC->OnAsyncQueryResult(this, TRUE);
     }
     return true;
 }
@@ -1759,7 +1759,7 @@ bool AQ_StorageUpdater::OnFail()
     }
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC && GObj_Cast((CGObjChar*)pPC)->IsPC() && GObj_Cast(pPC)->GetJID() == m_dwJID)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 
@@ -1884,7 +1884,7 @@ bool AQ_SlotUpdater::OnComplete()
     m_Update.m_pPC = pPC;
     m_Update.m_pPC2 = (CGObjPC*)pOwner;
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -1892,7 +1892,7 @@ bool AQ_SlotUpdater::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC && GObj_Cast((CGObjChar*)pPC)->IsPC() && GObj_Cast(pPC)->GetJID() == m_dwJID)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 
@@ -1963,7 +1963,7 @@ bool AQ_StorageExpander::OnComplete()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
     return true;
 }
 
@@ -1971,7 +1971,7 @@ bool AQ_StorageExpander::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 
@@ -2304,7 +2304,7 @@ bool AQ_StorageUpdaterForPacakageItem::OnComplete()
     m_Update.m_pPC2 = (CGObjPC*)pOwner;
     if (pPC)
     {
-        pPC->OnAsyncQueryResult((DWORD)this, TRUE);
+        pPC->OnAsyncQueryResult(this, TRUE);
         return true;
     }
     const RefPrice& price = m_Update.GetPrice();
@@ -2325,7 +2325,7 @@ bool AQ_StorageUpdaterForPacakageItem::OnFail()
 {
     CGObjPC* pPC = CGame::FindPCByJID(m_dwJID);
     if (pPC)
-        pPC->OnAsyncQueryResult((DWORD)this, FALSE);
+        pPC->OnAsyncQueryResult(this, FALSE);
     return true;
 }
 
