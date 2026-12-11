@@ -84,7 +84,7 @@ BOOL CGObjMoverByDest::GetStep(float fElapsed, Vector3* pStep)
         return FALSE;
     if (HasArrived() == 1)
     {
-        m_pOwner->StopMove(m_pOwner->GetMoveAngle(), 0);
+        m_pOwner->StopMove(m_pOwner->GetMoveAngle(), 1);
         return FALSE;
     }
 
