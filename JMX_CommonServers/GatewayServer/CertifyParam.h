@@ -22,8 +22,8 @@ struct sCertifyFreeParam
     int         n24;            // +24
 };
 
-C_ASSERT(FIELD_OFFSET(sCertifyFreeParam, nAge) == 0x1C);
-C_ASSERT(sizeof(sCertifyFreeParam) == 0x28);
+C_ASSERT(FIELD_OFFSET(sCertifyFreeParam, nAge) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(sCertifyFreeParam) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 struct sCertifyParam
 {
@@ -60,16 +60,20 @@ struct sCertifyParam
 };
 
 C_ASSERT(FIELD_OFFSET(sCertifyParam, strID) == 0x8);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, str24) == 0x24);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, b40) == 0x40);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, szBlockReason) == 0x42);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, abBlockEnd) == 0x242);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, dwSessionID) == 0x254);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, pAgentBody) == 0x260);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, pFreeParam1) == 0x264);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, w26C) == 0x26C);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, dw270) == 0x270);
-C_ASSERT(FIELD_OFFSET(sCertifyParam, wstrIBUVCode) == 0x274);
-C_ASSERT(sizeof(sCertifyParam) == 0x290);
+C_ASSERT(FIELD_OFFSET(sCertifyParam, str24) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, b40) == (sizeof(void*) == 8 ? 72 : 0x40));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, szBlockReason) == (sizeof(void*) == 8 ? 74 : 0x42));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, abBlockEnd) == (sizeof(void*) == 8 ? 586 : 0x242));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, dwSessionID) == (sizeof(void*) == 8 ? 604 : 0x254));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, pAgentBody) == (sizeof(void*) == 8 ? 616 : 0x260));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, pFreeParam1) == (sizeof(void*) == 8 ? 624 : 0x264));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, w26C) == (sizeof(void*) == 8 ? 636 : 0x26C));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, dw270) == (sizeof(void*) == 8 ? 640 : 0x270));
+C_ASSERT(FIELD_OFFSET(sCertifyParam, wstrIBUVCode) == (sizeof(void*) == 8 ? 648 : 0x274));
+C_ASSERT(sizeof(sCertifyParam) == (sizeof(void*) == 8 ? 680 : 0x290));
 
 typedef sCertifyParam CERTIFY_PARAM;
+
+// Correlation context stays 32-bit; complete native pointers remain local to the gateway.
+DWORD CertParam_Context(sCertifyParam* parameter);
+sCertifyParam* CertParam_FromContext(DWORD context);

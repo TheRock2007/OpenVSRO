@@ -92,17 +92,17 @@ struct sContentUser
     void UpdatePlayTime();
 };
 
-C_ASSERT(FIELD_OFFSET(sContentUser, dwIP) == 0x4);
-C_ASSERT(FIELD_OFFSET(sContentUser, strID) == 0xC);
-C_ASSERT(FIELD_OFFSET(sContentUser, byContentID) == 0x28);
-C_ASSERT(FIELD_OFFSET(sContentUser, wAgentBodyID) == 0x2C);
-C_ASSERT(FIELD_OFFSET(sContentUser, stLogin) == 0x30);
-C_ASSERT(FIELD_OFFSET(sContentUser, strMAC) == 0x40);
-C_ASSERT(FIELD_OFFSET(sContentUser, b5C) == 0x5C);
-C_ASSERT(FIELD_OFFSET(sContentUser, dwTick68) == 0x68);
-C_ASSERT(FIELD_OFFSET(sContentUser, PlayTime) == 0x74);
-C_ASSERT(FIELD_OFFSET(sContentUser, bInUse) == 0x7C);
-C_ASSERT(sizeof(sContentUser) == 0x80);
+C_ASSERT(FIELD_OFFSET(sContentUser, dwIP) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(sContentUser, strID) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(sContentUser, byContentID) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(FIELD_OFFSET(sContentUser, wAgentBodyID) == (sizeof(void*) == 8 ? 52 : 0x2C));
+C_ASSERT(FIELD_OFFSET(sContentUser, stLogin) == (sizeof(void*) == 8 ? 56 : 0x30));
+C_ASSERT(FIELD_OFFSET(sContentUser, strMAC) == (sizeof(void*) == 8 ? 72 : 0x40));
+C_ASSERT(FIELD_OFFSET(sContentUser, b5C) == (sizeof(void*) == 8 ? 104 : 0x5C));
+C_ASSERT(FIELD_OFFSET(sContentUser, dwTick68) == (sizeof(void*) == 8 ? 116 : 0x68));
+C_ASSERT(FIELD_OFFSET(sContentUser, PlayTime) == (sizeof(void*) == 8 ? 128 : 0x74));
+C_ASSERT(FIELD_OFFSET(sContentUser, bInUse) == (sizeof(void*) == 8 ? 136 : 0x7C));
+C_ASSERT(sizeof(sContentUser) == (sizeof(void*) == 8 ? 144 : 0x80));
 
 typedef std::map<DWORD, sContentUser*> ContentUserMap;
 
@@ -145,9 +145,9 @@ public:
     BOOL            m_bFranchise;   // +18  address of SK_gamebang_ip
 };
 
-C_ASSERT(FIELD_OFFSET(CSingleIPContentUserMap, bInUse) == 0x10);
-C_ASSERT(FIELD_OFFSET(CSingleIPContentUserMap, m_nLimit) == 0x14);
-C_ASSERT(sizeof(CSingleIPContentUserMap) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CSingleIPContentUserMap, bInUse) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CSingleIPContentUserMap, m_nLimit) == (sizeof(void*) == 8 ? 28 : 0x14));
+C_ASSERT(sizeof(CSingleIPContentUserMap) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 typedef std::map<DWORD, CSingleIPContentUserMap*> ContentUserIPMap;
 
@@ -199,7 +199,7 @@ public:
     void RemoveAll();
 
     // sub_402CD0: row trigger of LoadFranchiseIPs.
-    int OnFranchiseIPRow(DWORD dwQuery, DWORD dwUnused);
+    int OnFranchiseIPRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
 public:
     ContentUserIPMap            m_mapIP;            // +4
@@ -218,15 +218,15 @@ public:
     int                         m_nFranchiseIPCount;    // +D4
 };
 
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_mapUser) == 0x10);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_cs) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_bChanged) == 0x58);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_setDailyJID) == 0x5C);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_setTotalJID) == 0x84);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_stLastLogin) == 0xAC);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_dwRegistered) == 0xBC);
-C_ASSERT(FIELD_OFFSET(CContentUserManager, m_nUserCount) == 0xCC);
-C_ASSERT(sizeof(CContentUserManager) == 0xD8);
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_mapUser) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_cs) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_bChanged) == (sizeof(void*) == 8 ? 128 : 0x58));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_setDailyJID) == (sizeof(void*) == 8 ? 136 : 0x5C));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_setTotalJID) == (sizeof(void*) == 8 ? 200 : 0x84));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_stLastLogin) == (sizeof(void*) == 8 ? 264 : 0xAC));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_dwRegistered) == (sizeof(void*) == 8 ? 280 : 0xBC));
+C_ASSERT(FIELD_OFFSET(CContentUserManager, m_nUserCount) == (sizeof(void*) == 8 ? 296 : 0xCC));
+C_ASSERT(sizeof(CContentUserManager) == (sizeof(void*) == 8 ? 312 : 0xD8));
 
 // 0x599D98 and 0x599DF8: the pools (500 objects per block).
 extern CChunkAllocatorST<sContentUser> g_ContentUserPool;

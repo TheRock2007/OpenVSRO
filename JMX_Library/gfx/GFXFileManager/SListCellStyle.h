@@ -17,4 +17,4 @@ struct SListCellStyle
     int         nPenWidth;      // +14
 };
 
-C_ASSERT(sizeof(SListCellStyle) == 0x18);
+C_ASSERT(sizeof(SListCellStyle) == (sizeof(void*) == 8 ? 32 : 0x18));

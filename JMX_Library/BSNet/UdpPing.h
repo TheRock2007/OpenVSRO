@@ -41,7 +41,7 @@ public:
     DWORD   m_dwType;   // +4  0 server, 1 client
 };
 
-C_ASSERT(sizeof(CUdpPingBase) == 8);
+C_ASSERT(sizeof(CUdpPingBase) == (sizeof(void*) == 8 ? 16 : 8));
 
 class CUdpPingServer : public CUdpPingBase
 {
@@ -70,9 +70,9 @@ public:
     volatile LONG   m_bSuspended;   // +10
 };
 
-C_ASSERT(FIELD_OFFSET(CUdpPingServer, m_hSocket) == 8);
-C_ASSERT(FIELD_OFFSET(CUdpPingServer, m_bSuspended) == 0x10);
-C_ASSERT(sizeof(CUdpPingServer) == 0x14);
+C_ASSERT(FIELD_OFFSET(CUdpPingServer, m_hSocket) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CUdpPingServer, m_bSuspended) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(sizeof(CUdpPingServer) == (sizeof(void*) == 8 ? 40 : 0x14));
 
 // A ping target of the client.
 struct UDPPING_TARGET
@@ -119,15 +119,15 @@ public:
     TargetMap       m_mapTargets;   // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_hWnd) == 8);
-C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_hSocket) == 0x10);
-C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_bHighRes) == 0x18);
-C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_liFrequency) == 0x20);
-C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_mapTargets) == 0x28);
+C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_hWnd) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_hSocket) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_bHighRes) == (sizeof(void*) == 8 ? 48 : 0x18));
+C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_liFrequency) == (sizeof(void*) == 8 ? 56 : 0x20));
+C_ASSERT(FIELD_OFFSET(CUdpPingClient, m_mapTargets) == (sizeof(void*) == 8 ? 64 : 0x28));
 #ifdef SRO_CLIENT
 // sro_client uses this same class (CPSTitle's member at +0x148, constructed by 0x4AB180): the
 // 12-byte map control block ends at +0x34, the LARGE_INTEGER rounds the object up to 0x38.
-C_ASSERT(sizeof(CUdpPingClient) == 0x38);
+C_ASSERT(sizeof(CUdpPingClient) == (sizeof(void*) == 8 ? 80 : 0x38));
 #endif
 
 // UdpPing_SendReq / CUdpPingServer::SendAck: 16-byte "REQ" / "ACK" datagram with two DWORDs

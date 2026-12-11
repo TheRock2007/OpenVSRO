@@ -31,4 +31,4 @@ public:
     HKEY    m_hKey;     // +4
 };
 
-C_ASSERT(sizeof(CRegistry) == 8);
+C_ASSERT(sizeof(CRegistry) == 2 * sizeof(void*));

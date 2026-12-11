@@ -1,3 +1,4 @@
+#include "BSNet/SessionEvent.h"
 #include "Session.h"
 
 #include "BSLib/thread/System.h"
@@ -77,7 +78,7 @@ void CSession::DisconnectSocketIfAny()
 }
 
 // Session_PostEvent (0x492320).
-void CSession::PostEvent(WORD wEvent, DWORD dwID, DWORD dwParam)
+void CSession::PostEvent(WORD wEvent, DWORD dwID, DWORD_PTR dwParam)
 {
     CTask* pTask = CSession::FindTask(m_dwTaskID);
     if (!pTask || !pTask->GetJob())
@@ -86,8 +87,7 @@ void CSession::PostEvent(WORD wEvent, DWORD dwID, DWORD dwParam)
     CMsg* pMsg = g_pNetEngine->AllocMsg(FALSE);
     pMsg->SetOpcode(wEvent);
     pMsg->m_dwSessionID = dwID;
-    pMsg->WriteBytes(&dwID, 4);
-    pMsg->WriteBytes(&dwParam, 4);
+    WriteSessionEvent(pMsg, dwID, dwParam);
     if (pMsg->m_nCapacity >= MSG_HEADER_SIZE)
         pMsg->m_wReadPos = MSG_HEADER_SIZE;
     // A stopped queue refuses the event.

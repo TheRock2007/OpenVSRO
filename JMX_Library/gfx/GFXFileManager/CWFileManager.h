@@ -163,13 +163,13 @@ public:
     HWND                                    m_hWnd;                 // +26C
 };
 
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_szRoot) == 4);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_szCwd) == 264);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_pInfo) == 524);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_openFiles) == 528);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_nNextFileId) == 568);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_bLowerCase) == 572);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_missingFiles) == 576);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_pfnCallback) == 616);
-C_ASSERT(FIELD_OFFSET(CWFileManager, m_hWnd) == 620);
-C_ASSERT(sizeof(CWFileManager) == 0x270);
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_szRoot) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_szCwd) == (sizeof(void*) == 8 ? 268 : 264));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_pInfo) == (sizeof(void*) == 8 ? 528 : 524));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_openFiles) == (sizeof(void*) == 8 ? 536 : 528));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_nNextFileId) == (sizeof(void*) == 8 ? 600 : 568));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_bLowerCase) == (sizeof(void*) == 8 ? 604 : 572));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_missingFiles) == (sizeof(void*) == 8 ? 608 : 576));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_pfnCallback) == (sizeof(void*) == 8 ? 672 : 616));
+C_ASSERT(FIELD_OFFSET(CWFileManager, m_hWnd) == (sizeof(void*) == 8 ? 680 : 620));
+C_ASSERT(sizeof(CWFileManager) == (sizeof(void*) == 8 ? 688 : 0x270));

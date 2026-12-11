@@ -16,8 +16,8 @@
 // architecture (sent by the certification server in 0xA003) and the cords (connections) between
 // the server bodies (server processes).
 //
-// The records are the packed wire layouts; the pointer fields are filled in after parsing (their
-// wire bytes are whatever the sender had in memory).
+// Packed records hold native pointers. CertRecordCodec preserves the fixed x86 wire sizes
+// and rebuilds local pointer links after parsing.
 
 #pragma pack(push, 1)
 
@@ -66,7 +66,7 @@ struct CERT_FARM_CONTENT
     BYTE        byContentID;    // +1
     CERT_FARM*  pFarm;          // +2 set locally
 };
-C_ASSERT(sizeof(CERT_FARM_CONTENT) == 6);
+C_ASSERT(sizeof(CERT_FARM_CONTENT) == 2 + sizeof(void*));
 
 // List 6 of 0xA003.
 struct CERT_SHARD
@@ -85,7 +85,7 @@ struct CERT_SHARD
 };
 C_ASSERT(FIELD_OFFSET(CERT_SHARD, szName) == 4);
 C_ASSERT(FIELD_OFFSET(CERT_SHARD, w548) == 548);
-C_ASSERT(sizeof(CERT_SHARD) == 559);
+C_ASSERT(sizeof(CERT_SHARD) == 555 + sizeof(void*));
 
 // List 7 of 0xA003.
 struct CERT_MACHINE
@@ -119,7 +119,7 @@ struct SERVER_BODY
     CERT_FARM*      pFarm;          // +32
     CERT_SHARD*     pShard;         // +36
 };
-C_ASSERT(sizeof(SERVER_BODY) == 40);
+C_ASSERT(sizeof(SERVER_BODY) == 20 + 5 * sizeof(void*));
 
 // List 9 of 0xA003: connection between two bodies; wFromID connects to wToID.
 struct SERVER_CORD

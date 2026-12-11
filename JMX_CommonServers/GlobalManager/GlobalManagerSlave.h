@@ -125,13 +125,13 @@ public:
     // DB_IPStatistics (0x45D3B0): detail 16 {string, string, DWORD request}.
     void IPStatistics(CMsg* pMsg);
     // sub_45D850: row trigger of IPStatistics.
-    int OnIPStatisticsRow(DWORD dwQuery, DWORD dwUnused);
+    int OnIPStatisticsRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // sub_45DA90: frees the IP statistics and empties the map.
     void ClearIPStatistics();
     // DB_GetSilkHistory (0x45CB40): operation 1.
     void GetSilkHistory(CMsg* pMsg);
     // sub_45CFA0: row trigger of GetSilkHistory.
-    int OnSilkHistoryRow(DWORD dwQuery, DWORD dwUnused);
+    int OnSilkHistoryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // sub_45CEA0: operation 2.
     void SetSilkHistoryParam(CMsg* pMsg);
     // sub_45C8C0: the silk poll (every 300000 ms on the silk DB).
@@ -159,13 +159,13 @@ public:
     ServerFramework::CServerProcessBase* m_pMainProcess;   // +400E0 set by CGlobalManager vf11
 };
 
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bRIRLoaded) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_mapIPStatistics) == 0x400C0);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bSilkHistoryEnabled) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastSilkPoll) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastBuyNo) == 0x400D8);
-C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_pMainProcess) == 0x400E0);
-C_ASSERT(sizeof(CGlobalManagerSlave) == 0x400E8);
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bRIRLoaded) == (sizeof(void*) == 8 ? 524580 : 0x400BC));
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_mapIPStatistics) == (sizeof(void*) == 8 ? 524584 : 0x400C0));
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_bSilkHistoryEnabled) == (sizeof(void*) == 8 ? 524600 : 0x400CC));
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastSilkPoll) == (sizeof(void*) == 8 ? 524608 : 0x400D0));
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_qwLastBuyNo) == (sizeof(void*) == 8 ? 524616 : 0x400D8));
+C_ASSERT(FIELD_OFFSET(CGlobalManagerSlave, m_pMainProcess) == (sizeof(void*) == 8 ? 524624 : 0x400E0));
+C_ASSERT(sizeof(CGlobalManagerSlave) == (sizeof(void*) == 8 ? 524632 : 0x400E8));
 
 // 0x59B964
 #define g_pGlobalManagerSlave (CSingletonT<CGlobalManagerSlave>::ms_pInstance)

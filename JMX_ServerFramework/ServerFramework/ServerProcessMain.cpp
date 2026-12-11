@@ -686,7 +686,7 @@ void CServerProcessMain::OnMsg_1004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 void CServerProcessMain::OnMsg_1005(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 {
     DWORD dwSessionID;
-    DWORD dwFile;
+    DWORD_PTR dwFile;
     *pMsg >> dwSessionID >> dwFile;
     g_FileTransMgr.OnFileDone((IFile*)(DWORD_PTR)dwFile, dwSessionID);
     OnFileDone(dwSessionID, 0);
@@ -884,7 +884,7 @@ void CServerProcessMain::OnFileFailed(DWORD)
 {
 }
 
-int CServerProcessMain::ForwardBodyStateChanged(DWORD dwBody, DWORD dwOldState)
+int CServerProcessMain::ForwardBodyStateChanged(DWORD_PTR dwBody, DWORD_PTR dwOldState)
 {
     OnServerBodyStateChanged((SERVER_BODY*)(DWORD_PTR)dwBody, (int)dwOldState);
     return 0;

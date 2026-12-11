@@ -13,7 +13,7 @@ struct SPLIT_PANE
     HWND    hTop;       // +4
     HWND    hBottom;    // +8
 };
-C_ASSERT(sizeof(SPLIT_PANE) == 12);
+C_ASSERT(sizeof(SPLIT_PANE) == (sizeof(void*) == 8 ? 24 : 12));
 
 // Window whose client area is split vertically into child windows by draggable splitters.
 class CWin32SizeRuler : public CWindowBase
@@ -50,9 +50,9 @@ public:
     HCURSOR                 m_hCursor;      // +136
 };
 
-C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_listPane) == 112);
-C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_pDragPane) == 124);
-C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_hCursor) == 136);
-C_ASSERT(sizeof(CWin32SizeRuler) == 140);
+C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_listPane) == (sizeof(void*) == 8 ? 184 : 112));
+C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_pDragPane) == (sizeof(void*) == 8 ? 200 : 124));
+C_ASSERT(FIELD_OFFSET(CWin32SizeRuler, m_hCursor) == (sizeof(void*) == 8 ? 216 : 136));
+C_ASSERT(sizeof(CWin32SizeRuler) == (sizeof(void*) == 8 ? 224 : 140));
 
 } // namespace ServerFramework

@@ -118,7 +118,7 @@ void CGatewayMainProcess::OnMsg_A203(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 {
     BYTE byResult;
     *pMsg >> byResult;
-    sCertifyParam* pParam = (sCertifyParam*)dwContext;
+    sCertifyParam* pParam = CertParam_FromContext(dwContext);
     if (!pParam)
         return;
     CMsg* pReply = g_pBSNet->AllocMsg(TRUE);
@@ -170,7 +170,8 @@ void RequestIBUVImage(sCertifyParam* pParam)
         BSAssertFail();
     CMsg* pMsg = g_pBSNet->AllocMsg(FALSE);
     pMsg->SetOpcode(IBUV_MSG_IMAGE_REQ);
-    pMsg->WriteBytes(&pParam, 4);
+    DWORD context = CertParam_Context(pParam);
+    pMsg->WriteBytes(&context, sizeof(context));
     CIBUVProcess* pProcess = CSingletonT<CIBUVProcess>::GetInstance();
     if (!pProcess)
         BSAssertFail();
@@ -187,7 +188,7 @@ void CGatewayMainProcess::OnMsg_A321(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     BYTE byResult;
     *pMsg >> dwParam;
     *pMsg >> byResult;
-    sCertifyParam* pParam = (sCertifyParam*)dwParam;
+    sCertifyParam* pParam = CertParam_FromContext(dwParam);
     if (!pParam)
     {
         LogPrintf(0x2000001, "Invalid CertParam Pointer in OnFRAMEWORKMSG_IBUV_GENERATE_ACK");
@@ -280,7 +281,7 @@ void CGatewayMainProcess::OnMsg_6323(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
         pRelay->SetOpcode(GATEWAY_MSG_VALIDATION_OK_REQ);
         *pRelay << pParam->strID.c_str();
         if (!RelayMsgToBody_6008(this, pRelay, g_pSelfBody->pDivision->wGlobalManagerID, 0, 0,
-                                 (DWORD)pParam))
+                                 CertParam_Context(pParam)))
         {
             LogPrintf(0x2000000, "[OnFRAMEWORKMSG_IMAGE_BASED_USER_VALIDATE_REQ] RelayMsg Failed");
             SendLoginAck(pParam->dwSessionID, FALSE, 2, 6);
@@ -299,7 +300,7 @@ void CGatewayMainProcess::OnMsg_6323(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
         *pRelay << pParam->strID.c_str();
         WriteByte(pRelay, 1);
         if (!RelayMsgToBody_6008(this, pRelay, g_pSelfBody->pDivision->wGlobalManagerID, 0, 0,
-                                 (DWORD)pParam))
+                                 CertParam_Context(pParam)))
         {
             LogPrintf(0x2000000, "[OnFRAMEWORKMSG_IMAGE_BASED_USER_VALIDATE_REQ] RelayMsg Failed");
             SendLoginAck(pParam->dwSessionID, FALSE, 2, 6);
@@ -313,7 +314,7 @@ void CGatewayMainProcess::OnMsg_6323(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 
 // _ModuleVersion (m_dwParam 0) / _ModuleVersionFile (1) rows: a zeroed row of the record size
 // before each row, the row into the list of m_pUserData after it.
-int CGatewayServer::OnModuleVersionRow(DWORD dwQuery, DWORD)
+int CGatewayServer::OnModuleVersionRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (!pQuery->m_bRowFetched)
@@ -346,7 +347,7 @@ int CGatewayServer::OnModuleVersionRow(DWORD dwQuery, DWORD)
 }
 
 // _PrivilegedIP rows {DWORD first, DWORD last}: the range into g_PrivilegedIPManager.
-int CGatewayServer::OnPrivilegedIPRow(DWORD dwQuery, DWORD)
+int CGatewayServer::OnPrivilegedIPRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (!pQuery->m_bRowFetched)
@@ -361,7 +362,7 @@ int CGatewayServer::OnPrivilegedIPRow(DWORD dwQuery, DWORD)
 }
 
 // The same for g_PrivilegedIPManager2.
-int CGatewayServer::OnPrivilegedIPRow2(DWORD dwQuery, DWORD)
+int CGatewayServer::OnPrivilegedIPRow2(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (!pQuery->m_bRowFetched)

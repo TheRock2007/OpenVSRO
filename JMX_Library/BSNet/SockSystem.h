@@ -40,7 +40,8 @@ public:
     BOOL m_bStarted;    // +4
 };
 
-C_ASSERT(sizeof(CSockSystem) == 8);
+C_ASSERT(FIELD_OFFSET(CSockSystem, m_bStarted) == sizeof(void*));
+C_ASSERT(sizeof(CSockSystem) == (sizeof(void*) == 8 ? 16 : 8));
 
 // Extension functions (0x53AD74 / 0x53AD78 / 0x53AD7C).
 extern LPFN_ACCEPTEX g_pfnAcceptEx;

@@ -61,10 +61,10 @@ public:
     static COverlapJob_CheckCharName* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_strName) == 0x24);
-C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_dwSessionID) == 0x40);
-C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_byResult) == 0x48);
-C_ASSERT(sizeof(COverlapJob_CheckCharName) == 0x4C);
+C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_strName) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_dwSessionID) == (sizeof(void*) == 8 ? 88 : 0x40));
+C_ASSERT(FIELD_OFFSET(COverlapJob_CheckCharName, m_byResult) == (sizeof(void*) == 8 ? 96 : 0x48));
+C_ASSERT(sizeof(COverlapJob_CheckCharName) == (sizeof(void*) == 8 ? 104 : 0x4C));
 
 // ---------------------------------------------------------------------------------------------
 // A row of SK_SilkChange_BY_Web (0x18 bytes, from g_CUCashChangedPool): the 18-byte row follows
@@ -98,9 +98,9 @@ struct sCU_Cash_Changed
     BYTE                bInUse;     // +16  set by CUCashChangedPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sCU_Cash_Changed, Row) == 4);
-C_ASSERT(FIELD_OFFSET(sCU_Cash_Changed, bInUse) == 0x16);
-C_ASSERT(sizeof(sCU_Cash_Changed) == 0x18);
+C_ASSERT(FIELD_OFFSET(sCU_Cash_Changed, Row) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(sCU_Cash_Changed, bInUse) == (sizeof(void*) == 8 ? 26 : 0x16));
+C_ASSERT(sizeof(sCU_Cash_Changed) == (sizeof(void*) == 8 ? 32 : 0x18));
 
 typedef std::list<sCU_Cash_Changed*> CUCashChangedList;
 
@@ -128,7 +128,7 @@ public:
     virtual bool OnFail();                                      // 8
 
     // sub_413460: row trigger.
-    int OnCashRow(DWORD dwQuery, DWORD dwUnused);
+    int OnCashRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
     // sub_413270: releases the rows and empties the list.
     void ReleaseRows();
 
@@ -139,8 +139,8 @@ public:
     static COverlapJob_RefreshCommercialUser_Cash* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_RefreshCommercialUser_Cash, m_listRow) == 0x20);
-C_ASSERT(sizeof(COverlapJob_RefreshCommercialUser_Cash) == 0x2C);
+C_ASSERT(FIELD_OFFSET(COverlapJob_RefreshCommercialUser_Cash, m_listRow) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(COverlapJob_RefreshCommercialUser_Cash) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_RefreshShardStatus (0x2C bytes): the state and user ratio of every shard to the
@@ -152,7 +152,7 @@ struct SHARD_STATUS_ITEM
     BYTE        byRatio;    // +5   100 * users / limit
 };
 
-C_ASSERT(sizeof(SHARD_STATUS_ITEM) == 8);
+C_ASSERT(sizeof(SHARD_STATUS_ITEM) == (sizeof(void*) == 8 ? 16 : 8));
 
 class COverlapJob_RefreshShardStatus : public ServerFramework::COverlapJob_Local
 {
@@ -177,7 +177,7 @@ public:
     static COverlapJob_RefreshShardStatus* Alloc();
 };
 
-C_ASSERT(sizeof(COverlapJob_RefreshShardStatus) == 0x2C);
+C_ASSERT(sizeof(COverlapJob_RefreshShardStatus) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_ManageShardCharacterData (0x68 bytes): 0x620E / 0x620F / 0x6210 from a shard
@@ -219,11 +219,11 @@ public:
     static COverlapJob_ManageShardCharacterData* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_byType) == 0x28);
-C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_wShardID) == 0x2A);
-C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_strName) == 0x30);
-C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_strName2) == 0x4C);
-C_ASSERT(sizeof(COverlapJob_ManageShardCharacterData) == 0x68);
+C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_byType) == (sizeof(void*) == 8 ? 56 : 0x28));
+C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_wShardID) == (sizeof(void*) == 8 ? 58 : 0x2A));
+C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_strName) == (sizeof(void*) == 8 ? 64 : 0x30));
+C_ASSERT(FIELD_OFFSET(COverlapJob_ManageShardCharacterData, m_strName2) == (sizeof(void*) == 8 ? 96 : 0x4C));
+C_ASSERT(sizeof(COverlapJob_ManageShardCharacterData) == (sizeof(void*) == 8 ? 128 : 0x68));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_RefreshShardUser (0x2C bytes): the user count of every shard to the division DB
@@ -258,7 +258,7 @@ public:
     static COverlapJob_RefreshShardUser* Alloc();
 };
 
-C_ASSERT(sizeof(COverlapJob_RefreshShardUser) == 0x2C);
+C_ASSERT(sizeof(COverlapJob_RefreshShardUser) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_UpdatePlayTimeOfUser (0x28 bytes): writes the play time of a user that logged out
@@ -291,8 +291,8 @@ public:
     static COverlapJob_UpdatePlayTimeOfUser* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_UpdatePlayTimeOfUser, m_dwJID) == 0x20);
-C_ASSERT(sizeof(COverlapJob_UpdatePlayTimeOfUser) == 0x28);
+C_ASSERT(FIELD_OFFSET(COverlapJob_UpdatePlayTimeOfUser, m_dwJID) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(COverlapJob_UpdatePlayTimeOfUser) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_ResetPlayTimeOfGlobalServer (0x2868 bytes): reads (type 0) or writes (type 1) the
@@ -326,10 +326,10 @@ public:
     static COverlapJob_ResetPlayTimeOfGlobalServer* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_strQuery) == 0x24);
-C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_dwTime) == 0x40);
-C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_Query) == 0x44);
-C_ASSERT(sizeof(COverlapJob_ResetPlayTimeOfGlobalServer) == 0x2868);
+C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_strQuery) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_dwTime) == (sizeof(void*) == 8 ? 88 : 0x40));
+C_ASSERT(FIELD_OFFSET(COverlapJob_ResetPlayTimeOfGlobalServer, m_Query) == (sizeof(void*) == 8 ? 96 : 0x44));
+C_ASSERT(sizeof(COverlapJob_ResetPlayTimeOfGlobalServer) == (sizeof(void*) == 8 ? 10400 : 0x2868));
 
 // ---------------------------------------------------------------------------------------------
 // COverlapJob_CustomLoginJob (0x30 bytes): "exec _AddLoginHistory" for every entry of the map.
@@ -361,8 +361,8 @@ public:
     static COverlapJob_CustomLoginJob* Alloc();
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_CustomLoginJob, m_map) == 0x24);
-C_ASSERT(sizeof(COverlapJob_CustomLoginJob) == 0x30);
+C_ASSERT(FIELD_OFFSET(COverlapJob_CustomLoginJob, m_map) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(sizeof(COverlapJob_CustomLoginJob) == (sizeof(void*) == 8 ? 72 : 0x30));
 
 // ---------------------------------------------------------------------------------------------
 // Pools (0x59A550 .. 0x59A8B0) and allocation with a job ID.

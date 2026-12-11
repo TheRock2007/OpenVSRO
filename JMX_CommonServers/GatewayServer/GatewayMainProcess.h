@@ -128,8 +128,8 @@ public:
     static int IsClientRequestBlocked();
 };
 
-C_ASSERT(FIELD_OFFSET(CGatewayMainProcess, m_UdpPing) == 0x400C8);
-C_ASSERT(sizeof(CGatewayMainProcess) == 0x400DC);
+C_ASSERT(FIELD_OFFSET(CGatewayMainProcess, m_UdpPing) == (sizeof(void*) == 8 ? 524600 : 0x400C8));
+C_ASSERT(sizeof(CGatewayMainProcess) == (sizeof(void*) == 8 ? 524640 : 0x400DC));
 
 // ClientVersion_IsBelowRequired (0x404f30): the client version is older than the module's
 // "LastFullVersion_<module>"; false for modules without one.

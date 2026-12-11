@@ -59,9 +59,9 @@ public:
     // DB row triggers of OnLocalDataInitialized, provided by the certification part:
     // _ModuleVersion / _ModuleVersionFile rows (0x404da0), _PrivilegedIP rows (0x404eb0) and
     // the second address set (0x404ef0, not used by the queries).
-    int OnModuleVersionRow(DWORD dwQuery, DWORD dwUnused);
-    int OnPrivilegedIPRow(DWORD dwQuery, DWORD dwUnused);
-    int OnPrivilegedIPRow2(DWORD dwQuery, DWORD dwUnused);
+    int OnModuleVersionRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
+    int OnPrivilegedIPRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
+    int OnPrivilegedIPRow2(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
 public:
     // Server.cfg "LastFullVersion_<module>": the oldest client version that may still be
@@ -75,8 +75,8 @@ public:
     static size_t CollectFarmManagerAddrs();
 };
 
-C_ASSERT(FIELD_OFFSET(CGatewayServer, m_mapLastFullVersion) == 0x494);
-C_ASSERT(sizeof(CGatewayServer) == 0x4A0);
+C_ASSERT(FIELD_OFFSET(CGatewayServer, m_mapLastFullVersion) == (sizeof(void*) == 8 ? 1712 : 0x494));
+C_ASSERT(sizeof(CGatewayServer) == (sizeof(void*) == 8 ? 1728 : 0x4A0));
 
 // 0x53AE78, g_pServerApp.
 extern CGatewayServer g_GatewayServer;
@@ -103,10 +103,10 @@ struct CERTIFIER_PROCESS_POOL
     CCriticalSectionBS          csStat;         // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, mapTask) == 0x8);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, dwElapsedSum) == 0x14);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, csStat) == 0x1C);
-C_ASSERT(sizeof(CERTIFIER_PROCESS_POOL) == 0x58);
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, mapTask) == (sizeof(void*) == 8 ? 8 : 0x8));
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, dwElapsedSum) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, csStat) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(sizeof(CERTIFIER_PROCESS_POOL) == (sizeof(void*) == 8 ? 120 : 0x58));
 
 extern CERTIFIER_PROCESS_POOL g_CertifierProcessPool;
 
@@ -121,7 +121,7 @@ struct DOWNLOAD_SERVER_LIST
     ServerBodyList::iterator    itNext;         // +C
 };
 
-C_ASSERT(sizeof(DOWNLOAD_SERVER_LIST) == 0x14);
+C_ASSERT(sizeof(DOWNLOAD_SERVER_LIST) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 extern DOWNLOAD_SERVER_LIST g_DownloadServerList;
 

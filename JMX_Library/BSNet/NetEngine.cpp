@@ -163,7 +163,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
 
     memcpy(&m_Config, &param, sizeof(BSNET_INIT_PARAM));
     if (param.pfnDumpMsgPool)
-        m_MsgPool.m_dw4 = (DWORD)(DWORD_PTR)param.pfnDumpMsgPool;
+        m_MsgPool.m_dw4 = (DWORD_PTR)param.pfnDumpMsgPool;
 
     CRuntimeClass* pListenClass = NULL;
     CRuntimeClass* pIoClass = NULL;

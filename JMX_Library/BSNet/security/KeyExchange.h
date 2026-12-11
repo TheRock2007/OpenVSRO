@@ -119,12 +119,12 @@ private:
     CKeyExchangeBase& operator=(const CKeyExchangeBase&);
 };
 
-C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_DH) == 4);
-C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_BlowFish) == 32);
-C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_dwPrime) == 44);
-C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_dwSecret) == 60);
-C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_InitialKey) == 64);
-C_ASSERT(sizeof(CKeyExchangeBase) == 72);
+C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_DH) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_BlowFish) == (sizeof(void*) == 8 ? 40 : 32));
+C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_dwPrime) == (sizeof(void*) == 8 ? 64 : 44));
+C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_dwSecret) == (sizeof(void*) == 8 ? 80 : 60));
+C_ASSERT(FIELD_OFFSET(CKeyExchangeBase, m_InitialKey) == (sizeof(void*) == 8 ? 84 : 64));
+C_ASSERT(sizeof(CKeyExchangeBase) == (sizeof(void*) == 8 ? 96 : 72));
 
 // Accepting side.
 class CKeySender : public CKeyExchangeBase
@@ -166,5 +166,5 @@ public:
     bool CheckPeerValue(const void* pValue) const;
 };
 
-C_ASSERT(sizeof(CKeySender) == 72);
-C_ASSERT(sizeof(CKeyRepicient) == 72);
+C_ASSERT(sizeof(CKeySender) == (sizeof(void*) == 8 ? 96 : 72));
+C_ASSERT(sizeof(CKeyRepicient) == (sizeof(void*) == 8 ? 96 : 72));

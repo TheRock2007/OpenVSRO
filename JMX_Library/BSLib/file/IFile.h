@@ -104,8 +104,17 @@ public:
     int                m_nOpenCount;    // +148  successful AddUser calls since the last Reset
 };
 
+#ifdef _WIN64
+// In-memory state only. Context IDs, file sizes and file positions remain 32-bit.
+C_ASSERT(FIELD_OFFSET(IFile, m_strPath) == 0x18);
+C_ASSERT(FIELD_OFFSET(IFile, m_mapPosition) == 0x38);
+C_ASSERT(FIELD_OFFSET(IFile, m_cs) == 0x78);
+C_ASSERT(FIELD_OFFSET(IFile, m_nOpenCount) == 0xD0);
+C_ASSERT(sizeof(IFile) == 0xD8);
+#else
 C_ASSERT(FIELD_OFFSET(IFile, m_strPath) == 20);
 C_ASSERT(FIELD_OFFSET(IFile, m_mapPosition) == 48);
 C_ASSERT(FIELD_OFFSET(IFile, m_cs) == 88);
 C_ASSERT(FIELD_OFFSET(IFile, m_nOpenCount) == 148);
 C_ASSERT(sizeof(IFile) == 152);
+#endif

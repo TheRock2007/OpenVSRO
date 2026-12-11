@@ -24,7 +24,7 @@ public:
     std::string m_strTitle;     // +112
 };
 
-C_ASSERT(FIELD_OFFSET(CServerChildWindowBase, m_strTitle) == 112);
-C_ASSERT(sizeof(CServerChildWindowBase) == 140);
+C_ASSERT(FIELD_OFFSET(CServerChildWindowBase, m_strTitle) == (sizeof(void*) == 8 ? 184 : 112));
+C_ASSERT(sizeof(CServerChildWindowBase) == (sizeof(void*) == 8 ? 216 : 140));
 
 } // namespace ServerFramework

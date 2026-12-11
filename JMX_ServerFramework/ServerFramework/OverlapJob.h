@@ -77,10 +77,10 @@ public:
     BYTE    m_bRelay;           // +18
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwID) == 4);
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_bCheckTimeout) == 0xD);
-C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwTimeout) == 0x14);
-C_ASSERT(sizeof(COverlapJob) == 0x1C);
+C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwID) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(COverlapJob, m_bCheckTimeout) == (sizeof(void*) == 8 ? 25 : 0xD));
+C_ASSERT(FIELD_OFFSET(COverlapJob, m_dwTimeout) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(sizeof(COverlapJob) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // Job run by the overlap process (0x6009). Every step returns true on success.
 class COverlapJob_Local : public COverlapJob
@@ -103,8 +103,8 @@ public:
     volatile LONG   m_nState;   // +1C  OVERLAP_JOB_STATE_*
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_Local, m_nState) == 0x1C);
-C_ASSERT(sizeof(COverlapJob_Local) == 0x20);
+C_ASSERT(FIELD_OFFSET(COverlapJob_Local, m_nState) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(sizeof(COverlapJob_Local) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // Initialisation of the local data after certification: Execute passes 0x200C to the server
 // application (CServerApp::OnControlMsg) on the overlap thread.
@@ -122,7 +122,7 @@ public:
     static COverlapJob_InitializeLocalData* Alloc();
 };
 
-C_ASSERT(sizeof(COverlapJob_InitializeLocalData) == 0x20);
+C_ASSERT(sizeof(COverlapJob_InitializeLocalData) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // A message relayed to another server body, waiting for its 0xA008 answer.
 class COverlapJob_RelayMsg : public COverlapJob
@@ -150,11 +150,11 @@ public:
     WORD GetTargetBody() const;
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wTargetBody) == 0x1C);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwSourceJobID) == 0x20);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wOpcode) == 0x24);
-C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwContext) == 0x28);
-C_ASSERT(sizeof(COverlapJob_RelayMsg) == 0x2C);
+C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wTargetBody) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwSourceJobID) == (sizeof(void*) == 8 ? 44 : 0x20));
+C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_wOpcode) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(COverlapJob_RelayMsg, m_dwContext) == (sizeof(void*) == 8 ? 52 : 0x28));
+C_ASSERT(sizeof(COverlapJob_RelayMsg) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
 typedef std::map<DWORD, COverlapJob*> OverlapJobMap;
 
@@ -193,9 +193,9 @@ public:
     OverlapJobMap       m_mapJob;       // +44
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_pOwner) == 0x40);
-C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_mapJob) == 0x44);
-C_ASSERT(sizeof(COverlapJobManager) == 0x50);
+C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_pOwner) == (sizeof(void*) == 8 ? 96 : 0x40));
+C_ASSERT(FIELD_OFFSET(COverlapJobManager, m_mapJob) == (sizeof(void*) == 8 ? 104 : 0x44));
+C_ASSERT(sizeof(COverlapJobManager) == (sizeof(void*) == 8 ? 120 : 0x50));
 
 // Overlap job IDs (0x53B8C0): a FIFO of free IDs refilled in steps of m_dwGrowBy. The three
 // counters behind it are what IdPool_GetUsageCounters reports.
@@ -228,9 +228,9 @@ public:
     DWORD               m_dwStatFree;   // +28  m_dwNextID - m_dwInUse
 };
 
-C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwGrowBy) == 0x1C);
-C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwInUse) == 0x24);
-C_ASSERT(sizeof(COverlapJobIDPool) == 0x2C);
+C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwGrowBy) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(FIELD_OFFSET(COverlapJobIDPool, m_dwInUse) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(sizeof(COverlapJobIDPool) == (sizeof(void*) == 8 ? 64 : 0x2C));
 
 // 0x53B8C0
 extern COverlapJobIDPool g_OverlapJobIDPool;

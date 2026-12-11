@@ -62,4 +62,4 @@ private:
     CBlowFish& operator=(const CBlowFish&);
 };
 
-C_ASSERT(sizeof(CBlowFish) == 12);
+C_ASSERT(sizeof(CBlowFish) == 3 * sizeof(void*));

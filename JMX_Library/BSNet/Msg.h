@@ -46,7 +46,7 @@ public:
     DWORD   m_dw4;      // +4
 };
 
-C_ASSERT(sizeof(CInternalException) == 8);
+C_ASSERT(sizeof(CInternalException) == (sizeof(void*) == 8 ? 16 : 8));
 
 // Thrown by the CMsg readers on a short read (AgentServer 0x4693f0..0x469630).
 class CMsgException : public CInternalException
@@ -63,7 +63,7 @@ public:
     DWORD   m_dw8;      // +8
 };
 
-C_ASSERT(sizeof(CMsgException) == 0xC);
+C_ASSERT(sizeof(CMsgException) == (sizeof(void*) == 8 ? 24 : 0xC));
 
 #define MSG_READ_FAILED() throw CMsgException()
 #else
@@ -243,11 +243,11 @@ public:
     sockaddr_in     m_Addr;             // +4204 datagram peer
 };
 
-C_ASSERT(sizeof(CMsg) == 0x107C);
-C_ASSERT(FIELD_OFFSET(CMsg, m_InlineBuf) == 52);
-C_ASSERT(FIELD_OFFSET(CMsg, m_pData) == 4148);
-C_ASSERT(FIELD_OFFSET(CMsg, m_wReadPos) == 4156);
-C_ASSERT(FIELD_OFFSET(CMsg, m_bReadForward) == 4168);
-C_ASSERT(FIELD_OFFSET(CMsg, m_pOpcode) == 4176);
-C_ASSERT(FIELD_OFFSET(CMsg, m_dwSessionID) == 4192);
-C_ASSERT(FIELD_OFFSET(CMsg, m_Addr) == 4204);
+C_ASSERT(sizeof(CMsg) == (sizeof(void*) == 8 ? 4280 : 0x107C));
+C_ASSERT(FIELD_OFFSET(CMsg, m_InlineBuf) == (sizeof(void*) == 8 ? 72 : 52));
+C_ASSERT(FIELD_OFFSET(CMsg, m_pData) == (sizeof(void*) == 8 ? 4168 : 4148));
+C_ASSERT(FIELD_OFFSET(CMsg, m_wReadPos) == (sizeof(void*) == 8 ? 4184 : 4156));
+C_ASSERT(FIELD_OFFSET(CMsg, m_bReadForward) == (sizeof(void*) == 8 ? 4196 : 4168));
+C_ASSERT(FIELD_OFFSET(CMsg, m_pOpcode) == (sizeof(void*) == 8 ? 4208 : 4176));
+C_ASSERT(FIELD_OFFSET(CMsg, m_dwSessionID) == (sizeof(void*) == 8 ? 4240 : 4192));
+C_ASSERT(FIELD_OFFSET(CMsg, m_Addr) == (sizeof(void*) == 8 ? 4260 : 4204));

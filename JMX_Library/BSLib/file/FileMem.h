@@ -26,5 +26,5 @@ public:
     BYTE* m_pBuffer;    // +152  new[]
 };
 
-C_ASSERT(FIELD_OFFSET(CFileMem, m_pBuffer) == 152);
-C_ASSERT(sizeof(CFileMem) == 0x9C);
+C_ASSERT(FIELD_OFFSET(CFileMem, m_pBuffer) == sizeof(IFile));
+C_ASSERT(sizeof(CFileMem) == sizeof(IFile) + sizeof(void*));

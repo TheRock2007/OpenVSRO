@@ -120,16 +120,16 @@ public:
     virtual void OnFileFailed(DWORD dwSessionID);                              // 48
 
     // ClassTrigger_ForwardVf43 (0x4408d0): the trigger's target.
-    int ForwardBodyStateChanged(DWORD dwBody, DWORD dwOldState);
+    int ForwardBodyStateChanged(DWORD_PTR dwBody, DWORD_PTR dwOldState);
 
 public:
     MassiveMsgSessionMap                    m_mapMassive;   // +400B8 messages being received
     CClassTrigger<CServerProcessMain>*      m_pTrigger;     // +400C4
 };
 
-C_ASSERT(FIELD_OFFSET(CServerProcessMain, m_mapMassive) == 0x400B8);
-C_ASSERT(sizeof(CServerProcessMain) == 0x400C8);
-C_ASSERT(sizeof(CClassTrigger<CServerProcessMain>) == 0x10);
+C_ASSERT(FIELD_OFFSET(CServerProcessMain, m_mapMassive) == (sizeof(void*) == 8 ? 524576 : 0x400B8));
+C_ASSERT(sizeof(CServerProcessMain) == (sizeof(void*) == 8 ? 524600 : 0x400C8));
+C_ASSERT(sizeof(CClassTrigger<CServerProcessMain>) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // Names of the engine error codes of a lost session (0x4F8720).
 extern const char* const g_apszNetEngineError[22];

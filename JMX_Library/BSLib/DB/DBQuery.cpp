@@ -79,7 +79,7 @@ int CDBQuery::Execute()
             return -1;
         }
 
-        SQLUINTEGER nRowsFetched = 0;
+        SQLULEN nRowsFetched = 0;
         nLastRet = SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nRowsFetched, 0);
         SQLRETURN nRet = SQLExecDirect(hStmt, (SQLCHAR*)m_szQuery, SQL_NTS);
         nLastRet = nRet;
@@ -142,10 +142,10 @@ int CDBQuery::Execute()
             __leave;
         }
 
-        SQLUINTEGER nColumnSize = 0;
+        SQLULEN nColumnSize = 0;
         SQLSMALLINT nDataType = 0;
         SQLSMALLINT nNullable = 0;
-        SQLINTEGER nIndicator = 0;
+        SQLLEN nIndicator = 0;
         int nRow = 0;
         for (;;)
         {
@@ -153,7 +153,7 @@ int CDBQuery::Execute()
             if (m_pTrigger)
             {
                 m_bRowFetched = 0;
-                if (!m_pTrigger->OnTrigger2((DWORD)this, 0))
+                if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
                 {
                     CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
                     nResult = 1;
@@ -163,6 +163,11 @@ int CDBQuery::Execute()
             }
             else
             {
+                if (!m_pBuffer || m_nRowSize <= 0 || m_nBufferSize < m_nRowSize)
+                {
+                    nResult = -4;
+                    __leave;
+                }
                 if (nRow >= m_nBufferSize / m_nRowSize)
                 {
                     CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
@@ -172,6 +177,11 @@ int CDBQuery::Execute()
                 p = m_pBuffer + nRow * m_nRowSize;
             }
 
+            if (!p || m_nRowSize <= 0)
+            {
+                nResult = -4;
+                __leave;
+            }
             int nUsed = 0;
             for (int nColumn = 1; nColumn <= nColumns; ++nColumn)
             {
@@ -182,6 +192,15 @@ int CDBQuery::Execute()
                 {
                     CDatabase::HandleSQLError(nRet, hStmt, DBQUERY_ERROR_TEXT);
                     nResult = -5;
+                    __leave;
+                }
+                const int nRemaining = m_nRowSize - nUsed;
+                const int nFixedSize = DB_SqlTypeToByteSize(nDataType);
+                if (nRemaining <= 0 || nFixedSize > nRemaining
+                    || (IsCharType(nDataType) && nColumnSize > (SQLULEN)nRemaining)
+                    || (IsWideCharType(nDataType) && nColumnSize > (SQLULEN)nRemaining / 2))
+                {
+                    nResult = -4;
                     __leave;
                 }
                 nRet = SQLGetData(hStmt, (SQLUSMALLINT)nColumn,
@@ -222,14 +241,19 @@ int CDBQuery::Execute()
                 {
                     // At most the bytes written: a truncated value reports its full length
                     // (or SQL_NO_TOTAL).
-                    int nWritten = nIndicator;
+                    SQLLEN nWritten = nIndicator;
                     if (nWritten < 0 || nWritten > m_nRowSize - nUsed - 1)
                         nWritten = m_nRowSize - nUsed - 1;
                     if (nWritten > 0)
-                        DB_TrimRightSpaces((char*)p, nWritten);
+                        DB_TrimRightSpaces((char*)p, (int)nWritten);
                     nIndicator = nColumnSize;
                 }
-                nUsed += nIndicator;
+                if (nIndicator < 0 || nIndicator > nRemaining)
+                {
+                    nResult = -4;
+                    __leave;
+                }
+                nUsed += (int)nIndicator;
                 p += nIndicator;
                 if (nColumn + 1 <= nColumns && nUsed > m_nRowSize - 1)
                 {
@@ -244,7 +268,7 @@ int CDBQuery::Execute()
             if (m_pTrigger)
             {
                 m_bRowFetched = 1;
-                if (!m_pTrigger->OnTrigger2((DWORD)this, 0))
+                if (!m_pTrigger->OnTrigger2((DWORD_PTR)this, 0))
                 {
                     CDatabase::HandleSQLError(nLastRet, hStmt, DBQUERY_ERROR_TEXT);
                     nResult = 1;

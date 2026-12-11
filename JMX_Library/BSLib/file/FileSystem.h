@@ -86,6 +86,15 @@ public:
                      float* pfRatio);
 };
 
+#ifdef _WIN64
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_cs) == 8);
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_mapOpenFile) == 0x60);
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_mapCachedName) == 0xA0);
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_dwCacheLimit) == 0xE0);
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_IDPool) == 0xF8);
+C_ASSERT(FIELD_OFFSET(CFileSystem, m_bInitialized) == 0x130);
+C_ASSERT(sizeof(CFileSystem) == 0x138);
+#else
 C_ASSERT(FIELD_OFFSET(CFileSystem, m_cs) == 4);
 C_ASSERT(FIELD_OFFSET(CFileSystem, m_mapOpenFile) == 64);
 C_ASSERT(FIELD_OFFSET(CFileSystem, m_mapCachedName) == 104);
@@ -93,3 +102,4 @@ C_ASSERT(FIELD_OFFSET(CFileSystem, m_dwCacheLimit) == 144);
 C_ASSERT(FIELD_OFFSET(CFileSystem, m_IDPool) == 164);
 C_ASSERT(FIELD_OFFSET(CFileSystem, m_bInitialized) == 196);
 C_ASSERT(sizeof(CFileSystem) == 200);
+#endif

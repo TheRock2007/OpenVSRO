@@ -43,7 +43,7 @@ public:
 };
 
 #ifdef JMX_FRAMEWORK_2011
-C_ASSERT(sizeof(CAgentServer) == 0x620);
+C_ASSERT(sizeof(CAgentServer) == (sizeof(void*) == 8 ? 2128 : 0x620));
 #endif
 
 // 0x52ABE0, g_pServerApp.

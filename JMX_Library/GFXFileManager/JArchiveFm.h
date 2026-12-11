@@ -47,7 +47,7 @@ public:
     // sub_99ED70 (archive in eax): a DWORD length, then that many bytes skipped: in the buffer
     // when reading and they are all buffered, else Flush and a seek from the current position
     // (slot 38 of the file manager). The new read position or the seek's result.
-    DWORD SkipBlock();
+    DWORD_PTR SkipBlock();
     // sub_99EDD0 (string in eax, archive in ecx): a DWORD length, the string resized to it (grown
     // with 0 characters) and the characters read into it. Returns the archive.
     CJArchiveFm& ReadString(std::string& str);
@@ -101,7 +101,7 @@ public:
     // only the read position moves; otherwise (or when writing) the buffer is flushed and the
     // file position moves. Returns the new read position (as a number) or the seek's result;
     // the server callers do not read it.
-    DWORD Skip(int nSize)
+    DWORD_PTR Skip(int nSize)
     {
         if (m_bWrite || nSize < 0 || nSize > m_pEnd - m_pCur)
         {
@@ -109,7 +109,7 @@ public:
             return m_pFileManager->Seek(m_hFile, nSize, FILE_CURRENT);
         }
         m_pCur += nSize;
-        return (DWORD)m_pCur;
+        return (DWORD_PTR)m_pCur;
     }
     // sro_client 0x43C440: the buffer flushed, then the file position moved (IFileManager::Seek).
     DWORD Seek(LONG lDistance, DWORD dwMoveMethod)
@@ -136,11 +136,11 @@ public:
     BYTE                m_abBuffer[0x1000]; // +28
 };
 
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pFileManager) == 0x04);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_hFile) == 0x08);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bWrite) == 0x14);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bOwnHandle) == 0x15);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pCur) == 0x20);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pEnd) == 0x24);
-C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_abBuffer) == 0x28);
-C_ASSERT(sizeof(CJArchiveFm) == 0x1028);
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pFileManager) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_hFile) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bWrite) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_bOwnHandle) == (sizeof(void*) == 8 ? 33 : 0x15));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pCur) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_pEnd) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(FIELD_OFFSET(CJArchiveFm, m_abBuffer) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CJArchiveFm) == (sizeof(void*) == 8 ? 4160 : 0x1028));

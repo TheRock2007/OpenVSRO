@@ -24,6 +24,6 @@ public:
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(CPFileManager::CAutoSavePath, m_qwSaved) == 4);
-C_ASSERT(FIELD_OFFSET(CPFileManager::CAutoSavePath, m_pTarget) == 12);
-C_ASSERT(sizeof(CPFileManager::CAutoSavePath) == 0x10);
+C_ASSERT(FIELD_OFFSET(CPFileManager::CAutoSavePath, m_qwSaved) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CPFileManager::CAutoSavePath, m_pTarget) == (sizeof(void*) == 8 ? 16 : 12));
+C_ASSERT(sizeof(CPFileManager::CAutoSavePath) == (sizeof(void*) == 8 ? 24 : 0x10));

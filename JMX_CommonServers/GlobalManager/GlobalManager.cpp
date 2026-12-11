@@ -178,7 +178,7 @@ bool CGlobalManager::RegisterMainProcessTask()
         && g_pBSNet->StartProactorWorkers(GM_TASK_SLAVE, 1, -1, 0, 0, NULL) != FALSE;
 }
 
-int CGlobalManager::OnSecurityDescriptionRow(DWORD dwQuery, DWORD)
+int CGlobalManager::OnSecurityDescriptionRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     DWORD dwTable = pQuery->m_dwParam;

@@ -110,14 +110,14 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, dwFlags) == 0x4);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, pfnLog) == 0x1C);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, Maintainer) == 0x24);
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, aSocket) == 0x44);
+C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, pfnLog) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, Maintainer) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, aSocket) == (sizeof(void*) == 8 ? 80 : 0x44));
 #ifdef JMX_FRAMEWORK_2011
-C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, szMsgPoolName) == 0x94);
-C_ASSERT(sizeof(BSNET_INIT_PARAM) == 0x114);
+C_ASSERT(FIELD_OFFSET(BSNET_INIT_PARAM, szMsgPoolName) == (sizeof(void*) == 8 ? 160 : 0x94));
+C_ASSERT(sizeof(BSNET_INIT_PARAM) == (sizeof(void*) == 8 ? 288 : 0x114));
 #else
-C_ASSERT(sizeof(BSNET_INIT_PARAM) == 0x94);
+C_ASSERT(sizeof(BSNET_INIT_PARAM) == (sizeof(void*) == 8 ? 160 : 0x94));
 #endif
 
 // Bits of the GetStatistics flags.

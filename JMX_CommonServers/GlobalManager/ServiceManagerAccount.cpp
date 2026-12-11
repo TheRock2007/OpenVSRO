@@ -1,3 +1,4 @@
+#include "ServerFramework/CertRecordCodec.h"
 // CServiceManagerProcess: SMC login, the architecture, the content users, the security
 // descriptions, the SMC accounts, articles, punishments and the other queries (0x7001..0x7004,
 // 0x7200..0x7209, 0x7300..0x7307, 0x7400..0x7412, 0x4023, 0x6313).
@@ -194,13 +195,13 @@ void CServiceManagerProcess::OnMsg_7001(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 // 0x7002: the architecture, (massive) 0xB002 with each record list as (BYTE 1, record)...,
 // BYTE 0.
 
-template <class TList>
-static void WriteRecordList(CMassiveMsg* pReply, TList* pList, int nSize)
+template <class T>
+static void WriteRecordList(CMassiveMsg* pReply, std::list<T*>* pList)
 {
-    for (typename TList::iterator it = pList->begin(); it != pList->end(); ++it)
+    for (typename std::list<T*>::iterator it = pList->begin(); it != pList->end(); ++it)
     {
         WriteByte(pReply, 1);
-        pReply->Write(*it, nSize);
+        WriteCertRecord(pReply, **it);
     }
     WriteByte(pReply, 0);
 }
@@ -209,15 +210,15 @@ void CServiceManagerProcess::OnMsg_7002(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 {
     CMassiveMsg* pReply = CMassiveMsg::Alloc(MASSIVE_MODE_WRITE);
     pReply->SetOpcode(0xB002);
-    WriteRecordList(pReply, g_pCertModuleList, sizeof(CERT_MODULE));
-    WriteRecordList(pReply, g_pCertContentList, sizeof(CERT_CONTENT));
-    WriteRecordList(pReply, g_pCertDivisionList, sizeof(CERT_DIVISION));
-    WriteRecordList(pReply, g_pCertFarmList, sizeof(CERT_FARM));
-    WriteRecordList(pReply, g_pCertFarmContentList, sizeof(CERT_FARM_CONTENT));
-    WriteRecordList(pReply, g_pCertShardList, sizeof(CERT_SHARD));
-    WriteRecordList(pReply, g_pCertMachineList, sizeof(CERT_MACHINE));
-    WriteRecordList(pReply, g_pServerBodyList, sizeof(SERVER_BODY));
-    WriteRecordList(pReply, g_pServerCordList, sizeof(SERVER_CORD));
+    WriteRecordList(pReply, g_pCertModuleList);
+    WriteRecordList(pReply, g_pCertContentList);
+    WriteRecordList(pReply, g_pCertDivisionList);
+    WriteRecordList(pReply, g_pCertFarmList);
+    WriteRecordList(pReply, g_pCertFarmContentList);
+    WriteRecordList(pReply, g_pCertShardList);
+    WriteRecordList(pReply, g_pCertMachineList);
+    WriteRecordList(pReply, g_pServerBodyList);
+    WriteRecordList(pReply, g_pServerCordList);
     pReply->SendTo(pMsg->m_dwSessionID, FALSE);
 }
 
@@ -281,7 +282,7 @@ void CServiceManagerProcess::OnMsg_7201(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     pParam->dw8 = pUser->dwJID;
     pParam->wBodyID = pUser->wAgentBodyID;
     if (!RelayMsgToBody_6008(TaskProcess(m_pTask), pRelay, pUser->wAgentBodyID, 0, 0,
-                             (DWORD)pParam))
+                             SMRelay_Context(pParam)))
     {
         CMsg* pReply = NewMsg(0xB201);
         WriteByte(pReply, 2);
@@ -294,7 +295,8 @@ void CServiceManagerProcess::OnMsg_7201(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 // The AgentServer's answer {BYTE result}: 2 means the user was logged out (unregistered here).
 void CServiceManagerProcess::OnMsg_A20D(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
 {
-    sSMDefault_RelayMsg_Param* pParam = (sSMDefault_RelayMsg_Param*)dwContext;
+    sSMDefault_RelayMsg_Param* pParam = SMRelay_FromContext(dwContext);
+    if (!pParam) return;
     CMsg* pReply = NewMsg(0xB201);
     BYTE byResult;
     *pMsg >> byResult;
@@ -768,7 +770,7 @@ void CServiceManagerProcess::OnMsg_7411(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     query.m_nBufferSize = 4;
     query.m_nRowSize = 4;
     query.m_nSession = 1;
-    query.m_dwParam = (DWORD)pReply;
+    query.m_dwParam = (DWORD_PTR)pReply;
     query.m_pTrigger = &trigger;
     // The account name goes into the SQL text with its quotes doubled.
     std::string strSqlID;
@@ -819,7 +821,7 @@ void CServiceManagerProcess::OnMsg_7411(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     SendAndRelease(pMsg->m_dwSessionID, pReply);
 }
 
-int CServiceManagerProcess::OnUserJIDRow(DWORD dwQuery, DWORD)
+int CServiceManagerProcess::OnUserJIDRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     if (pQuery->m_bRowFetched)
@@ -873,7 +875,7 @@ void CServiceManagerProcess::OnMsg_4023(CMsg*, DWORD, DWORD, CMassiveMsg* pMassi
     pParam->dwSessionID = pMassive->m_dw36;
     pParam->dw8 = 0x4023;
     pParam->wBodyID = wBodyID;
-    if (!RelayMassiveMsgToBody_6008(pRelay, TaskProcess(m_pTask), wBodyID, 0, 0, (DWORD)pParam))
+    if (!RelayMassiveMsgToBody_6008(pRelay, TaskProcess(m_pTask), wBodyID, 0, 0, SMRelay_Context(pParam)))
     {
         CMsg* pReply = NewMsg(0x8023);
         WriteByte(pReply, 0);
@@ -884,7 +886,8 @@ void CServiceManagerProcess::OnMsg_4023(CMsg*, DWORD, DWORD, CMassiveMsg* pMassi
 
 void CServiceManagerProcess::OnMsg_8023(CMsg*, DWORD, DWORD dwContext, CMassiveMsg*)
 {
-    sSMDefault_RelayMsg_Param* pParam = (sSMDefault_RelayMsg_Param*)dwContext;
+    sSMDefault_RelayMsg_Param* pParam = SMRelay_FromContext(dwContext);
+    if (!pParam) return;
     // Without context the original called through a NULL object; there is no SMC to answer.
     if (!pParam)
         return;

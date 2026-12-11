@@ -68,20 +68,20 @@ C_ASSERT(sizeof(SCHEDULE_DATA) == 0x913);
 // A period of a schedule (ScheduleEntry in the analysis).
 struct sSchedulePeriod
 {
+    sSchedulePeriod() : dwScheduleID(0), tBegin(0), tEnd(0) {}
     DWORD       dwScheduleID;   // +00
     __time32_t  tBegin;         // +04
     __time32_t  tEnd;           // +08
     std::string strName;        // +0C
 };
 
-C_ASSERT(sizeof(sSchedulePeriod) == 0x28);
+C_ASSERT(sizeof(sSchedulePeriod) == (sizeof(void*) == 8 ? 0x30 : 0x28));
 
-// BUG(FW11-023): the original clears periods, events and job infos after constructing them;
-// the string loses its capacity and the next short name it gets is a lost allocation.
+// Reset scalars and strings through their constructors; byte clearing corrupts std::string.
 template <class T>
 inline void ZeroScheduleStruct(T& value)
 {
-    memset(&value, 0, sizeof(value));
+    value = T();
 }
 
 // ISchedule (vftable 0x79ab78): the rule base class. Not a virtual destructor, like the
@@ -123,9 +123,9 @@ public:
     SCHEDULE_DATA   m_Data;     // +030
 };
 
-C_ASSERT(FIELD_OFFSET(ISchedule, m_Period) == 0x08);
-C_ASSERT(FIELD_OFFSET(ISchedule, m_Data) == 0x30);
-C_ASSERT(sizeof(ISchedule) == 0x944);
+C_ASSERT(FIELD_OFFSET(ISchedule, m_Period) == (sizeof(void*) == 8 ? 0x10 : 0x08));
+C_ASSERT(FIELD_OFFSET(ISchedule, m_Data) == (sizeof(void*) == 8 ? 0x40 : 0x30));
+C_ASSERT(sizeof(ISchedule) == (sizeof(void*) == 8 ? 0x958 : 0x944));
 
 // Every day at byHour:byMinute:bySecond.
 class CSchedule_Everydays : public ISchedule

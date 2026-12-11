@@ -175,7 +175,7 @@ public:
     bool    m_bPositive;    // +10 sign of the last ReadInt
 };
 
-C_ASSERT(sizeof(CStringProcess) == 0x14);
+C_ASSERT(sizeof(CStringProcess) == (sizeof(void*) == 8 ? 0x20 : 0x14));
 
 // Splits a text buffer into lines in place (no vftable; the name is not known).
 class CStringLineReader
@@ -214,9 +214,9 @@ public:
     BOOL            m_bSkipBlanks;      // +38 NextNonEmptyLine ignores leading blanks
 };
 
-C_ASSERT(FIELD_OFFSET(CStringLineReader, m_Line) == 0x14);
-C_ASSERT(FIELD_OFFSET(CStringLineReader, m_bEnd) == 0x28);
-C_ASSERT(sizeof(CStringLineReader) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CStringLineReader, m_Line) == (sizeof(void*) == 8 ? 0x20 : 0x14));
+C_ASSERT(FIELD_OFFSET(CStringLineReader, m_bEnd) == (sizeof(void*) == 8 ? 0x40 : 0x28));
+C_ASSERT(sizeof(CStringLineReader) == (sizeof(void*) == 8 ? 0x58 : 0x3C));
 
 // Lower-cases A..Z of a multibyte string into *pstrOut, double-byte characters as they are.
 void String_ToLowerMbcs(const char* psz, std::string* pstrOut);                // 0x6df010
@@ -327,8 +327,16 @@ public:
     StringCheckWordMap                  m_mapForbiddenWord[4];      // +2048
 };
 
+#if defined(_WIN64) && !defined(SRO_CLIENT)
+C_ASSERT(sizeof(CStringCheck::CWordList) == 0x18);
+C_ASSERT(FIELD_OFFSET(CStringCheck, m_byCharTable) == 0x24);
+C_ASSERT(FIELD_OFFSET(CStringCheck, m_listForbiddenPart) == 0x2028);
+C_ASSERT(FIELD_OFFSET(CStringCheck, m_mapForbiddenWord) == 0x2068);
+C_ASSERT(sizeof(CStringCheck) == 0x2168);
+#else
 C_ASSERT(sizeof(CStringCheck::CWordList) == 0x10);
 C_ASSERT(FIELD_OFFSET(CStringCheck, m_byCharTable) == 0x18);
 C_ASSERT(FIELD_OFFSET(CStringCheck, m_listForbiddenPart) == 0x2018);
 C_ASSERT(FIELD_OFFSET(CStringCheck, m_mapForbiddenWord) == 0x2048);
 C_ASSERT(sizeof(CStringCheck) == 0x20E8);
+#endif

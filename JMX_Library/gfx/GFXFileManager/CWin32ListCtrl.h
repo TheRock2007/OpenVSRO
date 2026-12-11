@@ -76,11 +76,11 @@ public:
     SListCellStyle  m_styleClickedRow;  // +50 the other cells of the clicked row
 };
 
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_hDlg) == 4);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_wId) == 0xC);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_pRow) == 0x10);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleNormal) == 0x18);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_nClickedItem) == 0x30);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleClickedCell) == 0x38);
-C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleClickedRow) == 0x50);
-C_ASSERT(sizeof(CWin32ListCtrl) == 0x68);
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_hDlg) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_wId) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_pRow) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleNormal) == (sizeof(void*) == 8 ? 48 : 0x18));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_nClickedItem) == (sizeof(void*) == 8 ? 80 : 0x30));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleClickedCell) == (sizeof(void*) == 8 ? 88 : 0x38));
+C_ASSERT(FIELD_OFFSET(CWin32ListCtrl, m_styleClickedRow) == (sizeof(void*) == 8 ? 120 : 0x50));
+C_ASSERT(sizeof(CWin32ListCtrl) == (sizeof(void*) == 8 ? 152 : 0x68));

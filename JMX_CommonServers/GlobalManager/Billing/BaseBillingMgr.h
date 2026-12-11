@@ -73,9 +73,9 @@ struct ALPHEGA_TIMER_DESC
 };
 #pragma pack(pop)
 
-C_ASSERT(sizeof(ALPHEGA_NET_INIT) == 8);
+C_ASSERT(sizeof(ALPHEGA_NET_INIT) == (sizeof(void*) == 8 ? 12 : 8));
 C_ASSERT(sizeof(ALPHEGA_NET_UNIT) == 0x1C);
-C_ASSERT(sizeof(ALPHEGA_TIMER_INIT) == 8);
+C_ASSERT(sizeof(ALPHEGA_TIMER_INIT) == (sizeof(void*) == 8 ? 12 : 8));
 C_ASSERT(sizeof(ALPHEGA_TIMER_DESC) == 0xC);
 
 struct IAlphegaNet : public IUnknown
@@ -192,8 +192,8 @@ public:
 };
 
 C_ASSERT(FIELD_OFFSET(CBillingPacket, m_wReadPos) == 0x1000);
-C_ASSERT(FIELD_OFFSET(CBillingPacket, m_pwOpcode) == 0x1008);
-C_ASSERT(sizeof(CBillingPacket) == 0x100C);
+C_ASSERT(FIELD_OFFSET(CBillingPacket, m_pwOpcode) == (sizeof(void*) == 8 ? 4112 : 0x1008));
+C_ASSERT(sizeof(CBillingPacket) == (sizeof(void*) == 8 ? 4120 : 0x100C));
 
 // sub_451BA0: "BillingMgr- %s" of the formatted text (1024 characters) through LogPrintf.
 void BillingMgr_Log(DWORD dwLevel, const char* pszFormat, ...);
@@ -299,11 +299,11 @@ public:
     DWORD               m_dw80044;              // +80044
 };
 
-C_ASSERT(sizeof(PFN_BILLING_HANDLER) == 8);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pINet) == 8);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pOwner) == 0x18);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_dwTimerIndex) == 0x28);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_aHandler) == 0x38);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_szAddress) == 0x80030);
-C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_wPort) == 0x80040);
-C_ASSERT(sizeof(CBaseBillingMgr) == 0x80048);
+C_ASSERT(sizeof(PFN_BILLING_HANDLER) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pINet) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_pOwner) == (sizeof(void*) == 8 ? 48 : 0x18));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_dwTimerIndex) == (sizeof(void*) == 8 ? 68 : 0x28));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_aHandler) == (sizeof(void*) == 8 ? 88 : 0x38));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_szAddress) == (sizeof(void*) == 8 ? 1048648 : 0x80030));
+C_ASSERT(FIELD_OFFSET(CBaseBillingMgr, m_wPort) == (sizeof(void*) == 8 ? 1048664 : 0x80040));
+C_ASSERT(sizeof(CBaseBillingMgr) == (sizeof(void*) == 8 ? 1048672 : 0x80048));

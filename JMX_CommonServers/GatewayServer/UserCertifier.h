@@ -77,11 +77,11 @@ public:
     DWORD           m_dwCertifyElapsed; // +34
 };
 
-C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_pCertParam) == 0x20);
-C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_wShardID) == 0x28);
-C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_nResult) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_dwCertifyElapsed) == 0x34);
-C_ASSERT(sizeof(CUserCertifier_OverlapJob) == 0x38);
+C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_pCertParam) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_wShardID) == (sizeof(void*) == 8 ? 60 : 0x28));
+C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_nResult) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CUserCertifier_OverlapJob, m_dwCertifyElapsed) == (sizeof(void*) == 8 ? 72 : 0x34));
+C_ASSERT(sizeof(CUserCertifier_OverlapJob) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 // 0x53B318 and 0x53B358: the job and record pools (500 per block, single threaded: both are
 // only used by the main process).

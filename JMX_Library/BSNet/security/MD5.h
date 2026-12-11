@@ -60,9 +60,9 @@ public:
     const char* m_pszInput;         // +56
 };
 
-C_ASSERT(FIELD_OFFSET(CMD5, m_bValid) == 4);
-C_ASSERT(FIELD_OFFSET(CMD5, m_Digest) == 5);
-C_ASSERT(FIELD_OFFSET(CMD5, m_szHexDigest) == 21);
-C_ASSERT(FIELD_OFFSET(CMD5, m_pszInput) == 56);
-C_ASSERT(sizeof(CMD5) == 60);
+C_ASSERT(FIELD_OFFSET(CMD5, m_bValid) == sizeof(void*));
+C_ASSERT(FIELD_OFFSET(CMD5, m_Digest) == sizeof(void*) + 1);
+C_ASSERT(FIELD_OFFSET(CMD5, m_szHexDigest) == sizeof(void*) + 17);
+C_ASSERT(FIELD_OFFSET(CMD5, m_pszInput) == (sizeof(void*) == 8 ? 64 : 56));
+C_ASSERT(sizeof(CMD5) == (sizeof(void*) == 8 ? 72 : 60));
 C_ASSERT(sizeof(CMD5::CONTEXT) == 0x58);

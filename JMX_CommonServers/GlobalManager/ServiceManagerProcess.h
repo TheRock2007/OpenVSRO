@@ -50,12 +50,12 @@ struct sServiceManagerUser
     BYTE            bInUse;         // +45  set by ServiceManagerUserPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strID) == 0x08);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strPassword) == 0x24);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, dwSessionID) == 0x40);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bySecurity) == 0x44);
-C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bInUse) == 0x45);
-C_ASSERT(sizeof(sServiceManagerUser) == 0x48);
+C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strID) == (sizeof(void*) == 8 ? 16 : 0x08));
+C_ASSERT(FIELD_OFFSET(sServiceManagerUser, strPassword) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(sServiceManagerUser, dwSessionID) == (sizeof(void*) == 8 ? 80 : 0x40));
+C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bySecurity) == (sizeof(void*) == 8 ? 84 : 0x44));
+C_ASSERT(FIELD_OFFSET(sServiceManagerUser, bInUse) == (sizeof(void*) == 8 ? 85 : 0x45));
+C_ASSERT(sizeof(sServiceManagerUser) == (sizeof(void*) == 8 ? 88 : 0x48));
 
 // Context of a relayed SMC request (0x10 bytes, g_SMRelayParamPool): who asked and about what.
 struct sSMDefault_RelayMsg_Param
@@ -75,9 +75,9 @@ struct sSMDefault_RelayMsg_Param
     BYTE    bInUse;         // +E   set by SMRelayParamPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, wBodyID) == 0x0C);
-C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, bInUse) == 0x0E);
-C_ASSERT(sizeof(sSMDefault_RelayMsg_Param) == 0x10);
+C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, wBodyID) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(sSMDefault_RelayMsg_Param, bInUse) == (sizeof(void*) == 8 ? 18 : 0x0E));
+C_ASSERT(sizeof(sSMDefault_RelayMsg_Param) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // A DownloadServer that gets an uploaded patch (value of m_mapPatchTarget, by session).
 struct SM_PATCH_TARGET
@@ -89,7 +89,7 @@ struct SM_PATCH_TARGET
     BYTE            bB;             // +B
 };
 
-C_ASSERT(sizeof(SM_PATCH_TARGET) == 12);
+C_ASSERT(sizeof(SM_PATCH_TARGET) == (sizeof(void*) == 8 ? 16 : 12));
 
 #pragma pack(push, 1)
 // An SMC account as sent with 0x7401 / 0x7403 (0x206 bytes).
@@ -120,7 +120,7 @@ typedef std::map<DWORD, SM_PATCH_TARGET>        SMPatchTargetMap;
 // pMassive for massive messages); answers carry their sSMDefault_RelayMsg_Param as dwContext.
 typedef void (CServiceManagerProcess::*PFN_SM_HANDLER)(CMsg* pMsg, DWORD dwRelayID,
                                                         DWORD dwContext, CMassiveMsg* pMassive);
-C_ASSERT(sizeof(PFN_SM_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_SM_HANDLER) == sizeof(void*));
 
 class CServiceManagerProcess
 {
@@ -143,7 +143,7 @@ public:
     bool OnUnhandledAnswer(CMsg* pMsg, CMassiveMsg* pMassive, sSMDefault_RelayMsg_Param* pParam);
     // sub_444050 (CGlobalManagerMainProcess::vf17): a request relayed for an SMC failed; the
     // SMC gets the failure answer of its request.
-    static void OnRelayFailed(WORD wOpcode, sSMDefault_RelayMsg_Param* pParam);
+    static void OnRelayFailed(WORD wOpcode, DWORD context);
     // sub_4444D0 (CGlobalManagerMainProcess::vf44): an SMC session was closed.
     void OnSessionClosed(DWORD dwSessionID);
     // sub_445BB0 (CGlobalManagerMainProcess::vf47): a DownloadServer received a patch file.
@@ -240,8 +240,8 @@ public:
     void OnMsg_8023(CMsg*, DWORD, DWORD, CMassiveMsg*);     // 0x44AB40
 
     // Row triggers of the queries (CClassTrigger targets).
-    int OnShardServiceRow(DWORD dwQuery, DWORD dwUnused);   // 0x44A320
-    int OnUserJIDRow(DWORD dwQuery, DWORD dwUnused);        // 0x44A660
+    int OnShardServiceRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);   // 0x44A320
+    int OnUserJIDRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);        // 0x44A660
 
     // The SMC log (ServiceManagerLog.cpp): every line is an SMLog job.
     void WriteLog(DWORD dwSessionID, BYTE byType, const char* pszFormat, ...);     // 0x450CA0
@@ -268,19 +268,19 @@ public:
     PFN_SM_HANDLER      m_aHandler[0xFFFF];     // +194
 };
 
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapUser) == 0x4);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPatchUploading) == 0x10);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pPatchUser) == 0x18);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_PatchModule) == 0x1C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_wPatchFileCount) == 0x168);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapPatchTarget) == 0x16C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPreparingPatch) == 0x178);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_dwPrepareSession) == 0x17C);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_byPrepareModule) == 0x180);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_setPrepareBody) == 0x184);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pTask) == 0x190);
-C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_aHandler) == 0x194);
-C_ASSERT(sizeof(CServiceManagerProcess) == 0x40190);
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapUser) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPatchUploading) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pPatchUser) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_PatchModule) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_wPatchFileCount) == (sizeof(void*) == 8 ? 372 : 0x168));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_mapPatchTarget) == (sizeof(void*) == 8 ? 376 : 0x16C));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_bPreparingPatch) == (sizeof(void*) == 8 ? 392 : 0x178));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_dwPrepareSession) == (sizeof(void*) == 8 ? 396 : 0x17C));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_byPrepareModule) == (sizeof(void*) == 8 ? 400 : 0x180));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_setPrepareBody) == (sizeof(void*) == 8 ? 408 : 0x184));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_pTask) == (sizeof(void*) == 8 ? 424 : 0x190));
+C_ASSERT(FIELD_OFFSET(CServiceManagerProcess, m_aHandler) == (sizeof(void*) == 8 ? 432 : 0x194));
+C_ASSERT(sizeof(CServiceManagerProcess) == (sizeof(void*) == 8 ? 524712 : 0x40190));
 
 // 0x59AF70 / 0x59A9D8: the pools (500 objects per block).
 extern CChunkAllocatorST<sServiceManagerUser> g_ServiceManagerUserPool;
@@ -289,6 +289,8 @@ extern CChunkAllocatorST<sSMDefault_RelayMsg_Param> g_SMRelayParamPool;
 // sServiceManagerUser_PoolAlloc_442E50 / sub_424D80: an object from the pool, marked as in use.
 sServiceManagerUser* ServiceManagerUserPool_Alloc();
 sSMDefault_RelayMsg_Param* SMRelayParamPool_Alloc();
+DWORD SMRelay_Context(sSMDefault_RelayMsg_Param* parameter);
+sSMDefault_RelayMsg_Param* SMRelay_FromContext(DWORD context);
 
 // sub_442C90 (COverlapJob_PunishmentJob::vf06): "%d-%02d-%02d %02d:%02d:%02d" of the time
 // into the string (asserts when it does not fit 260 characters).

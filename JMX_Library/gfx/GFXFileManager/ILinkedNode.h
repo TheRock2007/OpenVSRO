@@ -35,7 +35,7 @@ public:
     ILinkedNode*    m_pNext;    // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pszName) == 4);
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pOwner) == 0x14);
-C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pNext) == 0x1C);
-C_ASSERT(sizeof(ILinkedNode) == 0x20);
+C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pszName) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pOwner) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(FIELD_OFFSET(ILinkedNode, m_pNext) == (sizeof(void*) == 8 ? 48 : 0x1C));
+C_ASSERT(sizeof(ILinkedNode) == (sizeof(void*) == 8 ? 56 : 0x20));

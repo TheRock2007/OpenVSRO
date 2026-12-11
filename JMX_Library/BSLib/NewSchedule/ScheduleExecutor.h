@@ -40,8 +40,8 @@ public:
     IScheduleJob*   m_pInstance;    // +6C the running copy (application)
 };
 
-C_ASSERT(FIELD_OFFSET(IScheduleJob, m_strDefine) == 0x50);
-C_ASSERT(sizeof(IScheduleJob) == 0x70);
+C_ASSERT(FIELD_OFFSET(IScheduleJob, m_strDefine) == (sizeof(void*) == 8 ? 0x60 : 0x50));
+C_ASSERT(sizeof(IScheduleJob) == (sizeof(void*) == 8 ? 0x88 : 0x70));
 
 typedef std::list<IScheduleJob*> ScheduleJobList;
 
@@ -78,7 +78,7 @@ public:
     ScheduleJobList*                m_pJobList;     // +10
 };
 
-C_ASSERT(FIELD_OFFSET(CScheduleExecutor, m_pJobList) == 0x10);
-C_ASSERT(sizeof(CScheduleExecutor) == 0x14);
+C_ASSERT(FIELD_OFFSET(CScheduleExecutor, m_pJobList) == (sizeof(void*) == 8 ? 0x18 : 0x10));
+C_ASSERT(sizeof(CScheduleExecutor) == (sizeof(void*) == 8 ? 0x20 : 0x14));
 
 } // namespace NewSchedule

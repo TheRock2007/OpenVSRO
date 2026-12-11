@@ -70,16 +70,16 @@ struct sUser
     BYTE            bInUse;             // +18C set by UserPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(sUser, dwSessionID) == 0x4);
-C_ASSERT(FIELD_OFFSET(sUser, wHomeBodyID) == 0xE);
-C_ASSERT(FIELD_OFFSET(sUser, dwIP) == 0x14);
-C_ASSERT(FIELD_OFFSET(sUser, strID) == 0x1C);
-C_ASSERT(FIELD_OFFSET(sUser, dwMacLow) == 0x38);
-C_ASSERT(FIELD_OFFSET(sUser, dwRecvCount) == 0x40);
-C_ASSERT(FIELD_OFFSET(sUser, abXTrapSession) == 0x48);
-C_ASSERT(FIELD_OFFSET(sUser, dwXTrapTick) == 0x188);
-C_ASSERT(FIELD_OFFSET(sUser, bInUse) == 0x18C);
-C_ASSERT(sizeof(sUser) == 0x190);
+C_ASSERT(FIELD_OFFSET(sUser, dwSessionID) == (sizeof(void*) == 8 ? 8 : 0x4));
+C_ASSERT(FIELD_OFFSET(sUser, wHomeBodyID) == (sizeof(void*) == 8 ? 18 : 0xE));
+C_ASSERT(FIELD_OFFSET(sUser, dwIP) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(sUser, strID) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(sUser, dwMacLow) == (sizeof(void*) == 8 ? 64 : 0x38));
+C_ASSERT(FIELD_OFFSET(sUser, dwRecvCount) == (sizeof(void*) == 8 ? 72 : 0x40));
+C_ASSERT(FIELD_OFFSET(sUser, abXTrapSession) == (sizeof(void*) == 8 ? 80 : 0x48));
+C_ASSERT(FIELD_OFFSET(sUser, dwXTrapTick) == (sizeof(void*) == 8 ? 400 : 0x188));
+C_ASSERT(FIELD_OFFSET(sUser, bInUse) == (sizeof(void*) == 8 ? 404 : 0x18C));
+C_ASSERT(sizeof(sUser) == (sizeof(void*) == 8 ? 408 : 0x190));
 
 // 0x56B310: the user objects (500 per block).
 extern CChunkAllocatorST<sUser> g_UserPool;
@@ -126,7 +126,7 @@ public:
     DWORD           m_dwTrafficPeriod;      // +18  ms
 };
 
-C_ASSERT(FIELD_OFFSET(CUserManager, m_bTrafficFilter) == 0x10);
-C_ASSERT(sizeof(CUserManager) == 0x1C);
+C_ASSERT(FIELD_OFFSET(CUserManager, m_bTrafficFilter) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(sizeof(CUserManager) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 extern CUserManager g_UserManager;

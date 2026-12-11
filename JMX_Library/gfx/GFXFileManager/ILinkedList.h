@@ -39,6 +39,6 @@ public:
     DWORD           m_dw10;     // +10
 };
 
-C_ASSERT(FIELD_OFFSET(ILinkedList, m_pHead) == 8);
-C_ASSERT(FIELD_OFFSET(ILinkedList, m_dw10) == 0x10);
-C_ASSERT(sizeof(ILinkedList) == 0x14);
+C_ASSERT(FIELD_OFFSET(ILinkedList, m_pHead) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(ILinkedList, m_dw10) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(sizeof(ILinkedList) == (sizeof(void*) == 8 ? 40 : 0x14));

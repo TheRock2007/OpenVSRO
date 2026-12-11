@@ -151,17 +151,17 @@ public:
     static BOOL PostQuit();
 };
 
-C_ASSERT(FIELD_OFFSET(CServerApp, m_strFileTransDir) == 8);
-C_ASSERT(FIELD_OFFSET(CServerApp, m_EngineParam) == 0x28);
+C_ASSERT(FIELD_OFFSET(CServerApp, m_strFileTransDir) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CServerApp, m_EngineParam) == (sizeof(void*) == 8 ? 56 : 0x28));
 #ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x430640 (instance 0x52ABE0): the engine parameters are 0x114 bytes.
-C_ASSERT(FIELD_OFFSET(CServerApp, m_nPendingState) == 0x13C);
-C_ASSERT(FIELD_OFFSET(CServerApp, m_NetEngine) == 0x140);
-C_ASSERT(sizeof(CServerApp) == 0x620);
+C_ASSERT(FIELD_OFFSET(CServerApp, m_nPendingState) == (sizeof(void*) == 8 ? 344 : 0x13C));
+C_ASSERT(FIELD_OFFSET(CServerApp, m_NetEngine) == (sizeof(void*) == 8 ? 352 : 0x140));
+C_ASSERT(sizeof(CServerApp) == (sizeof(void*) == 8 ? 2128 : 0x620));
 #else
-C_ASSERT(FIELD_OFFSET(CServerApp, m_nPendingState) == 0xBC);
-C_ASSERT(FIELD_OFFSET(CServerApp, m_NetEngine) == 0xC0);
-C_ASSERT(sizeof(CServerApp) == 0x494);
+C_ASSERT(FIELD_OFFSET(CServerApp, m_nPendingState) == (sizeof(void*) == 8 ? 216 : 0xBC));
+C_ASSERT(FIELD_OFFSET(CServerApp, m_NetEngine) == (sizeof(void*) == 8 ? 224 : 0xC0));
+C_ASSERT(sizeof(CServerApp) == (sizeof(void*) == 8 ? 1712 : 0x494));
 #endif
 
 } // namespace ServerFramework

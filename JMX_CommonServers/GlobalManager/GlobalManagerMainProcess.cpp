@@ -269,7 +269,7 @@ void CGlobalManagerMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
         LogPrintf(0x1000000, "IBUV Ack[%d] Relay failed!", wOpcode);
         return;
     }
-    CServiceManagerProcess::OnRelayFailed(wOpcode, (sSMDefault_RelayMsg_Param*)dwContext);
+    CServiceManagerProcess::OnRelayFailed(wOpcode, dwContext);
 }
 
 void CGlobalManagerMainProcess::OnCordEstablished(SERVER_CORD*, SERVER_BODY* pPeer)

@@ -32,13 +32,13 @@ public:
     FM_FILE_DIALOG  m_param;                // +27C 0x1003B63C copy of the caller's block
 };
 
-C_ASSERT(FIELD_OFFSET(CFMFile, m_pFM) == 0x68);
-C_ASSERT(FIELD_OFFSET(CFMFile, m_hDialog) == 0x74);
-C_ASSERT(FIELD_OFFSET(CFMFile, m_bOpen) == 0x78);
-C_ASSERT(FIELD_OFFSET(CFMFile, m_szFileName) == 0x7A);
-C_ASSERT(FIELD_OFFSET(CFMFile, m_szDirPath) == 0x17A);
-C_ASSERT(FIELD_OFFSET(CFMFile, m_param) == 0x27C);
-C_ASSERT(sizeof(CFMFile) == 0x294);
+C_ASSERT(FIELD_OFFSET(CFMFile, m_pFM) == (sizeof(void*) == 8 ? 152 : 0x68));
+C_ASSERT(FIELD_OFFSET(CFMFile, m_hDialog) == (sizeof(void*) == 8 ? 168 : 0x74));
+C_ASSERT(FIELD_OFFSET(CFMFile, m_bOpen) == (sizeof(void*) == 8 ? 176 : 0x78));
+C_ASSERT(FIELD_OFFSET(CFMFile, m_szFileName) == (sizeof(void*) == 8 ? 178 : 0x7A));
+C_ASSERT(FIELD_OFFSET(CFMFile, m_szDirPath) == (sizeof(void*) == 8 ? 434 : 0x17A));
+C_ASSERT(FIELD_OFFSET(CFMFile, m_param) == (sizeof(void*) == 8 ? 696 : 0x27C));
+C_ASSERT(sizeof(CFMFile) == (sizeof(void*) == 8 ? 744 : 0x294));
 
 // 0x1003B3C0 (constructed by the CRT initializer 0x10031069, destroyed through atexit 0x1003107F).
 extern CFMFile g_FMFile;

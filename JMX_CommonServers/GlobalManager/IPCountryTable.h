@@ -120,14 +120,14 @@ public:
     DWORD               m_dw105C;               // +105C
 };
 
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_szLine) == 0xC);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_hRIRFile) == 0x100C);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_liRIRSize) == 0x1018);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_nASNCount) == 0x1028);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_mapBlock) == 0x1034);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_mapCountryName) == 0x1040);
-C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_vecSummaryType) == 0x104C);
-C_ASSERT(sizeof(CIPCountryTable) == 0x1060);
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_szLine) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_hRIRFile) == (sizeof(void*) == 8 ? 4120 : 0x100C));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_liRIRSize) == (sizeof(void*) == 8 ? 4144 : 0x1018));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_nASNCount) == (sizeof(void*) == 8 ? 4160 : 0x1028));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_mapBlock) == (sizeof(void*) == 8 ? 4176 : 0x1034));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_mapCountryName) == (sizeof(void*) == 8 ? 4192 : 0x1040));
+C_ASSERT(FIELD_OFFSET(CIPCountryTable, m_vecSummaryType) == (sizeof(void*) == 8 ? 4208 : 0x104C));
+C_ASSERT(sizeof(CIPCountryTable) == (sizeof(void*) == 8 ? 4240 : 0x1060));
 
 // 0x558C9C
 extern CIPCountryTable* g_pIPCountryTable;

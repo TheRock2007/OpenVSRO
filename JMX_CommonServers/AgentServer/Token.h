@@ -43,12 +43,12 @@ public:
     DWORD           m_dw54;             // +54
 };
 
-C_ASSERT(FIELD_OFFSET(CToken, m_strID) == 0xC);
-C_ASSERT(FIELD_OFFSET(CToken, m_strPassword) == 0x28);
-C_ASSERT(FIELD_OFFSET(CToken, m_dwJID) == 0x44);
-C_ASSERT(FIELD_OFFSET(CToken, m_dwCreateTick) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CToken, m_dw54) == 0x54);
-C_ASSERT(sizeof(CToken) == 0x58);
+C_ASSERT(FIELD_OFFSET(CToken, m_strID) == (sizeof(void*) == 8 ? 16 : 0xC));
+C_ASSERT(FIELD_OFFSET(CToken, m_strPassword) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(FIELD_OFFSET(CToken, m_dwJID) == (sizeof(void*) == 8 ? 80 : 0x44));
+C_ASSERT(FIELD_OFFSET(CToken, m_dwCreateTick) == (sizeof(void*) == 8 ? 88 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CToken, m_dw54) == (sizeof(void*) == 8 ? 96 : 0x54));
+C_ASSERT(sizeof(CToken) == (sizeof(void*) == 8 ? 104 : 0x58));
 
 // 0x56B2D4: the token IDs (the same ID pool class as the framework's overlap job IDs).
 extern ServerFramework::COverlapJobIDPool g_TokenIDPool;
@@ -83,6 +83,6 @@ public:
     AgentTokenMap   m_mapToken;         // +4
 };
 
-C_ASSERT(sizeof(CTokenManager) == 0x10);
+C_ASSERT(sizeof(CTokenManager) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 extern CTokenManager g_TokenManager;

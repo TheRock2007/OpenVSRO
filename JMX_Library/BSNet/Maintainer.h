@@ -71,9 +71,9 @@ public:
 };
 
 typedef CScheduledCallbacker<CMaintainer, DWORD> MaintainerScheduler;
-C_ASSERT(sizeof(MaintainerScheduler::SCHEDULE) == 16);
-C_ASSERT(sizeof(MaintainerScheduler) == 0x14);
-C_ASSERT(FIELD_OFFSET(CMaintainer, m_hEvent) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CMaintainer, m_config) == 0x50);
-C_ASSERT(FIELD_OFFSET(CMaintainer, m_Scheduler) == 0x70);
-C_ASSERT(sizeof(CMaintainer) == 0x84);
+C_ASSERT(sizeof(MaintainerScheduler::SCHEDULE) == (sizeof(void*) == 8 ? 24 : 16));
+C_ASSERT(sizeof(MaintainerScheduler) == (sizeof(void*) == 8 ? 32 : 0x14));
+C_ASSERT(FIELD_OFFSET(CMaintainer, m_hEvent) == (sizeof(void*) == 8 ? 120 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CMaintainer, m_config) == (sizeof(void*) == 8 ? 128 : 0x50));
+C_ASSERT(FIELD_OFFSET(CMaintainer, m_Scheduler) == (sizeof(void*) == 8 ? 160 : 0x70));
+C_ASSERT(sizeof(CMaintainer) == (sizeof(void*) == 8 ? 192 : 0x84));

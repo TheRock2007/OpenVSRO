@@ -25,4 +25,4 @@ public:
     HANDLE  m_hIOCP;    // +0
 };
 
-C_ASSERT(sizeof(CIOCP) == 4);
+C_ASSERT(sizeof(CIOCP) == (sizeof(void*) == 8 ? 8 : 4));

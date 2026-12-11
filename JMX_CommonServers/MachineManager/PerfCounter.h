@@ -32,9 +32,9 @@ struct PERF_COUNTER
 };
 
 C_ASSERT(FIELD_OFFSET(PERF_COUNTER, hCounter) == 8);
-C_ASSERT(FIELD_OFFSET(PERF_COUNTER, lMin) == 0x18);
-C_ASSERT(FIELD_OFFSET(PERF_COUNTER, aRaw) == 0x28);
-C_ASSERT(sizeof(PERF_COUNTER) == 0x348);
+C_ASSERT(FIELD_OFFSET(PERF_COUNTER, lMin) == (sizeof(void*) == 8 ? 28 : 0x18));
+C_ASSERT(FIELD_OFFSET(PERF_COUNTER, aRaw) == (sizeof(void*) == 8 ? 48 : 0x28));
+C_ASSERT(sizeof(PERF_COUNTER) == (sizeof(void*) == 8 ? 848 : 0x348));
 
 // 0x4D08D4: the counter paths by index.
 extern const char* const g_apszPerfCounterPath[2];

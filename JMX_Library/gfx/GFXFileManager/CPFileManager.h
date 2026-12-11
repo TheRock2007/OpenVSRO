@@ -287,28 +287,28 @@ public:
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_blowFish) == 4);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_hFile) == 4176);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_bWritable) == 4180);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_header) == 4182);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_bLocked) == 4438);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_openFiles) == 4439);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_nNextFileId) == 4479);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_lockCache) == 4483);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_freeMap) == 4523);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_cache) == 4535);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwCurDirPos) == 4595);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwIoPos) == 4603);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwFileSize) == 4611);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_pInfo) == 4619);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_bFreeMapDirty) == 4623);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_dwFreeMapTick) == 4627);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_abCopyBuf) == 4631);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnCallback) == 5655);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_hWnd) == 5659);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_szRootDir) == 5663);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnReadObj) == 5923);
-C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnWriteObj) == 5927);
-C_ASSERT(sizeof(CPFileManager) == 0x172B);
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_blowFish) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_hFile) == (sizeof(void*) == 8 ? 4184 : 4176));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_bWritable) == (sizeof(void*) == 8 ? 4192 : 4180));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_header) == (sizeof(void*) == 8 ? 4194 : 4182));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_bLocked) == (sizeof(void*) == 8 ? 4450 : 4438));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_openFiles) == (sizeof(void*) == 8 ? 4451 : 4439));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_nNextFileId) == (sizeof(void*) == 8 ? 4515 : 4479));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_lockCache) == (sizeof(void*) == 8 ? 4519 : 4483));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_freeMap) == (sizeof(void*) == 8 ? 4583 : 4523));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_cache) == (sizeof(void*) == 8 ? 4599 : 4535));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwCurDirPos) == (sizeof(void*) == 8 ? 4695 : 4595));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwIoPos) == (sizeof(void*) == 8 ? 4703 : 4603));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_qwFileSize) == (sizeof(void*) == 8 ? 4711 : 4611));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_pInfo) == (sizeof(void*) == 8 ? 4719 : 4619));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_bFreeMapDirty) == (sizeof(void*) == 8 ? 4727 : 4623));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_dwFreeMapTick) == (sizeof(void*) == 8 ? 4731 : 4627));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_abCopyBuf) == (sizeof(void*) == 8 ? 4735 : 4631));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnCallback) == (sizeof(void*) == 8 ? 5759 : 5655));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_hWnd) == (sizeof(void*) == 8 ? 5767 : 5659));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_szRootDir) == (sizeof(void*) == 8 ? 5775 : 5663));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnReadObj) == (sizeof(void*) == 8 ? 6035 : 5923));
+C_ASSERT(FIELD_OFFSET(CPFileManager, m_pfnWriteObj) == (sizeof(void*) == 8 ? 6043 : 5927));
+C_ASSERT(sizeof(CPFileManager) == (sizeof(void*) == 8 ? 6051 : 0x172B));
 
 #include "CAutoSavePath.h"

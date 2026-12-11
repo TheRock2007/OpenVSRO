@@ -57,9 +57,9 @@ struct CASChatSession
     // CASChatSession_dtor (0x455430) is the string's destruction.
 };
 
-C_ASSERT(FIELD_OFFSET(CASChatSession, wTargetBody) == 0x10);
-C_ASSERT(FIELD_OFFSET(CASChatSession, strText) == 0x18);
-C_ASSERT(sizeof(CASChatSession) == 0x34);
+C_ASSERT(FIELD_OFFSET(CASChatSession, wTargetBody) == (sizeof(void*) == 8 ? 20 : 0x10));
+C_ASSERT(FIELD_OFFSET(CASChatSession, strText) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(sizeof(CASChatSession) == (sizeof(void*) == 8 ? 64 : 0x34));
 
 // CASChat_Helper_40B650: WORD length, then the characters (none for an empty string).
 ServerFramework::CMassiveMsg* CASChat_WriteString(ServerFramework::CMassiveMsg* pMsg,
@@ -113,10 +113,10 @@ public:
     std::map<DWORD, CASChatSession*>        m_mapSession;   // +3C  chat ID -> session
 };
 
-C_ASSERT(FIELD_OFFSET(CCASChatManager, m_pProcess) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CCASChatManager, m_mapOwner) == 0x30);
-C_ASSERT(FIELD_OFFSET(CCASChatManager, m_mapSession) == 0x3C);
-C_ASSERT(sizeof(CCASChatManager) == 0x48);
+C_ASSERT(FIELD_OFFSET(CCASChatManager, m_pProcess) == (sizeof(void*) == 8 ? 64 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CCASChatManager, m_mapOwner) == (sizeof(void*) == 8 ? 72 : 0x30));
+C_ASSERT(FIELD_OFFSET(CCASChatManager, m_mapSession) == (sizeof(void*) == 8 ? 88 : 0x3C));
+C_ASSERT(sizeof(CCASChatManager) == (sizeof(void*) == 8 ? 104 : 0x48));
 
 // 0x59AFD0
 extern CCASChatManager g_CASChatManager;

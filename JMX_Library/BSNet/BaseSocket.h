@@ -18,7 +18,7 @@ struct BS_OVERLAPPED
     DWORD       dwNotPooled;    // +1C  0: a pooled CMsg, handed back to the engine
 };
 
-C_ASSERT(sizeof(BS_OVERLAPPED) == 0x20);
+C_ASSERT(sizeof(BS_OVERLAPPED) == (sizeof(void*) == 8 ? 48 : 0x20));
 
 // I/O types; a socket picks its completion callback with 2 * type + dw18.
 enum
@@ -146,10 +146,10 @@ struct SOCK_OVERLAPPED : public BS_OVERLAPPED
     }
 };
 
-C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, WsaBuf) == 0x24);
-C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, pBuffer) == 0x34);
-C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, pOwner) == 0x40);
-C_ASSERT(sizeof(SOCK_OVERLAPPED) == 0x44);
+C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, WsaBuf) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, pBuffer) == (sizeof(void*) == 8 ? 80 : 0x34));
+C_ASSERT(FIELD_OFFSET(SOCK_OVERLAPPED, pOwner) == (sizeof(void*) == 8 ? 96 : 0x40));
+C_ASSERT(sizeof(SOCK_OVERLAPPED) == (sizeof(void*) == 8 ? 104 : 0x44));
 
 // An I/O block as a socket member: initialised with its type, released with the socket.
 struct CSockIoBlock : public SOCK_OVERLAPPED
@@ -169,7 +169,7 @@ private:
     CSockIoBlock& operator=(const CSockIoBlock&);
 };
 
-C_ASSERT(sizeof(CSockIoBlock) == 0x44);
+C_ASSERT(sizeof(CSockIoBlock) == (sizeof(void*) == 8 ? 104 : 0x44));
 
 // Kind of a socket object (+0x4C).
 enum
@@ -218,11 +218,11 @@ public:
     int                 m_nKind;        // +4C  SOCK_KIND_*; listeners ignore closes of kind 2
 };
 
-C_ASSERT(FIELD_OFFSET(CBaseSocket, m_hSocket) == 4);
-C_ASSERT(FIELD_OFFSET(CBaseSocket, m_nRole) == 8);
-C_ASSERT(FIELD_OFFSET(CBaseSocket, m_cs) == 0x10);
-C_ASSERT(FIELD_OFFSET(CBaseSocket, m_nKind) == 0x4C);
-C_ASSERT(sizeof(CBaseSocket) == 0x50);
+C_ASSERT(FIELD_OFFSET(CBaseSocket, m_hSocket) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CBaseSocket, m_nRole) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CBaseSocket, m_cs) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CBaseSocket, m_nKind) == (sizeof(void*) == 8 ? 112 : 0x4C));
+C_ASSERT(sizeof(CBaseSocket) == (sizeof(void*) == 8 ? 120 : 0x50));
 
 // ReturnConst_1_16: an empty hook of the original (always TRUE). Kept where it is called.
 inline BOOL Sock_Hook()

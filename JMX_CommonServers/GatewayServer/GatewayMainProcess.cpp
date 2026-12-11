@@ -66,6 +66,7 @@ static void WriteResult(CMassiveMsg* pReply, BYTE byResult, BYTE byCode)
 // 0xA102 {2, byCode} to the client of the login, then the login ends.
 static void FailLogin(CERTIFY_PARAM* pParam, BYTE byCode)
 {
+    if (!pParam) return;
     CMsg* pReply = g_pBSNet->AllocMsg(TRUE);
     pReply->SetOpcode(GATEWAY_MSG_LOGIN_ACK);
     BYTE byResult = 2;
@@ -161,7 +162,7 @@ void CGatewayMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
             return;
         }
     }
-    FailLogin((CERTIFY_PARAM*)dwContext, 6);
+    FailLogin(CertParam_FromContext(dwContext), 6);
 }
 
 void CGatewayMainProcess::OnSessionCreated(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
@@ -391,7 +392,7 @@ void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
     BYTE byResult;
     *pMsg >> dwValue;
     *pMsg >> byResult;
-    CERTIFY_PARAM* pParam = (CERTIFY_PARAM*)dwContext;
+    CERTIFY_PARAM* pParam = CertParam_FromContext(dwContext);
     if (!pParam)
         return;
     if (byResult == 1)
@@ -453,7 +454,8 @@ void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 // new image unless the session is closed).
 void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
 {
-    CERTIFY_PARAM* pParam = (CERTIFY_PARAM*)dwContext;
+    CERTIFY_PARAM* pParam = CertParam_FromContext(dwContext);
+    if (!pParam) return;
     std::string strID;
     BYTE byKind;
     BYTE byClose;
@@ -512,7 +514,8 @@ void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 // relayed), or fails with 0xA102 {2, 6} when there is no route.
 void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
 {
-    CERTIFY_PARAM* pParam = (CERTIFY_PARAM*)dwContext;
+    CERTIFY_PARAM* pParam = CertParam_FromContext(dwContext);
+    if (!pParam) return;
     std::string strID;
     *pMsg >> strID;
     if (!(pParam->strID == strID))
@@ -526,7 +529,7 @@ void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
     pLogin->WriteBytes(&pParam->b41, 1);
     pLogin->WriteBytes(&pParam->w26C, 2);
     pLogin->WriteBytes(&pParam->dw270, 4);
-    if (RelayMsgToBody_6008(this, pLogin, pParam->pAgentBody->wID, 0, 0, (DWORD)pParam))
+    if (RelayMsgToBody_6008(this, pLogin, pParam->pAgentBody->wID, 0, 0, CertParam_Context(pParam)))
         return;
 
     CMsg* pReply = g_pBSNet->AllocMsg(TRUE);

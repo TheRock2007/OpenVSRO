@@ -46,9 +46,9 @@ public:
     COLORREF            m_clrLine;      // +100
 };
 
-C_ASSERT(FIELD_OFFSET(CMoniterGraphData, m_listSample) == 68);
-C_ASSERT(FIELD_OFFSET(CMoniterGraphData, m_pCounter) == 92);
-C_ASSERT(sizeof(CMoniterGraphData) == 0x68);
+C_ASSERT(FIELD_OFFSET(CMoniterGraphData, m_listSample) == (sizeof(void*) == 8 ? 72 : 68));
+C_ASSERT(FIELD_OFFSET(CMoniterGraphData, m_pCounter) == (sizeof(void*) == 8 ? 104 : 92));
+C_ASSERT(sizeof(CMoniterGraphData) == (sizeof(void*) == 8 ? 120 : 0x68));
 
 typedef std::map<DWORD, CMoniterGraphData*> MoniterGraphMap;
 
@@ -122,14 +122,14 @@ public:
     int                 m_nNextColor;   // +340
 };
 
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_hFrontDC) == 140);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_clrBack) == 156);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_fMinValue) == 172);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_szValueLabel) == 188);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_bShowLegend) == 316);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_mapGraph) == 324);
-C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_nNextColor) == 340);
-C_ASSERT(sizeof(CServerMoniterView) == 0x158);
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_hFrontDC) == (sizeof(void*) == 8 ? 216 : 140));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_clrBack) == (sizeof(void*) == 8 ? 248 : 156));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_fMinValue) == (sizeof(void*) == 8 ? 264 : 172));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_szValueLabel) == (sizeof(void*) == 8 ? 280 : 188));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_bShowLegend) == (sizeof(void*) == 8 ? 408 : 316));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_mapGraph) == (sizeof(void*) == 8 ? 424 : 324));
+C_ASSERT(FIELD_OFFSET(CServerMoniterView, m_nNextColor) == (sizeof(void*) == 8 ? 444 : 340));
+C_ASSERT(sizeof(CServerMoniterView) == (sizeof(void*) == 8 ? 448 : 0x158));
 
 // Kind of a counter by the high byte of its ID: NULL (0), "OSModule", "NetEngine",
 // "ServerBody", "Unknown" above 3.

@@ -20,8 +20,8 @@ struct ARCH_VIEW_ENTRY
     // with a parent ID; the node gets an overlay icon when it is not zero.
     ARCH_VIEW_ENTRY*                pParent;
 };
-C_ASSERT(FIELD_OFFSET(ARCH_VIEW_ENTRY, listChild) == 24);
-C_ASSERT(sizeof(ARCH_VIEW_ENTRY) == 40);
+C_ASSERT(FIELD_OFFSET(ARCH_VIEW_ENTRY, listChild) == (sizeof(void*) == 8 ? 32 : 24));
+C_ASSERT(sizeof(ARCH_VIEW_ENTRY) == (sizeof(void*) == 8 ? 56 : 40));
 
 typedef std::map<WORD, ARCH_VIEW_ENTRY> ArchViewNodeMap;
 typedef std::map<DWORD, SERVER_CORD*>   ArchViewCordMap;
@@ -133,19 +133,19 @@ public:
     float               m_afZoom[ARCH_VIEW_ZOOM_LEVELS];        // +268
 };
 
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pRoot) == 140);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_mapCord) == 156);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bShowCert) == 184);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nOriginX) == 188);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bPanning) == 204);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pSelected) == 220);
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_ahStateIcon) == 224);
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pRoot) == (sizeof(void*) == 8 ? 216 : 140));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_mapCord) == (sizeof(void*) == 8 ? 240 : 156));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bShowCert) == (sizeof(void*) == 8 ? 272 : 184));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nOriginX) == (sizeof(void*) == 8 ? 276 : 188));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_bPanning) == (sizeof(void*) == 8 ? 292 : 204));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_pSelected) == (sizeof(void*) == 8 ? 320 : 220));
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_ahStateIcon) == (sizeof(void*) == 8 ? 328 : 224));
 #ifdef JMX_FRAMEWORK_2007
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_hOverlayIcon) == 256);
-C_ASSERT(sizeof(CServerArchitectureView) == 0x180);
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_hOverlayIcon) == (sizeof(void*) == 8 ? 392 : 256));
+C_ASSERT(sizeof(CServerArchitectureView) == (sizeof(void*) == 8 ? 528 : 0x180));
 #else
-C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nZoom) == 264);
-C_ASSERT(sizeof(CServerArchitectureView) == 0x184);
+C_ASSERT(FIELD_OFFSET(CServerArchitectureView, m_nZoom) == (sizeof(void*) == 8 ? 408 : 264));
+C_ASSERT(sizeof(CServerArchitectureView) == (sizeof(void*) == 8 ? 536 : 0x184));
 #endif
 
 // Cord drawing style by cord status (0x4F88F0).

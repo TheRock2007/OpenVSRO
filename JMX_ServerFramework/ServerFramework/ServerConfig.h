@@ -43,13 +43,13 @@ struct SERVER_GLOBALS
     std::map<std::string, std::string> mapExtra;    // +2BC 0x53B6BC
 };
 
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szModuleDir) == 0x14C);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwProcessorCount) == 0x264);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szCertificationIP) == 0x268);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, nCertificationPort) == 0x288);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwDebugOptionDebuggerPresent) == 0x294);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, bWritePerfLogToText) == 0x2B8);
-C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, mapExtra) == 0x2BC);
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szModuleDir) == (sizeof(void*) == 8 ? 340 : 0x14C));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwProcessorCount) == (sizeof(void*) == 8 ? 620 : 0x264));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, szCertificationIP) == (sizeof(void*) == 8 ? 624 : 0x268));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, nCertificationPort) == (sizeof(void*) == 8 ? 656 : 0x288));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, dwDebugOptionDebuggerPresent) == (sizeof(void*) == 8 ? 668 : 0x294));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, bWritePerfLogToText) == (sizeof(void*) == 8 ? 704 : 0x2B8));
+C_ASSERT(FIELD_OFFSET(SERVER_GLOBALS, mapExtra) == (sizeof(void*) == 8 ? 712 : 0x2BC));
 
 extern SERVER_GLOBALS g_ServerGlobals;
 

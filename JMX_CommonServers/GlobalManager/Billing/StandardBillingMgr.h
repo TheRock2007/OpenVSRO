@@ -86,5 +86,5 @@ public:
     DWORD   m_dw8004C;              // +8004C
 };
 
-C_ASSERT(FIELD_OFFSET(CStandardBillingMgr, m_bNoActiveUserList) == 0x80048);
-C_ASSERT(sizeof(CStandardBillingMgr) == 0x80050);
+C_ASSERT(FIELD_OFFSET(CStandardBillingMgr, m_bNoActiveUserList) == (sizeof(void*) == 8 ? 1048672 : 0x80048));
+C_ASSERT(sizeof(CStandardBillingMgr) == (sizeof(void*) == 8 ? 1048680 : 0x80050));

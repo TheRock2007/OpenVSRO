@@ -29,4 +29,4 @@ public:
     HINTERNET   m_hConnect;     // +8
 };
 
-C_ASSERT(sizeof(CSimpleFTP) == 0x0C);
+C_ASSERT(sizeof(CSimpleFTP) == 3 * sizeof(void*));

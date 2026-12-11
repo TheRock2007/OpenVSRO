@@ -1,4 +1,5 @@
 #include "CertArch.h"
+#include "ServerFramework/CertRecordCodec.h"
 
 #include "BSLib/file/IFile.h"
 #include "ServerFramework/CertData.h"
@@ -241,7 +242,7 @@ static std::list<T*>* ReadCertList(CMassiveMsg* pMsg)
         do
         {
             T* pRec = (T*)operator new(sizeof(T));
-            *pMsg >> *pRec;
+            ReadCertRecord(pMsg, *pRec);
             *pMsg >> bFlag;
             pList->push_back(pRec);
         } while (bFlag != 2);
@@ -363,11 +364,12 @@ static void WriteListBegin(CMassiveMsg* pReply)
     pReply->Write(&b, 1);
 }
 
-static void WriteListRecord(CMassiveMsg* pReply, const void* pRec, int nSize)
+template <class T>
+static void WriteListRecord(CMassiveMsg* pReply, const T* pRec)
 {
     BYTE b = 1;
     pReply->Write(&b, 1);
-    pReply->Write(pRec, nSize);
+    WriteCertRecord(pReply, *pRec);
 }
 
 static void WriteListEnd(CMassiveMsg* pReply)
@@ -456,7 +458,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
     for (CertModuleList::iterator it = g_pCertModuleList->begin();
          it != g_pCertModuleList->end(); ++it)
     {
-        WriteListRecord(pReply, *it, sizeof(CERT_MODULE));
+        WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -464,7 +466,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
     for (CertContentList::iterator it = g_pCertContentList->begin();
          it != g_pCertContentList->end(); ++it)
     {
-        WriteListRecord(pReply, *it, sizeof(CERT_CONTENT));
+        WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -473,7 +475,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
          it != g_pCertDivisionList->end(); ++it)
     {
         if ((*it)->byID == pBody->byDivisionID)
-            WriteListRecord(pReply, *it, sizeof(CERT_DIVISION));
+            WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -482,7 +484,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
          ++it)
     {
         if ((*it)->byDivisionID == pBody->byDivisionID)
-            WriteListRecord(pReply, *it, sizeof(CERT_FARM));
+            WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -491,7 +493,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
          it != g_pCertFarmContentList->end(); ++it)
     {
         if ((*it)->pFarm->byDivisionID == pBody->byDivisionID)
-            WriteListRecord(pReply, *it, sizeof(CERT_FARM_CONTENT));
+            WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -500,7 +502,7 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
          ++it)
     {
         if ((*it)->pFarm->byDivisionID == pBody->byDivisionID)
-            WriteListRecord(pReply, *it, sizeof(CERT_SHARD));
+            WriteListRecord(pReply, *it);
     }
     WriteListEnd(pReply);
 
@@ -512,24 +514,24 @@ bool CertArch_OnCertificationRequest(CMsg* pMsg, CMassiveMsg* pReply)
         {
             if ((*it)->byDivisionID == pBody->byDivisionID)
             {
-                WriteListRecord(pReply, *it, sizeof(CERT_MACHINE));
+                WriteListRecord(pReply, *it);
                 setMachine.insert(*it);
             }
         }
         // This server's machine is always sent.
         if (setMachine.find(g_pSelfBody->pMachine) == setMachine.end())
-            WriteListRecord(pReply, g_pSelfBody->pMachine, sizeof(CERT_MACHINE));
+            WriteListRecord(pReply, g_pSelfBody->pMachine);
         WriteListEnd(pReply);
     }
 
     WriteListBegin(pReply);
     for (ServerBodyList::iterator it = lstBody.begin(); it != lstBody.end(); ++it)
-        WriteListRecord(pReply, *it, sizeof(SERVER_BODY));
+        WriteListRecord(pReply, *it);
     WriteListEnd(pReply);
 
     WriteListBegin(pReply);
     for (ServerCordSet::iterator it = setCord.begin(); it != setCord.end(); ++it)
-        WriteListRecord(pReply, *it, sizeof(SERVER_CORD));
+        WriteListRecord(pReply, *it);
     WriteListEnd(pReply);
 
     BYTE bCertData;

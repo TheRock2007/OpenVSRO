@@ -1,3 +1,4 @@
+#include "BSLib/PointerTokenMap.h"
 #include "AgentMainProcess.h"
 
 #include <string.h>
@@ -12,6 +13,8 @@
 #include "ServerFramework/ServerFramework.h"
 
 using namespace ServerFramework;
+
+static CPointerTokenMap<AGENT_MOVE_REQUEST> s_MoveContexts;
 
 BS_IMPLEMENT_DYNCREATE(CAgentMainProcess, &CServerProcessMain::classCServerProcessMain)
 
@@ -440,7 +443,8 @@ void CAgentMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
         return;
     case AGENT_MSG_MOVE_TARGET_REQ:
         {
-            AGENT_MOVE_REQUEST* pRequest = (AGENT_MOVE_REQUEST*)dwContext;
+            AGENT_MOVE_REQUEST* pRequest = s_MoveContexts.Take(dwContext);
+            if (!pRequest) return;
             CMsg* pReply = NewMoveFailure(pRequest->dwJID, 2);
             SendRelayReply(pRequest->dwSessionID, pRequest->dwRelayID, pReply);
             delete pRequest;
@@ -823,9 +827,10 @@ void CAgentMainProcess::OnMsg_6207(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveM
     pRequest->wBodyID = wBodyID;
     pRequest->dwJID = dwJID;
     pRequest->dwRelayID = dwRelayID;
-    if (RelayMsgToBody_6008(this, pMove, wBodyID, 0, 0, (DWORD)pRequest))
+    if (RelayMsgToBody_6008(this, pMove, wBodyID, 0, 0, s_MoveContexts.Register(pRequest)))
         return;
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, NewMoveFailure(dwJID, 2));
+    s_MoveContexts.Remove(pRequest);
     delete pRequest;
 }
 
@@ -835,7 +840,8 @@ void CAgentMainProcess::OnMsg_A208(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveM
 {
     BYTE byResult;
     *pMsg >> byResult;
-    AGENT_MOVE_REQUEST* pRequest = (AGENT_MOVE_REQUEST*)dwContext;
+    AGENT_MOVE_REQUEST* pRequest = s_MoveContexts.Take(dwContext);
+    if (!pRequest) return;
     sUser* pUser = g_UserManager.Find(pRequest->dwUserSession);
     CMsg* pReply;
     if (!pUser)
@@ -855,6 +861,7 @@ void CAgentMainProcess::OnMsg_A208(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveM
         WriteByte(pReply, 1);
     }
     SendRelayReply(pRequest->dwSessionID, pRequest->dwRelayID, pReply);
+    s_MoveContexts.Remove(pRequest);
     delete pRequest;
 }
 

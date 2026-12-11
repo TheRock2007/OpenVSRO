@@ -119,13 +119,13 @@ public:
     DWORD                   m_dwDumpFlags;      // +196
 };
 
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hLogList) == 140);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listChild) == 152);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listMainView) == 164);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hMoniterView) == 176);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_pMoniterView) == 188);
-C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_dwDumpFlags) == 196);
-C_ASSERT(sizeof(CServerFrameWindow) == 0xC8);
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hLogList) == (sizeof(void*) == 8 ? 224 : 140));
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listChild) == (sizeof(void*) == 8 ? 248 : 152));
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_listMainView) == (sizeof(void*) == 8 ? 264 : 164));
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_hMoniterView) == (sizeof(void*) == 8 ? 280 : 176));
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_pMoniterView) == (sizeof(void*) == 8 ? 304 : 188));
+C_ASSERT(FIELD_OFFSET(CServerFrameWindow, m_dwDumpFlags) == (sizeof(void*) == 8 ? 320 : 196));
+C_ASSERT(sizeof(CServerFrameWindow) == (sizeof(void*) == 8 ? 328 : 0xC8));
 
 // CServerFrameWindow_CreateListView (0x45df70)
 HWND CServerFrameWindow_CreateListView(CServerFrameWindow* pFrame, HINSTANCE hInstance, RECT rc);

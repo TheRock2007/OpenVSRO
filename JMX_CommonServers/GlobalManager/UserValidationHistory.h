@@ -42,10 +42,10 @@ struct UVFailureHistory
     BYTE        bInUse;         // +24  set by UVFailureHistoryPool_Alloc
 };
 
-C_ASSERT(FIELD_OFFSET(UVFailureHistory, strUserID) == 4);
-C_ASSERT(FIELD_OFFSET(UVFailureHistory, dwCount) == 0x20);
-C_ASSERT(FIELD_OFFSET(UVFailureHistory, bInUse) == 0x24);
-C_ASSERT(sizeof(UVFailureHistory) == 0x28);
+C_ASSERT(FIELD_OFFSET(UVFailureHistory, strUserID) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(UVFailureHistory, dwCount) == (sizeof(void*) == 8 ? 40 : 0x20));
+C_ASSERT(FIELD_OFFSET(UVFailureHistory, bInUse) == (sizeof(void*) == 8 ? 44 : 0x24));
+C_ASSERT(sizeof(UVFailureHistory) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 // The settings of one check (0x40 bytes; Server.cfg "LoginFailureTolerance" ... of
 // sub_40F2A0).
@@ -59,8 +59,8 @@ struct UV_PUNISHMENT_CONFIG
 };
 
 C_ASSERT(FIELD_OFFSET(UV_PUNISHMENT_CONFIG, strGuide) == 8);
-C_ASSERT(FIELD_OFFSET(UV_PUNISHMENT_CONFIG, strDescription) == 0x24);
-C_ASSERT(sizeof(UV_PUNISHMENT_CONFIG) == 0x40);
+C_ASSERT(FIELD_OFFSET(UV_PUNISHMENT_CONFIG, strDescription) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(sizeof(UV_PUNISHMENT_CONFIG) == (sizeof(void*) == 8 ? 72 : 0x40));
 
 typedef std::map<std::string, UVFailureHistory*> UVFailureHistoryMap;
 
@@ -101,12 +101,12 @@ public:
     UVFailureHistoryMap     m_aMap[UV_CHECK_COUNT];     // +10C
 };
 
-C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_pSM) == 4);
-C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_strPunisher) == 8);
-C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_aConfig) == 0x24);
-C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_dtLastCheck) == 0xE4);
-C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_aMap) == 0x10C);
-C_ASSERT(sizeof(CUserValidationHistoryMgr) == 0x130);
+C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_pSM) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_strPunisher) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_aConfig) == (sizeof(void*) == 8 ? 48 : 0x24));
+C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_dtLastCheck) == (sizeof(void*) == 8 ? 264 : 0xE4));
+C_ASSERT(FIELD_OFFSET(CUserValidationHistoryMgr, m_aMap) == (sizeof(void*) == 8 ? 304 : 0x10C));
+C_ASSERT(sizeof(CUserValidationHistoryMgr) == (sizeof(void*) == 8 ? 352 : 0x130));
 
 // 0x59B088: the pool of the histories (500 per block, unnamed).
 extern CChunkAllocatorST<UVFailureHistory> g_UVFailureHistoryPool;

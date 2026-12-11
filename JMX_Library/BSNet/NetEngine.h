@@ -75,7 +75,7 @@ public:
     BOOL RegisterPeerProcessClass(DWORD dwTaskIDArg);
 };
 
-C_ASSERT(sizeof(CNetEngineDatagram) == 8);
+C_ASSERT(sizeof(CNetEngineDatagram) == (sizeof(void*) == 8 ? 16 : 8));
 
 typedef std::list<KEEPALIVE_ENTRY, BSAlloc<KEEPALIVE_ENTRY>::Type> KeepAliveList;
 
@@ -184,32 +184,32 @@ public:
 
 #ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x46b510
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == 0x8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == 0x11C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == 0x158);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == 0x194);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == 0x198);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == 0x230);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == 0x2C8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == 0x360);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == 0x428);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == 0x430);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == 0x4D4);
-C_ASSERT(sizeof(CNetEngine) == 0x4E0);
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == (sizeof(void*) == 8 ? 304 : 0x11C));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == (sizeof(void*) == 8 ? 392 : 0x158));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == (sizeof(void*) == 8 ? 480 : 0x194));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == (sizeof(void*) == 8 ? 488 : 0x198));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == (sizeof(void*) == 8 ? 720 : 0x230));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == (sizeof(void*) == 8 ? 952 : 0x2C8));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == (sizeof(void*) == 8 ? 1184 : 0x360));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == (sizeof(void*) == 8 ? 1496 : 0x428));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == (sizeof(void*) == 8 ? 1512 : 0x430));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == (sizeof(void*) == 8 ? 1760 : 0x4D4));
+C_ASSERT(sizeof(CNetEngine) == (sizeof(void*) == 8 ? 1776 : 0x4E0));
 
 #else
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == 0x8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == 0xD8);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == 0x114);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == 0x118);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == 0x194);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == 0x210);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == 0x28C);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == 0x338);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == 0x340);
-C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == 0x3C8);
-C_ASSERT(sizeof(CNetEngine) == 0x3D4);
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_Config) == (sizeof(void*) == 8 ? 16 : 0x8));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_csKeepAlive) == (sizeof(void*) == 8 ? 176 : 0x9C));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_csMsg) == (sizeof(void*) == 8 ? 264 : 0xD8));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_pListener) == (sizeof(void*) == 8 ? 352 : 0x114));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_ConnectPool) == (sizeof(void*) == 8 ? 360 : 0x118));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_AcceptPool) == (sizeof(void*) == 8 ? 560 : 0x194));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_DatagramPool) == (sizeof(void*) == 8 ? 760 : 0x210));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_SessionTable) == (sizeof(void*) == 8 ? 960 : 0x28C));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_Datagram) == (sizeof(void*) == 8 ? 1240 : 0x338));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_MsgPool) == (sizeof(void*) == 8 ? 1256 : 0x340));
+C_ASSERT(FIELD_OFFSET(CNetEngine, m_listKeepAlive) == (sizeof(void*) == 8 ? 1472 : 0x3C8));
+C_ASSERT(sizeof(CNetEngine) == (sizeof(void*) == 8 ? 1488 : 0x3D4));
 #endif
 
 // ---------------------------------------------------------------------------------------------

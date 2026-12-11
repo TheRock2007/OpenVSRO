@@ -54,4 +54,4 @@ public:
     static bool CloseOrTerminateProcess(const char* pszName);
 };
 
-C_ASSERT(sizeof(CMachineManagerMainProcess) == 0x400C8);
+C_ASSERT(sizeof(CMachineManagerMainProcess) == sizeof(ServerFramework::CServerProcessMain));

@@ -63,7 +63,7 @@ public:
     void DisconnectSocketIfAny();
     void ResetIoFields();
     // Allocates the event message and pushes it to the session's task (if it has a job).
-    void PostEvent(WORD wEvent, DWORD dwID, DWORD dwParam);
+    void PostEvent(WORD wEvent, DWORD dwID, DWORD_PTR dwParam);
     // Under the session lock: FALSE when there is no usable socket, the socket is closing
     // (close state 6) or nothing was received for more than dwTimeout ms (-1: no limit).
     BOOL IsAlive(DWORD dwTimeout);
@@ -105,14 +105,14 @@ public:
     void FinishTransfer(int nResult);
 };
 
-C_ASSERT(sizeof(CClassLink<CSession>) == 0x10);
-C_ASSERT(FIELD_OFFSET(CSession, m_Link) == 4);
-C_ASSERT(FIELD_OFFSET(CSession, m_bTrusted) == 0x14);
-C_ASSERT(FIELD_OFFSET(CSession, m_dwID) == 0x18);
-C_ASSERT(FIELD_OFFSET(CSession, m_pFile) == 0x24);
-C_ASSERT(FIELD_OFFSET(CSession, m_pSocket) == 0x28);
-C_ASSERT(FIELD_OFFSET(CSession, m_cs) == 0x2C);
-C_ASSERT(sizeof(CSession) == 0x68);
+C_ASSERT(sizeof(CClassLink<CSession>) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(CSession, m_Link) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CSession, m_bTrusted) == (sizeof(void*) == 8 ? 40 : 0x14));
+C_ASSERT(FIELD_OFFSET(CSession, m_dwID) == (sizeof(void*) == 8 ? 44 : 0x18));
+C_ASSERT(FIELD_OFFSET(CSession, m_pFile) == (sizeof(void*) == 8 ? 56 : 0x24));
+C_ASSERT(FIELD_OFFSET(CSession, m_pSocket) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(FIELD_OFFSET(CSession, m_cs) == (sizeof(void*) == 8 ? 72 : 0x2C));
+C_ASSERT(sizeof(CSession) == (sizeof(void*) == 8 ? 160 : 0x68));
 
 // Creates every directory of the path's directory part. Always TRUE.
 BOOL CreateDirectoryTreeForPath(const std::string& strPath);

@@ -32,7 +32,7 @@ public:
     virtual std::string* GetText(std::string* pText);                           // 5
 };
 
-C_ASSERT(sizeof(CWin32Control_Base) == 112);
+C_ASSERT(sizeof(CWin32Control_Base) == sizeof(CWindowBase));
 
 // CWin32Control_EditBox (vftable 0xAFA580, the slots of CWin32Control_Base): an edit control.
 class CWin32Control_EditBox : public CWin32Control_Base
@@ -48,7 +48,7 @@ public:
     bool Create(HINSTANCE hInstance, HWND hParent);
 };
 
-C_ASSERT(sizeof(CWin32Control_EditBox) == 112);
+C_ASSERT(sizeof(CWin32Control_EditBox) == sizeof(CWindowBase));
 
 // CWin32Control_Button (the slots of CWin32Control_Base): a push button. Only the 2008 window
 // framework of the SMC plugins has it (UserControl.dll: vftable 0x1006FE80, ctor 0x10001820,
@@ -60,6 +60,6 @@ public:
     virtual ~CWin32Control_Button();                                            // 0
 };
 
-C_ASSERT(sizeof(CWin32Control_Button) == 112);
+C_ASSERT(sizeof(CWin32Control_Button) == sizeof(CWindowBase));
 
 } // namespace ServerFramework

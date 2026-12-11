@@ -52,5 +52,5 @@ public:
     WORD    m_w400CA;               // +400CA
 };
 
-C_ASSERT(FIELD_OFFSET(CDownloadServerMainProcess, m_wPatchFileCount) == 0x400C8);
-C_ASSERT(sizeof(CDownloadServerMainProcess) == 0x400CC);
+C_ASSERT(FIELD_OFFSET(CDownloadServerMainProcess, m_wPatchFileCount) == sizeof(ServerFramework::CServerProcessMain));
+C_ASSERT(sizeof(CDownloadServerMainProcess) == (sizeof(void*) == 8 ? 0x80140 : 0x400CC));

@@ -32,10 +32,10 @@ struct sShardCondition
     ServerBodyList::iterator    itNextAgent;    // +20
 };
 
-C_ASSERT(FIELD_OFFSET(sShardCondition, listBody) == 0x10);
-C_ASSERT(FIELD_OFFSET(sShardCondition, byServiceType) == 0x1C);
-C_ASSERT(FIELD_OFFSET(sShardCondition, itNextAgent) == 0x20);
-C_ASSERT(sizeof(sShardCondition) == 0x28);
+C_ASSERT(FIELD_OFFSET(sShardCondition, listBody) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(sShardCondition, byServiceType) == (sizeof(void*) == 8 ? 40 : 0x1C));
+C_ASSERT(FIELD_OFFSET(sShardCondition, itNextAgent) == (sizeof(void*) == 8 ? 48 : 0x20));
+C_ASSERT(sizeof(sShardCondition) == (sizeof(void*) == 8 ? 56 : 0x28));
 
 // The shards by ID.
 class CShardConditionManager : public std::map<WORD, sShardCondition*>
@@ -48,10 +48,10 @@ public:
 
     // ShardService_SetServiceType (0x412b60): DB row trigger of _ShardService {WORD shard,
     // BYTE type}. 1.
-    int OnServiceTypeRow(DWORD dwQuery, DWORD dwUnused);
+    int OnServiceTypeRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 };
 
-C_ASSERT(sizeof(CShardConditionManager) == 0x10);
+C_ASSERT(sizeof(CShardConditionManager) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // 0x53AD84
 extern CShardConditionManager g_ShardConditionManager;

@@ -61,7 +61,7 @@ struct AGENT_BROADCAST
     std::vector<DWORD>  vecTarget;      // +4
 };
 
-C_ASSERT(sizeof(AGENT_BROADCAST) == 0x14);
+C_ASSERT(sizeof(AGENT_BROADCAST) == (sizeof(void*) == 8 ? 32 : 0x14));
 
 typedef std::map<DWORD, AGENT_BROADCAST*> AgentBroadcastMap;
 
@@ -175,8 +175,8 @@ public:
     static void LogRegisterFailure(WORD wOpcode, BYTE byError);
 };
 
-C_ASSERT(FIELD_OFFSET(CAgentMainProcess, m_mapBroadcast) == 0x400C8);
-C_ASSERT(sizeof(CAgentMainProcess) == 0x400D4);
+C_ASSERT(FIELD_OFFSET(CAgentMainProcess, m_mapBroadcast) == (sizeof(void*) == 8 ? 524600 : 0x400C8));
+C_ASSERT(sizeof(CAgentMainProcess) == (sizeof(void*) == 8 ? 524616 : 0x400D4));
 
 // 0x52B200: a second CAgentMainProcess object the module constructs at start-up and destroys at
 // exit without using it (the engine creates the real main process from the class record).

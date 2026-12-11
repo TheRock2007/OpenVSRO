@@ -22,7 +22,7 @@
 // blanks cleared to 0), WCHAR types twice the column size, NULL values are zero-filled.
 //
 // Without a trigger row n goes to m_pBuffer + n * m_nRowSize, up to m_nBufferSize bytes. With a
-// trigger every row goes to m_pBuffer, and m_pTrigger->OnTrigger2((DWORD)this, 0) is called
+// trigger every row goes to m_pBuffer, and m_pTrigger->OnTrigger2((DWORD_PTR)this, 0) is called
 // twice per row: before it with m_bRowFetched == 0 (may move m_pBuffer) and after it with
 // m_bRowFetched == 1 (takes the row). The trigger returns 0 to stop the query. The original
 // passes only the query pointer; the forwarding CClassTrigger thunks do not care.
@@ -59,15 +59,23 @@ public:
     ServerFramework::CTrigger*  m_pTrigger;         // +0010
     char                        m_szQuery[0x2800];  // +0014
     BYTE                        m_bRowFetched;      // +2814 0 before, 1 after a row (trigger)
-    DWORD                       m_dwParam;          // +2818 free for the caller / trigger
+    DWORD_PTR                   m_dwParam;          // Native-width caller / trigger context.
     void*                       m_pUserData;        // +281C free for the caller / trigger
     int                         m_nSession;         // +2820 connection index in m_pSession
 };
 
+#ifdef _WIN64
+C_ASSERT(FIELD_OFFSET(CDBQuery, m_szQuery) == 0x20);
+C_ASSERT(FIELD_OFFSET(CDBQuery, m_bRowFetched) == 0x2820);
+C_ASSERT(FIELD_OFFSET(CDBQuery, m_dwParam) == 0x2828);
+C_ASSERT(FIELD_OFFSET(CDBQuery, m_nSession) == 0x2838);
+C_ASSERT(sizeof(CDBQuery) == 0x2840);
+#else
 C_ASSERT(FIELD_OFFSET(CDBQuery, m_szQuery) == 0x14);
 C_ASSERT(FIELD_OFFSET(CDBQuery, m_bRowFetched) == 0x2814);
 C_ASSERT(FIELD_OFFSET(CDBQuery, m_nSession) == 0x2820);
 C_ASSERT(sizeof(CDBQuery) == 0x2824);
+#endif
 
 // ODBC_SqlTypeToByteSize (0x41cb10): size of a fixed-size SQL type's value, 0 otherwise.
 int DB_SqlTypeToByteSize(int nSqlType);

@@ -162,14 +162,14 @@ void CJArchiveFm::Write(const char* pSrc, UINT nSize)
 #endif
 }
 
-DWORD CJArchiveFm::SkipBlock()
+DWORD_PTR CJArchiveFm::SkipBlock()
 {
     int nSize;
     ReadValue(nSize);
     if (!m_bWrite && nSize >= 0 && nSize <= (int)(m_pEnd - m_pCur))
     {
         m_pCur += nSize;
-        return (DWORD)(INT_PTR)m_pCur;
+        return (DWORD_PTR)m_pCur;
     }
     Flush();
     return m_pFileManager->Seek(m_hFile, nSize, FILE_CURRENT);

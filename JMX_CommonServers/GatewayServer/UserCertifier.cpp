@@ -1,4 +1,5 @@
 #include "UserCertifier.h"
+#include "BSLib/PointerTokenMap.h"
 
 #include <string.h>
 
@@ -17,6 +18,10 @@ using namespace ServerFramework;
 
 CChunkAllocatorST<CUserCertifier_OverlapJob> g_UserCertifierJobPool;
 CChunkAllocatorST<sCertifyParam> g_CertifyParamPool;
+static CPointerTokenMap<sCertifyParam> s_CertContexts;
+
+DWORD CertParam_Context(sCertifyParam* parameter) { return s_CertContexts.Register(parameter); }
+sCertifyParam* CertParam_FromContext(DWORD context) { return s_CertContexts.Find(context); }
 
 // 0xA102 {byResult, byCode} to the session.
 static void SendLoginAck(DWORD dwSessionID, BYTE byResult, BYTE byCode)
@@ -65,6 +70,7 @@ sCertifyParam* CertParam_Alloc()
 // CertParam_Release (0x414410)
 void sCertifyParam::Release()
 {
+    s_CertContexts.Remove(this);
     if (dwType == 2 || dwType == 24)
     {
         if (pFreeParam1)
@@ -171,7 +177,7 @@ bool CUserCertifier_OverlapJob::OnComplete()
             pLogin->WriteBytes(pbyContent, 1);
             CServerProcessBase* pProcess = (CServerProcessBase*)m_pOwner->GetJob();
             if (!RelayMsgToBody_6008(pProcess, pLogin, GlobalManagerBodyID(), 0, 0,
-                                     (DWORD)m_pCertParam))
+                                     CertParam_Context(m_pCertParam)))
             {
                 LogPrintf(0x2000000, "[MultiprocessUserCertifier] RelayMsg Failed");
                 SendLoginAck(m_pCertParam->dwSessionID, 2, 6);
@@ -259,7 +265,7 @@ bool CUserCertifier_OverlapJob::OnFail()
         pMsg->WriteBytes(&byKind, 1);
         CServerProcessBase* pProcess = (CServerProcessBase*)m_pOwner->GetJob();
         if (!RelayMsgToBody_6008(pProcess, pMsg, GlobalManagerBodyID(), 0, 0,
-                                 (DWORD)m_pCertParam))
+                                 CertParam_Context(m_pCertParam)))
         {
             LogPrintf(0x2000000, "[MultiprocessUserCertifier] RelayMsg Failed");
             SendLoginAck(m_pCertParam->dwSessionID, 2, 6);

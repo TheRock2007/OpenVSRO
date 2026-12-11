@@ -36,4 +36,4 @@ C_ASSERT(FIELD_OFFSET(SOpenFile, qwCursor) == 26);
 C_ASSERT(FIELD_OFFSET(SOpenFile, dwCapacity) == 34);
 C_ASSERT(FIELD_OFFSET(SOpenFile, qwDirPos) == 38);
 C_ASSERT(FIELD_OFFSET(SOpenFile, pszLockName) == 46);
-C_ASSERT(sizeof(SOpenFile) == 50);
+C_ASSERT(sizeof(SOpenFile) == (sizeof(void*) == 8 ? 54 : 50));

@@ -50,6 +50,6 @@ public:
     DWORD   m_S[S_BOX_COUNT][S_BOX_SIZE]; // +004C
 };
 
-C_ASSERT(FIELD_OFFSET(CBlowFish, m_P) == 4);
-C_ASSERT(FIELD_OFFSET(CBlowFish, m_S) == 0x4C);
-C_ASSERT(sizeof(CBlowFish) == 0x104C);
+C_ASSERT(FIELD_OFFSET(CBlowFish, m_P) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CBlowFish, m_S) == (sizeof(void*) == 8 ? 80 : 0x4C));
+C_ASSERT(sizeof(CBlowFish) == (sizeof(void*) == 8 ? 4176 : 0x104C));

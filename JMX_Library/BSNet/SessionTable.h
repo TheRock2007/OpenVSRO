@@ -53,13 +53,13 @@ public:
     std::vector<CSession*, BSAlloc<CSession*>::Type> m_vecSessions;  // +9C  indexed by session ID
 };
 
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_IDPool) == 0x3C);
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_SessionPool) == 0x5C);
+C_ASSERT(FIELD_OFFSET(CSessionTable, m_IDPool) == (sizeof(void*) == 8 ? 88 : 0x3C));
+C_ASSERT(FIELD_OFFSET(CSessionTable, m_SessionPool) == (sizeof(void*) == 8 ? 144 : 0x5C));
 #ifdef JMX_FRAMEWORK_2011
 // AgentServer 0x46b080: the session pool is 0x5C bytes.
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_vecSessions) == 0xB8);
-C_ASSERT(sizeof(CSessionTable) == 0xC8);
+C_ASSERT(FIELD_OFFSET(CSessionTable, m_vecSessions) == (sizeof(void*) == 8 ? 288 : 0xB8));
+C_ASSERT(sizeof(CSessionTable) == (sizeof(void*) == 8 ? 312 : 0xC8));
 #else
-C_ASSERT(FIELD_OFFSET(CSessionTable, m_vecSessions) == 0x9C);
-C_ASSERT(sizeof(CSessionTable) == 0xAC);
+C_ASSERT(FIELD_OFFSET(CSessionTable, m_vecSessions) == (sizeof(void*) == 8 ? 256 : 0x9C));
+C_ASSERT(sizeof(CSessionTable) == (sizeof(void*) == 8 ? 280 : 0xAC));
 #endif

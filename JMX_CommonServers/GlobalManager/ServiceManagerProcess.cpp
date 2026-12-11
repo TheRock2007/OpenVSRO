@@ -1,4 +1,5 @@
 #include "ServiceManagerProcess.h"
+#include "BSLib/PointerTokenMap.h"
 
 #include <string.h>
 #include <strsafe.h>
@@ -14,6 +15,9 @@ using namespace ServerFramework;
 
 CChunkAllocatorST<sServiceManagerUser> g_ServiceManagerUserPool;
 CChunkAllocatorST<sSMDefault_RelayMsg_Param> g_SMRelayParamPool;
+static CPointerTokenMap<sSMDefault_RelayMsg_Param> s_RelayContexts;
+DWORD SMRelay_Context(sSMDefault_RelayMsg_Param* parameter) { return s_RelayContexts.Register(parameter); }
+sSMDefault_RelayMsg_Param* SMRelay_FromContext(DWORD context) { return s_RelayContexts.Find(context); }
 
 // ---------------------------------------------------------------------------------------------
 // Pools
@@ -29,6 +33,7 @@ void __stdcall sServiceManagerUser::Release()
 
 void __stdcall sSMDefault_RelayMsg_Param::Release()
 {
+    s_RelayContexts.Remove(this);
     if (bInUse)
     {
         bInUse = 0;
@@ -156,14 +161,14 @@ bool CServiceManagerProcess::Dispatch(CMsg* pMsg, CMassiveMsg* pMassive, DWORD d
     {
         PFN_SM_HANDLER pfn = m_aHandler[pMsg->GetOpcode()];
         if (!pfn)
-            return OnUnhandledAnswer(pMsg, pMassive, (sSMDefault_RelayMsg_Param*)dwContext);
+            return OnUnhandledAnswer(pMsg, pMassive, SMRelay_FromContext(dwContext));
         (this->*pfn)(pMsg, dwRelayID, dwContext, pMassive);
     }
     else if (pMassive)
     {
         PFN_SM_HANDLER pfn = m_aHandler[pMassive->m_wOpcode];
         if (!pfn)
-            return OnUnhandledAnswer(NULL, pMassive, (sSMDefault_RelayMsg_Param*)dwContext);
+            return OnUnhandledAnswer(NULL, pMassive, SMRelay_FromContext(dwContext));
         (this->*pfn)(NULL, dwRelayID, dwContext, pMassive);
     }
     return true;
@@ -199,6 +204,7 @@ bool CServiceManagerProcess::OnUnhandledAnswer(CMsg* pMsg, CMassiveMsg* pMassive
     {
         if (IsRequestOpcode(pMsg->GetOpcode()))
             return false;
+        if (!pParam) return true;
         CMsg* pReply = g_pBSNet->AllocMsg(FALSE);
         pReply->SetOpcode(0xB203);
         DWORD dwOpcode = pMsg->GetOpcode();
@@ -227,6 +233,7 @@ bool CServiceManagerProcess::OnUnhandledAnswer(CMsg* pMsg, CMassiveMsg* pMassive
     }
     if (IsRequestOpcode(pMassive->m_wOpcode))
         return false;
+    if (!pParam) return true;
     CMassiveMsg* pReply = CMassiveMsg::Alloc(MASSIVE_MODE_WRITE);
     pReply->SetOpcode(0xB203);
     DWORD dwOpcode = pMassive->m_wOpcode;
@@ -251,8 +258,10 @@ static void SendAndRelease(DWORD dwSessionID, CMsg* pReply)
     g_pBSNet->ReleaseMsg(pReply);
 }
 
-void CServiceManagerProcess::OnRelayFailed(WORD wOpcode, sSMDefault_RelayMsg_Param* pParam)
+void CServiceManagerProcess::OnRelayFailed(WORD wOpcode, DWORD context)
 {
+    sSMDefault_RelayMsg_Param* pParam = SMRelay_FromContext(context);
+    if (!pParam && wOpcode != 0x6310) return;
     BYTE byFail = 2;
     BYTE byReason;
     CMsg* pReply;
@@ -317,7 +326,7 @@ void CServiceManagerProcess::OnRelayFailed(WORD wOpcode, sSMDefault_RelayMsg_Par
         pReply = g_pBSNet->AllocMsg(FALSE);
         pReply->SetOpcode(0xB010);
         pReply->WriteBytes(&byFail, 1);
-        SendAndRelease((DWORD)pParam, pReply);
+        SendAndRelease(context, pReply);
         return;
     }
     default:

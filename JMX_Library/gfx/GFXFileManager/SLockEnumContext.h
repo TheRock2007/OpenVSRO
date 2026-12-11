@@ -15,4 +15,4 @@ struct SLockEnumContext
     DWORD           dwCaseMode; // +04 the LockDirectory argument: 1 = _strupr, 2 = _strlwr, else as is
 };
 
-C_ASSERT(sizeof(SLockEnumContext) == 8);
+C_ASSERT(sizeof(SLockEnumContext) == (sizeof(void*) == 8 ? 16 : 8));

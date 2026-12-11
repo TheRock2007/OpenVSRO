@@ -38,8 +38,8 @@ public:
     DWORD   m_dwConcurrency;    // +50  twice the processor count
 };
 
-C_ASSERT(FIELD_OFFSET(CProactorIOCP, m_hPort) == 0x4C);
-C_ASSERT(sizeof(CProactorIOCP) == 0x54);
+C_ASSERT(FIELD_OFFSET(CProactorIOCP, m_hPort) == (sizeof(void*) == 8 ? 120 : 0x4C));
+C_ASSERT(sizeof(CProactorIOCP) == (sizeof(void*) == 8 ? 136 : 0x54));
 
 // Proactor for Windows 9x: WSAWaitForMultipleEvents over up to 64 events. Wait index 0 is the
 // stop event, 1 the wake-up event (set whenever the handle set changes); every socket takes a
@@ -76,11 +76,11 @@ public:
     EventList               m_listFreeEvents;           // +250
 };
 
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_apOverlapped) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_ahEvents) == 0x14C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_nHandles) == 0x24C);
-C_ASSERT(FIELD_OFFSET(CProactorEvent, m_listFreeEvents) == 0x250);
-C_ASSERT(sizeof(CProactorEvent) == 0x25C);
+C_ASSERT(FIELD_OFFSET(CProactorEvent, m_apOverlapped) == (sizeof(void*) == 8 ? 120 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CProactorEvent, m_ahEvents) == (sizeof(void*) == 8 ? 632 : 0x14C));
+C_ASSERT(FIELD_OFFSET(CProactorEvent, m_nHandles) == (sizeof(void*) == 8 ? 1144 : 0x24C));
+C_ASSERT(FIELD_OFFSET(CProactorEvent, m_listFreeEvents) == (sizeof(void*) == 8 ? 1152 : 0x250));
+C_ASSERT(sizeof(CProactorEvent) == (sizeof(void*) == 8 ? 1168 : 0x25C));
 
 // Sets up a task registered by CNetEngine::RegisterProactor: message queue (completion port
 // queue on NT, event queue otherwise), job created from pClass and initialised with

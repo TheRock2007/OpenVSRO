@@ -28,6 +28,6 @@ public:
     BYTE*  m_pView;     // +160
 };
 
-C_ASSERT(FIELD_OFFSET(CFileMM, m_hFile) == 152);
-C_ASSERT(FIELD_OFFSET(CFileMM, m_pView) == 160);
-C_ASSERT(sizeof(CFileMM) == 0xA4);
+C_ASSERT(FIELD_OFFSET(CFileMM, m_hFile) == sizeof(IFile));
+C_ASSERT(FIELD_OFFSET(CFileMM, m_pView) == sizeof(IFile) + 2 * sizeof(HANDLE));
+C_ASSERT(sizeof(CFileMM) == sizeof(IFile) + 3 * sizeof(void*));

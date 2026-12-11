@@ -16,7 +16,7 @@ class __single_inheritance CWindowBase;
 
 // Message handler: called with the object as this, returns the message result.
 typedef LRESULT (CWindowBase::*PFN_WINDOW_HANDLER)(WPARAM wParam, LPARAM lParam);
-C_ASSERT(sizeof(PFN_WINDOW_HANDLER) == 4);
+C_ASSERT(sizeof(PFN_WINDOW_HANDLER) == (sizeof(void*) == 8 ? 8 : 4));
 
 typedef stdext::hash_map<UINT, PFN_WINDOW_HANDLER> WindowHandlerMap;
 
@@ -31,7 +31,7 @@ struct WINDOW_ANCHOR
     float   fTop;       // +10
     float   fBottom;    // +14
 };
-C_ASSERT(sizeof(WINDOW_ANCHOR) == 24);
+C_ASSERT(sizeof(WINDOW_ANCHOR) == (sizeof(void*) == 8 ? 32 : 24));
 
 class CWindowBase
 {
@@ -108,11 +108,11 @@ public:
     WindowHandlerMap            m_mapCmdHandler;    // +72
 };
 
-C_ASSERT(FIELD_OFFSET(CWindowBase, m_listAnchor) == 8);
-C_ASSERT(FIELD_OFFSET(CWindowBase, m_hWnd) == 20);
-C_ASSERT(FIELD_OFFSET(CWindowBase, m_mapMsgHandler) == 32);
-C_ASSERT(FIELD_OFFSET(CWindowBase, m_mapCmdHandler) == 72);
-C_ASSERT(sizeof(CWindowBase) == 112);
+C_ASSERT(FIELD_OFFSET(CWindowBase, m_listAnchor) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(CWindowBase, m_hWnd) == (sizeof(void*) == 8 ? 32 : 20));
+C_ASSERT(FIELD_OFFSET(CWindowBase, m_mapMsgHandler) == (sizeof(void*) == 8 ? 56 : 32));
+C_ASSERT(FIELD_OFFSET(CWindowBase, m_mapCmdHandler) == (sizeof(void*) == 8 ? 120 : 72));
+C_ASSERT(sizeof(CWindowBase) == (sizeof(void*) == 8 ? 184 : 112));
 
 // Handle -> object table of StaticWndProc (0x53B9D8).
 extern std::map<HWND, CWindowBase*> g_mapWindow;

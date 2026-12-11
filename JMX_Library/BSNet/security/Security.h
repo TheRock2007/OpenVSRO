@@ -63,10 +63,10 @@ struct SECURITY_STATE
     BYTE            bOptions;       // +23 SECURITY_OPT_* of the handshake
 };
 
-C_ASSERT(FIELD_OFFSET(SECURITY_STATE, Crc) == 12);
-C_ASSERT(FIELD_OFFSET(SECURITY_STATE, bCount) == 20);
-C_ASSERT(FIELD_OFFSET(SECURITY_STATE, bOptions) == 23);
-C_ASSERT(sizeof(SECURITY_STATE) == 24);
+C_ASSERT(FIELD_OFFSET(SECURITY_STATE, Crc) == (sizeof(void*) == 8 ? 24 : 12));
+C_ASSERT(FIELD_OFFSET(SECURITY_STATE, bCount) == (sizeof(void*) == 8 ? 32 : 20));
+C_ASSERT(FIELD_OFFSET(SECURITY_STATE, bOptions) == (sizeof(void*) == 8 ? 35 : 23));
+C_ASSERT(sizeof(SECURITY_STATE) == (sizeof(void*) == 8 ? 40 : 24));
 
 // 256 x 256 CRC table, one row per seed polynomial.
 extern DWORD g_SecurityCrcTable[256 * 256];

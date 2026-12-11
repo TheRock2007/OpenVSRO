@@ -56,4 +56,4 @@ public:
     std::deque<DWORD, BSAlloc<DWORD>::Type> m_deqFree;  // +12
 };
 
-C_ASSERT(sizeof(CIDPool) == 32);
+C_ASSERT(sizeof(CIDPool) == (sizeof(void*) == 8 ? 56 : 32));

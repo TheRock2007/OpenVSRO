@@ -23,7 +23,7 @@ public:
     stdext::hash_set<DWORD> m_setIP;                            // +4
 };
 
-C_ASSERT(sizeof(CPrivilegedIPManager) == 0x2C);
+C_ASSERT(sizeof(CPrivilegedIPManager) == (sizeof(void*) == 8 ? 72 : 0x2C));
 
 // 0x53AE10: _PrivilegedIP. 0x53AE3C: a second set with its own row trigger
 // (CGatewayServer::OnPrivilegedIPRow2) that no query uses.

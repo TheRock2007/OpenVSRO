@@ -53,15 +53,15 @@ public:
     InUseSet m_setInUse;               // +0x7C (present but never filled with JMX_FRAMEWORK_2007)
 };
 
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_FreeQue) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_Blocks) == 0x28);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_nInUse) == 0x38);
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_FreeQue) == (sizeof(void*) == 8 ? 24 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_Blocks) == (sizeof(void*) == 8 ? 80 : 0x28));
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_nInUse) == (sizeof(void*) == 8 ? 100 : 0x38));
 #ifdef JMX_FRAMEWORK_2011
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_strName) == 0x40);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_cs) == 0x5C);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_setInUse) == 0x98);
-C_ASSERT(sizeof(CMsgPool) == 0xA4);
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_strName) == (sizeof(void*) == 8 ? 112 : 0x40));
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_cs) == (sizeof(void*) == 8 ? 144 : 0x5C));
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_setInUse) == (sizeof(void*) == 8 ? 232 : 0x98));
+C_ASSERT(sizeof(CMsgPool) == (sizeof(void*) == 8 ? 248 : 0xA4));
 #else
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_cs) == 0x40);
-C_ASSERT(FIELD_OFFSET(CMsgPool, m_setInUse) == 0x7C);
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_cs) == (sizeof(void*) == 8 ? 112 : 0x40));
+C_ASSERT(FIELD_OFFSET(CMsgPool, m_setInUse) == (sizeof(void*) == 8 ? 200 : 0x7C));
 #endif

@@ -21,8 +21,8 @@ struct FM_FILE_DIALOG
     BYTE        byUnused16;     // +16 set 1 by the constructor, not read by the DLL
 };
 
-C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszFilter) == 8);
-C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszOutDir) == 0xC);
-C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszOutFile) == 0x10);
-C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, bRestoreDir) == 0x14);
-C_ASSERT(sizeof(FM_FILE_DIALOG) == 0x18);
+C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszFilter) == (sizeof(void*) == 8 ? 16 : 8));
+C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszOutDir) == (sizeof(void*) == 8 ? 24 : 0xC));
+C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, pszOutFile) == (sizeof(void*) == 8 ? 32 : 0x10));
+C_ASSERT(FIELD_OFFSET(FM_FILE_DIALOG, bRestoreDir) == (sizeof(void*) == 8 ? 40 : 0x14));
+C_ASSERT(sizeof(FM_FILE_DIALOG) == (sizeof(void*) == 8 ? 48 : 0x18));

@@ -41,7 +41,7 @@ public:
     CPFileManager*                      m_pOwner;   // +38 the container (writes the pages back)
 };
 
-C_ASSERT(FIELD_OFFSET(CPageCache, m_pages) == 4);
-C_ASSERT(FIELD_OFFSET(CPageCache, m_lru) == 44);
-C_ASSERT(FIELD_OFFSET(CPageCache, m_pOwner) == 56);
-C_ASSERT(sizeof(CPageCache) == 0x3C);
+C_ASSERT(FIELD_OFFSET(CPageCache, m_pages) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CPageCache, m_lru) == (sizeof(void*) == 8 ? 72 : 44));
+C_ASSERT(FIELD_OFFSET(CPageCache, m_pOwner) == (sizeof(void*) == 8 ? 88 : 56));
+C_ASSERT(sizeof(CPageCache) == (sizeof(void*) == 8 ? 96 : 0x3C));

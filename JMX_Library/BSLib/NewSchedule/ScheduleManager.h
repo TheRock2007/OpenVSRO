@@ -30,6 +30,7 @@ C_ASSERT(sizeof(SCHEDULE_DEFINE_DATA) == 0x850);
 // What a job gets for a schedule event.
 struct sScheduleInfo
 {
+    sScheduleInfo() : dwGroupID(0), dwScheduleID(0), dwBegin(0), dwEnd(0), bBegin(FALSE) {}
     std::string strDefine;      // +00 code name of the group
     DWORD       dwGroupID;      // +1C
     DWORD       dwScheduleID;   // +20
@@ -39,12 +40,13 @@ struct sScheduleInfo
     std::string strName;        // +30
 };
 
-C_ASSERT(FIELD_OFFSET(sScheduleInfo, dwScheduleID) == 0x20);
-C_ASSERT(sizeof(sScheduleInfo) == 0x4C);
+C_ASSERT(FIELD_OFFSET(sScheduleInfo, dwScheduleID) == (sizeof(void*) == 8 ? 0x24 : 0x20));
+C_ASSERT(sizeof(sScheduleInfo) == (sizeof(void*) == 8 ? 0x58 : 0x4C));
 
 // An entry of the event queue: the begin (bBegin 1) or the end (0) of a period.
 struct sScheduleEvent
 {
+    sScheduleEvent() : dwBegin(0), dwEnd(0), bBegin(0), dwScheduleID(0), pGroup(NULL) {}
     DWORD           dwBegin;        // +00
     DWORD           dwEnd;          // +04
     BYTE            bBegin;         // +08
@@ -57,7 +59,7 @@ struct sScheduleEvent
 };
 
 C_ASSERT(FIELD_OFFSET(sScheduleEvent, pGroup) == 0x10);
-C_ASSERT(sizeof(sScheduleEvent) == 0x30);
+C_ASSERT(sizeof(sScheduleEvent) == (sizeof(void*) == 8 ? 0x38 : 0x30));
 
 // Schedule list order: begin time of begin events, end time of end events (unsigned).
 bool ScheduleEventLessByTime(const sScheduleEvent& left, const sScheduleEvent& right); // 0x6c02e0
@@ -102,9 +104,9 @@ public:
     std::string                     m_strName;      // +44 code name
 };
 
-C_ASSERT(FIELD_OFFSET(CScheduleGroup, m_mapSchedule) == 0x28);
-C_ASSERT(FIELD_OFFSET(CScheduleGroup, m_dwDefineID) == 0x40);
-C_ASSERT(sizeof(CScheduleGroup) == 0x60);
+C_ASSERT(FIELD_OFFSET(CScheduleGroup, m_mapSchedule) == (sizeof(void*) == 8 ? 0x30 : 0x28));
+C_ASSERT(FIELD_OFFSET(CScheduleGroup, m_dwDefineID) == (sizeof(void*) == 8 ? 0x50 : 0x40));
+C_ASSERT(sizeof(CScheduleGroup) == (sizeof(void*) == 8 ? 0x78 : 0x60));
 
 // CScheduleManager (vftable 0x79a050).
 class CScheduleManager
@@ -152,7 +154,7 @@ public:
     BOOL                            m_bRunning;     // +20 RebuildEventList ran
 };
 
-C_ASSERT(FIELD_OFFSET(CScheduleManager, m_listEvent) == 0x14);
-C_ASSERT(sizeof(CScheduleManager) == 0x24);
+C_ASSERT(FIELD_OFFSET(CScheduleManager, m_listEvent) == (sizeof(void*) == 8 ? 0x20 : 0x14));
+C_ASSERT(sizeof(CScheduleManager) == (sizeof(void*) == 8 ? 0x38 : 0x24));
 
 } // namespace NewSchedule

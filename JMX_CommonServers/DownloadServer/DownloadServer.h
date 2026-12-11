@@ -40,7 +40,7 @@ public:
     static const char* FindUserLimitConfig();
 };
 
-C_ASSERT(sizeof(CDownloadServer) == 0x494);
+C_ASSERT(sizeof(CDownloadServer) == sizeof(ServerFramework::CServerApp));
 
 // 0x513538, g_pServerApp.
 extern CDownloadServer g_DownloadServer;

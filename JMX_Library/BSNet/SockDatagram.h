@@ -81,16 +81,16 @@ public:
     PFN_SEND            m_pfnSend;          // +F8
 };
 
-C_ASSERT(sizeof(CSockDatagram::PFN_IO) == 4);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_ovRecv) == 0x50);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pRecvMsg) == 0x94);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pSendQueue) == 0x9C);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_nPendingSends) == 0xA4);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_BlowFish) == 0xAC);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_FromAddr) == 0xB8);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_apfnIo) == 0xCC);
-C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pfnSend) == 0xF8);
-C_ASSERT(sizeof(CSockDatagram) == 0xFC);
+C_ASSERT(sizeof(CSockDatagram::PFN_IO) == (sizeof(void*) == 8 ? 8 : 4));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_ovRecv) == (sizeof(void*) == 8 ? 120 : 0x50));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pRecvMsg) == (sizeof(void*) == 8 ? 224 : 0x94));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pSendQueue) == (sizeof(void*) == 8 ? 240 : 0x9C));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_nPendingSends) == (sizeof(void*) == 8 ? 252 : 0xA4));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_BlowFish) == (sizeof(void*) == 8 ? 264 : 0xAC));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_FromAddr) == (sizeof(void*) == 8 ? 288 : 0xB8));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_apfnIo) == (sizeof(void*) == 8 ? 312 : 0xCC));
+C_ASSERT(FIELD_OFFSET(CSockDatagram, m_pfnSend) == (sizeof(void*) == 8 ? 400 : 0xF8));
+C_ASSERT(sizeof(CSockDatagram) == (sizeof(void*) == 8 ? 408 : 0xFC));
 
 // NETENGINE_DATAGRAM::CreateDatagramSocket / SendDatagram (NetEngine.h) are defined here
 // (SockDatagram.cpp).

@@ -22,4 +22,4 @@ public:
     virtual void OnIdle() = 0;                                      // 3
 };
 
-C_ASSERT(sizeof(CEventHandler) == 4);
+C_ASSERT(sizeof(CEventHandler) == (sizeof(void*) == 8 ? 8 : 4));
