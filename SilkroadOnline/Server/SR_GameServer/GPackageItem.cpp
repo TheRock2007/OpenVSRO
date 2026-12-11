@@ -1050,7 +1050,7 @@ WORD CGShop::PayAndUpdateStock(STORAGE_UPDATE* pUpdate, CGObjPC* pPC, CGPackageI
             GetNPC()->AddFortressTax(price.aCost[0] - priceNoTax.aCost[0]);
     }
     PayPrice(&price, pPC, pUpdate, byReason);
-    pUpdate->m_adwParam[2] = (DWORD)(DWORD_PTR)GetNPC();
+    pUpdate->SetLocalPointer(2, GetNPC());
     pUpdate->m_dwGuildID = pPC->GetGuildID();
     BYTE byCount = pPackageItem->ClampBuyCount((short)pUpdate->m_wCount);
     if (!pPackageItem->GetStockRecord())
@@ -1383,7 +1383,7 @@ WORD CGShop::SellItem(CGStorage* pStorage, CGObjPC* pPC, STORAGE_UPDATE* pUpdate
     BYTE byTraderFlag = pPC->Sub5237A0(bSpecialty);
     Shop_GetUpdatePrice(pUpdate)->SetCost(0, nPrice);
     pUpdate->m_adwParam[1] = pItem->GetRefObjID();
-    pUpdate->m_adwParam[2] = (DWORD)(DWORD_PTR)GetNPC();
+    pUpdate->SetLocalPointer(2, GetNPC());
     pUpdate->m_adwParam[3] = pItem->GetStockCount() - (short)pUpdate->m_wCount;
     pUpdate->m_dwGuildID = pPC->GetGuildID();
     pUpdate->m_nItemSerial = pItem->GetSerial();

@@ -38,7 +38,7 @@ class CGObj;
 struct GAME_POINT
 {
     DWORD   dw00;           // +00
-    DWORD   dw04;           // +04
+    DWORD_PTR dw04;         // local point-record pointer for kind 1
     DWORD   dw08;           // +08
     WORD    wRegionID;      // +0C
     WORD    w0E;            // +0E
@@ -66,7 +66,7 @@ struct GAME_POINT
     BOOL ReadLeaveGate(GAME_POINT* pTarget, const BYTE* pWorldRef);
 };
 
-C_ASSERT(sizeof(GAME_POINT) == 0x1C);
+C_ASSERT(sizeof(GAME_POINT) == (sizeof(void*) == 8 ? 40 : 0x1C));
 
 // sub_411290
 inline void GAME_POINT::InitTarget()
@@ -345,7 +345,7 @@ public:
     virtual const char* GetCodeName();                      // 58
     virtual const char* GetCharName();                      // 59
     virtual const char* GetNickName();                      // 60
-    virtual int GetPosInfo(void* pOut);                     // 61
+    virtual void* GetPosInfo(void* pOut);                     // 61
     virtual BYTE GetLifeState();                            // 62
     virtual BYTE GetMotionState();                          // 63
     virtual BYTE GetBodyMode();                             // 64
@@ -361,7 +361,7 @@ public:
     virtual BYTE GetMaxLevel();                             // 74
     virtual BYTE GetMonsterClass();                         // 75
     virtual int GetPartyInfo(DWORD dwArg1);                 // 76
-    virtual int AttachCustomTeleportCapability(DWORD dwArg1); // 77
+    virtual int AttachCustomTeleportCapability(const GOBJ_SPAWN_INFO* pInfo); // 77
     virtual void* RegisterEventHandler(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 78
     virtual int UnregisterEventHandler(DWORD dwArg1);       // 79
     virtual int RaiseEvent(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4); // 80
@@ -597,10 +597,10 @@ public:
     virtual int CanUse();                                   // 56
     virtual int CanThrow();                                 // 57
     virtual const char* GetCodeName();                      // 58
-    virtual int GetPosInfo(void* pOut);                     // 61
+    virtual void* GetPosInfo(void* pOut);                     // 61
     virtual BYTE GetLifeState();                            // 62
     virtual int GetPartyInfo(DWORD dwArg1) { return 0; }    // 76
-    virtual int AttachCustomTeleportCapability(DWORD dwArg1); // 77 (GOBJ_SPAWN_INFO*)
+    virtual int AttachCustomTeleportCapability(const GOBJ_SPAWN_INFO* pInfo); // 77 (GOBJ_SPAWN_INFO*)
     virtual void* RegisterEventHandler(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 78
     virtual int UnregisterEventHandler(DWORD dwArg1);       // 79
     virtual int RaiseEvent(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3, DWORD dwArg4); // 80
@@ -624,7 +624,7 @@ public:
     virtual void Update(float fElapsed);                    // 211
     // 212
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);
     // 213: back to the pool of the class; the factory passes the address of its pointer.
     virtual void FreeToPool(CGObj** ppObj) = 0;
     virtual void Release();                                 // 214
@@ -633,7 +633,7 @@ public:
     virtual void LeaveWorld();                              // 217
     virtual BYTE OnDecayed();                               // 218
     virtual void Despawn();                                 // 219 0x490210 (GItem.cpp)
-    virtual int CanChangeRegion(DWORD dwArg1, DWORD dwArg2) { return 0; } // 220
+    virtual int CanChangeRegion(CRegion* pOld, CRegion* pNew) { return 0; } // 220
     virtual int CanEnterProxyTerrain() { return 0; }        // 221
     // 222
     virtual int MoveTo(DWORD* pdwWorldRegion, WORD wRegionID, float x, float y, float z, int nMode);
@@ -1050,7 +1050,7 @@ public:
     static CGObjChar* CreateNPC(DWORD dwPlace, CDBRecord* pRecord, CMsg* pMsg, void* pInitData,
                                 int nOne);
     // 0x489730
-    CGItem* CreateItem(void* pSource, DWORD dwPosition, int nZero, int nZero2, int nOne);
+    CGItem* CreateItem(void* pSource, DWORD dwPosition, DWORD_PTR nZero, DWORD_PTR nZero2, int nOne);
     void CountCreate(CGObj* pObj);                          // 0x4898D0
     void CountRelease(CGObj* pObj);                         // 0x489960
     // sub_489A10 / sub_580AD0: the custom dump and the quest script reset of the server window.

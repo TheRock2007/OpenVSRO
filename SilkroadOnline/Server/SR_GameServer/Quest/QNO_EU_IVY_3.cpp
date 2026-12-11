@@ -934,7 +934,7 @@ namespace
 int QuestMonsterTimeOut(CEVENTHandler* pHandler, CGameEventArg* pArg)
 {
     IGObj* pMob = NULL;
-    pArg->Read(&pMob, 4);
+    pArg->ReadPointer(pMob);
     if (!pMob)
         return 2;
     pMob->SetLifeState(3, 255, 0.0f);
@@ -977,8 +977,8 @@ int QNO_EU_IVY_3::OnDeadForEventMonster::Handle(CGameEventArg* pArg)
 {
     IGObj* pDead = NULL;
     IGObj* pKiller = NULL;
-    pArg->Read(&pDead, 4);
-    pArg->Read(&pKiller, 4);
+    pArg->ReadPointer(pDead);
+    pArg->ReadPointer(pKiller);
     if (!pDead || !pKiller)
         return 2;
     GOBJ_PARTY_INFO party;

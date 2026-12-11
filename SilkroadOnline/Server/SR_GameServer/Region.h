@@ -103,8 +103,8 @@ public:
     void WriteTime(int nOne, CMsg* pMsg);                   // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CRegion, m_nType) == 0x04);
-C_ASSERT(FIELD_OFFSET(CRegion, m_pRef) == 0x10);
-C_ASSERT(FIELD_OFFSET(CRegion, m_vecLinked) == 0x18);
-C_ASSERT(FIELD_OFFSET(CRegion, m_wTime) == 0x28);
-C_ASSERT(sizeof(CRegion) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CRegion, m_nType) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CRegion, m_pRef) == (sizeof(void*) == 8 ? 24 : 0x10));
+C_ASSERT(FIELD_OFFSET(CRegion, m_vecLinked) == (sizeof(void*) == 8 ? 40 : 0x18));
+C_ASSERT(FIELD_OFFSET(CRegion, m_wTime) == (sizeof(void*) == 8 ? 64 : 0x28));
+C_ASSERT(sizeof(CRegion) == (sizeof(void*) == 8 ? 72 : 0x2C));

@@ -49,7 +49,7 @@ void CGItemMonsterCapsule::Reset()
 }
 
 BOOL CGItemStorage::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                               DWORD dwArg4, DWORD dwArg5)
+                               DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     return CGItem::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5) == 1;
 }
@@ -139,7 +139,7 @@ BOOL PCDATA_ITEM_ENTRY::Apply(CGItem* pItem)
         return FALSE;
     }
     return (((CGItemStorage*)pItem)->GetStorage())->LoadItems(nRowLimit, 6, 
-                              (DWORD)pItem->m_pOwner, &listItem, 0, 0, this) != 0;
+                              (CGObjChar*)pItem->m_pOwner, &listItem, 0, 0, this) != 0;
 }
 
 // sub_4A3150

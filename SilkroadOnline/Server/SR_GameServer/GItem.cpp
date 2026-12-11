@@ -380,8 +380,8 @@ void CGItem::Update(float fElapsed)
     CGObj::Update(fElapsed);
 }
 
-BOOL CGItem::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord, DWORD dwArg4,
-                        DWORD dwArg5)
+BOOL CGItem::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord, DWORD_PTR dwArg4,
+                        DWORD_PTR dwArg5)
 {
     if (!CGObj::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;

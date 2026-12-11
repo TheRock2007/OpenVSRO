@@ -18,6 +18,7 @@ There are no separate competing build configurations in project/ or the IDE.
 ./build.ps1 -Target smc_tests
 ./build.ps1 -Target gfx_tests
 ./build.ps1 -Target client_allocator_tests
+./build.ps1 -Target client_record_tests
 ./build.ps1 -Target engine_pool_tests,client_engine_pool_tests
 ./build.ps1 -Target spot_tests
 ./build.ps1 -Target certification_tests
@@ -136,6 +137,7 @@ python project/tests/test_layout.py
 ./build.ps1 -Target smc_tests
 ./build.ps1 -Target gfx_tests
 ./build.ps1 -Target client_allocator_tests
+./build.ps1 -Target client_record_tests
 ./build.ps1 -Target engine_pool_tests,client_engine_pool_tests
 ./build.ps1 -Architecture x86 -Target native_tests
 ./build.ps1 -Target certification_tests

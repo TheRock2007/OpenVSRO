@@ -72,7 +72,7 @@ struct NPC_ITEM_QUOTATION
     int             nUpperStock;    // +10 the highest CurStockAmount (the rate at Quot_LB)
 };
 
-C_ASSERT(sizeof(NPC_ITEM_QUOTATION) == 0x14);
+C_ASSERT(sizeof(NPC_ITEM_QUOTATION) == (sizeof(void*) == 8 ? 24 : 0x14));
 
 typedef std::vector<CGStorage>                          NPCStorageVector;
 
@@ -103,7 +103,7 @@ public:
     virtual void Update(float fElapsed);                    // 211
     // CGObjNPCNPC::vf212 (0x4C6350): the shop and the interactions of the code name.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212
     // CGObjNPCNPC::vf213 (0x4C5E00)
     virtual void FreeToPool(CGObj** ppObj);                 // 213
     // CGObjNPCNPC::vf214 (0x4C6070)
@@ -213,21 +213,21 @@ public:
     std::vector<GOBJ_TALK_MENU_ITEM>    m_vecTalkMenu;      // +1D24 slot 161
 };
 
-C_ASSERT(sizeof(NPCCharDataHashMap) == 0x28);
+C_ASSERT(sizeof(NPCCharDataHashMap) == (sizeof(void*) == 8 ? 64 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecStorage) == 0x1CD8);
+C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecStorage) == (sizeof(void*) == 8 ? 10560 : 0x1CD8));
 
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_mapQuotation) == 0x1CE8);
+C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_mapQuotation) == (sizeof(void*) == 8 ? 10584 : 0x1CE8));
 
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_hashCharData) == 0x1CF4);
+C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_hashCharData) == (sizeof(void*) == 8 ? 10600 : 0x1CF4));
 
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_pShop) == 0x1D1C);
+C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_pShop) == (sizeof(void*) == 8 ? 10664 : 0x1D1C));
 
-C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecTalkMenu) == 0x1D24);
+C_ASSERT(FIELD_OFFSET(CGObjNPCNPC, m_vecTalkMenu) == (sizeof(void*) == 8 ? 10680 : 0x1D24));
 
 // BUILD: 0x1D38 (was 0x1D34): the pool of the class allocates 0x1D38-byte items (0x4CAB66
 // mov edx, 1D38h / 0x4CABA7 push 1D38h); the class is 8-byte aligned (CGCharSkillBlock +1B0).
-C_ASSERT(sizeof(CGObjNPCNPC) == 0x1D38);
+C_ASSERT(sizeof(CGObjNPCNPC) == (sizeof(void*) == 8 ? 10704 : 0x1D38));
 
 // ---------------------------------------------------------------------------------------------
 // The shop of the NPC is a CGShopAppGroup (GPackageItem.h; made by CShopAppFactory::AddGroup,

@@ -183,8 +183,8 @@ public:
     void DumpToFatalLog(int nFirst, int nEnd);              // rewrite helper
     CGStorageOP* FindOP(const char* pszFunc, int nLine);    // rewrite helper
     // rewrite helper
-    int LoadItems(int nRowLimit, int nType, DWORD dwOwner, CDBRecordList* pItems, int nArg5,
-                  int nArg6, PCDATA_ITEM_ENTRY* pEntry);
+    int LoadItems(int nRowLimit, int nType, CGObjChar* pOwner, CDBRecordList* pItems, void* pArg5,
+                  CDBRecordList* pArg6, PCDATA_ITEM_ENTRY* pEntry);
     BOOL PutItem(int nSlot, CGItem* pItem);                 // rewrite helper
 
 public:

@@ -1565,10 +1565,10 @@ sQuestReward::sQuestReward()
 // vf01 (0x869640). The text buffer is 260 bytes; StringCchPrintfA gets 0x100.
 int COnDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObject = 0;
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwObject, 4);
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwObject = 0;
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwObject, sizeof(dwObject));
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     char szText[260];
     StringCchPrintfA(szText, 0x100, "HandlerOnDead_%s()", g_pEventGameServer->GetQuestName(346));
     Block().m_pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
@@ -1583,8 +1583,8 @@ int COnDead::Handle(CGameEventArg* pArg)
 // binary (0 here). The text buffer is 260 bytes; StringCchPrintfA gets 0x100.
 int COnUpdate::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     if (!dwPlayer)
         return 2;
     char szText[260];
@@ -1600,8 +1600,8 @@ int COnUpdate::Handle(CGameEventArg* pArg)
 // binary); its low DWORD is compared.
 int COnLeaveWorld::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     IGObj* pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
     if (*(const DWORD*)pPlayer->GetWorldLayerData("QNO_CH_HWAN_1_1_Step") <= 4)
     {
@@ -1621,8 +1621,8 @@ int COnLeaveWorld::Handle(CGameEventArg* pArg)
 // buffer is 256 bytes; StringCchPrintfA gets 0x100.
 int COnEnterWorld::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     IGObj* pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
     GOBJ_POSITION pos;
     pPlayer->GetWorldID(&pos);
@@ -1649,9 +1649,9 @@ int COnInstanceInvitaionAnswered::Handle(CGameEventArg* /*pArg*/)
 // 0x100. The binary reads the world ID into the object's local (its value is already copied).
 int COnSetupQuest::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObject = 0;
+    DWORD_PTR dwObject = 0;
     DWORD dwQuestID = 0;
-    pArg->Read(&dwObject, 4);
+    pArg->Read(&dwObject, sizeof(dwObject));
     pArg->Read(&dwQuestID, 4);
     if (dwQuestID != 346)
         return 2;

@@ -187,7 +187,7 @@ public:
     virtual void Update(float fElapsed);                    // 211
     // CGObjChar::vf212 (0x4A6F40)
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212
     // CGObjChar::vf214 (0x4A72E0)
     virtual void Release();                                 // 214
     // CGObjChar::vf215 (0x4A8310)
@@ -233,7 +233,7 @@ public:
     // CGObjChar::vf319 (0x4A7500): slot 10 of the world context controller.
     virtual int TakeDamage(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 319
     // CGObjChar::vf320 (0x4A7180): the save of a player or a COS.
-    virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320
+    virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320
     virtual int vf321() { return 1; }                       // 321 (0x5ECFD0)
     virtual void OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3) {} // 322 (nullsub 0x934DA0)
     // CGObjChar::vf323 (0x4A8660): the relation manager notifies.
@@ -283,9 +283,9 @@ public:
     virtual CGItem* GetAvatarInventoryItem(int nSlot);      // 353
     virtual BOOL AvatarInventoryHasItem();                  // 354
     // CGObjChar::vf355 (0x4A98A0)
-    virtual int IsEnemy(int nArg, BYTE byValue);            // 355
-    virtual int IsEnemyDefault(DWORD dwArg1);               // 356 GS45 (0x5299E0)
-    virtual int IsEnemyInSiege(DWORD dwArg1);               // 357 GS45 (0x52CAB0, jumps to 356)
+    virtual int IsEnemy(INT_PTR nArg, BYTE byValue);            // 355
+    virtual int IsEnemyDefault(DWORD_PTR dwArg1);               // 356 GS45 (0x5299E0)
+    virtual int IsEnemyInSiege(DWORD_PTR dwArg1);               // 357 GS45 (0x52CAB0, jumps to 356)
     virtual void OnCmd(CMsg* pMsg) {}                       // 358 (nullsub 0x9BF500)
     virtual float vf359() { return 1.0f; }                  // 359 (0x9A7330)
     // CGObjChar::vf360 (0x4AAB40)
@@ -299,7 +299,7 @@ public:
     virtual void OnTick60s() {}                             // 366
     virtual void OnTick600s() {}                            // 367
     virtual void OnTick30s() {}                             // 368
-    virtual void OnRelationDetached(DWORD dwArg1, DWORD dwArg2) {} // 369 (nullsub 0x9371F0)
+    virtual void OnRelationDetached(CGObjChar* pObserver, DWORD dwArg2) {} // 369 (nullsub 0x9371F0)
     // CGObjChar::vf370 (0x4AAF00)
     virtual void ReleaseRelations();                        // 370
     virtual int HasAmmo() { return 1; }                     // 371 (0x5ECFD0)
@@ -307,7 +307,7 @@ public:
     virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2) {} // 373 (nullsub 0x9371F0)
     // 374 (0x559C70): the timed job manager (CGObjPC / CGObjCOS_Pet), NULL here.
     virtual CTimedJobManager* vf374() { return NULL; }
-    virtual int vf375(DWORD dwArg1) { return 0; }           // 375 (0x537ED0)
+    virtual CGObj* vf375(DWORD dwArg1) { return 0; }           // 375 (0x537ED0)
     // GObjCharMsg.cpp (GS26, 0x4B0D70 .. 0x4B21E0): the message slots; 0 where the original
     // leaves eax.
     virtual int DispatchMsg(CMsg* pMsg);                    // 376
@@ -333,10 +333,10 @@ public:
     virtual int OnTownGuardCreated();                       // 391
     virtual int vf392(DWORD dwArg1) { return 1; }           // 392 (0x677A00)
     // CGObjChar::vf393 (0x4AA640): slot 5 of the world context controller.
-    virtual int CheckAttackable(int nArg1, int nArg2, int nArg3); // 393
-    virtual int CheckAttackableDefault(int nArg1, int nArg2, int nArg3); // 394 GS45 (0x5291D0)
-    virtual int CheckAttackableInSiege(int nArg1, int nArg2, int nArg3); // 395 GS45 (0x52BF80, jumps to 394)
-    virtual int CheckAttackableInBattleArena(int nArg1, int nArg2, int nArg3); // 396 GS45 (0x528D70)
+    virtual int CheckAttackable(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 393
+    virtual int CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 394 GS45 (0x5291D0)
+    virtual int CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 395 GS45 (0x52BF80, jumps to 394)
+    virtual int CheckAttackableInBattleArena(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 396 GS45 (0x528D70)
 
     // Non-virtual helpers of GObjChar.cpp
     CInstanceChar* GetCharRecord()
@@ -365,7 +365,7 @@ public:
     // sub_4A8C80: farther than fDist from the last place.
     BOOL IsAwayFromLastPlace(float fDist);
     // sub_4A98D0 (character in eax, argument in esi): slot 3 of the world context controller.
-    int CallController3(int nArg);
+    int CallController3(INT_PTR nArg);
     // sub_4A9900 (schedule 0.3 s): the skill block and the abnormal states.
     void UpdateStates();
     // sub_4A9A10 / sub_4A9A90 (character in edi): the rolls of the skill part on the

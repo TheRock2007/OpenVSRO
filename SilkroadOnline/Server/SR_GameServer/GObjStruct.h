@@ -45,7 +45,7 @@ public:
     // 212 (0x52EDF0): CGObj's; the teleport flags of the reference object become available
     // interactions; linked.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);
     virtual void FreeToPool(CGObj** ppObj);                 // 213 (0x52EB60)
     virtual void Release();                                 // 214 (0x52EDA0)
     virtual void SetID64(__int64 nID64) {}                  // 223 0x9371F0
@@ -109,15 +109,15 @@ public:
     static BOOL DetachTeleportByCodeNameAlways(DWORD dwWorldID, const std::string& strCodeName);
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_Link) == 0x14C);
+C_ASSERT(FIELD_OFFSET(CGObjStruct, m_Link) == (sizeof(void*) == 8 ? 488 : 0x14C));
 
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_byLifeState) == 0x15C);
+C_ASSERT(FIELD_OFFSET(CGObjStruct, m_byLifeState) == (sizeof(void*) == 8 ? 520 : 0x15C));
 
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_by15E) == 0x15E);
+C_ASSERT(FIELD_OFFSET(CGObjStruct, m_by15E) == (sizeof(void*) == 8 ? 522 : 0x15E));
 
-C_ASSERT(FIELD_OFFSET(CGObjStruct, m_strName) == 0x168);
+C_ASSERT(FIELD_OFFSET(CGObjStruct, m_strName) == (sizeof(void*) == 8 ? 536 : 0x168));
 
-C_ASSERT(sizeof(CGObjStruct) == 0x184);
+C_ASSERT(sizeof(CGObjStruct) == (sizeof(void*) == 8 ? 568 : 0x184));
 
 // GObjEventZone.cpp: CGObjEventZone, an event zone of the world (TypeID 4-2; the object factory
 // takes it from GObjPool_New4_2).
@@ -142,7 +142,7 @@ public:
                             DWORD dwFlag);
     // 212 (0x52DD40): dwArg5 is the zone reference (asserted when NULL).
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);
     virtual void FreeToPool(CGObj** ppObj);                 // 213 (0x52DBC0)
     virtual void Release();                                 // 214 (0x52DD20)
     virtual int GetEventZoneID();                           // 233 (0x52DEB0)
@@ -160,6 +160,6 @@ public:
     int                 m_nState;           // +188 1 after the reset
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjEventZone, m_pZoneRef) == 0x184);
+C_ASSERT(FIELD_OFFSET(CGObjEventZone, m_pZoneRef) == (sizeof(void*) == 8 ? 568 : 0x184));
 
-C_ASSERT(sizeof(CGObjEventZone) == 0x18C);
+C_ASSERT(sizeof(CGObjEventZone) == (sizeof(void*) == 8 ? 584 : 0x18C));

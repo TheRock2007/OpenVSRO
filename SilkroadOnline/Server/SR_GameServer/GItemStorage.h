@@ -46,7 +46,7 @@ public:
     virtual void Reset();                                                           // 0
     // CGItemStorage::vf212 (0x4A2F20): TRUE only when CGItem's returns exactly 1.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                            // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                            // 212
     // CGItemStorage::vf213 (0x4A2DB0): back to the pool.
     virtual void FreeToPool(CGObj** ppObj);                                         // 213
     // CGItemStorage::vf214 (0x4A2F00): the storage is emptied, then the container's slot 214.
@@ -79,9 +79,9 @@ public:
     DWORD               m_dw1B4;            // +1B4 not touched by this part
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemStorage, m_Storage) == 0x190);
-C_ASSERT(FIELD_OFFSET(CGItemStorage, m_dw1B4) == 0x1B4);
-C_ASSERT(sizeof(CGItemStorage) == 0x1B8);
+C_ASSERT(FIELD_OFFSET(CGItemStorage, m_Storage) == (sizeof(void*) == 8 ? 568 : 0x190));
+C_ASSERT(FIELD_OFFSET(CGItemStorage, m_dw1B4) == (sizeof(void*) == 8 ? 624 : 0x1B4));
+C_ASSERT(sizeof(CGItemStorage) == (sizeof(void*) == 8 ? 632 : 0x1B8));
 
 // The pool of the storage items (0xCCF050; dynamic initializer sub_4A31E0, atexit sub_4A32B0).
 extern CChunkAllocatorST<CGItemStorage> g_GItemStoragePool;

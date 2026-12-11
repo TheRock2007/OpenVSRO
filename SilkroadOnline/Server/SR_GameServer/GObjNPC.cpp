@@ -126,7 +126,7 @@ void CGObjNPC::Reset()
 }
 
 BOOL CGObjNPC::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                          DWORD dwArg4, DWORD dwArg5)
+                          DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     BOOL bResult = CGObjChar::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5);
     if (!bResult)
@@ -396,7 +396,7 @@ void CGObjNPC::OnDeath(DWORD dwArg1)
     if (!m_EventHandlers.IsEventBlocked(0, 30))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         if (m_EventHandlers.Fire(0, 30, &arg) == 3)
             return;
     }

@@ -78,7 +78,7 @@ BOOL CGMagicCubeStorageOP::PushItem(CGStorage* pStorage, DWORD dwArg1, DWORD dwA
     if ((DWORD)pItem->GetRecord()->Data >= 0x7FFF)
         BSAssertFail();
     pUpdate->m_wCount = (WORD)pItem->GetRecord()->Data;
-    pUpdate->m_adwParam[1] = (DWORD)pItem;
+    pUpdate->SetLocalPointer(1, pItem);
     BYTE bySlot = GetLatestAvailableSlot(pStorage);
     if (bySlot == 0xFF)
         return 0;
@@ -101,7 +101,7 @@ BOOL CGMagicCubeStorageOP::PushItem(CGStorage* pStorage, DWORD dwArg1, DWORD dwA
     update.m_pPC2 = pUpdate->m_pPC2;
     update.m_bySrcSlot = pUpdate->m_bySrcSlot;
     update.m_bySlot = bySlot;
-    update.m_adwParam[1] = (DWORD)pSource->GetItem(pUpdate->m_bySlot);
+    update.SetLocalPointer(1, pSource->GetItem(pUpdate->m_bySlot));
     update.m_adwParam[2] = CountItemsHasSameRefObj(pStorage, 1, 0, 0, NULL);
     update.m_adwParam[3] = update.m_adwParam[2] + (short)pUpdate->m_wCount;
     if (!pLast && nSlot < pStorage->m_nSize)

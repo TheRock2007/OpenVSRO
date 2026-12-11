@@ -60,16 +60,16 @@ public:
     DWORD           m_dw54;         // +54
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_dw28) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_dw28) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_byFlags) == 0x31);
+C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_byFlags) == (sizeof(void*) == 8 ? 65 : 0x31));
 
-C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_strQuery) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_strQuery) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_w50) == 0x50);
+C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_w50) == (sizeof(void*) == 8 ? 104 : 0x50));
 
-C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_dw54) == 0x54);
+C_ASSERT(FIELD_OFFSET(AQ_MutatedItem, m_dw54) == (sizeof(void*) == 8 ? 108 : 0x54));
 
-C_ASSERT(sizeof(AQ_MutatedItem) == 0x58);
+C_ASSERT(sizeof(AQ_MutatedItem) == (sizeof(void*) == 8 ? 112 : 0x58));
 
 AQ_JOB_POOL_DECL(AQ_MutatedItem);

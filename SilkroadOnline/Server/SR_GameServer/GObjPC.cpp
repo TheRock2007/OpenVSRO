@@ -2111,12 +2111,10 @@ CTimedJobManager* CGObjPC::vf374()
 }
 
 // CGObjPC::vf375 (0x4DDBA0): the COS with the ID (+0x0C of its entry), 0 without one.
-int CGObjPC::vf375(DWORD dwArg1)
+CGObj* CGObjPC::vf375(DWORD dwArg1)
 {
-    BYTE* pEntry = (BYTE*)m_COSManager.FindDataByCOSID(dwArg1);
-    if (!pEntry)
-        return 0;
-    return *(int*)(pEntry + 0x0C);
+    COSData* pEntry = m_COSManager.FindDataByCOSID(dwArg1);
+    return pEntry ? pEntry->m_pCOS : NULL;
 }
 
 // sub_4DE260 (the factory's TypeID 1-1): a player from the pool, reset and in use.
@@ -2743,7 +2741,7 @@ void CGObjPC::OnEnteredWorld()
     if (m_EventHandlers.IsEventBlocked(1, 23) != TRUE)
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(1, 23, &arg);
     }
     RaiseEvent2(30, 0, NULL);
@@ -3082,7 +3080,7 @@ void CGObjPC::SetStateByte14(BYTE byValue)
 // disconnects the player, reason 4). The chest info record is taken from the data. FALSE on any
 // failure.
 BOOL CGObjPC::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                         DWORD dwArg4, DWORD dwArg5)
+                         DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     CMsg* pMsg = (CMsg*)dwArg4;
     PCData* pData = (PCData*)dwArg5;
@@ -3764,7 +3762,7 @@ void CGObjPC::OnKill(const BYTE* pAttack, CGObjChar* pTarget, CGObjChar* pHit)
                 const BYTE* pLevel =
                     GetSingleton_CGameReferenceData()->GetLevelData(nLevel);
                 vf421((DWORD)pTarget, 3 * *(const DWORD*)(pLevel + 0x1C));
-                GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD)pTarget, 1);
+                GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD_PTR)pTarget, 1);
             }
             break;
         }
@@ -3782,13 +3780,13 @@ void CGObjPC::OnKill(const BYTE* pAttack, CGObjChar* pTarget, CGObjChar* pHit)
                         nDailyPK = 2 * (abs(nDiff) / 5) + 1;
                     OffsetDailyPK(nDailyPK, TRUE);
                 }
-                GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD)pTarget, 3);
+                GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD_PTR)pTarget, 3);
             }
             break;
         case 5:
             GetSingleton_CGuildManager();
             CGuildManager::OnWarKill(pHit, this, (CGObjPC*)pTarget);
-            GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD)pTarget, 5);
+            GetSingleton_CLogBuilder()->LogChar(NULL, this, 0x13, (DWORD_PTR)pTarget, 5);
             break;
         }
         return;
@@ -5774,16 +5772,16 @@ BOOL CGObjPC::BackupData(int nArg1, int nArg2)
 // 0x80 the base, 0x40 the inventory, always the COS, 0x10 the quests, 0x01 the chest, 0x100 the
 // timed jobs, 0x200 the position, 0x400 the trijob block, 0x800 the client configuration. The
 // CharID of the record is asserted.
-void CGObjPC::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
+void CGObjPC::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID)
 {
     if (!PCRecord(this)->CharID)
         BSAssertFail();
-    StringList* pList = (StringList*)nArg1;
+    StringList* pList = pQueries;
     if (nArg2 & 0x80)
-        CGObjChar::BackupDB(nArg1, nArg2, 0);
+        CGObjChar::BackupDB(pQueries, nArg2, 0);
     if (nArg2 & 0x40)
         m_Inventory.CollectUpdateQueries(pList);
-    m_COSManager.BackupDB((int)pList, (BYTE)nArg2, dwGameID);
+    m_COSManager.BackupDB(pList, (BYTE)nArg2, dwGameID);
     if (nArg2 & 0x10)
         m_QuestManager.CollectUpdateQueries(pList);
     if (nArg2 & 0x01)
@@ -6388,7 +6386,7 @@ void CGObjPC::OnQueryFailed(AQ_Base* pBase)
         CGItem* pItem = (CGItem*)(void*)CGame::FindObjectByID(pJob->m_Update.m_adwParam[2]);
         if (!pItem)
             break;
-        if ((DWORD_PTR)pItem != pJob->m_Update.m_adwParam[1])
+        if ((DWORD_PTR)pItem != pJob->m_Update.GetLocalValue(1))
             BSAssertFail();
         if (pItem->m_dwPickOwnerJID != 0xFFFFFFFF)
             BSAssertFail();
@@ -6600,7 +6598,7 @@ void CGObjPC::SendStorageUpdate(DWORD dwOwnerID, STORAGE_UPDATE* pUpdate)
         CGItem* pItem = (CGItem*)(void*)CGame::FindObjectByID(pUpdate->m_adwParam[2]);
         if (!pItem)
             break;
-        if ((DWORD_PTR)pItem != pUpdate->m_adwParam[1])
+        if ((DWORD_PTR)pItem != pUpdate->GetLocalValue(1))
             BSAssertFail();
         if (pItem->m_dwPickOwnerJID != 0xFFFFFFFF)
             BSAssertFail();
@@ -6779,7 +6777,7 @@ void CGObjPC::OnEquipMoved(STORAGE_UPDATE* pUpdate, std::vector<CGItem*>* pvecEq
     {
         if (!(dwKind & 4))
             return;
-        CGItem* pItem = (CGItem*)pUpdate->m_adwParam[1];
+        CGItem* pItem = (CGItem*)pUpdate->GetLocalValue(1);
         if (!pItem)
             return;
         CMsg* pMsg = GameMsg_Alloc(0x3039);
@@ -6899,7 +6897,7 @@ void CGObjPC::SetTradeID(DWORD dwTradeID)
 // sub_4EA0D0: the parameters of the query type (jump table 0x4EA149): 2, 3, 7 the value; 4, 8
 // the value and the three DWORDs; 10 three DWORDs the value points to; 1, 5, 6, 9 nothing;
 // other types assert. A job that does not start is deleted.
-BOOL trs_wait_response::Post(BYTE byQueryType, DWORD dwValue, CGObjChar* pTarget,
+BOOL trs_wait_response::Post(BYTE byQueryType, DWORD_PTR dwValue, CGObjChar* pTarget,
                              DWORD dwRequesterID, DWORD dwRequestValue, DWORD dwParam2,
                              DWORD dwParam3, DWORD dwParam4)
 {
@@ -7834,14 +7832,12 @@ void CGObjPC::OnTick600s()
 
 // CGObjPC::vf220 (0x4EB220): a player of job state 2 with a cart may not leave a region whose
 // info (+0x10) has byte 2 set for one without it (0x300C error 0x0C01, 0).
-int CGObjPC::CanChangeRegion(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::CanChangeRegion(CRegion* pOld, CRegion* pNew)
 {
-    BYTE* pNew = (BYTE*)dwArg2;
     if (!pNew)
         return 0;
-    BYTE* pOld = (BYTE*)dwArg1;
-    if (pOld && IHaveCart() && GetJobState() == 2 && (*(BYTE**)(pOld + 0x10))[2] &&
-        !(*(BYTE**)(pNew + 0x10))[2])
+    if (pOld && IHaveCart() && GetJobState() == 2 && pOld->m_pRef->IsBattleField &&
+        !pNew->m_pRef->IsBattleField)
     {
         CMsg* pMsg = AllocMsgForPeer(0x300C);
         WORD wError = 0x0C01;
@@ -9419,7 +9415,7 @@ int CGObjPC::vf419(DWORD dwArg1, DWORD dwArg2)
     if (m_EventHandlers.IsEventBlocked(1, 22))
         return TRUE;
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)this);
+    arg.WritePointer(this);
     EventArg_WriteBYTE(arg, (BYTE)dwArg1);
     arg.WriteDWORD(dwArg2);
     return m_EventHandlers.Fire(1, 22, &arg);
@@ -10652,7 +10648,7 @@ int CGObjPC::EnterScriptMode(DWORD dwArg1, DWORD dwArg2)
     if (!m_EventHandlers.IsEventBlocked(1, 26))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         arg.WriteDWORD(dwArg2);
         m_EventHandlers.Fire(1, 26, &arg);
     }

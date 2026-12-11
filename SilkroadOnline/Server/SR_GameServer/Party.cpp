@@ -1588,10 +1588,10 @@ int CPartyManager::PostPartyJob(BYTE byKind, CGObjPC* pRequester, trs_wait_respo
     {
         sPartyMember* pMember = new sPartyMember;
         pMember->FillFromPC(pRequester);
-        pJob->m_dwParam2 = (DWORD)pMember;
+        pJob->m_dwParam2 = (DWORD_PTR)pMember;
         pMember = new sPartyMember;
         pMember->FillFromPC(pTarget);
-        pJob->m_dwParam3 = (DWORD)pMember;
+        pJob->m_dwParam3 = (DWORD_PTR)pMember;
         break;
     }
     case 2:

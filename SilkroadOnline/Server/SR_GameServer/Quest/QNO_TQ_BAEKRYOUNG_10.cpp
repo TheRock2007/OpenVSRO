@@ -62,7 +62,7 @@ QUEST_ON_ENTER_WORLD_SCRIPT(QNO_TQ_BAEKRYEOUNG_10, (void)0)
 int QNO_TQ_BAEKRYEOUNG_10::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;

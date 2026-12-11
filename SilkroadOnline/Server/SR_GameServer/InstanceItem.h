@@ -80,6 +80,28 @@ struct STORAGE_UPDATE
     DWORD               m_dw114;        // +114
     DWORD               m_dw118;        // +118
     std::string         m_str11C;       // +11C
+    // Native pointers are local context, separate from fixed-width operation values.
+#ifdef _WIN64
+    DWORD_PTR           m_aLocalPointer[2];
+#endif
+    void SetLocalPointer(int index, const void* pointer)
+    {
+        if (index < 1 || index > 2) { BSAssertFail(); return; }
+#ifdef _WIN64
+        m_aLocalPointer[index - 1] = reinterpret_cast<DWORD_PTR>(pointer);
+        m_adwParam[index] = 0;
+#else
+        m_adwParam[index] = reinterpret_cast<DWORD_PTR>(pointer);
+#endif
+    }
+    DWORD_PTR GetLocalValue(int index) const
+    {
+        if (index < 1 || index > 2) { BSAssertFail(); return 0; }
+#ifdef _WIN64
+        if (m_aLocalPointer[index - 1]) return m_aLocalPointer[index - 1];
+#endif
+        return m_adwParam[index];
+    }
     WORD Post();
     const RefPrice& GetPrice() const;
     // sub_4D8BF0 (__thiscall on the message; CGObjPC::vf386, CGObjCOS_Pet::vf386): the storage
@@ -110,7 +132,7 @@ C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_dwGuildID) == (sizeof(void*) == 8 ? 304 
 
 C_ASSERT(FIELD_OFFSET(STORAGE_UPDATE, m_str11C) == (sizeof(void*) == 8 ? 320 : 0x11C));
 
-C_ASSERT(sizeof(STORAGE_UPDATE) == (sizeof(void*) == 8 ? 352 : 0x138));
+C_ASSERT(sizeof(STORAGE_UPDATE) == (sizeof(void*) == 8 ? 368 : 0x138));
 
 class CMsg;
 

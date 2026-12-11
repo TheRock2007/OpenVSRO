@@ -151,7 +151,7 @@ void CGObjChar::Reset()
 }
 
 BOOL CGObjChar::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                           DWORD dwArg4, DWORD dwArg5)
+                           DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjMobile::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;
@@ -678,7 +678,7 @@ void CGObjChar::Despawn()
     static_cast<CWorldContextController*>(pController)->Die(this);
 }
 
-int CGObjChar::CheckAttackable(int nArg1, int nArg2, int nArg3)
+int CGObjChar::CheckAttackable(INT_PTR nArg1, int nArg2, INT_PTR nArg3)
 {
     void* pController = m_WorldContext.m_pController;
     if (!pController)
@@ -689,7 +689,7 @@ int CGObjChar::CheckAttackable(int nArg1, int nArg2, int nArg3)
     return static_cast<CWorldContextController*>(pController)->CheckAttackable(this, nArg1, nArg2, nArg3);
 }
 
-int CGObjChar::CallController3(int nArg)
+int CGObjChar::CallController3(INT_PTR nArg)
 {
     void* pController = m_WorldContext.m_pController;
     if (!pController)
@@ -700,7 +700,7 @@ int CGObjChar::CallController3(int nArg)
     return static_cast<CWorldContextController*>(pController)->IsEnemy(this, nArg);
 }
 
-int CGObjChar::IsEnemy(int nArg, BYTE byValue)
+int CGObjChar::IsEnemy(INT_PTR nArg, BYTE byValue)
 {
     m_byAllowFilter = byValue;
     int nResult = CallController3(nArg);
@@ -708,10 +708,9 @@ int CGObjChar::IsEnemy(int nArg, BYTE byValue)
     return nResult;
 }
 
-void CGObjChar::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
+void CGObjChar::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID)
 {
-    // nArg1: the list of the statements (std::list<std::string>*).
-    std::list<std::string>* pList = (std::list<std::string>*)nArg1;
+    std::list<std::string>* pList = pQueries;
     if (!GetID64())
         return;
     if (dwGameID && m_dwGameID != dwGameID)
@@ -1189,7 +1188,7 @@ BOOL CGObjChar::SetBodyMode(BYTE byArg1, BYTE byArg2, float fArg3, DWORD dwArg4)
     if (IsPC() && !m_EventHandlers.IsEventBlocked(1, 27))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(1, 27, &arg);
     }
     if (byNext != 0xFF && fArg3 > 0.0f)
@@ -1640,8 +1639,8 @@ int CGObjChar::UseTeleport(const DWORD* pTarget, int nFlag)
     if (m_EventHandlers.IsEventBlocked(1, 25) != 1)
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
-        arg.WriteDWORD((DWORD)pTarget);
+        arg.WritePointer(this);
+        arg.WritePointer(pTarget);
         arg.WriteDWORD((DWORD)nFlag);
         if (m_EventHandlers.Fire(1, 25, &arg) == 3)
             return 1;

@@ -74,12 +74,12 @@ struct SiegeFortressObject
     static void Free(SiegeFortressObject*& pObject);        // 0x4CCD40
 };
 
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, m_bInUse) == 0x04);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, dwRefObjID) == 0x14);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, wRegion) == 0x1C);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, fDirection) == 0x2C);
-C_ASSERT(FIELD_OFFSET(SiegeFortressObject, byOwnerLevel) == 0x30);
-C_ASSERT(sizeof(SiegeFortressObject) == 0x34);
+C_ASSERT(FIELD_OFFSET(SiegeFortressObject, m_bInUse) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(SiegeFortressObject, dwRefObjID) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(SiegeFortressObject, wRegion) == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(FIELD_OFFSET(SiegeFortressObject, fDirection) == (sizeof(void*) == 8 ? 48 : 0x2C));
+C_ASSERT(FIELD_OFFSET(SiegeFortressObject, byOwnerLevel) == (sizeof(void*) == 8 ? 52 : 0x30));
+C_ASSERT(sizeof(SiegeFortressObject) == (sizeof(void*) == 8 ? 56 : 0x34));
 
 // ---------------------------------------------------------------------------------------------
 // CGObjSiegeObject (vftable 0xAEFDA4, 408 slots; CBase at +4 with vftable 0xAF0408): runtime
@@ -102,7 +102,7 @@ public:
     virtual void Update(float fElapsed);                                    // 211
     // CGObjSiegeObject::vf212 (0x4CCF20)
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                    // 212
     // CGObjSiegeObject::vf213 (0x4CCDE0): back to s_Pool.
     virtual void FreeToPool(CGObj** ppObj);                                 // 213
     virtual void SetID64(__int64 nID64) {}                                  // 223 0x9371F0
@@ -120,13 +120,13 @@ public:
     virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
     // sub_4CEFE0 (CGObjNPC::LoadSiegeRefParams)
     virtual void LoadRefParams(DWORD dwArg1);                               // 346
-    virtual int IsEnemyDefault(DWORD dwArg1) { return 1; }                  // 356 (0x677A00)
-    virtual int IsEnemyInSiege(DWORD dwArg1);                           // 357 GS45 (0x52CAF0)
+    virtual int IsEnemyDefault(DWORD_PTR dwArg1) { return 1; }                  // 356 (0x677A00)
+    virtual int IsEnemyInSiege(DWORD_PTR dwArg1);                           // 357 GS45 (0x52CAF0)
     virtual void RegenerateHPMP() {}                                    // 362 (nullsub 0x66B100)
     // 394 (0x529760, mov eax, 1)
-    virtual int CheckAttackableDefault(int nArg1, int nArg2, int nArg3) { return 1; }
+    virtual int CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3) { return 1; }
     // 395 GS45 (0x52C6A0)
-    virtual int CheckAttackableInSiege(int nArg1, int nArg2, int nArg3);
+    virtual int CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3);
 
     // CGObjSiegeObject::vf400 .. vf405 (0x4CCCA0 .. 0x4CCD20): the columns of the record (0 without
     // one).
@@ -157,5 +157,5 @@ public:
     static CChunkAllocatorST<CGObjSiegeObject> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjSiegeObject, m_nRemainTime) == 0x1CD8);
-C_ASSERT(sizeof(CGObjSiegeObject) == 0x1CE0);
+C_ASSERT(FIELD_OFFSET(CGObjSiegeObject, m_nRemainTime) == (sizeof(void*) == 8 ? 10560 : 0x1CD8));
+C_ASSERT(sizeof(CGObjSiegeObject) == (sizeof(void*) == 8 ? 10568 : 0x1CE0));

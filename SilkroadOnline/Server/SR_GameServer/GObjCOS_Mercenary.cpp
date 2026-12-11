@@ -64,7 +64,7 @@ CGObjCOS_Mercenary::~CGObjCOS_Mercenary()
 
 // CGObjCOS::Initialize (inlined in the original) and slot 403 (0) when it succeeds.
 BOOL CGObjCOS_Mercenary::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                                    DWORD dwArg4, DWORD dwArg5)
+                                    DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjCOS::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;
@@ -322,7 +322,7 @@ int CGObjCOS_Assaulter::DieDefault()
 
 // An enemy of the COS slot that is not another assaulter (1-2-3-8) whose command source is of
 // kind 9.
-int CGObjCOS_Assaulter::IsEnemyDefault(DWORD dwArg1)
+int CGObjCOS_Assaulter::IsEnemyDefault(DWORD_PTR dwArg1)
 {
     if (!CGObjCOS::IsEnemyDefault(dwArg1))
         return 0;

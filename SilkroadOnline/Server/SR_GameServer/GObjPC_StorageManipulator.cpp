@@ -1480,8 +1480,8 @@ WORD CGObjPC::StorageOp_DropItem(STORAGE_UPDATE* pUpdate)
         return 0x185F;
     if (m_pLifeState[6])
         return 2;
-    pUpdate->m_adwParam[1] = 0;
-    pUpdate->m_adwParam[2] = 0;
+    pUpdate->SetLocalPointer(1, NULL);
+    pUpdate->SetLocalPointer(2, NULL);
     if (pUpdate->m_byOperation == 7)
     {
         if (pUpdate->m_bySrcSlot < SLOT_FIRST_INVENTORY)
@@ -1704,8 +1704,8 @@ WORD CGObjPC::StorageOp_DropGold(STORAGE_UPDATE* pUpdate)
         pTable->FreeRecord(pRecord);
         return 2;
     }
-    pUpdate->m_adwParam[1] = 0;
-    pUpdate->m_adwParam[2] = 0;
+    pUpdate->SetLocalPointer(1, NULL);
+    pUpdate->SetLocalPointer(2, NULL);
     CGItem* pGold = (CGItem*)(CGObj*)pObj;
     GOBJ_PLACE place = GetPlace();
     if (pGold->DropToGround(*(DWORD*)&m_WorldContext.m_wWorldID, place.dw00, place.dw04,
@@ -1845,11 +1845,11 @@ WORD CGObjPC::StorageOp_PopFromLinkedStorage(STORAGE_UPDATE* pUpdate)
     CGStorage* pLinked = pHolder->GetLinkedStorage();
     if (!pLinked)
         return 0x188B;
-    pUpdate->m_adwParam[2] = (DWORD)pHolder;
+    pUpdate->SetLocalPointer(2, pHolder);
     CGItem* pItem = pLinked->PopItemByUpdate((int)pUpdate);
     if (!pItem || !pInventory->SetItem(pUpdate->m_bySlot, pItem))
         return 2;
-    pUpdate->m_adwParam[1] = (DWORD)pItem;
+    pUpdate->SetLocalPointer(1, pItem);
     pUpdate->m_adwParam[3] = pItem->GetRefObjID();
     return 1;
 }

@@ -173,14 +173,14 @@ public:
     BYTE            m_bNoSpawnOverMaxLevel;         // +10C DO_NOT_SPAWN_MONSTER_OVER_MAX_SERVICE_LEVEL
 };
 
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_mapLayerObject) == 0x4C);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_strEnterLimit) == 0x64);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bLimitParty) == 0x80);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_byLevelMin) == 0x90);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bSiegeDungeon) == 0xD0);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bUserCountingTemple) == 0xE0);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_ThiefPoint) == 0xEA);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_HunterPoint) == 0xFA);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNotifyUniqueSpawn) == 0x108);
-C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNoSpawnOverMaxLevel) == 0x10C);
-C_ASSERT(sizeof(CDataDrivenGameWorld) == 0x110);
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_mapLayerObject) == (sizeof(void*) == 8 ? 120 : 0x4C));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_strEnterLimit) == (sizeof(void*) == 8 ? 152 : 0x64));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bLimitParty) == (sizeof(void*) == 8 ? 184 : 0x80));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_byLevelMin) == (sizeof(void*) == 8 ? 200 : 0x90));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bSiegeDungeon) == (sizeof(void*) == 8 ? 264 : 0xD0));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bUserCountingTemple) == (sizeof(void*) == 8 ? 280 : 0xE0));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_ThiefPoint) == (sizeof(void*) == 8 ? 290 : 0xEA));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_HunterPoint) == (sizeof(void*) == 8 ? 306 : 0xFA));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNotifyUniqueSpawn) == (sizeof(void*) == 8 ? 320 : 0x108));
+C_ASSERT(FIELD_OFFSET(CDataDrivenGameWorld, m_bNoSpawnOverMaxLevel) == (sizeof(void*) == 8 ? 324 : 0x10C));
+C_ASSERT(sizeof(CDataDrivenGameWorld) == (sizeof(void*) == 8 ? 328 : 0x110));

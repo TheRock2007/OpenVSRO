@@ -44,4 +44,4 @@ public:
     MarketMap                       m_mapMarket;    // +5C
 };
 
-C_ASSERT(FIELD_OFFSET(CFMarketManager, m_mapMarket) == 0x5C);
+C_ASSERT(FIELD_OFFSET(CFMarketManager, m_mapMarket) == (sizeof(void*) == 8 ? 144 : 0x5C));

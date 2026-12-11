@@ -48,7 +48,7 @@ struct sDamageReturnData
     std::list<DWORD> listDamage;    // +24 one amount per hit
 };
 
-C_ASSERT(sizeof(sDamageReturnData) == 0x30);
+C_ASSERT(sizeof(sDamageReturnData) == (sizeof(void*) == 8 ? 64 : 0x30));
 
 // Skill::sParasiteData (slot 0 0x5A9D30, chunk 45; 0x20 bytes).
 struct sParasiteData
@@ -71,7 +71,7 @@ struct sParasiteData
     std::set<DWORD> setTarget;      // +14 the game IDs of the holders
 };
 
-C_ASSERT(sizeof(sParasiteData) == 0x20);
+C_ASSERT(sizeof(sParasiteData) == (sizeof(void*) == 8 ? 40 : 0x20));
 
 // Skill::sLinkSkillData (slot 0 0x5A9DC0, chunk 45; 0x50 bytes): a link between two characters
 // (0xB0BE tells the player about it).
@@ -101,8 +101,8 @@ struct sLinkSkillData
     DWORD           dw4C;           // +4C
 };
 
-C_ASSERT(FIELD_OFFSET(sLinkSkillData, strName) == 0x1C);
+C_ASSERT(FIELD_OFFSET(sLinkSkillData, strName) == (sizeof(void*) == 8 ? 32 : 0x1C));
 
-C_ASSERT(sizeof(sLinkSkillData) == 0x50);
+C_ASSERT(sizeof(sLinkSkillData) == (sizeof(void*) == 8 ? 96 : 0x50));
 
 }  // namespace Skill

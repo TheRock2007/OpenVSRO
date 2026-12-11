@@ -40,12 +40,12 @@ public:
     CDBRecordList   m_listRecord;   // +30 CInstanceQuot
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_dwNpcID) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_dwNpcID) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_dwJID) == 0x2C);
+C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_dwJID) == (sizeof(void*) == 8 ? 60 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_listRecord) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_ItemQuotation, m_listRecord) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(sizeof(AQ_ItemQuotation) == 0x3C);
+C_ASSERT(sizeof(AQ_ItemQuotation) == (sizeof(void*) == 8 ? 80 : 0x3C));
 
 AQ_JOB_POOL_DECL(AQ_ItemQuotation);

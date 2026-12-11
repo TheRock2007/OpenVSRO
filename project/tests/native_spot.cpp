@@ -7,6 +7,9 @@
 #include "SR_GameServer/sSpot.h"
 #include "BSNet/Msg.h"
 #include "ServerCommon/ByteStream.h"
+#include "SR_GameServer/GameEventArg.h"
+#include "SR_GameServer/InstanceItem.h"
+#include "SR_GameServer/GParamKeeper.h"
 
 // Test-only sinks; production builds retain their original assertion implementation.
 BOOL BSAssertFail() { fputs("FAIL: production assertion\n", stderr); abort(); return FALSE; }
@@ -21,6 +24,80 @@ static void Require(bool value, const char* message)
 
 int main()
 {
+    {
+        DWORD_PTR first = 0x12345678, second = 0x12345679;
+#ifdef _WIN64
+        first = DWORD_PTR(0x100000000ui64 | 0x12345678);
+        second = DWORD_PTR(0x200000000ui64 | 0x12345678);
+#endif
+        CParam* source = CParam::Create();
+        CParam* linked = CParam::Create();
+        source->Init(1, 0, 1000, 0, -1);
+        linked->Init(2, 0, 1000, 0, -1);
+        source->AddLink(linked, PARAM_CATEGORY_BASE);
+        source->SetModifier(PARAM_CATEGORY_BASE, first, 10);
+        source->SetModifier(PARAM_CATEGORY_BASE, second, 20);
+        Require(source->GetValue() == 30 && linked->GetValue() == 30,
+                "distinct native modifier keys retain both values and update links");
+        Require(linked->GetBaseModifier(reinterpret_cast<DWORD_PTR>(source)) == 30,
+                "linked modifier retains its full-width source pointer as a key");
+        source->Remove(first);
+        Require(source->GetValue() == 20 && linked->GetValue() == 20,
+                "removing one native modifier leaves the other intact");
+        source->Reset();
+        linked->Reset();
+        CParam::Destroy(&source);
+        CParam::Destroy(&linked);
+        Require(!source && !linked && CParam::s_Pool.m_nInUse == 0
+                && CParamElementCategory::s_Pool.m_nInUse == 0,
+                "character parameters and modifier categories return to their pools");
+    }
+    {
+        STORAGE_UPDATE update;
+        int item = 1, owner = 2;
+        update.m_adwParam[0] = 0x11223344;
+        update.m_adwParam[3] = 0x55667788;
+        update.m_adwParam[4] = 0xABCDEF01;
+        update.m_adwParam[5] = 0x23456789;
+        update.SetLocalPointer(1, &item);
+        update.SetLocalPointer(2, &owner);
+        Require(update.GetLocalValue(1) == reinterpret_cast<DWORD_PTR>(&item)
+                && update.GetLocalValue(2) == reinterpret_cast<DWORD_PTR>(&owner),
+                "storage operation retains native item and owner context");
+        Require(sizeof(update.m_adwParam) == 24 && update.m_adwParam[0] == 0x11223344
+                && update.m_adwParam[3] == 0x55667788 && update.m_adwParam[4] == 0xABCDEF01
+                && update.m_adwParam[5] == 0x23456789,
+                "storage context does not widen or overwrite operation values");
+        STORAGE_UPDATE copy(update);
+        Require(copy.GetLocalValue(1) == reinterpret_cast<DWORD_PTR>(&item),
+                "copied database job retains native storage context");
+        copy.Reset();
+        Require(copy.GetLocalValue(1) == 0 && copy.GetLocalValue(2) == 0,
+                "reused storage operation clears native context");
+        copy.m_adwParam[1] = 123;
+        Require(copy.GetLocalValue(1) == 123, "scalar operation context remains available");
+    }
+    {
+        CGameEventArg event;
+        int first = 1, second = 2;
+        event.WritePointer(&first);
+        event.WriteDWORD(0x12345678);
+        event.WriteBYTE(7);
+        event.WritePointer(&second);
+        int* decodedFirst = NULL;
+        int* decodedSecond = NULL;
+        DWORD number = 0;
+        BYTE flag = 0;
+        event.ReadPointer(decodedFirst);
+        event.Read(&number, sizeof(number));
+        event.Read(&flag, sizeof(flag));
+        event.ReadPointer(decodedSecond);
+        Require(decodedFirst == &first && decodedSecond == &second,
+                "local event retains full-width pointers at unaligned positions");
+        Require(number == 0x12345678 && flag == 7
+                && event.m_dwSize == 2 * sizeof(void*) + 5,
+                "local event scalar fields retain their fixed widths");
+    }
     std::set<DWORD> seen;
     for (int i = 0; i < 1200; ++i)
     {
@@ -60,6 +137,7 @@ int main()
         else { sSpot::Delete(&spot); Require(spot == NULL, "delete clears the caller pointer"); }
     }
     Require(sSpot::s_Pool.m_nInUse == 0, "all spot instances return to the pool");
-    printf("PASS: native %u-bit spot token reuse and fixed-width serialization\n", unsigned(sizeof(void*) * 8));
+    printf("PASS: native %u-bit local events, storage context, spot tokens and fixed-width serialization\n",
+           unsigned(sizeof(void*) * 8));
     return 0;
 }

@@ -60,6 +60,7 @@
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\BuffItem.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\BuyBackItem.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\CallUserMgr.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\CharacterParam.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\CmdDispatcher.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\CmdSrcNet.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\CollectionBook.cpp" />
@@ -190,6 +191,7 @@
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\SocketOptionOP.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\sSpot.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\sTargetHitResult.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\StorageUpdate.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\TimedJob.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\TimedJobManager.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\TimedJobManagerForPC.cpp" />

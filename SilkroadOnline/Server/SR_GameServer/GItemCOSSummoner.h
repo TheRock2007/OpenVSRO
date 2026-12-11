@@ -29,7 +29,7 @@ public:
     virtual void Reset();                                                   // 0
     // CGItemContainer::vf212 (0x492AD0): CGItem::Initialize as 0 / 1.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                    // 212
     // 0x49A9A0 (folded with CGItemExpendable, GS23's range): CGItem::Release.
     virtual void Release();                                                 // 214
     // CGItemContainer::vf216 (0x492B10): the clone has Data 0 and no dirty groups.
@@ -47,7 +47,7 @@ public:
     virtual void SetOwner(CGObj* pOwner);                                   // 321
 };
 
-C_ASSERT(sizeof(CGItemContainer) == 0x190);
+C_ASSERT(sizeof(CGItemContainer) == (sizeof(void*) == 8 ? 568 : 0x190));
 
 class CInstanceCOS;
 
@@ -105,11 +105,11 @@ public:
     static CChunkAllocatorST<CGItemCOSSummoner> s_Pool;
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemCOSSummoner, m_CharData) == 0x190);
+C_ASSERT(FIELD_OFFSET(CGItemCOSSummoner, m_CharData) == (sizeof(void*) == 8 ? 568 : 0x190));
 
-C_ASSERT(sizeof(CGItemCOSSummoner) == 0x200);
+C_ASSERT(sizeof(CGItemCOSSummoner) == (sizeof(void*) == 8 ? 728 : 0x200));
 
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemCOSSummoner>, m_FreeQue) == 0x10);
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemCOSSummoner>, m_FreeQue) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by the player parts (CGObjPC, GS35 and later)

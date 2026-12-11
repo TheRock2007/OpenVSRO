@@ -45,7 +45,7 @@ public:
     virtual void Update(float fElapsed);                                    // 211
     // CGItem::vf212 (0x48F930): dwArg5 is a list of binding options, NULL without one.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                    // 212
     // CGItem::vf214 (0x48F8F0)
     virtual void Release();                                                 // 214
     // CGItem::vf217 (0x48FB30)

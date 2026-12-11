@@ -42,7 +42,7 @@ public:
     virtual void Update(float fElapsed);                                    // 211
     // CGEventDaemon::vf212 (0x611C40): dwArg5 is the ED_Job.
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                    // 212
     // CGEventDaemon::vf213 (0x611890): back to s_Pool when taken (+0x140), else logged.
     virtual void FreeToPool(CGObj** ppObj);                                 // 213
     // CGEventDaemon::vf214 (0x611AA0): the link, the job (unregistered at the manager, then

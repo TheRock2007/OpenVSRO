@@ -1878,7 +1878,7 @@ BOOL CGame::EnterWorld(LobbyEntry* pEntry)
 void CGame::RemoveObject(CGObj* pObj)
 {
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)pObj);
+    arg.WritePointer(pObj);
     arg.WriteDWORD(0);
     pObj->GetEventHandler()->Fire(0, 1, &arg);
     DWORD dwID = GetSingleton_CGObjFactory()->Release(pObj);
@@ -1986,7 +1986,7 @@ void CGame::CollectCharDataQueries(std::list<std::string>* pList)
     {
         CGObj* pObj = LinkedObject<CGObjChar>(pLink);
         if (GObj_Cast(pObj)->IsPC() == 1)
-            ((CGObjPC*)pObj)->BackupDB((int)pList, -1, 0);
+            ((CGObjPC*)pObj)->BackupDB(pList, -1, 0);
     }
 }
 

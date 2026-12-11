@@ -60,7 +60,7 @@ void CGItemContainer::Reset()
 }
 
 BOOL CGItemContainer::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                                 DWORD dwArg4, DWORD dwArg5)
+                                 DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     return CGItem::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5) != 0;
 }

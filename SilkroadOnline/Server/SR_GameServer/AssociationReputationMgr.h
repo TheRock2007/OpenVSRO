@@ -54,10 +54,10 @@ public:
     GuildWarTempleUserList  m_listThief;        // +44 job 2
 };
 
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_aReputation) == 0x04);
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_listMerchant) == 0x2C);
-C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_listThief) == 0x44);
-C_ASSERT(sizeof(CAssociationReputationMgr) == 0x50);
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_aReputation) == (sizeof(void*) == 8 ? 8 : 0x04));
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_listMerchant) == (sizeof(void*) == 8 ? 48 : 0x2C));
+C_ASSERT(FIELD_OFFSET(CAssociationReputationMgr, m_listThief) == (sizeof(void*) == 8 ? 80 : 0x44));
+C_ASSERT(sizeof(CAssociationReputationMgr) == (sizeof(void*) == 8 ? 96 : 0x50));
 
 // 0xCE2E78: the static object (dynamic initializer sub_5B94A0).
 extern CAssociationReputationMgr g_GuildWarManager;

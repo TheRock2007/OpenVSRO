@@ -123,19 +123,19 @@ public:
     TRIJOB_OLD_JOB  m_aOldJob[3];   // +98
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_byKind) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_byKind) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_dwJID) == 0x2C);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_dwJID) == (sizeof(void*) == 8 ? 60 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_Data) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_Data) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_strQuery) == 0x70);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_strQuery) == (sizeof(void*) == 8 ? 128 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_nResult) == 0x90);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_nResult) == (sizeof(void*) == 8 ? 160 : 0x90));
 
-C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_aOldJob) == 0x98);
+C_ASSERT(FIELD_OFFSET(AQ_Trijob, m_aOldJob) == (sizeof(void*) == 8 ? 168 : 0x98));
 
-C_ASSERT(sizeof(AQ_Trijob) == 0xB0);
+C_ASSERT(sizeof(AQ_Trijob) == (sizeof(void*) == 8 ? 192 : 0xB0));
 
 AQ_JOB_POOL_DECL(AQ_Trijob);
 

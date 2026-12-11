@@ -53,7 +53,7 @@ void CGObjEventZone::FreeToPool(CGObj** ppObj)
 }
 
 BOOL CGObjEventZone::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                                DWORD dwArg4, DWORD dwArg5)
+                                DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjStruct::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return 0;
@@ -165,7 +165,7 @@ void CGObjStruct::FreeToPool(CGObj** ppObj)
 }
 
 BOOL CGObjStruct::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                             DWORD dwArg4, DWORD dwArg5)
+                             DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObj::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return 0;

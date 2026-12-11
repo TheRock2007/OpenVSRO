@@ -215,7 +215,7 @@ IGOBJ_STUB_Z(const char*, GetCharName, (), IGOBJ_E("GetCharName"))              
 
 IGOBJ_STUB_Z(const char*, GetNickName, (), IGOBJ_E("GetNickName"))                    // 60 0x57E090
 
-IGOBJ_STUB_A(int, GetPosInfo, (void*), IGOBJ_E("GetPosInfo"))                         // 61 0x57E0C0
+IGOBJ_STUB_A(void*, GetPosInfo, (void*), IGOBJ_E("GetPosInfo"))                         // 61 0x57E0C0
 
 IGOBJ_STUB_Z(BYTE, GetLifeState, (), IGOBJ_E("GetLifeState"))                         // 62 0x57E0F0
 
@@ -246,7 +246,7 @@ IGOBJ_STUB_Z(BYTE, GetMonsterClass, (), IGOBJ_E("GetMonsterClass"))             
 IGOBJ_STUB_Z(int, GetPartyInfo, (DWORD), IGOBJ_E("GetPartyInfo"))                     // 76 0x57F380
 
 // 77 0x57E2D0
-IGOBJ_STUB_Z(int, AttachCustomTeleportCapability, (DWORD),
+IGOBJ_STUB_Z(int, AttachCustomTeleportCapability, (const GOBJ_SPAWN_INFO*),
              IGOBJ_E("AttachCustomTeleportCapability"))
 
 // 78 0x57E300

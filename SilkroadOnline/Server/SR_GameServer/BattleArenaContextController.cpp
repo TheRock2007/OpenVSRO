@@ -10,14 +10,14 @@
 // (chunk 66). Each is __stdcall with the controller unused and only calls the object's slot.
 
 // CBattleArenaContextController::vf04
-int CBattleArenaContextController::Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CBattleArenaContextController::Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf411(dwArg1, dwArg2);
 }
 
 // CBattleArenaContextController::vf05
-int CBattleArenaContextController::CheckAttackable(CGObjChar* pChar, int nArg1, int nArg2,
-                                                   int nArg3)
+int CBattleArenaContextController::CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2,
+                                                   INT_PTR nArg3)
 {
     return pChar->CheckAttackableInBattleArena(nArg1, nArg2, nArg3);
 }
@@ -42,20 +42,20 @@ int CBattleArenaContextController::Slot08(CGObjChar* pChar, int nValue)
 }
 
 // sub_604E00 (slot 3): slot 356 of the object.
-int CWorldContextController::ForwardIsEnemy(CGObjChar* pChar, DWORD dwArg)
+int CWorldContextController::ForwardIsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)
 {
     return pChar->IsEnemyDefault(dwArg);
 }
 
 // sub_605100 (slot 4): slot 401.
-int CWorldContextController::ForwardSlot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CWorldContextController::ForwardSlot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf401(dwArg1, dwArg2);
 }
 
 // sub_604E20 (slot 5): slot 394.
-int CWorldContextController::ForwardCheckAttackable(CGObjChar* pChar, int nArg1, int nArg2,
-                                                    int nArg3)
+int CWorldContextController::ForwardCheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2,
+                                                    INT_PTR nArg3)
 {
     return pChar->CheckAttackableDefault(nArg1, nArg2, nArg3);
 }

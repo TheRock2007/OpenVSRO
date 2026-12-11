@@ -100,11 +100,11 @@ public:
     virtual BOOL ChattingByProxyArg(DWORD dwText, DWORD dwArgs); // 170
     // CGObjNPC::vf212 (0x4C36A0): CGObjChar::Initialize, then the skill block (sub_59A9D0).
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212
     // CGObjNPC::vf214 (0x4C3620)
     virtual void Release();                                 // 214
     // 0x9856E0 (ReturnConst_1_5)
-    virtual int CanChangeRegion(DWORD dwArg1, DWORD dwArg2) { return 1; } // 220
+    virtual int CanChangeRegion(CRegion* pOld, CRegion* pNew) { return 1; } // 220
     // CGObjNPC::vf294 (0x4C3CB0): the spawn stream (nMode 2 only).
     virtual void WriteToStream(CByteStream* pStream, int nMode); // 294
     // CGObjNPC::vf308 (0x4C36F0)

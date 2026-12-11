@@ -507,12 +507,12 @@ public:
     virtual int IsRegisteredCollectionBook_Item2(DWORD dwArg1); // 210 0x4F2AD0
     // 212 0x4E0DC0
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);
     virtual void FreeToPool(CGObj** ppObj);                 // 213 0x4DE2A0 GObjPC.cpp
     virtual void Release();                                 // 214 0x4DEC10
     virtual void PostInitialize();                          // 215 0x4E2EC0
     virtual BYTE OnDecayed();                               // 218 0x4E6F40
-    virtual int CanChangeRegion(DWORD dwArg1, DWORD dwArg2); // 220 0x4EB220
+    virtual int CanChangeRegion(CRegion* pOld, CRegion* pNew); // 220 0x4EB220
     virtual int CanEnterProxyTerrain() { return 1; }        // 221 0x5ECFD0 ReturnConst_1_3
     // 222 0x4DF590
     virtual int MoveTo(DWORD* pdwWorldRegion, WORD wRegionID, float x, float y, float z, int nMode);
@@ -541,7 +541,7 @@ public:
     virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
     // 318 0x52D860
     virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5);
-    virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320 0x4E63F0
+    virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 0x4E63F0
     virtual int vf321();                                    // 321 0x4DDCD0 GObjPC.cpp
     virtual void OnDamageDealt(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 322 0x4E27C0
     virtual void NotifyRelations(DWORD dwFlags);            // 323 0x4EBD50
@@ -575,31 +575,31 @@ public:
     virtual int vf372();                                    // 372 0x4EC5A0
     virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2); // 373 0x4E9440
     virtual CTimedJobManager* vf374();                      // 374 0x4DDD50 GObjPC.cpp
-    virtual int vf375(DWORD dwArg1);                        // 375 0x4DDBA0 GObjPC.cpp
+    virtual CGObj* vf375(DWORD dwArg1);                        // 375 0x4DDBA0 GObjPC.cpp
     virtual int DispatchMsg(CMsg* pMsg);                    // 376 0x50EEE0
     virtual void StorageOperation(DWORD dwArg1);            // 386 0x50F5C0
     virtual WORD CheckPickItem(DWORD dwArg1);               // 387 0x526AC0
     virtual int OnTownGuardCreated();                       // 391 0x4DF9E0
     virtual int vf392(DWORD dwArg1);                        // 392 0x4F1230
-    virtual int CheckAttackableDefault(int nArg1, int nArg2, int nArg3); // 394 0x5293A0
-    virtual int CheckAttackableInSiege(int nArg1, int nArg2, int nArg3); // 395 0x52BF90
+    virtual int CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 394 0x5293A0
+    virtual int CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 395 0x52BF90
     virtual int vf397(DWORD dwArg1);                        // 397 0x4E5960
     // 0x4F0C20 (no argument, plain retn): the chat limiter m_ChatLimiter of a region chat
     // (CGObjChar::vf382).
     virtual int CheckChatLimit();                           // 398 0x4F0C20
     virtual int vf399();                                    // 399 0x4EC5D0
     virtual int vf400(DWORD dwArg1);                        // 400 0x4EC600
-    virtual int vf401(DWORD dwArg1, DWORD dwArg2);          // 401 0x529770
-    virtual int vf402(DWORD dwArg1, DWORD dwArg2);          // 402 0x52CA40 (jumps to 401)
+    virtual int vf401(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 401 0x529770
+    virtual int vf402(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 402 0x52CA40 (jumps to 401)
     virtual int vf403(DWORD dwArg1);                        // 403 0x52B6D0
     virtual int vf404(DWORD dwArg1);                        // 404 0x52DA50
     virtual int vf405(DWORD dwArg1);                        // 405 0x52BC10
-    virtual int vf406(DWORD dwArg1, DWORD dwArg2, DWORD dwArg3); // 406 0x52BC90
+    virtual int vf406(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3); // 406 0x52BC90
     virtual int vf407(DWORD dwArg1, DWORD dwArg2);          // 407 0x52BD70
     virtual int vf408() { return 0; }                       // 408 0x559C70 ReturnConst_0_6
     virtual int vf409(DWORD dwArg1, DWORD dwArg2);          // 409 0x528F30
     virtual int vf410(DWORD dwArg1);                        // 410 0x528CF0
-    virtual int vf411(DWORD dwArg1, DWORD dwArg2);          // 411 0x528E90
+    virtual int vf411(DWORD_PTR dwArg1, DWORD_PTR dwArg2);          // 411 0x528E90
     virtual int vf412() { return 0; }                       // 412 0x559C70 ReturnConst_0_6
     virtual int vf413(DWORD dwArg1, DWORD dwArg2);          // 413 0x528F30
     virtual int vf414(DWORD dwArg1, DWORD dwArg2);          // 414 0x4EB670
@@ -1777,37 +1777,37 @@ C_ASSERT(FIELD_OFFSET(CGObjPC, m_map2030) == (sizeof(void*) == 8 ? 11832 : 0x203
 
 C_ASSERT(FIELD_OFFSET(CGObjPC, m_StorageUpdate) == (sizeof(void*) == 8 ? 11856 : 0x2040));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_dw2178) == (sizeof(void*) == 8 ? 12208 : 0x2178));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_dw2178) == (sizeof(void*) == 8 ? 12224 : 0x2178));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_lst2194) == (sizeof(void*) == 8 ? 12240 : 0x2194));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_lst2194) == (sizeof(void*) == 8 ? 12256 : 0x2194));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Transform) == (sizeof(void*) == 8 ? 12256 : 0x21A0));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Transform) == (sizeof(void*) == 8 ? 12272 : 0x21A0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_pRecord21D8) == (sizeof(void*) == 8 ? 12320 : 0x21D8));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_pRecord21D8) == (sizeof(void*) == 8 ? 12336 : 0x21D8));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_OpenMarketAgent) == (sizeof(void*) == 8 ? 12328 : 0x21DC));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_OpenMarketAgent) == (sizeof(void*) == 8 ? 12344 : 0x21DC));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_byFreeBattleTeam) == (sizeof(void*) == 8 ? 12352 : 0x21EC));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_byFreeBattleTeam) == (sizeof(void*) == 8 ? 12368 : 0x21EC));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec21F0) == (sizeof(void*) == 8 ? 12360 : 0x21F0));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec21F0) == (sizeof(void*) == 8 ? 12376 : 0x21F0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec2200) == (sizeof(void*) == 8 ? 12384 : 0x2200));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vec2200) == (sizeof(void*) == 8 ? 12400 : 0x2200));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_MakeStuff) == (sizeof(void*) == 8 ? 12408 : 0x2210));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_MakeStuff) == (sizeof(void*) == 8 ? 12424 : 0x2210));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_fDropRate) == (sizeof(void*) == 8 ? 12536 : 0x2280));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_fDropRate) == (sizeof(void*) == 8 ? 12552 : 0x2280));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Place2284) == (sizeof(void*) == 8 ? 12544 : 0x2284));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Place2284) == (sizeof(void*) == 8 ? 12560 : 0x2284));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_mapToken) == (sizeof(void*) == 8 ? 12584 : 0x22A4));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_mapToken) == (sizeof(void*) == 8 ? 12600 : 0x22A4));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_vecAlchemyMeritOp) == (sizeof(void*) == 8 ? 12600 : 0x22B0));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_vecAlchemyMeritOp) == (sizeof(void*) == 8 ? 12616 : 0x22B0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block22C0) == (sizeof(void*) == 8 ? 12624 : 0x22C0));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_Block22C0) == (sizeof(void*) == 8 ? 12640 : 0x22C0));
 
-C_ASSERT(FIELD_OFFSET(CGObjPC, m_ClientConfig) == (sizeof(void*) == 8 ? 12648 : 0x22D0));
+C_ASSERT(FIELD_OFFSET(CGObjPC, m_ClientConfig) == (sizeof(void*) == 8 ? 12664 : 0x22D0));
 
-C_ASSERT(sizeof(CGObjPC) == (sizeof(void*) == 8 ? 12736 : 0x2308));
+C_ASSERT(sizeof(CGObjPC) == (sizeof(void*) == 8 ? 12752 : 0x2308));
 
 // sub_4DE260 (the factory's TypeID 1-1): GObjPool_NewPC (GObjFactory.h), GObjPC.cpp.
 

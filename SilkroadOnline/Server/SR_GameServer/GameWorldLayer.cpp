@@ -231,7 +231,7 @@ BYTE CGameWorldLayer::Slot06()
         && !m_EventHandlers.IsEventBlocked(0, 19))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)(DWORD_PTR)m_mapUser.begin()->second);
+        arg.WritePointer(m_mapUser.begin()->second);
         m_EventHandlers.Fire(0, 19, &arg);
     }
     m_ActorMgr.Update();
@@ -245,7 +245,7 @@ BYTE CGameWorldLayer::Slot06()
             if (byResult != 1)
             {
                 CGameEventArg arg;
-                arg.WriteDWORD((DWORD)(DWORD_PTR)m_mapUser.begin()->second);
+                arg.WritePointer(m_mapUser.begin()->second);
                 return (BYTE)m_EventHandlers.Fire(2, 19, &arg);
             }
         }

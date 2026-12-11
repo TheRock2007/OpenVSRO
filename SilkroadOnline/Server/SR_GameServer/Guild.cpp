@@ -1068,10 +1068,10 @@ void CGuildManager::OnGuildWarSurrendered(CMsg* pMsg)
     SendWarValue(pOther, GUILD_NOTIFY_WAR_WON, &dwWarID, NULL);
     // Log 76 takes the war record and the surrendering guild's ID.
     DWORD dwMasterID = pGuild->m_pMasterRecord->CharID;
-    GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 76, (DWORD)pWar,
+    GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 76, (DWORD_PTR)pWar,
                                             ((CGuildCommon*)pGuild)->GetID());
     dwMasterID = pOther->m_pMasterRecord->CharID;
-    GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 76, (DWORD)pWar,
+    GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 76, (DWORD_PTR)pWar,
                                             ((CGuildCommon*)pGuild)->GetID());
 }
 
@@ -1137,12 +1137,12 @@ void CGuildManager::OnGuildWarBegun(CMsg* pMsg)
     if (pMaster1)
     {
         CLogBuilder* pLog = GetSingleton_CLogBuilder();
-        pLog->LogCharByID(NULL, (DWORD)pMaster1->GetID64(), 75, (DWORD)pWar, 0);
+        pLog->LogCharByID(NULL, (DWORD)pMaster1->GetID64(), 75, (DWORD_PTR)pWar, 0);
     }
     if (pMaster2)
     {
         CLogBuilder* pLog = GetSingleton_CLogBuilder();
-        pLog->LogCharByID(NULL, (DWORD)pMaster2->GetID64(), 75, (DWORD)pWar, 0);
+        pLog->LogCharByID(NULL, (DWORD)pMaster2->GetID64(), 75, (DWORD_PTR)pWar, 0);
     }
 }
 
@@ -1455,8 +1455,8 @@ void CGuildManager::OnGuildWarWon(CMsg* pMsg)
         {
             pGuild->BroadcastToLocalMember(pNotify, 0);
             DWORD dwMasterID = pGuild->m_pMasterRecord->CharID;
-            GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 77, (DWORD)pWar,
-                                                    (DWORD)strWinnerName.c_str());
+            GetSingleton_CLogBuilder()->LogCharByID(NULL, dwMasterID, 77, (DWORD_PTR)pWar,
+                                                    (DWORD_PTR)strWinnerName.c_str());
         }
         else
             g_pBSNet->ReleaseMsg(pNotify);      // a guild that is not loaded here
@@ -3122,7 +3122,7 @@ int CGuildManager::SendGuildJobReq(DWORD dwValue, void* pArg, CGObjPC* pPC, BYTE
             return 0;
         }
         pJob->m_dwRequester = pPC->GetJID();
-        pJob->m_dwParam3 = (DWORD)pArg;
+        pJob->m_dwParam3 = (DWORD_PTR)pArg;
         pJob->m_dwParam2 = dwValue2;
         pJob->m_dwParam1 = dwValue;
         pJob->m_dwSubjectID = pPC->GetGuildID();

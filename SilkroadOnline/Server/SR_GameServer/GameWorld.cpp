@@ -1383,8 +1383,8 @@ namespace BATTLE_ARENA_EVENT_HANDLERS
 // The manager is asserted before each use; the play start goes by the arena's +2C DWORD.
 int OnUpdate_OnPlayStarted::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = (DWORD)(DWORD_PTR)pArg;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = (DWORD)(DWORD_PTR)pArg;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1412,8 +1412,8 @@ int OnUpdate_OnPlayStarted::Handle(CGameEventArg* pArg)
 // for the argument.
 int OnUpdate_Arena::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = (DWORD)(DWORD_PTR)pArg;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = (DWORD)(DWORD_PTR)pArg;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1430,10 +1430,10 @@ int OnUpdate_Arena::Handle(CGameEventArg* pArg)
 // BATTLE_ARENA_EVENT_HANDLERS::OnDead::vf01
 int OnDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwVictim = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwVictim, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwVictim = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwVictim, sizeof(dwVictim));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     CGObj* pVictim = (CGObj*)dwVictim;
     if (!pVictim || !dwKiller || !pVictim->IsPC())
         return 2;
@@ -1455,10 +1455,10 @@ int OnDead::Handle(CGameEventArg* pArg)
 // BATTLE_ARENA_EVENT_HANDLERS::OnSelectObj::vf01
 int OnSelectObj::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    DWORD dwTarget = 0;
-    pArg->Read(&dwObj, 4);
-    pArg->Read(&dwTarget, 4);
+    DWORD_PTR dwObj = 0;
+    DWORD_PTR dwTarget = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
+    pArg->Read(&dwTarget, sizeof(dwTarget));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1481,8 +1481,8 @@ int OnSelectObj::Handle(CGameEventArg* pArg)
 // BATTLE_ARENA_EVENT_HANDLERS::OnResurrectMyChar::vf01
 int OnResurrectMyChar::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj || !pObj->IsPC())
         return 2;
@@ -1502,8 +1502,8 @@ int OnDropItems::Handle(CGameEventArg* pArg)
 {
     // The binary reads into its argument slot: when nothing is read (an unwritten argument
     // asserts), the event argument itself is taken as the object.
-    DWORD dwObj = (DWORD)(DWORD_PTR)pArg;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = (DWORD)(DWORD_PTR)pArg;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1514,11 +1514,11 @@ int OnDropItems::Handle(CGameEventArg* pArg)
 // slot 300 call (x87).
 int OnEventZoneEntered::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    DWORD dwZone = 0;
+    DWORD_PTR dwObj = 0;
+    DWORD_PTR dwZone = 0;
     DWORD dwArg3 = 0;
-    pArg->Read(&dwObj, 4);
-    pArg->Read(&dwZone, 4);
+    pArg->Read(&dwObj, sizeof(dwObj));
+    pArg->Read(&dwZone, sizeof(dwZone));
     pArg->Read(&dwArg3, 4);
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
@@ -1558,10 +1558,10 @@ int OnEventZoneEntered::Handle(CGameEventArg* pArg)
 // for a victim that is no player.
 int OnDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwVictim = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwVictim, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwVictim = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwVictim, sizeof(dwVictim));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     CGObj* pVictim = (CGObj*)dwVictim;
     if (!pVictim)
         return 2;
@@ -1598,8 +1598,8 @@ int OnDead::Handle(CGameEventArg* pArg)
 // FLAG_WORLD_EVENT_HANDLERS::OnResurrectMyChar::vf01
 int OnResurrectMyChar::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj || !pObj->IsPC())
         return 2;
@@ -1638,10 +1638,10 @@ static void FlagWorld_WriteKind(CMsg* pMsg, BYTE byKind)
 // player or an NPC.
 int OnSelectObj::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    DWORD dwTarget = 0;
-    pArg->Read(&dwObj, 4);
-    pArg->Read(&dwTarget, 4);
+    DWORD_PTR dwObj = 0;
+    DWORD_PTR dwTarget = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
+    pArg->Read(&dwTarget, sizeof(dwTarget));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1691,8 +1691,8 @@ int OnSelectObj::Handle(CGameEventArg* pArg)
 // that or without a player. The manager is asserted before each use.
 int OnUpdate_OnPlayStarted::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1717,8 +1717,8 @@ int OnUpdate_OnPlayStarted::Handle(CGameEventArg* pArg)
 // (SpawnInitialFlagPoles) and the handler unlinks itself: 1. 2 otherwise.
 int OnUpdate_InitialSpawn::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;
@@ -1754,8 +1754,8 @@ int OnUpdate_InitialSpawn::Handle(CGameEventArg* pArg)
 // Then 2.
 int OnUpdate_FlagChecker::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    pArg->Read(&dwObj, 4);
+    DWORD_PTR dwObj = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
     CGObj* pObj = (CGObj*)dwObj;
     if (!pObj)
         return 2;

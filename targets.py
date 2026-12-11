@@ -947,6 +947,7 @@ GS = files(r"""
     SilkroadOnline\Server\SR_GameServer\GMsgFilterRule.cpp
     SilkroadOnline\Server\SR_GameServer\BuyBackItem.cpp
     SilkroadOnline\Server\SR_GameServer\InstanceItem.cpp
+    SilkroadOnline\Server\SR_GameServer\StorageUpdate.cpp
     SilkroadOnline\Server\SR_GameServer\Silkmall.cpp
     SilkroadOnline\Server\SR_GameServer\GObjRelationMgr.cpp
     JMX_Library\NavMesh_new\RegionID.cpp
@@ -1001,6 +1002,7 @@ GS = files(r"""
     SilkroadOnline\Server\SR_GameServer\GCharAutoCommandActor.cpp
     SilkroadOnline\Server\SR_GameServer\GObjChar_2.cpp
     SilkroadOnline\Server\SR_GameServer\GParamKeeper.cpp
+    SilkroadOnline\Server\SR_GameServer\CharacterParam.cpp
     SilkroadOnline\Server\SR_GameServer\ParamKeeper.cpp
     SilkroadOnline\Server\SR_GameServer\GStorage.cpp
     SilkroadOnline\Server\SR_GameServer\GStorageOP.cpp

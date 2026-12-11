@@ -148,9 +148,9 @@ public:
     BYTE            m_byQueryType;      // +28 0xFF until set
     DWORD           m_dwRequester;      // +2C
     DWORD           m_dwTarget;         // +30
-    DWORD           m_dwParam1;         // +34 a value, a string or an object by query type
-    DWORD           m_dwParam2;         // +38
-    DWORD           m_dwParam3;         // +3C
+    DWORD_PTR       m_dwParam1;         // +34 a value, a string or an object by query type
+    DWORD_PTR       m_dwParam2;         // +38
+    DWORD_PTR       m_dwParam3;         // +3C
     DWORD           m_dwParam4;         // +40 not set by the constructor
     DWORD           m_dwParam5;         // +44 not set by the constructor
     sGuildJobData   m_GuildJob;         // +48
@@ -160,7 +160,7 @@ public:
     // sub_4EA0D0 (query type in bl, value in edi; target, requester ID, request value, three
     // DWORDs pushed; GObjPC.cpp): posts a trs_wait_response (opcode 0x3080) owned by the
     // target; FALSE when it fails (the job is deleted).
-    static BOOL Post(BYTE byQueryType, DWORD dwValue, CGObjChar* pTarget, DWORD dwRequesterID,
+    static BOOL Post(BYTE byQueryType, DWORD_PTR dwValue, CGObjChar* pTarget, DWORD dwRequesterID,
                      DWORD dwRequestValue, DWORD dwParam2, DWORD dwParam3, DWORD dwParam4);
 };
 
@@ -170,11 +170,11 @@ C_ASSERT(FIELD_OFFSET(trs_wait_response, m_byQueryType) == (sizeof(void*) == 8 ?
 
 C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwTarget) == (sizeof(void*) == 8 ? 68 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwParam4) == (sizeof(void*) == 8 ? 84 : 0x40));
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_dwParam4) == (sizeof(void*) == 8 ? 96 : 0x40));
 
-C_ASSERT(FIELD_OFFSET(trs_wait_response, m_GuildJob) == (sizeof(void*) == 8 ? 92 : 0x48));
+C_ASSERT(FIELD_OFFSET(trs_wait_response, m_GuildJob) == (sizeof(void*) == 8 ? 104 : 0x48));
 
-C_ASSERT(sizeof(trs_wait_response) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(sizeof(trs_wait_response) == (sizeof(void*) == 8 ? 120 : 0x54));
 
 // The failure answers of the guild and training camp jobs (the helpers of their managers'
 // failure handlers sub_5CC8D0 / sub_5E0FA0, job in a register): the requester (+2C, a JID) gets
@@ -232,13 +232,13 @@ public:
     std::string             m_strText;  // +10F8
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Entry) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Entry) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Msg) == (sizeof(void*) == 8 ? 152 : 0x7C));
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_Msg) == (sizeof(void*) == 8 ? 168 : 0x7C));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_strText) == (sizeof(void*) == 8 ? 4432 : 0x10F8));
+C_ASSERT(FIELD_OFFSET(trs_sm_partyjob, m_strText) == (sizeof(void*) == 8 ? 4448 : 0x10F8));
 
-C_ASSERT(sizeof(trs_sm_partyjob) == (sizeof(void*) == 8 ? 4464 : 0x1114));
+C_ASSERT(sizeof(trs_sm_partyjob) == (sizeof(void*) == 8 ? 4480 : 0x1114));
 
 // trs_sm_trainingcampjob (vftable 0xAE655C, 0x1114 bytes): 0x7C80 / answer 0xBC80. Query types
 // 0 .. 4, 7, 16 .. 19.
@@ -264,11 +264,11 @@ public:
     std::string             m_strText;  // +10F8
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_RegInfo) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_RegInfo) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_Msg) == (sizeof(void*) == 8 ? 152 : 0x7C));
+C_ASSERT(FIELD_OFFSET(trs_sm_trainingcampjob, m_Msg) == (sizeof(void*) == 8 ? 168 : 0x7C));
 
-C_ASSERT(sizeof(trs_sm_trainingcampjob) == (sizeof(void*) == 8 ? 4464 : 0x1114));
+C_ASSERT(sizeof(trs_sm_trainingcampjob) == (sizeof(void*) == 8 ? 4480 : 0x1114));
 
 // trs_sm_guildjob (vftable 0xAE6584, 0x198 bytes): 0x78F7 / answer 0xB8F7. Query types 0 .. 3,
 // 9 .. 11, 16, 17, 19 .. 21, 30, 33, 36 .. 44, 46, 50.
@@ -295,15 +295,15 @@ public:
     sGuildJobData   m_WarData;          // +18C query type 50
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strName) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strName) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strText) == (sizeof(void*) == 8 ? 136 : 0x70));
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_strText) == (sizeof(void*) == 8 ? 152 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_abData) == (sizeof(void*) == 8 ? 168 : 0x8C));
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_abData) == (sizeof(void*) == 8 ? 184 : 0x8C));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_WarData) == (sizeof(void*) == 8 ? 424 : 0x18C));
+C_ASSERT(FIELD_OFFSET(trs_sm_guildjob, m_WarData) == (sizeof(void*) == 8 ? 440 : 0x18C));
 
-C_ASSERT(sizeof(trs_sm_guildjob) == (sizeof(void*) == 8 ? 440 : 0x198));
+C_ASSERT(sizeof(trs_sm_guildjob) == (sizeof(void*) == 8 ? 456 : 0x198));
 
 // trs_sm_messengerjob (vftable 0xAE65AC, 0x9C bytes): 0x7B06 / answer 0xBB06. Query types 2, 3,
 // 7.
@@ -330,13 +330,13 @@ public:
     std::vector<std::string>    m_vecName;      // +8C the names of query type 7
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strTo) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strTo) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strText) == (sizeof(void*) == 8 ? 136 : 0x70));
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_strText) == (sizeof(void*) == 8 ? 152 : 0x70));
 
-C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_vecName) == (sizeof(void*) == 8 ? 168 : 0x8C));
+C_ASSERT(FIELD_OFFSET(trs_sm_messengerjob, m_vecName) == (sizeof(void*) == 8 ? 184 : 0x8C));
 
-C_ASSERT(sizeof(trs_sm_messengerjob) == (sizeof(void*) == 8 ? 192 : 0x9C));
+C_ASSERT(sizeof(trs_sm_messengerjob) == (sizeof(void*) == 8 ? 208 : 0x9C));
 
 // trs_sm_gameworldjob (vftable 0xAE65D4, 0x80 bytes): 0x7C14 / answer 0xBC14. Query type 1.
 struct trs_sm_gameworldjob : public trs_wait_response
@@ -359,9 +359,9 @@ public:
     sGameWorldCreateParam   m_Param;    // +54 a copy of the parameters (+38) at the request
 };
 
-C_ASSERT(FIELD_OFFSET(trs_sm_gameworldjob, m_Param) == (sizeof(void*) == 8 ? 104 : 0x54));
+C_ASSERT(FIELD_OFFSET(trs_sm_gameworldjob, m_Param) == (sizeof(void*) == 8 ? 120 : 0x54));
 
-C_ASSERT(sizeof(trs_sm_gameworldjob) == (sizeof(void*) == 8 ? 160 : 0x80));
+C_ASSERT(sizeof(trs_sm_gameworldjob) == (sizeof(void*) == 8 ? 176 : 0x80));
 
 // sub_46F530 (__stdcall): a new 0x7C00 packet with the DWORD and the WORD (not sent).
 CMsg* Transaction_NewMsg7C00(DWORD dwID, WORD wValue);
@@ -454,11 +454,11 @@ public:
 
     // sub_466F90 (description in edi, player in esi; operation, two values pushed): an
     // _LogChar of a player (nothing without one).
-    void LogChar(const char* pszDesc, CGObjPC* pPC, BYTE byOperation, DWORD dw10, DWORD dw14);
+    void LogChar(const char* pszDesc, CGObjPC* pPC, BYTE byOperation, DWORD_PTR dw10, DWORD_PTR dw14);
     // sub_467050 (description in edi, CharID in esi): the same for a CharID without a player
     // (nothing for CharID 0).
-    void LogCharByID(const char* pszDesc, DWORD dwCharID, BYTE byOperation, DWORD dw10,
-                     DWORD dw14);
+    void LogCharByID(const char* pszDesc, DWORD dwCharID, BYTE byOperation, DWORD_PTR dw10,
+                     DWORD_PTR dw14);
     // sub_468A80 (character in ecx, other character in edx, the rest pushed): an _LogItem of a
     // player (nothing for others): the operation, the from / to slots, +64, the 64-bit value,
     // the item, a second object or value (its meaning depends on the operation, see
@@ -513,14 +513,15 @@ private:
     // The detail builders.
     // sub_467100 (record in ecx, description in edx, player pushed; 0x13cb bytes): the detail
     // text (+34) and the position (+18) of the operation (operations 9 .. 243).
-    static void FillCharLog(_LogChar* pLog, const char* pszDesc, CGObjPC* pPC);
+    static void FillCharLog(_LogChar* pLog, const char* pszDesc, CGObjPC* pPC,
+                            DWORD_PTR context1, DWORD_PTR context2);
     // DB_Insert_Skill (0x469100, item in ecx, parameter in edx; record, character, object,
     // other character, value pushed; 0x1dce bytes): the item part of the record (operations
     // 10 .. 170); FALSE when nothing is to be logged. The parameter is an item, a value or a
     // record depending on the operation; the storage of the record (+1C) gives the items of
     // the from / to slots (+1E / +1F).
     static BOOL FillItemLog(CGItem* pItem, const void* pParam, _LogItem* pLog, CGObjChar* pChar,
-                            CGObj* pObj, CGObjChar* pOther, DWORD dwValue);
+                            CGObj* pObj, CGObjChar* pOther, DWORD dwValue, const STORAGE_UPDATE* pUpdate = NULL);
     // sub_46B070 (record in ecx, goods in edx, player pushed): the goods text of the record.
     static BOOL FillOpenMarketLog(_LogItem* pLog, openmarket_goods* pGoods, CGObjPC* pPC);
     // The common end of sub_46B070: the text into +44 unless the record has one. TRUE.

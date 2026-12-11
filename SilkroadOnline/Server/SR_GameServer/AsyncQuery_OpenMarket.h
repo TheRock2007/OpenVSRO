@@ -141,23 +141,23 @@ public:
     CDBRecordList   m_listRecord;   // +5C the selected CInstanceOpenMarket records
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_nKind) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_nKind) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_nResult) == 0x30);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_nResult) == (sizeof(void*) == 8 ? 64 : 0x30));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listQuery) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listQuery) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_dwSearchArg) == 0x44);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_dwSearchArg) == (sizeof(void*) == 8 ? 88 : 0x44));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_bySelectArg) == 0x48);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_bySelectArg) == (sizeof(void*) == 8 ? 92 : 0x48));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_dwCharID) == 0x4C);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_dwCharID) == (sizeof(void*) == 8 ? 96 : 0x4C));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listGoods) == 0x50);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listGoods) == (sizeof(void*) == 8 ? 104 : 0x50));
 
-C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listRecord) == 0x5C);
+C_ASSERT(FIELD_OFFSET(AQ_OpenMarket, m_listRecord) == (sizeof(void*) == 8 ? 120 : 0x5C));
 
-C_ASSERT(sizeof(AQ_OpenMarket) == 0x68);
+C_ASSERT(sizeof(AQ_OpenMarket) == (sizeof(void*) == 8 ? 136 : 0x68));
 
 AQ_JOB_POOL_DECL(AQ_OpenMarket);
 

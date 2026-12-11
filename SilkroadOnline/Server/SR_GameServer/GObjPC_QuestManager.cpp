@@ -1009,7 +1009,7 @@ int CGObjPC_QuestManager::Sub571B80(DWORD dwQuestID)
 
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)m_pOwner);
+        arg.WritePointer(m_pOwner);
         arg.WriteDWORD(dwQuestID);
         int nResult = g_pGlobalEventHandlers->FireChecked(0, 18, &arg);
         if (nResult == 3)
@@ -1031,7 +1031,7 @@ int CGObjPC_QuestManager::Sub571B80(DWORD dwQuestID)
 
     // memset_wrap: the argument made again in place.
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)m_pOwner);
+    arg.WritePointer(m_pOwner);
     arg.WriteDWORD(dwQuestID);
     int nResult = g_pGlobalEventHandlers->FireChecked(2, 18, &arg);
     if (nResult == 3)

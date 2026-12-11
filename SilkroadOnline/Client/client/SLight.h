@@ -23,9 +23,11 @@ struct SLight
     float           afAttenuation[3]; // +0x4C D3DLIGHT9::Attenuation0 / 1 / 2
     D3DLIGHT9*      pLight;         // +0x58 the runtime light (from the light pool 0x1114780; SWorld::DrawDungeonWorld hands it to the characters' models)
 };
-C_ASSERT(offsetof(SLight, vPosition)     == 0x1C);
-C_ASSERT(offsetof(SLight, vDiffuse)      == 0x28);
-C_ASSERT(offsetof(SLight, vSpecular)     == 0x40);
-C_ASSERT(offsetof(SLight, afAttenuation) == 0x4C);
-C_ASSERT(offsetof(SLight, pLight)        == 0x58);
-C_ASSERT(sizeof(SLight) == 0x5C);
+// CRTDunBlock::Load reads each vector/scalar separately; the runtime pointer
+// and pooled string affect memory layout without changing the dungeon format.
+C_ASSERT(offsetof(SLight, vPosition)     == (sizeof(void*) == 8 ? 32 : 0x1C));
+C_ASSERT(offsetof(SLight, vDiffuse)      == (sizeof(void*) == 8 ? 44 : 0x28));
+C_ASSERT(offsetof(SLight, vSpecular)     == (sizeof(void*) == 8 ? 68 : 0x40));
+C_ASSERT(offsetof(SLight, afAttenuation) == (sizeof(void*) == 8 ? 80 : 0x4C));
+C_ASSERT(offsetof(SLight, pLight)        == (sizeof(void*) == 8 ? 96 : 0x58));
+C_ASSERT(sizeof(SLight) == (sizeof(void*) == 8 ? 104 : 0x5C));

@@ -15,20 +15,20 @@ int CSiegeWorldContextController::GetKind()
 }
 
 // CSiegeWorldContextController::vf03 (0x605500): slot 357 of the object.
-int CSiegeWorldContextController::IsEnemy(CGObjChar* pChar, DWORD dwArg)
+int CSiegeWorldContextController::IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)
 {
     return pChar->IsEnemyInSiege(dwArg);
 }
 
 // CSiegeWorldContextController::vf04 (0x605520): slot 402.
-int CSiegeWorldContextController::Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CSiegeWorldContextController::Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf402(dwArg1, dwArg2);
 }
 
 // CSiegeWorldContextController::vf05 (0x605540): slot 395.
-int CSiegeWorldContextController::CheckAttackable(CGObjChar* pChar, int nArg1, int nArg2,
-                                                  int nArg3)
+int CSiegeWorldContextController::CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2,
+                                                  INT_PTR nArg3)
 {
     return pChar->CheckAttackableInSiege(nArg1, nArg2, nArg3);
 }

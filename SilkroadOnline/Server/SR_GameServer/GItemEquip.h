@@ -27,7 +27,7 @@ public:
     virtual int CanRepair();                                                // 54
     // CGItemEquip::vf212 (0x495C00)
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);                    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);                    // 212
     // CGItemEquip::vf213 (0x495A30)
     virtual void FreeToPool(CGObj** ppObj);                                 // 213
     // CGItemEquip::vf214 (0x495BE0)
@@ -51,7 +51,7 @@ public:
     // CGItemEquip::vf323 (0x495960): the reference item belongs to a set.
     virtual BOOL IsSetItem();                                               // 323
     // CGItemEquip::vf325 (0x498060): the use of an avatar item (TypeID3 14, TypeID4 1).
-    virtual void ActivateAvatarItem(DWORD nArg1, WORD* pwResult, DWORD nArg3); // 325
+    virtual void ActivateAvatarItem(CMsg* pMsg, WORD* pwResult, DWORD nArg3); // 325
 
     // sub_495980 (item in esi): the broken flag (never for accessories and slots 277 / 284).
     void SetBroken(BOOL bBroken);
@@ -134,11 +134,11 @@ public:
     WORD ApplyItemAbility(void* pAbilityMgr, int nType, int nOp); // 0x4992E0
 };
 
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_bBroken) == 0x190);
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fPAttackMin) == 0x1B8);
-C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fCHR) == 0x1DC);
-C_ASSERT(sizeof(CGItemEquip) == 0x1E8);
-C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemEquip>, m_FreeQue) == 0x10);
+C_ASSERT(FIELD_OFFSET(CGItemEquip, m_bBroken) == (sizeof(void*) == 8 ? 568 : 0x190));
+C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fPAttackMin) == (sizeof(void*) == 8 ? 608 : 0x1B8));
+C_ASSERT(FIELD_OFFSET(CGItemEquip, m_fCHR) == (sizeof(void*) == 8 ? 644 : 0x1DC));
+C_ASSERT(sizeof(CGItemEquip) == (sizeof(void*) == 8 ? 656 : 0x1E8));
+C_ASSERT(FIELD_OFFSET(CChunkAllocatorST<CGItemEquip>, m_FreeQue) == (sizeof(void*) == 8 ? 32 : 0x10));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by the player parts (CGObjPC)

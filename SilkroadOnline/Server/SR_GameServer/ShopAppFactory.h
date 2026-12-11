@@ -66,7 +66,7 @@ public:
     ShopAppGroupMap     m_mapGroup;     // +04 by the _RefShopGroup ID
 };
 
-C_ASSERT(sizeof(CShopAppFactory) == 0x10);
+C_ASSERT(sizeof(CShopAppFactory) == (sizeof(void*) == 8 ? 24 : 0x10));
 
 // CGShopFactory (vftable 0xB02A40; slot 0 0x619B90, slot 2 the base's).
 class CGShopFactory : public CShopAppFactory,
@@ -84,7 +84,7 @@ public:
     virtual CShopAppGroup* CreateShopAppGroup();                            // 1
 };
 
-C_ASSERT(sizeof(CGShopFactory) == 0x14);   // the CSingletonT base at +11
+C_ASSERT(sizeof(CGShopFactory) == (sizeof(void*) == 8 ? 32 : 0x14));   // the CSingletonT base at +11
 
 // SCNothing (vftable 0xB02A50): no condition.
 struct SCNothing : public SCGShopFiber

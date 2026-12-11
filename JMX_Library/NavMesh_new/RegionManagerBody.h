@@ -56,8 +56,8 @@ struct SRegionInfo
 };
 
 C_ASSERT(FIELD_OFFSET(SRegionInfo, listArea) == 0x08);
-C_ASSERT(FIELD_OFFSET(SRegionInfo, strName) == 0x14);
-C_ASSERT(sizeof(SRegionInfo) == 0x30);
+C_ASSERT(FIELD_OFFSET(SRegionInfo, strName) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(sizeof(SRegionInfo) == (sizeof(void*) == 8 ? 56 : 0x30));
 
 // The object info of an object name (CMemPool<"NVM005", SNavCallBack2, 1000, 1> 0xD67F50, 0x28
 // bytes): the name without its "_r<degrees>" suffix and the rotation. The event entries of the
@@ -71,8 +71,8 @@ struct SNavCallBack2
     float       m_fYaw;     // +24 radians
 };
 
-C_ASSERT(FIELD_OFFSET(SNavCallBack2, m_fYaw) == 0x24);
-C_ASSERT(sizeof(SNavCallBack2) == 0x28);
+C_ASSERT(FIELD_OFFSET(SNavCallBack2, m_fYaw) == (sizeof(void*) == 8 ? 40 : 0x24));
+C_ASSERT(sizeof(SNavCallBack2) == (sizeof(void*) == 8 ? 48 : 0x28));
 
 struct SNavEventZoneDef;
 
@@ -101,9 +101,9 @@ struct SNavCallBack
     DWORD                   m_dwGate;   // +2C 1 for a "GATE" zone (Map.cpp)
 };
 
-C_ASSERT(FIELD_OFFSET(SNavCallBack, m_wRegionID) == 0x0C);
-C_ASSERT(FIELD_OFFSET(SNavCallBack, m_dwGate) == 0x2C);
-C_ASSERT(sizeof(SNavCallBack) == 0x30);
+C_ASSERT(FIELD_OFFSET(SNavCallBack, m_wRegionID) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(SNavCallBack, m_dwGate) == (sizeof(void*) == 8 ? 56 : 0x2C));
+C_ASSERT(sizeof(SNavCallBack) == (sizeof(void*) == 8 ? 64 : 0x30));
 
 // The position of an event zone by its ID (0x32 bytes, packed to 2; CreateZoneObject copies
 // the position of the zone with the code name). Its copy constructor is sub_991F60 (sro_client
@@ -121,8 +121,8 @@ struct SNavEventZoneDef
 };
 #pragma pack(pop)
 
-C_ASSERT(FIELD_OFFSET(SNavEventZoneDef, wRegionID) == 0x20);
-C_ASSERT(sizeof(SNavEventZoneDef) == 0x32);
+C_ASSERT(FIELD_OFFSET(SNavEventZoneDef, wRegionID) == (sizeof(void*) == 8 ? 36 : 0x20));
+C_ASSERT(sizeof(SNavEventZoneDef) == (sizeof(void*) == 8 ? 54 : 0x32));
 
 // The context of a move (CRegionManagerBody +0x10C, 0x48 bytes), handed to the meshes.
 struct SNavMoveContext
@@ -145,9 +145,9 @@ struct SNavMoveContext
     SNavBuildRecord3C* pHitEdge; // +44
 };
 
-C_ASSERT(FIELD_OFFSET(SNavMoveContext, placeFrom) == 0x14);
-C_ASSERT(FIELD_OFFSET(SNavMoveContext, placeTo) == 0x2C);
-C_ASSERT(sizeof(SNavMoveContext) == 0x48);
+C_ASSERT(FIELD_OFFSET(SNavMoveContext, placeFrom) == (sizeof(void*) == 8 ? 24 : 0x14));
+C_ASSERT(FIELD_OFFSET(SNavMoveContext, placeTo) == (sizeof(void*) == 8 ? 56 : 0x2C));
+C_ASSERT(sizeof(SNavMoveContext) == (sizeof(void*) == 8 ? 96 : 0x48));
 
 // The pools of the objects (static constructors in chunk 106; 0xD67F50 / 0xD67FA0).
 extern CMemPool<0x4E564D3030350000ui64, SNavCallBack2, 1000, 1> g_poolNavCallBack2;
@@ -203,9 +203,9 @@ public:
     size_t                  m_nMaxUnused;   // +24 16
 };
 
-C_ASSERT(FIELD_OFFSET(CRegionMeshCache, m_sRegionList) == 0x0C);
-C_ASSERT(FIELD_OFFSET(CRegionMeshCache, m_pOwner) == 0x18);
-C_ASSERT(sizeof(CRegionMeshCache) == 0x28);
+C_ASSERT(FIELD_OFFSET(CRegionMeshCache, m_sRegionList) == (sizeof(void*) == 8 ? 16 : 0x0C));
+C_ASSERT(FIELD_OFFSET(CRegionMeshCache, m_pOwner) == (sizeof(void*) == 8 ? 32 : 0x18));
+C_ASSERT(sizeof(CRegionMeshCache) == (sizeof(void*) == 8 ? 64 : 0x28));
 
 // ---------------------------------------------------------------------------------------------
 // IRegionManager (vftable 0xB42F94)
@@ -264,7 +264,7 @@ public:
     CGObj*  m_pCurObj;      // +04 the object of the running ResolveCell / ResolveMove
 };
 
-C_ASSERT(sizeof(IRegionManager) == 0x08);
+C_ASSERT(sizeof(IRegionManager) == (sizeof(void*) == 8 ? 16 : 0x08));
 
 extern IRegionManager* g_pRegionManager;            // 0xCC387C
 
@@ -482,16 +482,16 @@ public:
     BOOL                        m_bSkipRegionInfo;  // +168 1
 };
 
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_RegionCache) == 0x008);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapObjectInfo) == 0x030);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapZoneObject) == 0x058);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapObjectValue) == 0x080);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_sRegionName) == 0x0A8);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapRegionInfo) == 0x0B8);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_dwC4) == 0x0C4);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapZoneDef) == 0x0DC);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_MoveCtx) == 0x10C);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_dwFlags) == 0x154);
-C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_bSkipRegionInfo) == 0x168);
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_RegionCache) == (sizeof(void*) == 8 ? 16 : 0x008));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapObjectInfo) == (sizeof(void*) == 8 ? 80 : 0x030));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapZoneObject) == (sizeof(void*) == 8 ? 144 : 0x058));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapObjectValue) == (sizeof(void*) == 8 ? 208 : 0x080));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_sRegionName) == (sizeof(void*) == 8 ? 272 : 0x0A8));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapRegionInfo) == (sizeof(void*) == 8 ? 296 : 0x0B8));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_dwC4) == (sizeof(void*) == 8 ? 312 : 0x0C4));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_mapZoneDef) == (sizeof(void*) == 8 ? 344 : 0x0DC));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_MoveCtx) == (sizeof(void*) == 8 ? 424 : 0x10C));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_dwFlags) == (sizeof(void*) == 8 ? 520 : 0x154));
+C_ASSERT(FIELD_OFFSET(CRegionManagerBody, m_bSkipRegionInfo) == (sizeof(void*) == 8 ? 540 : 0x168));
 
 extern CRegionManagerBody g_RegionManagerBody;      // 0xD67C80

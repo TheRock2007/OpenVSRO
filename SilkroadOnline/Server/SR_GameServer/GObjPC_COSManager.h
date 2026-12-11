@@ -136,7 +136,7 @@ public:
     BOOL Dismount(WORD* pwError);
     // sub_4FC770 (manager in eax; CGObjPC::vf320): slot 320 of the COS of +58 and +4C
     // (asserted without one), of all or of the one with the game ID dwGameID.
-    void BackupDB(int nArg1, BYTE byArg2, DWORD dwGameID);
+    void BackupDB(std::list<std::string>* pQueries, BYTE byArg2, DWORD dwGameID);
     // sub_4FC880 (manager in eax; sub_4E0B20, sub_4E2940, sub_523810): slot 402 of every COS
     // of +58 and +4C.
     void SendOwnerState(BYTE byMask);

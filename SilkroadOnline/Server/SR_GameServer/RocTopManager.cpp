@@ -225,7 +225,7 @@ int CGObjStruct::AttachTeleportByCodeNameRef(DWORD dwWorldID, const std::string&
         int nCodeNameLen = lstrlenA(pszCodeName);
         if (CompareStringA(0x400, 0x10001, pszCodeName, nCodeNameLen, pszName, nNameLen) ==
             CSTR_EQUAL)
-            return pStruct->AttachCustomTeleportCapability((DWORD)pInfo);
+            return pStruct->AttachCustomTeleportCapability(pInfo);
     }
     return 0;
 }

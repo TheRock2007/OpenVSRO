@@ -43,13 +43,13 @@ public:
     DWORD   m_adwC38[2];        // +C38 not used by the code of this part
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_szQuery) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_szQuery) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_dwOwnerID) == 0xC28);
+C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_dwOwnerID) == (sizeof(void*) == 8 ? 3128 : 0xC28));
 
-C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_dwValue) == 0xC34);
+C_ASSERT(FIELD_OFFSET(AQ_SkillManager, m_dwValue) == (sizeof(void*) == 8 ? 3140 : 0xC34));
 
-C_ASSERT(sizeof(AQ_SkillManager) == 0xC40);
+C_ASSERT(sizeof(AQ_SkillManager) == (sizeof(void*) == 8 ? 3152 : 0xC40));
 
 AQ_JOB_POOL_DECL(AQ_SkillManager);
 

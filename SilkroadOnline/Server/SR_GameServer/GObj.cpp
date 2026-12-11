@@ -131,8 +131,8 @@ CGObjChar* CGObjFactory::CreateNPC(DWORD dwPlace, CDBRecord* pRecord, CMsg* pMsg
                                    int nOne)
 {
     CGObjFactory* pFactory = GetSingleton_CGObjFactory();
-    return (CGObjChar*)pFactory->CreateItem(pRecord, dwPlace, (int)pMsg,
-                                              (int)pInitData, nOne);
+    return (CGObjChar*)pFactory->CreateItem(pRecord, dwPlace, (DWORD_PTR)pMsg,
+                                              (DWORD_PTR)pInitData, nOne);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -201,8 +201,8 @@ void CGObj::Reset()
 // CGObj::vf212 (0x484B80): the game ID and the record; the world / layer DWORD last. A game ID
 // whose local part does not fit 21 bits is logged and refused (it cannot happen: the test
 // masks the ID with 21 bits first).
-BOOL CGObj::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord, DWORD dwArg4,
-                       DWORD dwArg5)
+BOOL CGObj::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord, DWORD_PTR dwArg4,
+                       DWORD_PTR dwArg5)
 {
     if (!pRecord)
         BSAssertFail();
@@ -373,7 +373,7 @@ BOOL CGObj::EnterWorld(DWORD dwWorldRegion, GOBJ_PLACE place, GOBJ_PLACE place2,
     if (!m_EventHandlers.IsEventBlocked(0, 3))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(0, 3, &arg);
     }
     if (!MoveToPlace(place2, (BYTE)dwFlag))
@@ -389,7 +389,7 @@ BOOL CGObj::EnterWorld(DWORD dwWorldRegion, GOBJ_PLACE place, GOBJ_PLACE place2,
     if (!m_EventHandlers.IsEventBlocked(0, 3))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(2, 3, &arg);
     }
     BYTE byResult =
@@ -410,7 +410,7 @@ void CGObj::LeaveWorld()
     if (!m_EventHandlers.IsEventBlocked(0, 4))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(0, 4, &arg);
     }
     if (!g_pGame || g_pGame->m_bClosing == 1)
@@ -426,7 +426,7 @@ void CGObj::LeaveWorld()
     if (!m_EventHandlers.IsEventBlocked(2, 4))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         m_EventHandlers.Fire(2, 4, &arg);
     }
 }
@@ -499,7 +499,7 @@ BOOL CGObj::UpdatePlace(GOBJ_PLACE place, BYTE byReason)
         return FALSE;
     if (pRegion == m_pRegion)
         goto Commit;
-    if (m_pRegion && !CanChangeRegion((DWORD)m_pRegion, (DWORD)pRegion))
+    if (m_pRegion && !CanChangeRegion(m_pRegion, pRegion))
         return FALSE;
     if (!pRegion->CanEnter(this, (CRegion*)m_pRegion))
         return FALSE;
@@ -610,7 +610,7 @@ void CGObj::RaiseEventToWorldUsers(int nEvent, int nArg2, void* pParam)
 }
 
 // CGObj::vf61 (0x485EB0): region and position, packed (GOBJ_ENTRY_POINT).
-int CGObj::GetPosInfo(void* pOut)
+void* CGObj::GetPosInfo(void* pOut)
 {
     GOBJ_ENTRY_POINT* pPoint = (GOBJ_ENTRY_POINT*)pOut;
     const GOBJ_PLACE& cur = GetPlace();
@@ -618,7 +618,7 @@ int CGObj::GetPosInfo(void* pOut)
     pPoint->vPos.x = cur.x;
     pPoint->vPos.y = cur.y;
     pPoint->vPos.z = cur.z;
-    return (int)pOut;
+    return pOut;
 }
 
 WORD* CGObj::GetRegionID(WORD* pwRegionID)
@@ -905,11 +905,11 @@ __int64 CGObj::GetFortressTax(DWORD dwGuildID, __int64 nAmount)
 
 // CGObj::vf77 (0x4863C0): only structures and NPC NPCs take a (valid) description; it adds
 // the available interaction 28 and calls slot 295.
-int CGObj::AttachCustomTeleportCapability(DWORD dwArg1)
+int CGObj::AttachCustomTeleportCapability(const GOBJ_SPAWN_INFO* pInfo)
 {
     if (!IsStruct() && !IsNPCNPC())
         return 0;
-    if (!m_SpawnInfo.Assign((const GOBJ_SPAWN_INFO*)dwArg1))
+    if (!m_SpawnInfo.Assign(pInfo))
         return 0;
     if (!HasAvailableInteraction(28))
         AddAvailableInteraction(28);

@@ -75,7 +75,7 @@ void CGEventDaemon::Update(float fElapsed)
 // an action whose Init fails goes back to its pool (slot 4). FALSE when CGObj's fails, without a
 // job or without ticks; then the actions made so far stay in the vector.
 BOOL CGEventDaemon::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                               DWORD dwArg4, DWORD dwArg5)
+                               DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObj::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5) || !dwArg5)
         return 0;

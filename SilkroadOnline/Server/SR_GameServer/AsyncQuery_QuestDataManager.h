@@ -54,12 +54,12 @@ public:
     char    m_szQuery[0x104];   // +035
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_dwOwnerID) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_dwOwnerID) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_byOp) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_byOp) == (sizeof(void*) == 8 ? 68 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_szQuery) == 0x35);
+C_ASSERT(FIELD_OFFSET(AQ_QuestDataManager, m_szQuery) == (sizeof(void*) == 8 ? 69 : 0x35));
 
-C_ASSERT(sizeof(AQ_QuestDataManager) == 0x13C);
+C_ASSERT(sizeof(AQ_QuestDataManager) == (sizeof(void*) == 8 ? 336 : 0x13C));
 
 AQ_JOB_POOL_DECL(AQ_QuestDataManager);

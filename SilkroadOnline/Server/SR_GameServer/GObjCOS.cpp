@@ -308,12 +308,12 @@ int CGObjCOS::DropItems(CGObjChar* pKiller)
     return CGObjNPC::DropItems(pKiller);
 }
 
-void CGObjCOS::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
+void CGObjCOS::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID)
 {
     if (nArg2 & 8)
-        CGObjChar::BackupDB(nArg1, nArg2, dwGameID);
+        CGObjChar::BackupDB(pQueries, nArg2, dwGameID);
     if (nArg2 & 4)
-        m_Inventory.CollectUpdateQueries((StringList*)nArg1);
+        m_Inventory.CollectUpdateQueries(pQueries);
 }
 
 int CGObjCOS::FollowOwner()
@@ -640,14 +640,14 @@ void CGObjCOS::SetSpeedMode(BYTE byMode)
     SendStateChange(1, (BYTE)((byMode != 0) + 2));
 }
 
-int CGObjCOS::CanChangeRegion(DWORD dwFrom, DWORD dwTo)
+int CGObjCOS::CanChangeRegion(CRegion* pFrom, CRegion* pTo)
 {
-    if (!dwTo)
+    if (!pTo)
         return 0;
     if (!m_pOwner)
         return 0;
-    if (!dwFrom || !IsCart() || m_pOwner->GetJobState() != 2 || !((CRegion*)dwFrom)->m_pRef->IsBattleField
-        || ((CRegion*)dwTo)->m_pRef->IsBattleField)
+    if (!pFrom || !IsCart() || m_pOwner->GetJobState() != 2 || !pFrom->m_pRef->IsBattleField
+        || pTo->m_pRef->IsBattleField)
     {
         return 1;
     }

@@ -301,7 +301,7 @@ CChunkAllocatorST<CGObjRelation> CGObjRelation::s_Pool(NULL, 0, 500, "CGObjRelat
 void CGObjRelation::Detach(DWORD dwArg)
 {
     if (m_pPublisher && m_pPublisher->m_pOwner)
-        m_pPublisher->m_pOwner->OnRelationDetached((DWORD)m_pOwner, dwArg);
+        m_pPublisher->m_pOwner->OnRelationDetached(m_pOwner, dwArg);
     CObserver::Detach(dwArg);
 }
 

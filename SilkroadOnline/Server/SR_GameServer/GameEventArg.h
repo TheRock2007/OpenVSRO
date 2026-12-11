@@ -41,6 +41,24 @@ public:
         m_dwSize += 1;
     }
 
+    // These arguments are local event data, never a network/file representation.
+    template <class T>
+    void WritePointer(T* pointer)
+    {
+        if (m_bLocked || m_dwPos + sizeof(pointer) > m_dwCapacity)
+            BSAssertFailAndThrow();
+        m_bWritten = 1;
+        memcpy(m_abData + m_dwPos, &pointer, sizeof(pointer));
+        m_dwPos += sizeof(pointer);
+        m_dwSize += sizeof(pointer);
+    }
+
+    template <class T>
+    void ReadPointer(T*& pointer)
+    {
+        Read(&pointer, sizeof(pointer));
+    }
+
     // sub_4C0D10 (size in edi, argument in esi; the event handlers): the next nSize bytes. The
     // first read rewinds the written argument and locks it; an unwritten argument asserts and
     // reads nothing, a read past the capacity asserts and crashes.
@@ -77,8 +95,8 @@ public:
     DWORD   m_dwSize;               // +90
 };
 
-C_ASSERT(FIELD_OFFSET(CGameEventArg, m_abData) == 0x06);
+C_ASSERT(FIELD_OFFSET(CGameEventArg, m_abData) == (sizeof(void*) == 8 ? 10 : 0x06));
 
-C_ASSERT(FIELD_OFFSET(CGameEventArg, m_dwPos) == 0x88);
+C_ASSERT(FIELD_OFFSET(CGameEventArg, m_dwPos) == (sizeof(void*) == 8 ? 140 : 0x88));
 
-C_ASSERT(sizeof(CGameEventArg) == 0x94);
+C_ASSERT(sizeof(CGameEventArg) == (sizeof(void*) == 8 ? 152 : 0x94));

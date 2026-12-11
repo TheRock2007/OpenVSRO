@@ -136,10 +136,10 @@ namespace BATTLE_ARENA_EVENT_HANDLERS
 // BATTLE_ARENA_EVENT_HANDLERS::OnDead_Monster::vf01
 int OnDead_Monster::Handle(CGameEventArg* pArg)
 {
-    DWORD dwMonster = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwMonster, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwMonster = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwMonster, sizeof(dwMonster));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     CGObj* pMonster = (CGObj*)dwMonster;
     CGObj* pKiller = (CGObj*)dwKiller;
     if (!pMonster || !pKiller || !pKiller->IsPC())

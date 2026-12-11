@@ -18,16 +18,16 @@ public:
     // 0x605170 (IDA: __RTC_NumErrors_1, mov eax 4): 4.
     virtual int GetKind() { return 4; }                                     // 1
 
-    virtual int IsEnemy(CGObjChar* pChar, DWORD dwArg)                      // 3 sub_604E00
+    virtual int IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)                      // 3 sub_604E00
     {
         return ForwardIsEnemy(pChar, dwArg);
     }
     // CFlagWorldContextController::vf04 (0x605250): slot 407 of the object.
-    virtual int Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2);       // 4
+    virtual int Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2);       // 4
     // CFlagWorldContextController::vf05 (0x605270): a player (slot 7 is 1) checks with slot
     // 406, any other object with slot 394 (CheckAttackableDefault); the three values as they
     // are.
-    virtual int CheckAttackable(CGObjChar* pChar, int nArg1, int nArg2, int nArg3); // 5
+    virtual int CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 5
     // CFlagWorldContextController::vf06 (0x6052B0): slot 409 (the two values as they are).
     virtual int CanEnterJobMode(CGObjChar* pChar, DWORD dwKind, WORD* pwResult);   // 6
     // CFlagWorldContextController::vf07 (0x6052D0): slot 408.

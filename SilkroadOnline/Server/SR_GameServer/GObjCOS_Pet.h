@@ -32,14 +32,14 @@ public:
     // 0x4D4820: the name of the record.
     virtual const char* GetCharName();                      // 59
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212 (0x4D4B10)
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212 (0x4D4B10)
     virtual void Release();                                 // 214 (0x4D4A00)
     virtual void WriteAvailableInteractions(DWORD dwArg1, CMsg* pMsg) {} // 227 (nullsub_2)
     virtual void WriteToStream(CByteStream* pStream, int nMode); // 294 (0x4D4B90)
     virtual int DieDefault();                               // 306 GS45 (0x529F70)
     virtual int DieInSiege();                               // 307 GS45 (0x52D120)
     virtual void OnDeath(DWORD dwArg1) {}                   // 311 (nullsub_4)
-    virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320 (0x4D4A70)
+    virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 (0x4D4A70)
     virtual void OnTick1s();                                // 364 (0x4D4A30)
     virtual void OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2); // 373 (0x4D4AB0)
     // 0x4D4810: the timed job manager of the pet (the CTimedJobManager of OpenMarket.h).
@@ -62,11 +62,11 @@ public:
     CTimedJobManagerForPet  m_TimedJobMgr;      // +1CE4
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_pLevelData) == 0x1CE0);
+C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_pLevelData) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_TimedJobMgr) == 0x1CE4);
+C_ASSERT(FIELD_OFFSET(CGObjCOS_Pet, m_TimedJobMgr) == (sizeof(void*) == 8 ? 10584 : 0x1CE4));
 
-C_ASSERT(sizeof(CGObjCOS_Pet) == 0x1E08);
+C_ASSERT(sizeof(CGObjCOS_Pet) == (sizeof(void*) == 8 ? 11024 : 0x1E08));
 
 // GObjCOS_GoldPet.cpp: the attack pet (TypeID 1-2-3, the factory's third COS pool): its hunger
 // (HGP), its experience and level (it grows into the next reference object), its death and
@@ -95,7 +95,7 @@ public:
     // 0x4D5E00: the hunger grows by the seconds; the HGP drops by whole points.
     virtual void Update(float fElapsed);                    // 211
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212 (0x4D5CF0)
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212 (0x4D5CF0)
     virtual void FreeToPool(CGObj** ppObj);                 // 213 (0x4D5BC0)
     // j_CGObjCOS_Pet::vf214 (0x4D6F30, folded with CGObjCOS_SilkPet's slot 214).
     virtual void Release();                                 // 214
@@ -106,7 +106,7 @@ public:
     // 0x4D6870: a dead pet loses experience to its killer.
     virtual void OnDeath(DWORD dwArg1);                     // 311
     // 0x4D6180: jumps to CGObjCOS_Pet::BackupDB.
-    virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320
+    virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320
     virtual int CreateInventory(DWORD dwArg1) { return 1; } // 349 (ReturnConst_1_4)
     // 0x4D68C0: the experience of the attackers (a party shares its part); the attacker with
     // the most damage.
@@ -130,9 +130,9 @@ public:
     DWORD               m_dw1E0C;           // +1E0C
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS_GoldPet, m_fHungerLoss) == 0x1E08);
+C_ASSERT(FIELD_OFFSET(CGObjCOS_GoldPet, m_fHungerLoss) == (sizeof(void*) == 8 ? 11024 : 0x1E08));
 
-C_ASSERT(sizeof(CGObjCOS_GoldPet) == 0x1E10);
+C_ASSERT(sizeof(CGObjCOS_GoldPet) == (sizeof(void*) == 8 ? 11032 : 0x1E10));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what GObjCOS_GoldPet.cpp calls.
@@ -159,7 +159,7 @@ public:
     // 0x4D6FE0: CGObjCOS::Update.
     virtual void Update(float fElapsed);                    // 211
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212 (0x4D6F40)
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212 (0x4D6F40)
     virtual void FreeToPool(CGObj** ppObj);                 // 213 (0x4D6E10)
     // j_CGObjCOS_Pet::vf214 (0x4D6F30, folded with CGObjCOS_GoldPet's slot 214).
     virtual void Release();                                 // 214
@@ -171,7 +171,7 @@ public:
     static CChunkAllocatorST<CGObjCOS_SilkPet> s_Pool;      // 0xCD3840
 };
 
-C_ASSERT(sizeof(CGObjCOS_SilkPet) == 0x1E08);
+C_ASSERT(sizeof(CGObjCOS_SilkPet) == (sizeof(void*) == 8 ? 11024 : 0x1E08));
 
 class CByteStream;
 
@@ -236,7 +236,7 @@ protected:
     int SendOwnerEvent(DWORD dwKind);
 };
 
-C_ASSERT(sizeof(CGObjCOS_Summoned) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Summoned) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what the summoned COS classes call.

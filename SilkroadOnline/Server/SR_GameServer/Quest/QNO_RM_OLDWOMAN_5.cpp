@@ -73,7 +73,7 @@ QUEST_ON_DEAD_TELEPORT(QNO_RM_OLDWOMAN_6, "MOB_QT_01_TAHOMET", "SN_TALK_QNO_RM_O
 int QNO_RM_OLDWOMAN_6::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     GOBJ_POSITION pos;
     if (!pPlayer ||
         pPlayer->GetWorldID(&pos)->wGameWorldID != QNO_RM_OLDWOMAN_6::g_InstanceWorld.wGameWorldID ||

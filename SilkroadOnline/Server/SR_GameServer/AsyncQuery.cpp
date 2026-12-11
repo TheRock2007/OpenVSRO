@@ -86,7 +86,7 @@ BOOL AQ_CharDataSaver::Init(CGObjPC* pPC, int nArg1, int nArg2)
     m_listQuery.clear();
     m_nNotifyPC = pPC->IsSaveReportedToPC() ? 1 : 0;
     m_dwJID = GObj_Cast(pPC)->GetJID();
-    pPC->BackupDB((int)&m_listQuery, nArg1, nArg2);
+    pPC->BackupDB(&m_listQuery, nArg1, nArg2);
     return (BOOL)m_listQuery.size();
 }
 
@@ -676,7 +676,7 @@ BOOL AQ_COSManipulator::Init(DWORD_PTR dwSubject, int nKind, CGObjPC* pPC, DWORD
                 m_listQuery.clear();
             }
             pCOS = COSTarget_GetCOS(dwTarget);
-            ((CGObjPC*)pCOS)->BackupDB((int)&m_listQuery, 12, GameObj_GetID((DWORD_PTR)pCOS));
+            ((CGObjPC*)pCOS)->BackupDB(&m_listQuery, 12, GameObj_GetID((DWORD_PTR)pCOS));
             return TRUE;
         }
 

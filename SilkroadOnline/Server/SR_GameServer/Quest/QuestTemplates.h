@@ -1661,7 +1661,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
             *pElapsed = 0;                                                                  \
             *pTimer = 60000;                                                                \
         }                                                                                   \
-        if (!pStruct->AttachCustomTeleportCapability((DWORD)(DWORD_PTR)&info))              \
+        if (!pStruct->AttachCustomTeleportCapability(&info))              \
             return 9999;                                                                    \
         Unlink();                                                                           \
         return 0;                                                                           \
@@ -2358,7 +2358,7 @@ int Class::OnEvent01(IGObj* pNPC, int /*nEvent*/, int nKind, IGObj* pPlayer)    
             *pElapsed = 0;                                                                  \
             *pKillTime = 0;                                                                 \
             *pTimer = *pElapsed + 60000;                                                    \
-            if (!pStruct->AttachCustomTeleportCapability((DWORD)(DWORD_PTR)&info))          \
+            if (!pStruct->AttachCustomTeleportCapability(&info))          \
                 return 9999;                                                                \
         }                                                                                   \
         Unlink();                                                                           \

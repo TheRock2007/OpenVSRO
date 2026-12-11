@@ -274,7 +274,7 @@ int Quest::CQuestManager::OnQuestAdded(DWORD dwQuestID, CGObjPC* pPC)
     int nResult;
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)(DWORD_PTR)pPC);
+        arg.WritePointer(pPC);
         arg.WriteDWORD(dwQuestID);
         nResult = g_pGlobalEventHandlers->FireChecked(0, 17, &arg);
     }
@@ -285,7 +285,7 @@ int Quest::CQuestManager::OnQuestAdded(DWORD dwQuestID, CGObjPC* pPC)
         return 0;
     pQuest->OnAccepted(pPC);
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)(DWORD_PTR)pPC);
+    arg.WritePointer(pPC);
     arg.WriteDWORD(dwQuestID);
     return g_pGlobalEventHandlers->FireChecked(2, 17, &arg);
 }

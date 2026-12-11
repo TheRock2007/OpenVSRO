@@ -2347,7 +2347,7 @@ int CBasicQuest::StartQuest(IGObj* pPlayer)
     int nResult;
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)(DWORD_PTR)pPlayer);
+        arg.WritePointer(pPlayer);
         arg.WriteDWORD(m_dwID);
         nResult = g_pGlobalEventHandlers->FireChecked(0, 17, &arg);
     }
@@ -2370,7 +2370,7 @@ int CBasicQuest::StartQuest(IGObj* pPlayer)
     pPlayer->ResetQuestBlock();
     RefreshAPIcon(pPlayer);
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)(DWORD_PTR)pPlayer);
+    arg.WritePointer(pPlayer);
     arg.WriteDWORD(m_dwID);
     return g_pGlobalEventHandlers->FireChecked(2, 17, &arg);
 }

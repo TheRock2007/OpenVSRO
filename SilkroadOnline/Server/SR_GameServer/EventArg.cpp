@@ -804,7 +804,7 @@ CGObjChar* CGameWorldMgr::SpawnGateStruct(const char* pszCodeName, GAME_GATE* pG
     float fRand = (float)((double)rand() / 32767.0);
     float fAngle = (float)((fRand * 360.0 + 0.0) * 0.01745329238474369);
     if (!pGObj->EnterWorld(pGate->point.dw00, place, place, fAngle, 1) ||
-        !pGObj->AttachCustomTeleportCapability((DWORD)&pGate->info))
+        !pGObj->AttachCustomTeleportCapability(&pGate->info))
     {
         GetSingleton_CGame()->RemoveObject(pGObj);
         return NULL;
@@ -849,7 +849,7 @@ CGObjChar* CGameWorldMgr::CreateTeleport(const char* pszCodeName, GAME_GATE* pGa
     float fAngle = (float)((fRand * 360.0 + 0.0) * 0.01745329238474369);
     CGObj* pGObj = (CGObj*)pObj;
     if (pGObj->EnterWorld(pGate->point.dw00, place, place, fAngle, 1) &&
-        pGObj->AttachCustomTeleportCapability((DWORD)&pGate->info))
+        pGObj->AttachCustomTeleportCapability(&pGate->info))
         return pObj;
     GetSingleton_CGame()->RemoveObject(pGObj);
     return NULL;
@@ -965,7 +965,7 @@ int CGameWorldMgr::RequestCreateWorld(CGObjPC* pPC, DWORD dwWorldID,
     pJob->m_byQueryType = 1;
     pJob->m_dwRequester = pPC->GetJID();
     pJob->m_dwParam1 = dwWorldID;
-    pJob->m_dwParam2 = (DWORD)pParam;
+    pJob->m_dwParam2 = (DWORD_PTR)pParam;
     int nResult = GetSingleton_COverlappedJobMgr()->Start(pJob);
     if (nResult != 1)
     {

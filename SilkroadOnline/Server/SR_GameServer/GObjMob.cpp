@@ -50,7 +50,7 @@ void CGObjMob::FireTickEvent(int nEvent)
     if (m_EventHandlers.IsEventBlocked(1, nEvent) == 1)
         return;
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)this);
+    arg.WritePointer(this);
     m_EventHandlers.Fire(1, nEvent, &arg);
 }
 
@@ -144,7 +144,7 @@ void CGObjMob::InitRarityScale()
 }
 
 BOOL CGObjMob::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                          DWORD dwArg4, DWORD dwArg5)
+                          DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     BOOL bResult = CGObjNPC::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5);
     if (!bResult)
@@ -684,10 +684,10 @@ namespace PANDORA_BOX_100LV
 
 int OnSummonedMobDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    DWORD dwArg2 = 0;
-    pArg->Read(&dwObj, 4);
-    pArg->Read(&dwArg2, 4);
+    DWORD_PTR dwObj = 0;
+    DWORD_PTR dwArg2 = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
+    pArg->Read(&dwArg2, sizeof(dwArg2));
     CGObj* pObj = (CGObj*)dwObj;
     if (pObj && pObj->IsMonster())
     {
@@ -704,10 +704,10 @@ int OnSummonedMobDead::Handle(CGameEventArg* pArg)
 
 int OnPandoraDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObj = 0;
-    DWORD dwArg2 = 0;
-    pArg->Read(&dwObj, 4);
-    pArg->Read(&dwArg2, 4);
+    DWORD_PTR dwObj = 0;
+    DWORD_PTR dwArg2 = 0;
+    pArg->Read(&dwObj, sizeof(dwObj));
+    pArg->Read(&dwArg2, sizeof(dwArg2));
     CGObj* pObj = (CGObj*)dwObj;
     if (pObj && pObj->IsMonster())
         ((CGObjMob*)pObj)->KillEventDaemon();

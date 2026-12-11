@@ -1173,7 +1173,7 @@ void CGObjPC_COSManager::SetRideSpeedMode(BYTE byMode)
 // ---------------------------------------------------------------------------------------------
 // The loops over the COS
 
-void CGObjPC_COSManager::BackupDB(int nArg1, BYTE byArg2, DWORD dwGameID)
+void CGObjPC_COSManager::BackupDB(std::list<std::string>* pQueries, BYTE byArg2, DWORD dwGameID)
 {
     for (COSDataMap::iterator it = m_mapCOS.begin(); it != m_mapCOS.end(); ++it)
     {
@@ -1182,7 +1182,7 @@ void CGObjPC_COSManager::BackupDB(int nArg1, BYTE byArg2, DWORD dwGameID)
             BSAssertFail();
         CGObjCOS* pCOS = pData->m_pCOS;
         if (pCOS && (!dwGameID || pCOS->m_dwGameID == dwGameID))
-            pCOS->BackupDB(nArg1, byArg2, dwGameID);
+            pCOS->BackupDB(pQueries, byArg2, dwGameID);
     }
     for (COSDataMap::iterator it = m_mapCart.begin(); it != m_mapCart.end(); ++it)
     {
@@ -1191,7 +1191,7 @@ void CGObjPC_COSManager::BackupDB(int nArg1, BYTE byArg2, DWORD dwGameID)
             BSAssertFail();
         CGObjCOS* pCOS = pData->m_pCOS;
         if (pCOS && (!dwGameID || pCOS->m_dwGameID == dwGameID))
-            pCOS->BackupDB(nArg1, byArg2, dwGameID);
+            pCOS->BackupDB(pQueries, byArg2, dwGameID);
     }
 }
 

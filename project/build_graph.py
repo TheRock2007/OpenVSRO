@@ -99,12 +99,15 @@ def load_targets():
         builder.alias('native_tests', executable)
         spot_compile = builder.compiler(
             ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
-             '/DJMX_FRAMEWORK_2011','/DSR_GAMESERVER','/I.','/IJMX_Library',
+             '/DJMX_FRAMEWORK_2011','/DJMX_FRAMEWORK_2011_01','/DJMX_FRAMEWORK_2011_08',
+             '/DSR_GAMESERVER','/I.','/IJMX_Library',
              '/IJMX_ServerFramework','/ISilkroadOnline\\Server'],
             builder.out + r'\obj\spot_tests')
         spot_test = builder.out + r'\tests\spot_tests.exe'
         builder.link(spot_test, ['/nologo','/SUBSYSTEM:CONSOLE'], spot_compile([
             r'project\tests\native_spot.cpp', r'SilkroadOnline\Server\SR_GameServer\sSpot.cpp',
+            r'SilkroadOnline\Server\SR_GameServer\StorageUpdate.cpp',
+            r'SilkroadOnline\Server\SR_GameServer\CharacterParam.cpp',
             r'JMX_Library\BSNet\Msg.cpp', r'JMX_Library\BSLib\thread\SynchObject.cpp']) + ['kernel32.lib'])
         builder.alias('spot_tests', spot_test)
         gfx_objects = compile_test([r'project\tests\native_gfx.cpp'])
@@ -128,6 +131,18 @@ def load_targets():
                      client_test_compile([r'project\tests\native_client_alloc.cpp',
                                           r'JMX_Library\BSLib\PoolSpinLock.cpp']) + ['kernel32.lib'])
         builder.alias('client_allocator_tests', client_test)
+        record_compile = builder.compiler(
+            ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN',
+             '/DSRO_CLIENT','/IJMX_Library\\BSLib\\ClientStl','/I.','/IJMX_Library',
+             '/IThirdParty\\DirectX\\DX90\\Include'],
+            builder.out + r'\obj\client_record_tests')
+        record_test = builder.out + r'\tests\client_record_tests.exe'
+        builder.link(record_test, ['/nologo','/SUBSYSTEM:CONSOLE'], record_compile([
+            r'project\tests\client_record_tests.cpp',
+            r'SilkroadOnline\Client\client\ObjGeneralInfo.cpp',
+            r'JMX_Library\GFXFileManager\JArchiveFm.cpp',
+            r'JMX_Library\BSLib\PoolSpinLock.cpp']) + ['kernel32.lib'])
+        builder.alias('client_record_tests', record_test)
         for test_name, client_pool in [('engine_pool_tests', False), ('client_engine_pool_tests', True)]:
             flags = ['/nologo','/c','/O2','/MT','/EHsc','/Z7','/DNDEBUG','/DWIN32_LEAN_AND_MEAN']
             if client_pool:

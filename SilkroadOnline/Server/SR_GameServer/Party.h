@@ -264,19 +264,19 @@ public:
     int GetMemberCount() const;                             // rewrite helper
 };
 
-C_ASSERT(FIELD_OFFSET(CParty, m_dwID) == 0x08);
+C_ASSERT(FIELD_OFFSET(CParty, m_dwID) == (sizeof(void*) == 8 ? 12 : 0x08));
 
-C_ASSERT(FIELD_OFFSET(CParty, m_byType) == 0x10);
+C_ASSERT(FIELD_OFFSET(CParty, m_byType) == (sizeof(void*) == 8 ? 20 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CParty, m_listMember) == 0x14);
+C_ASSERT(FIELD_OFFSET(CParty, m_listMember) == (sizeof(void*) == 8 ? 24 : 0x14));
 
-C_ASSERT(FIELD_OFFSET(CParty, m_list20) == 0x20);
+C_ASSERT(FIELD_OFFSET(CParty, m_list20) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(FIELD_OFFSET(CParty, m_dwMaxLevel) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CParty, m_dwMaxLevel) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(CParty, m_mapShare) == 0x34);
+C_ASSERT(FIELD_OFFSET(CParty, m_mapShare) == (sizeof(void*) == 8 ? 64 : 0x34));
 
-C_ASSERT(sizeof(CParty) == 0x40);
+C_ASSERT(sizeof(CParty) == (sizeof(void*) == 8 ? 80 : 0x40));
 
 typedef stdext::hash_map<DWORD, CParty*> PartyHashMap;      // party ID -> party
 
@@ -466,7 +466,7 @@ public:
                             CGObjPC* pTarget);
 };
 
-C_ASSERT(FIELD_OFFSET(CPartyManager, m_hashParty) == 0x04);
+C_ASSERT(FIELD_OFFSET(CPartyManager, m_hashParty) == (sizeof(void*) == 8 ? 8 : 0x04));
 
 // 0xCE2ECC: the static object (dynamic initializer sub_5BDE00).
 extern CPartyManager g_PartyManager;

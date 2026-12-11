@@ -34,9 +34,9 @@ public:
     // The checks and events of an object in the world (the CGObjChar / CGObjPC slots that ask
     // the controller: CallController3, the vf401 / vf403 callers, CheckAttackable, the job mode
     // entry, Despawn, TakeDamage, the vf415 / vf417 callers and the select).
-    virtual int IsEnemy(CGObjChar* pChar, DWORD dwArg) = 0;                 // 3
-    virtual int Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2) = 0;   // 4
-    virtual int CheckAttackable(CGObjChar* pChar, int nArg1, int nArg2, int nArg3) = 0; // 5
+    virtual int IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg) = 0;                 // 3
+    virtual int Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2) = 0;   // 4
+    virtual int CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2, INT_PTR nArg3) = 0; // 5
     virtual int CanEnterJobMode(CGObjChar* pChar, DWORD dwKind, WORD* pwResult) = 0;   // 6
     virtual int IsFreeForJobMode(CGObjChar* pChar) = 0;                     // 7
     virtual int Slot08(CGObjChar* pChar, int nValue) = 0;                   // 8
@@ -49,10 +49,10 @@ public:
 
     // The folded slot bodies (the controller is not used). The slots of CGObjPC (401, 403,
     // 415, 417, the job mode and the select) are called on the object as a player.
-    static int ForwardIsEnemy(CGObjChar* pChar, DWORD dwArg);               // 0x604E00 slot 3
-    static int ForwardSlot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2); // 0x605100 slot 4
-    static int ForwardCheckAttackable(CGObjChar* pChar, int nArg1, int nArg2,
-                                      int nArg3);                           // 0x604E20 slot 5
+    static int ForwardIsEnemy(CGObjChar* pChar, DWORD_PTR dwArg);               // 0x604E00 slot 3
+    static int ForwardSlot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2); // 0x605100 slot 4
+    static int ForwardCheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2,
+                                      INT_PTR nArg3);                           // 0x604E20 slot 5
     static int ForwardCanEnterJobMode(CGObjChar* pChar, DWORD dwKind,
                                       WORD* pwResult);                      // 0x605120 slot 6
     static int ForwardIsFreeForJobMode(CGObjChar* pChar);                   // 0x604E40 slot 7
@@ -69,15 +69,15 @@ C_ASSERT(sizeof(CWorldContextController) == 4);
 
 // The forwarding slots 3 .. 13 of a controller that keeps the objects' defaults.
 #define WORLD_CONTEXT_CONTROLLER_FORWARD_SLOTS()                                            \
-    virtual int IsEnemy(CGObjChar* pChar, DWORD dwArg)                                      \
+    virtual int IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)                                      \
     {                                                                                       \
         return ForwardIsEnemy(pChar, dwArg);                                                \
     }                                                                                       \
-    virtual int Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)                        \
+    virtual int Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)                        \
     {                                                                                       \
         return ForwardSlot04(pChar, dwArg1, dwArg2);                                        \
     }                                                                                       \
-    virtual int CheckAttackable(CGObjChar* pChar, int nArg1, int nArg2, int nArg3)          \
+    virtual int CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2, INT_PTR nArg3)          \
     {                                                                                       \
         return ForwardCheckAttackable(pChar, nArg1, nArg2, nArg3);                          \
     }                                                                                       \

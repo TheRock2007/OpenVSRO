@@ -744,7 +744,7 @@ BYTE CMessengerMgr::SendJob(CGObjPC* pPC, BYTE byQueryType, const void* pArg,
     {
     case 2:
         pJob->m_dwRequester = pPC->GetJID();
-        pJob->m_dwParam1 = (DWORD)pArg;
+        pJob->m_dwParam1 = (DWORD_PTR)pArg;
         break;
     case 3:
         pJob->m_dwRequester = pPC->GetJID();

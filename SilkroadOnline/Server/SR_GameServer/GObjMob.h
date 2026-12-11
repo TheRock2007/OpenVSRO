@@ -79,7 +79,7 @@ public:
     virtual void Update(float fElapsed);                    // 211
     // CGObjMob::vf212 (0x4C10C0): dwArg5 is the spawn argument (+0x50: the rarity).
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212
     // CGObjMob::vf213 (0x4C0EB0): back to s_Pool.
     virtual void FreeToPool(CGObj** ppObj);                 // 213
     // j_CGObjNPC::vf214 (0x4C10B0, a jump to CGObjNPC::vf214)
@@ -113,8 +113,8 @@ public:
     // spawn argument (+0x50: the rarity).
     virtual int CreateInventory(DWORD dwArg1);              // 349
     // Provided by GS45: CGObjMob::vf356 (0x5298C0) / vf357 (0x52CA70).
-    virtual int IsEnemyDefault(DWORD dwArg1);               // 356
-    virtual int IsEnemyInSiege(DWORD dwArg1);               // 357
+    virtual int IsEnemyDefault(DWORD_PTR dwArg1);               // 356
+    virtual int IsEnemyInSiege(DWORD_PTR dwArg1);               // 357
     // CGObjMob::vf359 (0x4C15C0)
     virtual float vf359();                                  // 359
     // CGObjMob::vf362 (0x4C1B00): MaxContain of the reference object as HP.
@@ -123,8 +123,8 @@ public:
     virtual void OnTick1s();                                // 364
     virtual void OnTick60s();                               // 366
     // Provided by GS45: CGObjMob::vf394 (0x529110) / vf395 (0x52BF20).
-    virtual int CheckAttackableDefault(int nArg1, int nArg2, int nArg3); // 394
-    virtual int CheckAttackableInSiege(int nArg1, int nArg2, int nArg3); // 395
+    virtual int CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 394
+    virtual int CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 395
     // CGObjMob::vf397 (0x4C1840): the roll of a player (TRUE: it gets the drop).
     virtual BOOL CanDropItem(CGObjChar* pChar, CGItem* pItem); // 397
     // CGObjMob::vf398 (0x4C1C80): the kill notice of a unique monster (0x7808 / 0x300C to the

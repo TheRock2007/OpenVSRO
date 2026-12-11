@@ -396,11 +396,11 @@ void CGStorage::Destruct()
 
 
 // The row limit is both the available size and the capacity (eax / ecx of sub_4A30E0).
-int CGStorage::LoadItems(int nRowLimit, int nType, DWORD dwOwner, CDBRecordList* pItems, int nArg5,
-                         int nArg6, PCDATA_ITEM_ENTRY* pEntry)
+int CGStorage::LoadItems(int nRowLimit, int nType, CGObjChar* pOwner, CDBRecordList* pItems, void* pArg5,
+                         CDBRecordList* pArg6, PCDATA_ITEM_ENTRY* pEntry)
 {
-    return Init(nRowLimit, nRowLimit, nType, (CGObjChar*)dwOwner, pItems,
-                          (void*)nArg5, (CDBRecordList*)nArg6, pEntry);
+    return Init(nRowLimit, nRowLimit, nType, pOwner, pItems,
+                          pArg5, pArg6, pEntry);
 }
 
 

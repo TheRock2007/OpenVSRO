@@ -159,14 +159,14 @@ public:
     static void SendNotify2(CGObj* pPC, BYTE byValue1, BYTE byValue2);
 };
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_mapTeamByJID) == 0x10);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_mapTeamByJID) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_byKind) == 0x31);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_byKind) == (sizeof(void*) == 8 ? 65 : 0x31));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_afRate) == 0x34);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_afRate) == (sizeof(void*) == 8 ? 68 : 0x34));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_Rnd) == 0x44);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_Rnd) == (sizeof(void*) == 8 ? 88 : 0x44));
 
-C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_dw58) == 0x58);
+C_ASSERT(FIELD_OFFSET(CBattleArenaInfo, m_dw58) == (sizeof(void*) == 8 ? 116 : 0x58));
 
-C_ASSERT(sizeof(CBattleArenaInfo) == 0x60);
+C_ASSERT(sizeof(CBattleArenaInfo) == (sizeof(void*) == 8 ? 128 : 0x60));

@@ -201,7 +201,7 @@ QUEST_ON_ENTER_WORLD_SCRIPT_B14(QNO_TQ_BAEKRYEOUNG_14)
 int QNO_TQ_BAEKRYEOUNG_14::OnLeaveWorld::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     GOBJ_POSITION pos;
     if (pPlayer->GetWorldID(&pos)->wGameWorldID != QNO_TQ_BAEKRYEOUNG_14::g_InstanceWorld.wGameWorldID)
         return 2;
@@ -279,7 +279,7 @@ void CloseScriptInstanceQuest(IGObj* pPlayer, sBasicQuestData* pData, DWORD dwQu
 int QNO_TQ_BAEKRYEOUNG_14::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;
@@ -598,7 +598,7 @@ QUEST_ON_LEAVE_WORLD_STEP(QNO_TQ_BAEKRYEOUNG_13)
 int QNO_TQ_BAEKRYEOUNG_13::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;
@@ -694,7 +694,7 @@ QUEST_ON_ENTER_WORLD_SCRIPT(QNO_TQ_BAEKRYOUNG_15,
 int QNO_TQ_BAEKRYOUNG_15::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;
@@ -793,7 +793,7 @@ QUEST_ON_ENTER_WORLD_SCRIPT_B14(QNO_TQ_BAEKRYEOUNG_16)
 int QNO_TQ_BAEKRYEOUNG_16::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;
@@ -2212,7 +2212,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnInstanceInvitaionAnswered::Handle(CGameEventArg* pAr
     pos.wGameWorldID = 1;
     pos.wRegionID = 1;
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     pArg->Read(&pos, 4);
     sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData(g_dwQuestID);
     if (!pData)
@@ -2241,8 +2241,8 @@ int QNO_TQ_BAEKRYOUNG_17::OnInstanceInvitaionAnswered::Handle(CGameEventArg* pAr
     {                                                                                       \
         IGObj* pDead = NULL;                                                                \
         IGObj* pKiller = NULL;                                                              \
-        pArg->Read(&pDead, 4);                                                              \
-        pArg->Read(&pKiller, 4);                                                            \
+        pArg->ReadPointer(pDead);                                                              \
+        pArg->ReadPointer(pKiller);                                                            \
         if (g_pEventGameServer->CompareText(pDead->GetCodeName(), Mob))                     \
             return 0;                                                                       \
         __int64 nStep = 1;                                                                  \
@@ -2294,8 +2294,8 @@ int QNO_TQ_BAEKRYOUNG_17::OnDeadForWhiteSnake::Handle(CGameEventArg* pArg)
 {
     IGObj* pDead = NULL;
     IGObj* pKiller = NULL;
-    pArg->Read(&pDead, 4);
-    pArg->Read(&pKiller, 4);
+    pArg->ReadPointer(pDead);
+    pArg->ReadPointer(pKiller);
     if (g_pEventGameServer->CompareText(pDead->GetCodeName(), "MOB_QT_TQ_WHITESNAKE"))
         return 0;
     if (!pKiller)
@@ -2363,7 +2363,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnDeadForWhiteSnake::Handle(CGameEventArg* pArg)
         ++*pStage;                                          // BUG(GS-3992)
         if (pUser->GetQuestStatus(g_dwQuestID) == 1 || pUser->GetQuestStatus(g_dwQuestID) == 7)
             pUser->UpdateQuestTimeLimit(g_dwQuestID, 0, 1, 0);
-        if (!pStruct->AttachCustomTeleportCapability((DWORD)(DWORD_PTR)&info))
+        if (!pStruct->AttachCustomTeleportCapability(&info))
             return 9999;
     }
     *pTimer = *pElapsed + 60000;
@@ -2377,7 +2377,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnDeadForWhiteSnake::Handle(CGameEventArg* pArg)
 int QNO_TQ_BAEKRYOUNG_17::OnLeaveWorld::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     GOBJ_POSITION pos;
     if (!IsBaek17World(pPlayer->GetWorldID(&pos)->wGameWorldID))
         return 2;
@@ -2406,7 +2406,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnEnterWorld::Handle(CGameEventArg* pArg)
 {
     int nResult = 2;
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData(g_dwQuestID);
     GOBJ_POSITION pos;
     if (!pData || pPlayer->GetWorldID(&pos)->wGameWorldID != Baek17StageWorld(pData->m_bStarted))
@@ -2464,7 +2464,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnSetupQuest::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
     DWORD dwQuestID = 0;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     pArg->Read(&dwQuestID, 4);
     DWORD dwID = QNO_TQ_BAEKRYOUNG_17::g_dwQuestID;
     if (g_pEventGameServer && !QNO_TQ_BAEKRYOUNG_17::g_dwQuestID)
@@ -2521,7 +2521,7 @@ int QNO_TQ_BAEKRYOUNG_17::OnSetupQuest::Handle(CGameEventArg* pArg)
 int QNO_TQ_BAEKRYOUNG_17::OnUpdate::Handle(CGameEventArg* pArg)
 {
     IGObj* pPlayer = NULL;
-    pArg->Read(&pPlayer, 4);
+    pArg->ReadPointer(pPlayer);
     if (!pPlayer)
         return 2;
     GOBJ_POSITION pos;

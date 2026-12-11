@@ -301,7 +301,7 @@ CGObjChar* CTriggeredPortalSpawner::CreatePortal(DWORD dwWorldLayer, WORD wRegio
     aPoint[0].z = tz;
     info.x.nKind = GOBJ_SPAWN_NOT_IN_SET;
     info.vecPoint.push_back(aPoint[0]);
-    if (pGObj->AttachCustomTeleportCapability((DWORD)&info))
+    if (pGObj->AttachCustomTeleportCapability(&info))
         return pObj;
     GetSingleton_CGame()->RemoveObject(pGObj);
     return NULL;
@@ -1301,10 +1301,10 @@ namespace WaveSpawnerEventHandler
 // monsters (when there is a spawner), then the handler unlinks itself. 0.
 int OnDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwVictim = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwVictim, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwVictim = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwVictim, sizeof(dwVictim));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     if (m_pSpawner)
         m_pSpawner->RemoveMonster(((CGObj*)dwVictim)->GetGameID());
     Unlink();
@@ -1822,10 +1822,10 @@ namespace FLAG_WORLD_EVENT_HANDLERS
 // FLAG_WORLD_EVENT_HANDLERS::OnDead_Monster::vf01
 int OnDead_Monster::Handle(CGameEventArg* pArg)
 {
-    DWORD dwVictim = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwVictim, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwVictim = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwVictim, sizeof(dwVictim));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     if (!dwVictim || !dwKiller)
         return 2;
     if (!((CGObj*)dwVictim)->IsChar())
@@ -2080,10 +2080,10 @@ namespace FLAG_WORLD_EVENT_HANDLERS
 // FLAG_WORLD_EVENT_HANDLERS::OnDead_Monster_Key::vf01
 int OnDead_Monster_Key::Handle(CGameEventArg* pArg)
 {
-    DWORD dwVictim = 0;
-    DWORD dwKiller = 0;
-    pArg->Read(&dwVictim, 4);
-    pArg->Read(&dwKiller, 4);
+    DWORD_PTR dwVictim = 0;
+    DWORD_PTR dwKiller = 0;
+    pArg->Read(&dwVictim, sizeof(dwVictim));
+    pArg->Read(&dwKiller, sizeof(dwKiller));
     CGObj* pVictim = (CGObj*)dwVictim;
     if (!pVictim || !dwKiller)
         return 2;

@@ -43,10 +43,10 @@ public:
     virtual void Update(float fElapsed);                    // 211 (0x4D2990)
     // 0x4D9520 (GObjCOS_Summoned.cpp): the NPC part, then the owner from the spawn data (+0x4C).
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                            DWORD dwArg4, DWORD dwArg5);    // 212
+                            DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212
     virtual void FreeToPool(CGObj** ppObj);                 // 213 (0x4D18A0)
     // 0x4D2C20: a cart may not leave a safe region for an unsafe one while its owner trades.
-    virtual int CanChangeRegion(DWORD dwFrom, DWORD dwTo);  // 220
+    virtual int CanChangeRegion(CRegion* pFrom, CRegion* pTo);  // 220
     virtual void SetID64(__int64 nID64);                    // 223 (0x4D1820)
     // sub_4DDCC0 (folded for every COS and CGObjPC::GetID64): the ID of the record (+0x20),
     // unsigned.
@@ -65,18 +65,18 @@ public:
     // GS45 (0x52A1E0 / 0x52D400)
     virtual int TakeDamageDefault(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 317
     virtual int TakeDamageInSiege(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5); // 318
-    virtual void BackupDB(int nArg1, int nArg2, DWORD dwGameID); // 320 (0x4D2010)
+    virtual void BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID); // 320 (0x4D2010)
     // 0x4D2880 / 0x4D28B0 / 0x4D28E0: the side job tests of the owner (asserted).
     virtual int IsTraderSideJob();                          // 337
     virtual int IsThiefSideJob();                           // 338
     virtual int IsJobEnemy(DWORD dwArg1);                   // 339
     // 0x4D1BD0: the inventory from the character data (CharData*).
     virtual int CreateInventory(DWORD dwArg1);              // 349
-    virtual int IsEnemyDefault(DWORD dwArg1);               // 356 GS45 (0x529AE0)
-    virtual int IsEnemyInSiege(DWORD dwArg1);               // 357 GS45 (0x52CAD0)
+    virtual int IsEnemyDefault(DWORD_PTR dwArg1);               // 356 GS45 (0x529AE0)
+    virtual int IsEnemyInSiege(DWORD_PTR dwArg1);               // 357 GS45 (0x52CAD0)
     virtual int OnTownGuardCreated();                       // 391 (0x4D19D0)
-    virtual int CheckAttackableDefault(int nArg1, int nArg2, int nArg3); // 394 GS45 (0x528F40)
-    virtual int CheckAttackableInSiege(int nArg1, int nArg2, int nArg3); // 395 GS45 (0x52BDC0)
+    virtual int CheckAttackableDefault(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 394 GS45 (0x528F40)
+    virtual int CheckAttackableInSiege(INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 395 GS45 (0x52BDC0)
     // ReturnConst_1_5 (0x9856E0): every item of the inventory may drop.
     virtual BOOL CanDropItem(CGObjChar* pKiller, CGItem* pItem) { return 1; } // 397
     // 0x4D1FD0: 1 for anything but a cart; the items of a cart go offline, then the NPC drop.
@@ -139,9 +139,9 @@ public:
     static WORD GetHGP(CGObj* pObj);                        // 0x4D4B80
 };
 
-C_ASSERT(FIELD_OFFSET(CGObjCOS, m_pOwner) == 0x1CD8);
+C_ASSERT(FIELD_OFFSET(CGObjCOS, m_pOwner) == (sizeof(void*) == 8 ? 10560 : 0x1CD8));
 
-C_ASSERT(sizeof(CGObjCOS) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));
 
 // ---------------------------------------------------------------------------------------------
 // Provided by later parts: what GObjCOS.cpp calls.
@@ -179,4 +179,4 @@ public:
     static CChunkAllocatorST<CGObjCOS_Cart> s_Pool;         // 0xCD3780
 };
 
-C_ASSERT(sizeof(CGObjCOS_Cart) == 0x1CE0);
+C_ASSERT(sizeof(CGObjCOS_Cart) == (sizeof(void*) == 8 ? 10576 : 0x1CE0));

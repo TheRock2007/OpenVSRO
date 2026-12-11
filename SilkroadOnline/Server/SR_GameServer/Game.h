@@ -49,7 +49,7 @@ struct GAME_GATE
     GOBJ_SPAWN_INFO     info;       // +1C
 };
 
-C_ASSERT(sizeof(GAME_GATE) == (sizeof(void*) == 8 ? 144 : 0x68));
+C_ASSERT(sizeof(GAME_GATE) == (sizeof(void*) == 8 ? 152 : 0x68));
 
 class CMsg;
 

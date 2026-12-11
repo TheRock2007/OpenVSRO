@@ -172,3 +172,52 @@ SR_GameServer.exe, sro_client.exe and Silkroad.exe still do not have successful 
 Remaining GameServer class declarations, raw offsets and local pointer conversions continue
 to fail native compilation. The complete target must continue returning failure until all
 required AMD64 outputs are produced and verified.
+
+## Native local contexts and world declarations
+
+Region/cache, public-instance, battle-arena, siege, equipment, COS and skill-result declarations
+now retain their inherited x86 checks alongside explicit AMD64 checks. This is an in-memory
+migration; fixed-width message/file data still requires field-by-field serialization.
+
+Character backup methods take std::list<std::string>* directly throughout players, COS,
+pets and the COS manager. Region transitions take CRegion pointers; position queries return
+their actual output pointer. Teleport capability calls take GOBJ_SPAWN_INFO pointers. Factory
+initialization preserves message/data pointers through native-width local arguments, and
+GAME_POINT preserves its local AJ_POINT_RECORD pointer. Identifiers remain DWORD.
+
+Local object events have explicit native pointer writes and matching pointer reads across
+world, siege, quest, monster and trigger handlers. Scalar fields remain DWORD/BYTE. Tests mix
+native pointers with unaligned scalar fields and verify complete pointer recovery.
+
+STORAGE_UPDATE keeps its original six DWORD values (24 bytes). Separate AMD64-only local
+context holds item/owner pointers; reset, copy and pool reuse retain the intended ownership.
+StorageUpdate.cpp contains the production initialization/reset methods used by the tests.
+Transaction parameter slots that carry strings, objects or reference data preserve native
+pointers; their numeric network encoders/readers still explicitly use DWORD. Log formatting
+receives native pointer context separately from the fixed-width database log columns.
+
+Character modifier keys preserve the full item/source pointer. CharacterParam.cpp contains
+the original calculation/link/pool methods, shared by GameServer and the native tests.
+Tests verify two keys with identical low 32 bits remain distinct on AMD64, linked values
+update through the complete source pointer, removal keeps the other modifier, and all
+parameter/category objects return to their pools. These tests also exercise storage context
+copy/reset and the existing spot token/serialization checks through the spot_tests target.
+
+## Local event, storage and client resource validation
+
+The latest GameServer comparison build and native_tests/spot_tests passed on x86.
+AMD64 native_tests/spot_tests cover full-width local event pointers, storage-update
+context, distinct parameter-modifier keys with identical low 32 bits, spot-token
+reuse and fixed-width message serialization. Storage pointer context is separate
+from the six original DWORD parameters; database and network fields remain fixed-width.
+Production character-parameter and storage-reset methods are linked into these tests.
+
+Client ObjGeneralInfo and SLight now have measured native memory-layout guards,
+with all original x86 checks retained. client_record_tests passes on x86 and AMD64
+using the production ObjGeneralInfo and CJArchiveFm implementations. Empty, short,
+SSO-boundary and heap-backed ASCII names preserve the original 16-byte scalar
+framing and round-trip without serializing native string or pointer internals.
+
+The latest full AMD64 GameServer attempt still fails in item pointer conversions,
+composite timed jobs, world-controller and arena layouts. The client EXE and launcher
+are also incomplete. Passing focused tests does not establish gameplay compatibility.

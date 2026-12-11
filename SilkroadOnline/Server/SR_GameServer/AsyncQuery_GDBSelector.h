@@ -39,11 +39,11 @@ public:
     int     m_nSilkPoint;   // +34 the third
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_GDBSelector, m_dwJID) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_GDBSelector, m_dwJID) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_GDBSelector, m_nSilkPoint) == 0x34);
+C_ASSERT(FIELD_OFFSET(AQ_GDBSelector, m_nSilkPoint) == (sizeof(void*) == 8 ? 68 : 0x34));
 
-C_ASSERT(sizeof(AQ_GDBSelector) == 0x38);
+C_ASSERT(sizeof(AQ_GDBSelector) == (sizeof(void*) == 8 ? 72 : 0x38));
 
 AQ_JOB_POOL_DECL(AQ_GDBSelector);
 

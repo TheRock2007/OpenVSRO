@@ -108,21 +108,21 @@ public:
     BYTE            m_byOut4;       // +82 ITEM_FORGE_COLLECT: fourth output
 };
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_nKind) == 0x28);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_nKind) == (sizeof(void*) == 8 ? 56 : 0x28));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_strQuery) == 0x38);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_strQuery) == (sizeof(void*) == 8 ? 72 : 0x38));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_dwFortressID) == 0x54);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_dwFortressID) == (sizeof(void*) == 8 ? 104 : 0x54));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_pSubject) == 0x60);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_pSubject) == (sizeof(void*) == 8 ? 120 : 0x60));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_nValue) == 0x68);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_nValue) == (sizeof(void*) == 8 ? 136 : 0x68));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_wValue) == 0x80);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_wValue) == (sizeof(void*) == 8 ? 160 : 0x80));
 
-C_ASSERT(FIELD_OFFSET(AQ_Siege, m_byOut4) == 0x82);
+C_ASSERT(FIELD_OFFSET(AQ_Siege, m_byOut4) == (sizeof(void*) == 8 ? 162 : 0x82));
 
-C_ASSERT(sizeof(AQ_Siege) == 0x88);
+C_ASSERT(sizeof(AQ_Siege) == (sizeof(void*) == 8 ? 168 : 0x88));
 
 AQ_JOB_POOL_DECL(AQ_Siege);
 

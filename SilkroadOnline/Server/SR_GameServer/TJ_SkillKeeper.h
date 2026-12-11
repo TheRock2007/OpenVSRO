@@ -48,11 +48,11 @@ public:
     ServerFramework::CClassTrigger<CTJ_SkillKeeper> m_Trigger;          // +20
 };
 
-C_ASSERT(FIELD_OFFSET(CTJ_SkillKeeper, m_bActive) == 0x14);
+C_ASSERT(FIELD_OFFSET(CTJ_SkillKeeper, m_bActive) == (sizeof(void*) == 8 ? 40 : 0x14));
 
-C_ASSERT(FIELD_OFFSET(CTJ_SkillKeeper, m_Trigger) == 0x20);
+C_ASSERT(FIELD_OFFSET(CTJ_SkillKeeper, m_Trigger) == (sizeof(void*) == 8 ? 56 : 0x20));
 
-C_ASSERT(sizeof(CTJ_SkillKeeper) == 0x30);
+C_ASSERT(sizeof(CTJ_SkillKeeper) == (sizeof(void*) == 8 ? 88 : 0x30));
 
 // The pool of the skill keepers (0xD15A58; defined in TJ_CharParamKeeper.cpp with its initializer
 // 0x657000; the AllocItemBlock body 0x65A210 is the template's).

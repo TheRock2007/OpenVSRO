@@ -1717,8 +1717,8 @@ void SendUseItemError(CGObjPC* pPC, CMsg* pMsg, DWORD dwResult)
 BOOL FireUseItemEvent(CGObjPC* pPC, int nKind, CGItem* pItem)
 {
     CGameEventArg arg;
-    arg.WriteDWORD((DWORD)pPC);
-    arg.WriteDWORD((DWORD)pItem);
+    arg.WritePointer(pPC);
+    arg.WritePointer(pItem);
     return pPC->m_EventHandlers.Fire(nKind, EVENT_USE_ITEM, &arg) == 3;
 }
 
@@ -2769,7 +2769,7 @@ void CGObjPC::OnResurrectReq(CMsg* pMsg)
     if (!m_EventHandlers.IsEventBlocked(EVENT_KIND_PC, EVENT_RESURRECT))
     {
         CGameEventArg arg;
-        arg.WriteDWORD((DWORD)this);
+        arg.WritePointer(this);
         if (m_EventHandlers.Fire(EVENT_KIND_PC, EVENT_RESURRECT, &arg) == 3)
         {
             pMsg->SkipRemaining();

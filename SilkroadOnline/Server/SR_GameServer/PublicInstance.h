@@ -47,13 +47,13 @@ public:
     WORD                    m_w36;          // +36 1
 };
 
-C_ASSERT(FIELD_OFFSET(CPublicInstance, m_mapLink) == 0x20);
+C_ASSERT(FIELD_OFFSET(CPublicInstance, m_mapLink) == (sizeof(void*) == 8 ? 40 : 0x20));
 
-C_ASSERT(FIELD_OFFSET(CPublicInstance, m_pWorld) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CPublicInstance, m_pWorld) == (sizeof(void*) == 8 ? 56 : 0x2C));
 
-C_ASSERT(FIELD_OFFSET(CPublicInstance, m_w34) == 0x34);
+C_ASSERT(FIELD_OFFSET(CPublicInstance, m_w34) == (sizeof(void*) == 8 ? 72 : 0x34));
 
-C_ASSERT(sizeof(CPublicInstance) == 0x38);
+C_ASSERT(sizeof(CPublicInstance) == (sizeof(void*) == 8 ? 80 : 0x38));
 
 // ---------------------------------------------------------------------------------------------
 // CPublicInstanceWorldMgr (vftable 0xB014AC, 1 slot, 0x1C bytes; base CSingletonT: the
@@ -107,6 +107,6 @@ public:
     BoundLayerMap   m_mapBoundLayer;    // +10 world ID -> the layer it is bound to
 };
 
-C_ASSERT(FIELD_OFFSET(CPublicInstanceWorldMgr, m_mapBoundLayer) == 0x10);
+C_ASSERT(FIELD_OFFSET(CPublicInstanceWorldMgr, m_mapBoundLayer) == (sizeof(void*) == 8 ? 24 : 0x10));
 
-C_ASSERT(sizeof(CPublicInstanceWorldMgr) == 0x1C);
+C_ASSERT(sizeof(CPublicInstanceWorldMgr) == (sizeof(void*) == 8 ? 40 : 0x1C));

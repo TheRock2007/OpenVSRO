@@ -251,11 +251,11 @@ void CGObjCOS_Pet::OnTick1s()
     m_TimedJobMgr.Update(1.0f);
 }
 
-void CGObjCOS_Pet::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
+void CGObjCOS_Pet::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID)
 {
-    CGObjCOS::BackupDB(nArg1, nArg2, dwGameID);
+    CGObjCOS::BackupDB(pQueries, nArg2, dwGameID);
     if (nArg2 & 0x100)
-        m_TimedJobMgr.CollectUpdateQueries((TimedJobQueryList*)nArg1);
+        m_TimedJobMgr.CollectUpdateQueries(pQueries);
 }
 
 // The finished job remains a native pointer; dwArg2 indicates success.
@@ -278,7 +278,7 @@ void CGObjCOS_Pet::OnAsyncQueryResult(AQ_Base* pJob, DWORD dwArg2)
 }
 
 BOOL CGObjCOS_Pet::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                              DWORD dwArg4, DWORD dwArg5)
+                              DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjCOS::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;
@@ -782,13 +782,13 @@ void CGObjCOS_GoldPet::Release()
     CGObjCOS_Pet::Release();
 }
 
-void CGObjCOS_GoldPet::BackupDB(int nArg1, int nArg2, DWORD dwGameID)
+void CGObjCOS_GoldPet::BackupDB(std::list<std::string>* pQueries, int nArg2, DWORD dwGameID)
 {
-    CGObjCOS_Pet::BackupDB(nArg1, nArg2, dwGameID);
+    CGObjCOS_Pet::BackupDB(pQueries, nArg2, dwGameID);
 }
 
 BOOL CGObjCOS_GoldPet::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                                  DWORD dwArg4, DWORD dwArg5)
+                                  DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjCOS_Pet::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;
@@ -1234,7 +1234,7 @@ void CGObjCOS_SilkPet::Update(float fElapsed)
 }
 
 BOOL CGObjCOS_SilkPet::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                                  DWORD dwArg4, DWORD dwArg5)
+                                  DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     return CGObjCOS_Pet::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5) != 0;
 }
@@ -1347,7 +1347,7 @@ BS_IMPLEMENT_RUNTIME_CLASS(CGObjCOS_Summoned, NULL, NULL, &CGObjCOS::classCGObjC
 // argument (asserted without argument or ID) must be a player (else asserted and cleared);
 // then slots 346 (1) and 215.
 BOOL CGObjCOS::Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
-                          DWORD dwArg4, DWORD dwArg5)
+                          DWORD_PTR dwArg4, DWORD_PTR dwArg5)
 {
     if (!CGObjNPC::Initialize(dwWorldLayer, dwGameID, pRecord, dwArg4, dwArg5))
         return FALSE;
